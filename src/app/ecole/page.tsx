@@ -189,7 +189,7 @@ export default async function Page() {
     <section id="visite" className={styles.visit} aria-labelledby="visit-title">
       <div className={`${styles.container} ${styles.visitGrid}`}>
         <div><p className={styles.eyebrow}>La prochaine étape se fait ensemble</p><h2 id="visit-title">Poussez la porte.<br /><em>Parlons de la suite</em></h2><p>Découvrez les lieux, rencontrez l’équipe et échangez sur votre projet. Nous vous aidons à préparer votre venue.</p></div>
-        <div className={styles.visitActions}><SchoolVisitAdviser /><SchoolVisitButton className={styles.button} /><a href="tel:+33422470768" className={styles.visitPhone}>{contact.phone}</a><p>Un premier échange gratuit et sans engagement.</p><Link href="/planning" className={styles.textLink}>Voir les prochaines sessions <Arrow diagonal /></Link></div>
+        <div className={styles.visitActions}><SchoolVisitAdviser /><SchoolVisitButton className={styles.button} /><a href="tel:+33422470768" className={styles.visitPhone}>{contact.phone}</a><p>Un premier échange gratuit et sans engagement.</p><Link href="/planning" className={styles.textLink}>Voir le planning des formations <Arrow diagonal /></Link></div>
       </div>
     </section>
     </div>
