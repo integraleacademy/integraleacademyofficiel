@@ -208,9 +208,18 @@ function CompactAssistant() {
   return <div className="mt-3"><OrientationAssistant initialFormationKey="aps" hideInfoAction variant="modalTrigger" /></div>;
 }
 
-function HeroSession({ session }: { session: any }) {
+function HeroSession({ sessions }: { sessions: any[] }) {
+  const [session] = sessions;
   const full = isSessionFull(session);
   const seatAvailability = session ? getSessionSeatAvailability(session, 12) : null;
+  let action;
+  if (!session) {
+    action = { href: '/contact?formation=aps', label: 'Me renseigner sur les prochaines dates' };
+  } else if (full && sessions.length > 1) {
+    action = { href: '/planning?formation=aps&dates=toutes#sessions', label: 'Voir les prochaines sessions' };
+  } else {
+    action = { href: sessionHref(), label: full ? 'Être alerté de la prochaine session' : 'Réserver ma place →' };
+  }
   return <aside data-aps-session aria-label="Prochaine session APS" className={`${styles.sessionCard} rounded-[2rem] border border-white/80 bg-[#FFFDF8] p-5 text-academy-ink sm:p-6 lg:p-7`}>
     <div data-session-grid className="grid gap-5">
       <div data-session-overview>
@@ -225,7 +234,7 @@ function HeroSession({ session }: { session: any }) {
       <ApsTrainingSummary location={String(session?.location || 'Puget-sur-Argens').replace(/\s*\/\s*(?=Côte d[’']Azur)/g, ' · ')} />
       <div data-session-actions>
         <p className={styles.sessionPrice}><span>Tarif de la session</span><strong>{priceLabel(session?.priceLabel)}</strong></p>
-        <CTA href={session ? sessionHref() : '/contact?formation=aps'} variant={full ? 'light' : 'blue'} className="w-full">{!session ? 'Me renseigner sur les prochaines dates' : full ? 'Être alerté de la prochaine session' : 'Réserver ma place →'}</CTA>
+        <CTA href={action.href} variant={full ? 'light' : 'blue'} className="w-full">{action.label}</CTA>
         {session && <SessionCalendarLink session={session} />}
         <p className="mt-3 text-center text-xs font-bold text-academy-muted">Un conseiller vérifie votre dossier avant validation.</p>
         <CompactAssistant />
@@ -236,7 +245,6 @@ function HeroSession({ session }: { session: any }) {
 
 export function ApsReferencePage({ sessions }: { sessions: any[] }) {
   const visibleSessions = sortSessionsChronologically(sessions);
-  const next = visibleSessions[0];
   return <TrainingReferencePage theme="blue">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeCourseJsonLd({ '@context': 'https://schema.org', '@graph': [
       { '@type': 'Course', name: 'Formation Agent de Prévention et de Sécurité APS', description: 'Formation TFP APS de 175 heures à Puget-sur-Argens : 124 heures en présentiel, dont 63,5 heures de pratique et 60,5 heures de théorie, et 51 heures à distance.', provider: { '@type': 'Organization', name: 'Intégrale Academy', telephone: '04 22 47 07 68' } },
@@ -252,7 +260,7 @@ export function ApsReferencePage({ sessions }: { sessions: any[] }) {
       illustration={{ src: '/images/aps/manuel/equipe.webp', alt: 'Deux agents de sécurité préparent leur ronde, illustration du manuel APS Intégrale Academy' }}
       caption="Observer, prévenir et protéger"
       primaryAction={{ href: apsContact('démarrer mon projet'), label: 'Je démarre mon projet' }}
-    ><HeroSession session={next} /></TrainingReferenceHero>
+    ><HeroSession sessions={visibleSessions} /></TrainingReferenceHero>
 
     <ApsSectionNavigation registrationHref="#dates-tarifs" />
 
