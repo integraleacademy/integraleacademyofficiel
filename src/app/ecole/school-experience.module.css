@@ -28,7 +28,8 @@
 .campusTags span { max-width: 100%; white-space: normal; padding: 4px 10px; border: 1px solid #586479; border-radius: 99px; color: #f2d89a; font-size: 11px; font-weight: 700; }
 .campusDescription { margin-top: 18px !important; min-height: 52px; color: #c5ced5; font-size: 14px; }
 .campusDates { display: flex !important; width: fit-content; margin-top: 24px; }
-.campusDetail > button { margin-top: 20px; color: #e7bd65; }
+.campusLinks { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 20px; color: #e7bd65; }
+.campusLinks > :is(a, button) { min-height: 44px; }
 .teamCards { align-items: stretch; }
 .teamLead { display: grid; gap: 22px; min-width: 0; }
 .directorCard { padding: 30px; border: 1px solid #324253; border-radius: 26px; background: #081626; color: #fffaf0; }

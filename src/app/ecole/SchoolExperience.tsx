@@ -3,11 +3,12 @@
 import Image from 'next/image';
 import { PageSectionNavigation } from '@/components/PageSectionNavigation';
 import Link from 'next/link';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { TeamPortrait } from '@/components/TeamPortrait';
 import { locations } from '@/data/locations';
 import { schoolVisitCampuses, type SchoolVisitCampus } from '@/lib/school-visit';
+import { SchoolGallery } from './SchoolGallery';
 import school from './ecole.module.css';
 import styles from './school-experience.module.css';
 
@@ -49,7 +50,7 @@ export function SchoolPedagogy() {
   </div>;
 }
 
-export function SchoolCampuses() {
+export function SchoolCampuses({ children }: { children: ReactNode }) {
   const [selected, setSelected] = useState<SchoolVisitCampus>('puget');
   useEffect(() => {
     const readHash = () => {
@@ -62,34 +63,47 @@ export function SchoolCampuses() {
   const location = locations.find(item => item.id === selected)!;
   const isPuget = selected === 'puget';
   return <>
-    <div className={`${school.campusLayout} ${styles.campusExplorer}`}>
-      <figure className={school.franceMap} aria-labelledby="map-caption">
-        <figcaption id="map-caption"><span>INTÉGRALE ACADEMY</span>Choisissez votre point de départ.</figcaption>
-        <div className={school.mapArtwork}>
-          <Image src="/images/campus/france-implantations.svg" alt="" width={400} height={400} aria-hidden="true" />
-          {(['paris', 'puget'] as const).map(id => <button key={id} id={`campus-${id}`} type="button" onClick={() => setSelected(id)} aria-pressed={selected === id} aria-controls="school-campus-detail" aria-label={`Découvrir ${schoolVisitCampuses[id]}`} className={`${school.mapPin} ${id === 'paris' ? school.parisPin : school.pugetPin} ${styles.mapButton}`}>
-            <svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 1C6.8 1 1 6.8 1 14c0 9.1 13 21 13 21s13-11.9 13-21C27 6.8 21.2 1 14 1Z" /><circle cx="14" cy="14" r="4.5" /></svg>
-            <span className={school.mapLabel}>{schoolVisitCampuses[id]}<small>{id === 'paris' ? 'DESP · Mastères IA' : 'Notre siège · Côte d’Azur'}</small></span>
-          </button>)}
+    <section id="campus" className={`${school.section} ${school.campusSection}`} aria-labelledby="campus-title">
+      <div className={school.container}>
+        <div className={school.sectionHeading}>
+          <div><p className={school.eyebrow}>01 / Les lieux pour apprendre</p><h2 id="campus-title">De la Côte d’Azur<br /><em>à Paris</em></h2></div>
+          <p>Retrouvez l’adresse de chaque centre de formation et les prochaines sessions sur la carte.</p>
         </div>
-        <p className={styles.mapHint}>Cliquez sur un repère pour découvrir le lieu.</p>
-      </figure>
-      <div className={styles.campusSide}>
-        <div className={styles.campusChoices} role="group" aria-label="Choisir une implantation">
-          {(['puget', 'paris'] as const).map(id => <button key={id} type="button" aria-pressed={selected === id} aria-controls="school-campus-detail" onClick={() => setSelected(id)}>{schoolVisitCampuses[id]}</button>)}
+        <div className={`${school.campusLayout} ${styles.campusExplorer}`}>
+          <figure className={school.franceMap} aria-labelledby="map-caption">
+            <figcaption id="map-caption"><span>INTÉGRALE ACADEMY</span>Choisissez votre point de départ.</figcaption>
+            <div className={school.mapArtwork}>
+              <Image src="/images/campus/france-implantations.svg" alt="" width={400} height={400} aria-hidden="true" />
+              {(['paris', 'puget'] as const).map(id => <button key={id} id={`campus-${id}`} type="button" onClick={() => setSelected(id)} aria-pressed={selected === id} aria-controls="school-campus-detail" aria-label={`Découvrir ${schoolVisitCampuses[id]}`} className={`${school.mapPin} ${id === 'paris' ? school.parisPin : school.pugetPin} ${styles.mapButton}`}>
+                <svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 1C6.8 1 1 6.8 1 14c0 9.1 13 21 13 21s13-11.9 13-21C27 6.8 21.2 1 14 1Z" /><circle cx="14" cy="14" r="4.5" /></svg>
+                <span className={school.mapLabel}>{schoolVisitCampuses[id]}<small>{id === 'paris' ? 'DESP · Mastères IA' : 'Notre siège · Côte d’Azur'}</small></span>
+              </button>)}
+            </div>
+            <p className={styles.mapHint}>Cliquez sur un repère pour découvrir le lieu.</p>
+          </figure>
+          <div className={styles.campusSide}>
+            <div className={styles.campusChoices} role="group" aria-label="Choisir une implantation">
+              {(['puget', 'paris'] as const).map(id => <button key={id} type="button" aria-pressed={selected === id} aria-controls="school-campus-detail" onClick={() => setSelected(id)}>{schoolVisitCampuses[id]}</button>)}
+            </div>
+            <article id="school-campus-detail" className={`${school.addressPanel} ${styles.campusDetail}`} aria-live="polite" aria-atomic="true">
+              <p className={school.eyebrow}>{isPuget ? 'Notre siège · Côte d’Azur' : 'Notre implantation · Île-de-France'}</p>
+              <h3>{schoolVisitCampuses[selected]}<span>{isPuget ? 'Var · 83' : 'Paris · 75'}</span></h3>
+              <div className={styles.campusTags}>{location.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+              <address>{location.address}</address>
+              <p className={styles.campusDescription}>{isPuget ? '400 m² pour apprendre, pratiquer et échanger avec l’équipe.' : location.detail}</p>
+              <Link href={`/planning?lieu=${isPuget ? 'cote-azur' : 'paris'}#sessions`} className={`${school.button} ${styles.campusDates}`}>{isPuget ? 'Voir les dates dans ce centre' : 'Voir les sessions programmées à Paris'} <Arrow /></Link>
+              <div className={styles.campusLinks}>
+                <a href="#photos" className={school.textLink}>Voir les photos du centre <Arrow /></a>
+                <SchoolVisitButton campus={selected} className={school.textLink} label={isPuget ? 'Organiser ma visite' : 'Préparer ma venue'} />
+              </div>
+              <div className={school.access}>{(isPuget ? ['À 500 m de l’A8', 'Parking gratuit', 'Bus 4 · Général de Gaulle'] : ['Accueil selon les sessions', 'Venue à convenir avec l’équipe']).map(item => <span key={item}>{item}</span>)}</div>
+            </article>
+          </div>
         </div>
-        <article id="school-campus-detail" className={`${school.addressPanel} ${styles.campusDetail}`} aria-live="polite" aria-atomic="true">
-          <p className={school.eyebrow}>{isPuget ? 'Notre siège · Côte d’Azur' : 'Notre implantation · Île-de-France'}</p>
-          <h3>{schoolVisitCampuses[selected]}<span>{isPuget ? 'Var · 83' : 'Paris · 75'}</span></h3>
-          <div className={styles.campusTags}>{location.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-          <address>{location.address}</address>
-          <p className={styles.campusDescription}>{isPuget ? '400 m² pour apprendre, pratiquer et échanger avec l’équipe.' : location.detail}</p>
-          <Link href={`/planning?lieu=${isPuget ? 'cote-azur' : 'paris'}#sessions`} className={`${school.button} ${styles.campusDates}`}>{isPuget ? 'Voir les dates dans ce centre' : 'Voir les sessions programmées à Paris'} <Arrow /></Link>
-          <SchoolVisitButton campus={selected} className={school.textLink} label={isPuget ? 'Organiser ma visite' : 'Préparer ma venue'} />
-          <div className={school.access}>{(isPuget ? ['À 500 m de l’A8', 'Parking gratuit', 'Bus 4 · Général de Gaulle'] : ['Accueil selon les sessions', 'Venue à convenir avec l’équipe']).map(item => <span key={item}>{item}</span>)}</div>
-        </article>
+        {isPuget && children}
       </div>
-    </div>
+    </section>
+    <SchoolGallery key={selected} campus={selected} />
   </>;
 }
 

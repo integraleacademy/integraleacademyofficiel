@@ -1,4 +1,5 @@
 import { CampusSection } from '@/components/CampusSection';
+import { SchoolGallery } from '@/app/ecole/SchoolGallery';
 import { CatalogueHero } from '@/components/CatalogueHero';
 import { createPageMetadata } from '@/lib/seo';
 
@@ -14,5 +15,6 @@ export default function CentresPage() {
       actions={[{ label: 'Centre Côte d’Azur', href: '#centre-cote-azur' }, { label: 'Centre de Paris', href: '#centre-paris' }]}
     />
     <CampusSection showDirections />
+    <SchoolGallery campus="paris" id="photos-paris" />
   </>;
 }

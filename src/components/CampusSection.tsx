@@ -1,9 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { CampusFormationTags } from './CampusFormationTags';
+import { campusPhotos } from '@/data/campus-photos';
 import { locations } from '@/data/locations';
 import { destinationArtwork } from '@/data/siteIllustrations';
 import styles from './CampusSection.module.css';
+
+const coverSizes = '(max-width: 700px) 94vw, (min-width: 1600px) 710px, 47vw';
+const parisCover = campusPhotos.paris[0];
 
 export function CampusSection({ showDirections = false }: { showDirections?: boolean } = {}) {
   return (
@@ -18,7 +22,12 @@ export function CampusSection({ showDirections = false }: { showDirections?: boo
             const artwork = destinationArtwork[planningKey];
             return (
               <article key={id} id={`centre-${planningKey}`} className={styles.centre}>
-                <Image src={artwork.src} alt="" width={1536} height={1024} sizes="(max-width: 700px) 94vw, (min-width: 1600px) 710px, 47vw" />
+                {id === 'paris' ? (
+                  <Link href={showDirections ? '#photos-paris' : '/centres#photos-paris'} className={styles.photoLink} aria-label={`Voir les ${campusPhotos.paris.length} photos du centre de Paris`}>
+                    <Image src={parisCover.src} alt={parisCover.alt} width={parisCover.width} height={parisCover.height} sizes={coverSizes} />
+                    <span>Voir les {campusPhotos.paris.length} photos <span aria-hidden="true">↗</span></span>
+                  </Link>
+                ) : <Image src={artwork.src} alt="" width={1536} height={1024} sizes={coverSizes} />}
                 <div className={styles.caption}>
                   <h3>{shortName}</h3>
                   <CampusFormationTags tags={tags} />

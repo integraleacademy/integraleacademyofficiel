@@ -1,4 +1,4 @@
-.gallery { padding-bottom: 40px; background: rgb(var(--surface)); border-bottom: 1px solid rgb(var(--border)); }
+.gallery { padding-bottom: 40px; scroll-margin-top: calc(var(--site-header-height) + 1rem); background: rgb(var(--surface)); border-bottom: 1px solid rgb(var(--border)); }
 .mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px; aspect-ratio: 3 / 1; }
 .photo { position: relative; display: block; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid rgb(var(--border)); border-radius: 18px; background: #d4cbb9; text-align: left; }
 .photo:first-child { grid-column: span 2; grid-row: span 2; border-radius: 26px; }

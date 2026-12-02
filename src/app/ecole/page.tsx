@@ -8,7 +8,6 @@ import navigation from '@/components/PageSectionNavigation.module.css';
 import experience from './school-experience.module.css';
 import { SchoolNavigation, SchoolCampuses, SchoolPedagogy, SchoolVisitButton, SchoolVisitAdviser } from './SchoolExperience';
 import { SchoolCommitments } from './SchoolCommitments';
-import { SchoolGallery } from './SchoolGallery';
 import { GoogleReviewsSection } from '@/components/GoogleReviewsSection';
 import { listPublicGoogleReviews } from '@/lib/google-reviews-data';
 
@@ -63,25 +62,16 @@ export default async function Page() {
       </div>
     </section>
 
-    <section id="campus" className={`${styles.section} ${styles.campusSection}`} aria-labelledby="campus-title">
-      <div className={styles.container}>
-        <div className={styles.sectionHeading}>
-          <div><p className={styles.eyebrow}>01 / Les lieux pour apprendre</p><h2 id="campus-title">De la Côte d’Azur<br /><em>à Paris</em></h2></div>
-          <p>Retrouvez l’adresse de chaque centre de formation et les prochaines sessions sur la carte.</p>
-        </div>
-        <SchoolCampuses />
-        <div className={styles.campusFacilities}>
-          <p className={styles.eyebrow}>À Puget-sur-Argens · 400 m² pour apprendre et pratiquer</p>
-          <div className={`${styles.facilities} ${styles.facilitiesRow}`}>
-            <div><span>01</span><div><h3>Apprendre & pratiquer</h3><p>Quatre salles de cours et des espaces de mise en situation pour relier la théorie aux réalités du métier.</p></div></div>
-            <div><span>02</span><div><h3>Travailler & progresser</h3><p>Une salle informatique équipée Mac / PC pour les enseignements et les travaux numériques.</p></div></div>
-            <div><span>03</span><div><h3>Se retrouver & échanger</h3><p>Un espace détente pour partager une pause et créer des liens tout au long de la formation.</p></div></div>
-          </div>
+    <SchoolCampuses>
+      <div className={styles.campusFacilities}>
+        <p className={styles.eyebrow}>À Puget-sur-Argens · 400 m² pour apprendre et pratiquer</p>
+        <div className={`${styles.facilities} ${styles.facilitiesRow}`}>
+          <div><span>01</span><div><h3>Apprendre & pratiquer</h3><p>Quatre salles de cours et des espaces de mise en situation pour relier la théorie aux réalités du métier.</p></div></div>
+          <div><span>02</span><div><h3>Travailler & progresser</h3><p>Une salle informatique équipée Mac / PC pour les enseignements et les travaux numériques.</p></div></div>
+          <div><span>03</span><div><h3>Se retrouver & échanger</h3><p>Un espace détente pour partager une pause et créer des liens tout au long de la formation.</p></div></div>
         </div>
       </div>
-    </section>
-
-    <SchoolGallery />
+    </SchoolCampuses>
 
     <section id="equipe" className={styles.section} aria-labelledby="team-title">
       <div className={styles.container}>
