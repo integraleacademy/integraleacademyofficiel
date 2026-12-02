@@ -24,6 +24,7 @@ import { IntegraleWelcomePack } from '@/components/IntegraleWelcomePack';
 import { OrientationAssistant } from '@/components/OrientationAssistant';
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
 import { TrainingDatesPricingSection } from '@/components/TrainingDatesPricingSection';
+import { TrainingSessionListLink } from '@/components/TrainingSessionCards';
 import { TrainingMissionCards } from '@/components/TrainingMissionCards';
 import { ManualArtwork } from '@/components/ManualArtwork';
 import { SessionCalendarLink } from '@/components/SessionCalendarLink';
@@ -190,7 +191,8 @@ function CTA({ href, children, variant = 'dark', className = '', external = fals
   const focusStyle = variant === 'blue' ? 'focus-visible:ring-blue-300/55' : 'focus-visible:ring-academy-gold/30';
   const classNames = `${styles.cta} inline-flex min-h-12 items-center justify-center rounded-full px-5 py-3 text-center text-sm font-black transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 ${focusStyle} ${variantStyles[variant]} ${className}`;
   if (external) return <a href={href} target="_blank" rel="noopener noreferrer" className={classNames}>{children}</a>;
-  return <TrainingActionLink href={href} className={classNames}>{children}</TrainingActionLink>;
+  const ActionLink = href === '#dates-tarifs' ? TrainingSessionListLink : TrainingActionLink;
+  return <ActionLink href={href} className={classNames}>{children}</ActionLink>;
 }
 
 function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
@@ -216,7 +218,7 @@ function HeroSession({ sessions }: { sessions: any[] }) {
   if (!session) {
     action = { href: '/contact?formation=aps', label: 'Me renseigner sur les prochaines dates' };
   } else if (full && sessions.length > 1) {
-    action = { href: '/planning?formation=aps&dates=toutes#sessions', label: 'Voir les prochaines sessions' };
+    action = { href: '#dates-tarifs', label: 'Voir les prochaines sessions' };
   } else {
     action = { href: sessionHref(), label: full ? 'Être alerté de la prochaine session' : 'Réserver ma place →' };
   }

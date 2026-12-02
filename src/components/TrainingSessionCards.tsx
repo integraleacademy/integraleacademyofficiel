@@ -2,11 +2,21 @@
 
 import { SessionCalendarLink } from './SessionCalendarLink';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { formatSessionPeriod, formatSplitInPersonPeriod, inPersonPeriods } from '@/lib/public-sessions';
 import { getSessionSeatAvailability, resolveSessionSeatCapacity } from '@/lib/session-seat-availability';
 import { sessionLocationFilters, sessionMatchesLocation, type SessionLocationFilterKey } from '@/lib/session-location-filter';
 import { formatTrainingPrice } from '@/lib/training-price';
+
+const additionalSessionsId = 'dates-tarifs-sessions-supplementaires';
+
+export function TrainingSessionListLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
+  function showAllSessions() {
+    const disclosure = document.getElementById(additionalSessionsId)?.closest('details');
+    if (disclosure) disclosure.open = true;
+  }
+  return <a href={href} className={className} onClick={showAllSessions}>{children}</a>;
+}
 
 type TrainingTheme = 'blue' | 'green' | 'violet' | 'orange' | 'red' | 'gold';
 
@@ -281,7 +291,6 @@ export function TrainingSessionCards({
     : filteredSessions.length;
   const initiallyVisibleSessions = filteredSessions.slice(0, normalizedInitialLimit);
   const additionalSessions = filteredSessions.slice(normalizedInitialLimit);
-  const additionalSessionsId = 'dates-tarifs-sessions-supplementaires';
   const selectedLocationLabel = sessionLocationFilters.find((filter) => filter.key === locationFilter)?.label ?? 'Tous';
 
   const cardProps = {
