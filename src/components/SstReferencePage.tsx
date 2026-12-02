@@ -135,7 +135,7 @@ export function SstReferencePage({ sessions }: { sessions: TrainingDatesPricingS
       primaryAction={{ href: '/documents/programme-sst.pdf', label: 'Consulter le programme ↗', newTab: true }}
     >
       <TrainingHeroSessionCard
-        session={next} theme="green" defaultPrice="Sur devis" capacity={10}
+        session={next} sessionCount={sessions.length} theme="green" defaultPrice="Sur devis" capacity={10}
         assistantKey="sst" registrationHref={sessionHref(next)}
         approval="Habilitation INRS H34836/2020/SST-1/O/07"
         facts={[

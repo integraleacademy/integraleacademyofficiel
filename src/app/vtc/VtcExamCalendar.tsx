@@ -28,7 +28,7 @@ export function VtcExamCalendar({ dates }: { dates: readonly ExamDates[] }) {
       <ExamCard key={String(date.deadline) + String(date.theory)} dates={date} next={index === 0} />)}</div>
     {dates.length > 2 && <details className={styles.moreDates}>
       <summary aria-controls="autres-examens-vtc"><span>Afficher toutes les dates</span><span>Masquer les dates supplémentaires</span></summary>
-      <div id="autres-examens-vtc" className={styles.dateGrid}>{dates.slice(2).map(date =>
+      <div id="autres-examens-vtc" data-additional-sessions className={styles.dateGrid}>{dates.slice(2).map(date =>
         <ExamCard key={String(date.deadline) + String(date.theory)} dates={date} next={false} />)}</div>
     </details>}
   </>;

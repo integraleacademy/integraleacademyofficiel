@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { OrientationAssistant, type FormationKey } from '@/components/OrientationAssistant';
 import type { TrainingDatesPricingSession } from '@/components/TrainingDatesPricingSection';
 import { getSessionSeatAvailability } from '@/lib/session-seat-availability';
+import { trainingSessionAction } from '@/lib/training-session-action';
 import { formatTrainingPrice } from '@/lib/training-price';
 import styles from './TrainingHero.module.css';
 import { ManualArtwork } from '@/components/ManualArtwork';
@@ -81,7 +82,7 @@ function formatDate(value?: string | Date | null) {
 }
 
 export function TrainingHeroSessionCard({
-  session, theme, facts, defaultPrice, defaultLocation = 'Puget-sur-Argens',
+  session, sessionCount, theme, facts, defaultPrice, defaultLocation = 'Puget-sur-Argens',
   capacity = 12, assistantKey, label = 'Prochaine session',
   emptyTitle = 'Prochaines dates à confirmer',
   emptyDescription = 'Contactez-nous pour recevoir les prochaines dates et préparer votre inscription.',
@@ -89,6 +90,7 @@ export function TrainingHeroSessionCard({
   approval, locationNote, overviewControls, timing, emptyBadgeLabel = 'Dates à confirmer',
 }: {
   session?: TrainingDatesPricingSession | null;
+  sessionCount: number;
   theme: HeroTheme;
   facts: readonly TrainingSessionFact[];
   defaultPrice: string;
@@ -111,6 +113,10 @@ export function TrainingHeroSessionCard({
 }) {
   const availability = session ? getSessionSeatAvailability(session, capacity) : null;
   const full = availability?.tone === 'full';
+  const action = trainingSessionAction(full, sessionCount, {
+    href: registrationHref || trainingRegistrationUrl,
+    label: session ? sessionActionLabel : emptyActionLabel,
+  });
   return <aside className={`${styles.sessionCard} rounded-[2rem] border border-white/80 bg-[#FFFDF8] p-5 text-academy-ink sm:p-6 lg:p-7`} data-theme={theme} data-layout="summary" aria-label="Dates et inscription">
     <div data-session-overview className={styles.sessionOverview}>
     {!timing && <div className="flex flex-wrap items-center gap-2">
@@ -125,7 +131,7 @@ export function TrainingHeroSessionCard({
     <TrainingSessionSummary facts={facts} location={session?.location || defaultLocation} locationNote={locationNote} />
     <div data-session-actions className={styles.sessionActions}>
     <p className={styles.sessionPrice}><span>{label === 'Votre parcours VAE' ? 'Tarif de l’accompagnement' : 'Tarif de la session'}</span><strong>{formatTrainingPrice(session, defaultPrice)}</strong>{priceNote && <small>{priceNote}</small>}</p>
-    <TrainingActionLink href={registrationHref || trainingRegistrationUrl} className={`${styles.action} ${full ? styles.waitingAction : styles.primaryAction} mt-5 w-full`}>{full ? 'Être alerté de la prochaine session' : session ? sessionActionLabel : emptyActionLabel}</TrainingActionLink>
+    <TrainingActionLink href={action.href} className={`${styles.action} ${full ? styles.waitingAction : styles.primaryAction} mt-5 w-full`}>{action.label}</TrainingActionLink>
     <p className="mt-3 text-center text-xs font-semibold leading-5 text-academy-muted">Un conseiller vérifie votre dossier avant validation.</p>
     <div className="mt-3"><OrientationAssistant initialFormationKey={assistantKey} hideInfoAction variant="modalTrigger" /></div>
     </div>

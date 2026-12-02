@@ -164,7 +164,7 @@ export function OrientationAssistant({initialFormationKey, initialStep, hideInfo
       dialog.close();
       document.body.style.overflow = previousOverflow;
       const focusTarget = triggerRef.current?.isConnected ? triggerRef.current : inlinePanelRef.current?.querySelector<HTMLButtonElement>('button:not([aria-label])');
-      focusTarget?.focus();
+      focusTarget?.focus({ preventScroll: true });
     };
   }, [isExpanded, isMounted]);
 
@@ -258,7 +258,7 @@ export function OrientationAssistant({initialFormationKey, initialStep, hideInfo
 
 
 
-        {showResult && <FormationAssistantResult formation={selectedFormation} sessions={sessions} hideInfoAction={shouldHideInfoAction} onNavigate={resetAssistantState} />}
+        {showResult && <FormationAssistantResult formation={selectedFormation} sessions={sessions} hideInfoAction={shouldHideInfoAction} showDatesOnPage={selectedKey === initialFormationKey} onNavigate={resetAssistantState} />}
 
         {step === 2 && selectedFormation && <div className={styles.choices}>
           <button type="button" onClick={() => chooseFormation(selectedFormation.key)} className={styles.choice}>
@@ -342,10 +342,11 @@ export function OrientationAssistant({initialFormationKey, initialStep, hideInfo
 }
 
 
-function FormationAssistantResult({ formation, sessions, hideInfoAction, onNavigate }: {
+function FormationAssistantResult({ formation, sessions, hideInfoAction, showDatesOnPage, onNavigate }: {
   formation: AssistantFormation;
   sessions: AssistantSession[] | null;
   hideInfoAction: boolean;
+  showDatesOnPage: boolean;
   onNavigate: () => void;
 }) {
   const { key } = formation;
@@ -377,7 +378,7 @@ function FormationAssistantResult({ formation, sessions, hideInfoAction, onNavig
           <p className={styles.sessionNote} role="status">{sessions === null ? 'Chargement de la prochaine date…' : 'Contactez notre équipe pour connaître la prochaine date.'}</p>
           <dl className={planning.sessionOffer}><div><dt>Tarif</dt><dd>{details.price}</dd></div></dl>
         </>}
-      <Link href={datesHref} onNavigate={onNavigate} className={planning.previewAction}>{datesLabel} <AssistantIcon name="arrow" /></Link>
+      <TrainingActionLink href={showDatesOnPage ? '#dates-tarifs' : datesHref} onNavigate={onNavigate} className={planning.previewAction}>{datesLabel} <AssistantIcon name="arrow" /></TrainingActionLink>
     </section>
     <details className={styles.keyPoints}>
       <summary>Les informations sur la formation <span aria-hidden="true">+</span></summary>

@@ -24,7 +24,7 @@ import { IntegraleWelcomePack } from '@/components/IntegraleWelcomePack';
 import { OrientationAssistant } from '@/components/OrientationAssistant';
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
 import { TrainingDatesPricingSection } from '@/components/TrainingDatesPricingSection';
-import { TrainingSessionListLink } from '@/components/TrainingSessionCards';
+import { trainingSessionAction } from '@/lib/training-session-action';
 import { TrainingMissionCards } from '@/components/TrainingMissionCards';
 import { ManualArtwork } from '@/components/ManualArtwork';
 import { SessionCalendarLink } from '@/components/SessionCalendarLink';
@@ -191,8 +191,7 @@ function CTA({ href, children, variant = 'dark', className = '', external = fals
   const focusStyle = variant === 'blue' ? 'focus-visible:ring-blue-300/55' : 'focus-visible:ring-academy-gold/30';
   const classNames = `${styles.cta} inline-flex min-h-12 items-center justify-center rounded-full px-5 py-3 text-center text-sm font-black transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 ${focusStyle} ${variantStyles[variant]} ${className}`;
   if (external) return <a href={href} target="_blank" rel="noopener noreferrer" className={classNames}>{children}</a>;
-  const ActionLink = href === '#dates-tarifs' ? TrainingSessionListLink : TrainingActionLink;
-  return <ActionLink href={href} className={classNames}>{children}</ActionLink>;
+  return <TrainingActionLink href={href} className={classNames}>{children}</TrainingActionLink>;
 }
 
 function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
@@ -214,14 +213,9 @@ function HeroSession({ sessions }: { sessions: any[] }) {
   const [session] = sessions;
   const full = isSessionFull(session);
   const seatAvailability = session ? getSessionSeatAvailability(session, 12) : null;
-  let action;
-  if (!session) {
-    action = { href: '/contact?formation=aps', label: 'Me renseigner sur les prochaines dates' };
-  } else if (full && sessions.length > 1) {
-    action = { href: '#dates-tarifs', label: 'Voir les prochaines sessions' };
-  } else {
-    action = { href: sessionHref(), label: full ? 'Être alerté de la prochaine session' : 'Réserver ma place →' };
-  }
+  const action = trainingSessionAction(full, sessions.length, session
+    ? { href: sessionHref(), label: 'Réserver ma place →' }
+    : { href: '/contact?formation=aps', label: 'Me renseigner sur les prochaines dates' });
   return <aside data-aps-session aria-label="Prochaine session APS" className={`${styles.sessionCard} rounded-[2rem] border border-white/80 bg-[#FFFDF8] p-5 text-academy-ink sm:p-6 lg:p-7`}>
     <div data-session-grid className="grid gap-5">
       <div data-session-overview>

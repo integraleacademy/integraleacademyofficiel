@@ -2,21 +2,13 @@
 
 import { SessionCalendarLink } from './SessionCalendarLink';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState } from 'react';
 import { formatSessionPeriod, formatSplitInPersonPeriod, inPersonPeriods } from '@/lib/public-sessions';
 import { getSessionSeatAvailability, resolveSessionSeatCapacity } from '@/lib/session-seat-availability';
 import { sessionLocationFilters, sessionMatchesLocation, type SessionLocationFilterKey } from '@/lib/session-location-filter';
 import { formatTrainingPrice } from '@/lib/training-price';
 
 const additionalSessionsId = 'dates-tarifs-sessions-supplementaires';
-
-export function TrainingSessionListLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
-  function showAllSessions() {
-    const disclosure = document.getElementById(additionalSessionsId)?.closest('details');
-    if (disclosure) disclosure.open = true;
-  }
-  return <a href={href} className={className} onClick={showAllSessions}>{children}</a>;
-}
 
 type TrainingTheme = 'blue' | 'green' | 'violet' | 'orange' | 'red' | 'gold';
 
@@ -346,7 +338,7 @@ export function TrainingSessionCards({
           <span className="hidden group-open/session-list:inline">Masquer les prochaines sessions</span>
           <span aria-hidden="true" className={`grid h-7 w-7 place-items-center rounded-full border text-base no-underline transition group-open/session-list:rotate-180 ${sessionTheme.disclosureIcon}`}>↓</span>
         </summary>
-        <div id={additionalSessionsId} className="mt-4 grid gap-4 lg:grid-cols-2">
+        <div id={additionalSessionsId} data-additional-sessions className="mt-4 grid gap-4 lg:grid-cols-2">
           {additionalSessions.map((session, additionalIndex) => {
             const index = initiallyVisibleSessions.length + additionalIndex;
             return <SessionCard key={session.id ?? index} session={session} index={index} {...cardProps} />;

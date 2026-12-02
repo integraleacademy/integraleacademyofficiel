@@ -18,7 +18,7 @@ export function DespHeroSessions({ sessions, defaultPrice, rncp }: {
   const session = nextSessionForLocation(sessions, location.key);
 
   return <TrainingHeroSessionCard
-    session={session} theme="orange" defaultPrice={defaultPrice}
+    session={session} sessionCount={sessions.length} theme="orange" defaultPrice={defaultPrice}
     defaultLocation={location.defaultLocation} assistantKey="desp"
     registrationHref={trainingRegistrationUrl}
     overviewControls={<div className={styles.locationChoices} role="group" aria-label="Lieu de la prochaine session DESP">

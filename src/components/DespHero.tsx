@@ -14,7 +14,7 @@ export function DespHero({ variant, title, subtitle, stats, sessions }: {
   sessions: any[];
 }) {
   const isVae = variant === 'vae';
-  const next = sessions.find(session => session.training?.slug === 'desp-vae');
+  const vaeSessions = sessions.filter(session => session.training?.slug === 'desp-vae');
   const price = stats.find(([label]) => label === 'Tarif' || label === 'Tarif 2027')?.[1] || (isVae ? '3 850 € TTC' : '4 350 € TTC');
   const rncp = stats.find(([label]) => label === 'RNCP')?.[1] || 'RNCP40385';
   return <TrainingReferenceHero
@@ -31,7 +31,7 @@ export function DespHero({ variant, title, subtitle, stats, sessions }: {
     additionalAction={<Link href="/despvaeouinitial" className="self-center text-sm font-bold text-orange-200 underline decoration-orange-300/50 underline-offset-4">Comparer initial et VAE →</Link>}
   >
     {isVae ? <TrainingHeroSessionCard
-      session={next}
+      session={vaeSessions[0]} sessionCount={vaeSessions.length}
       theme="orange"
       assistantKey="desp-vae"
       defaultPrice={price}

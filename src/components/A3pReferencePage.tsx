@@ -124,7 +124,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
       primaryAction={{ href: a3pContact('dossier-a3p'), label: 'Recevoir le dossier A3P →' }}
     >
       <TrainingHeroSessionCard
-        session={sessions[0]} theme="green" defaultPrice={a3pConfig.priceLabel}
+        session={sessions[0]} sessionCount={sessions.length} theme="green" defaultPrice={a3pConfig.priceLabel}
         defaultLocation={a3pConfig.location} assistantKey="a3p"
         registrationHref={registrationFormUrl} examLabel="Examen final le"
         approval={`Agrément ADEF n° ${a3pConfig.adefApproval}`}

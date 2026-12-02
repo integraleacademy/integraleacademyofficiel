@@ -81,7 +81,7 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
       title={`Formation ${role.toLocaleLowerCase('fr-FR')}`} tagline={team ? 'Encadrez votre équipe sur le terrain' : 'Pilotez la sécurité de votre établissement'}
       description={<p>{config.intro}</p>} illustration={ssiapLeadershipArtwork[level]} caption={team ? 'Encadrer, coordonner et transmettre' : 'Analyser, conseiller et diriger'}
       primaryAction={{ href: '#dates-tarifs', label: next ? 'Voir les prochaines dates →' : 'Recevoir les prochaines dates →' }}>
-      <TrainingHeroSessionCard session={next} theme="red" capacity={seats} defaultPrice={price} assistantKey={level} registrationHref={registration(next)} approval="Agrément SSIAP n°8323"
+      <TrainingHeroSessionCard session={next} sessionCount={sessions.length} theme="red" capacity={seats} defaultPrice={price} assistantKey={level} registrationHref={registration(next)} approval="Agrément SSIAP n°8323"
         facts={[{ label: 'Certification', value: certification, details: [role] }, { label: 'Durée et format', value: duration, details: [durationDetail, '100 % présentiel'] }, { label: 'Effectif', value: capacity, details: ['Apprentissage sur le terrain'] }]} />
     </TrainingReferenceHero>
     <SsiapInitialNavigation label={label} />

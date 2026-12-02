@@ -2,11 +2,18 @@
 
 import { useState } from 'react';
 import { TrainingDatesPricingSection, type TrainingDatesPricingSession } from './TrainingDatesPricingSection';
+import { getSessionSeatAvailability } from '@/lib/session-seat-availability';
 import { ssiapRegistrationHref, ssiapSessionFormula, type SsiapFormula } from '@/lib/ssiap-registration';
 import styles from './SsiapReferencePage.module.css';
 
 export function SsiapBooking({ sessions }: { sessions: TrainingDatesPricingSession[] }) {
-  const [formula, setFormula] = useState<SsiapFormula>('ssiap-1');
+  const [formula, setFormula] = useState<SsiapFormula>(() => {
+    const bookable = sessions.filter(session => getSessionSeatAvailability(session).tone !== 'full');
+    const choices = bookable.length ? bookable : sessions;
+    return choices.length > 0 && choices.every(session => ssiapSessionFormula(session.title) === 'ssiap-1-sst')
+      ? 'ssiap-1-sst'
+      : 'ssiap-1';
+  });
   const matchingSessions = sessions.filter(session => {
     const scheduled = ssiapSessionFormula(session.title);
     return !scheduled || scheduled === formula;

@@ -14,6 +14,7 @@ import { VtcLessonSample } from './VtcLessonSample';
 import { VtcFareWorkshop } from './VtcFareWorkshop';
 import { TrainingDatesPricingSection } from '@/components/TrainingDatesPricingSection';
 import { TrainingEnrollmentSection } from '@/components/TrainingEnrollmentSection';
+import { getSessionSeatAvailability } from '@/lib/session-seat-availability';
 import { TrainingHeroSessionCard } from '@/components/TrainingHero';
 import { TrainingPracticeArtwork, TrainingPracticeCards } from '@/components/TrainingPracticeCards';
 import { TrainingProgramExplorer } from '@/components/TrainingProgramExplorer';
@@ -142,8 +143,8 @@ export default async function VtcPage() {
       primaryAction={{ href: projectHref, label: sessions.length ? 'Commencer mon inscription VTC' : 'Demander les prochaines dates' }}
       secondaryAction={appointmentAction}
       highlights={['Centre agréé', 'Qualiopi', 'CPF selon éligibilité']}>
-      <TrainingHeroSessionCard theme="violet" assistantKey="vtc" label="Calendrier VTC" session={sessions[0]}
-        defaultPrice={vtcCourse.priceLabel} defaultLocation={vtcCourse.location} registrationHref={sessions[0]?.status === 'FULL' || !sessions.length ? projectHref : '#dates-tarifs'} sessionActionLabel={sessions.length > 1 ? "Choisir une autre date" : "Voir le détail de la session"}
+      <TrainingHeroSessionCard theme="violet" assistantKey="vtc" label="Calendrier VTC" session={sessions[0]} sessionCount={sessions.length}
+        defaultPrice={vtcCourse.priceLabel} defaultLocation={vtcCourse.location} registrationHref={sessions[0] && getSessionSeatAvailability(sessions[0]).tone !== 'full' ? '#dates-tarifs' : projectHref} sessionActionLabel={sessions.length > 1 ? "Choisir une autre date" : "Voir le détail de la session"}
         emptyTitle="Prochain examen théorique à confirmer" emptyDescription="Contactez l’équipe pour connaître la prochaine date d’examen et la limite d’inscription."
         timing={next && { title: examHeadline, description: deadlineDetails }}
         priceNote="Financement possible" locationNote="Nice, Cannes, Toulon ou Fréjus"

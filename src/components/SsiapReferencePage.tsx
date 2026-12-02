@@ -109,7 +109,7 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
       primaryAction={{ href: '#dates-tarifs', label: 'Voir les prochaines dates →' }}
     >
       <TrainingHeroSessionCard
-        session={next} theme="red" defaultPrice={includesSst ? '1 230 € TTC' : '980 € TTC'}
+        session={next} sessionCount={sessions.length} theme="red" defaultPrice={includesSst ? '1 230 € TTC' : '980 € TTC'}
         priceNote={includesSst ? 'SSIAP 1 + SST · secourisme inclus' : 'SSIAP 1 seul · formule avec SST à 1 230 € TTC'}
         assistantKey="ssiap-1" registrationHref={ssiapRegistrationHref(next)}
         approval="Agrément SSIAP n°8323"
