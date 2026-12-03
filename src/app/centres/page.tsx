@@ -3,6 +3,7 @@ import { SchoolGallery } from '@/app/ecole/SchoolGallery';
 import { CatalogueHero } from '@/components/CatalogueHero';
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
 import { TrainingReferenceContact } from '@/components/TrainingReferenceLayout';
+import { locations } from '@/data/locations';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { createPageMetadata } from '@/lib/seo';
 import styles from './centres.module.css';
@@ -20,7 +21,16 @@ export default function CentresPage() {
         actions={[{ label: 'Centre Côte d’Azur', href: '#centre-cote-azur' }, { label: 'Centre de Paris', href: '#centre-paris' }]}
       />
       <CampusSection showDirections />
-      <SchoolGallery campus="paris" id="photos-paris" />
+      <section className={styles.gallerySection} aria-labelledby="centres-photos-title">
+        <div className={styles.galleryInner}>
+          <h2 id="centres-photos-title">Nos centres <em>en images</em></h2>
+          <div className={styles.galleries}>
+            {locations.map(({ id, planningKey }) => (
+              <SchoolGallery key={id} campus={id} id={`photos-${planningKey}`} compact />
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
     <FaqDirectoryLink embedded compact theme="gold" id="questions-frequentes" />
     <TrainingReferenceContact

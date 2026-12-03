@@ -4,6 +4,7 @@ import { CampusFormationTags } from './CampusFormationTags';
 import { campusPhotos } from '@/data/campus-photos';
 import { locations } from '@/data/locations';
 import { destinationArtwork } from '@/data/siteIllustrations';
+import { schoolVisitCampuses } from '@/lib/school-visit';
 import styles from './CampusSection.module.css';
 
 const coverSizes = '(max-width: 700px) 94vw, (min-width: 1600px) 710px, 47vw';
@@ -19,6 +20,8 @@ export function CampusSection({ showDirections = false }: { showDirections?: boo
         <div className={styles.grid}>
           {locations.map(({ id, shortName, planningKey, address, detail, tags }) => {
             const artwork = destinationArtwork[planningKey];
+            const photoCount = campusPhotos[id].length;
+            const galleryHref = `#photos-${planningKey}`;
             const sessionsLabel = id === 'paris' ? 'Voir les sessions programmées à Paris' : 'Voir les dates sur la Côte d’Azur';
             return (
               <article key={id} id={`centre-${planningKey}`} className={styles.centre}>
@@ -28,11 +31,9 @@ export function CampusSection({ showDirections = false }: { showDirections?: boo
                   <CampusFormationTags tags={tags} />
                   <p>{address}</p>
                   {showDirections && <p>{detail}</p>}
-                  {id === 'paris' && (
-                    <Link href={showDirections ? '#photos-paris' : '/centres#photos-paris'} className={styles.photos} aria-label={`Voir les ${campusPhotos.paris.length} photos du centre de Paris`}>
-                      Voir les {campusPhotos.paris.length} photos du centre <span aria-hidden="true">{showDirections ? '↓' : '→'}</span>
-                    </Link>
-                  )}
+                  <Link href={showDirections ? galleryHref : `/centres${galleryHref}`} className={styles.photos} aria-label={`Voir les ${photoCount} photos du centre de ${schoolVisitCampuses[id]}`}>
+                    Voir les {photoCount} photos du centre <span aria-hidden="true">{showDirections ? '↓' : '→'}</span>
+                  </Link>
                   <div className={styles.actions}>
                     <Link href={`/planning?lieu=${planningKey}#sessions`} aria-label={showDirections ? `Voir les sessions · ${shortName}` : undefined}>{showDirections ? 'Voir les sessions' : sessionsLabel} <span aria-hidden="true">→</span></Link>
                     {showDirections && <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noopener noreferrer">Obtenir l’itinéraire <span aria-hidden="true">↗︎</span><span className="sr-only"> (nouvel onglet)</span></a>}
