@@ -108,3 +108,26 @@
   .assistantDock [data-home-formation-options] > button:last-child { grid-column: auto; }
   .assistantDock [data-home-dock-footer] { margin-top: 10px; gap: 12px; }
 }
+
+.hero .heroActions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: .3rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.hero .heroActions > a {
+  flex: none;
+  width: auto;
+  padding-inline: .45rem;
+  font-size: .8125rem;
+  white-space: nowrap;
+}
+.hero .heroActions > a:focus-visible { outline-offset: -3px; }
+@media (min-width: 1200px) {
+  .hero .heroComposition {
+    grid-template-columns: minmax(0, 1.07fr) minmax(0, .93fr);
+    gap: clamp(20px, 2vw, 32px);
+  }
+}
