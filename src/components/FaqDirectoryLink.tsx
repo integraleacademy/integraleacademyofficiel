@@ -7,11 +7,11 @@ import { faqHref, faqTopics } from '@/data/faq/topics';
 import type { FAQTheme } from './FAQ';
 import styles from './FaqDirectoryLink.module.css';
 
-type Props = { embedded?: boolean; id?: string; theme?: FAQTheme };
+type Props = { embedded?: boolean; compact?: boolean; id?: string; theme?: FAQTheme };
 
-export function FaqDirectoryLink({ embedded = false, id, theme = 'gold' }: Props) {
+export function FaqDirectoryLink({ embedded = false, compact = false, id, theme = 'gold' }: Props) {
   const path = usePathname()?.replace(/\/+$/, '') || '/';
-  if ((!embedded && isUpcomingCoursePath(path)) || path === '/faq' || path === '/gestion' || path.startsWith('/admin')) return null;
+  if ((!embedded && (isUpcomingCoursePath(path) || path === '/centres')) || path === '/faq' || path === '/gestion' || path.startsWith('/admin')) return null;
   const topic = faqTopics.find(item => item.path === path);
   if (!embedded && topic && topic.id !== 'bts') return null;
 
@@ -19,7 +19,7 @@ export function FaqDirectoryLink({ embedded = false, id, theme = 'gold' }: Props
   const filter = related === 'general' ? undefined : related;
   const label = faqTopics.find(item => item.id === filter)?.label;
 
-  return <aside id={id ?? (embedded ? undefined : 'questions-frequentes')} className={styles.section} data-entry-theme={theme} aria-label="Accès aux questions fréquentes">
+  return <aside id={id ?? (embedded ? undefined : 'questions-frequentes')} className={styles.section} data-entry-theme={theme} data-compact={compact || undefined} aria-label="Accès aux questions fréquentes">
     <div className={styles.inner}>
       <div className={styles.copy}>
         <span className={styles.symbol} aria-hidden="true">?</span>
