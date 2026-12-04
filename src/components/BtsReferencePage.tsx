@@ -15,6 +15,7 @@ import { courseJourneys } from '@/data/courseJourneys';
 import { btsRhythms, type BtsCode } from '@/data/btsRhythms';
 import type { BtsTrainingHighlight } from '@/components/BtsTrainingGrid';
 import { CourseJourney } from '@/components/CourseJourney';
+import { TrainingPresentationFilm } from '@/components/TrainingPresentationFilm';
 import { TeamPortrait } from '@/components/TeamPortrait';
 import { AcademyNotification } from '@/components/AcademyNotification';
 import { TrainingSectionNavigation } from '@/components/TrainingSectionNavigation';
@@ -157,6 +158,8 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
 
     <div className={styles.navigation}><TrainingSectionNavigation mark={upperCode} title={shortName} items={navigation} registrationHref="#admission" registrationLabel="Je m’inscris" theme="bts" ariaLabel={`Sommaire du ${shortName}`} /></div>
 
+
+    <TrainingPresentationFilm film={journeyId} />
 
     <CourseJourney course={journeyId}>
       <section id="metier" className={styles.section} aria-labelledby={`${code}-mission-title`}>

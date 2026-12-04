@@ -1,5 +1,6 @@
 import { programmeIllustrations, programmeOverviews } from '@/data/programme-illustrations';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
+import { TrainingPresentationFilm } from '@/components/TrainingPresentationFilm';
 import type { ReactNode } from 'react';
 import { TrainingCourseSections, TrainingReferencePage, TrainingReferenceHero, TrainingReferenceSection as Section, TrainingReferenceMissions, TrainingReferenceCampus, TrainingReferenceContact, TrainingReferenceMobileBar } from '@/components/TrainingReferenceLayout';
 import { courseReviewCopy, TrainingCourseTestimonials } from '@/components/TrainingCourseTestimonials';
@@ -155,6 +156,8 @@ export function SstReferencePage({ sessions }: { sessions: TrainingDatesPricingS
       theme="green"
     />
 
+
+    <TrainingPresentationFilm film="sst" />
 
     <CourseJourney course="sst">
       <Section id="role-sst" eyebrow="01 — Le rôle du SST" title={<>Bien plus que des gestes de secours</>} intro={<>Le SST intervient face à un accident et contribue chaque jour à prévenir les risques dans son entreprise.</>}>

@@ -52,7 +52,9 @@
 @media (prefers-reduced-motion: reduce) { .soundButton { transition: none; } }
 
 .section[data-film='vtc'] { --film-ground: #30243f; --film-accent: #ead9f6; }
-.section[data-film='ssiap-1'] { --film-ground: #35282d; --film-accent: #ffd1b6; }
+.section[data-film='ssiap-1'], .section[data-film='ssiap-3'] { --film-ground: #35282d; --film-accent: #ffd1b6; }
+.section[data-film='sst'] { --film-ground: #183b35; --film-accent: #caeddc; }
+.section[data-film^='bts-'] { --film-ground: #182d4e; --film-accent: #c9e0ff; }
 .localVideo, .poster picture, .poster picture img {
   position: absolute;
   inset: 0;

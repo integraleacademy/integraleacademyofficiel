@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { CourseJourney } from './CourseJourney';
+import { TrainingPresentationFilm } from './TrainingPresentationFilm';
 import { FaqDirectoryLink } from './FaqDirectoryLink';
 import { ManualArtwork } from './ManualArtwork';
 import { TrainingAdmission, TrainingExamExperience } from './ApsExperienceSections';
@@ -85,6 +86,7 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
         facts={[{ label: 'Certification', value: certification, details: [role] }, { label: 'Durée et format', value: duration, details: [durationDetail, '100 % présentiel'] }, { label: 'Effectif', value: capacity, details: ['Apprentissage sur le terrain'] }]} />
     </TrainingReferenceHero>
     <SsiapInitialNavigation label={label} />
+    {level === 'ssiap-3' && <TrainingPresentationFilm film={level} />}
     <CourseJourney course={level}>
       <Section id="metier" label="01 — Le métier" title={<span id="missions">{team ? <>Encadrer les agents, <em>coordonner l’équipe</em></> : <>Diriger le service, <em>conseiller l’établissement</em></>}</span>} intro={config.intro}>
         <TrainingMissionCards items={config.missions.map((mission, i) => ({ title: mission.title, description: mission.text, illustration: visuals.missions[i], landscapeFocus: '50% 42%', body: <a className="mt-3 inline-block text-sm font-bold underline underline-offset-4" href="#programme">Découvrir ce que vous apprendrez ↗</a> }))} />

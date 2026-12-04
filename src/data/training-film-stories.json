@@ -1,0 +1,338 @@
+{
+  "contacts": {
+    "bts": {
+      "caption": "Admissions BTS · Aurélie",
+      "phone": "04 87 83 06 15"
+    },
+    "centre": {
+      "caption": "Appelez le centre",
+      "phone": "04 22 47 07 68"
+    }
+  },
+  "films": {
+    "ssiap-3": {
+      "label": "SSIAP 3",
+      "fullName": "Chef de service de sécurité incendie",
+      "title": "Diriger un service de sécurité incendie",
+      "heroImage": "ssiap-3/chef-service.webp",
+      "scenes": [
+        {
+          "lead": "Lisez les plans",
+          "accent": "du bâtiment.",
+          "note": "Identifiez les risques d’un projet d’aménagement.",
+          "image": "ssiap-3/etude-plans.webp"
+        },
+        {
+          "lead": "Conseillez",
+          "accent": "la direction.",
+          "note": "Préparez vos recommandations pour le chef d’établissement.",
+          "image": "ssiap-3/conseil-etablissement.webp"
+        },
+        {
+          "lead": "Organisez",
+          "accent": "le service.",
+          "note": "Coordonnez les chefs d’équipe et répartissez les missions.",
+          "image": "formation-scenes-manuel/ssiap-3-mission-service.webp"
+        },
+        {
+          "lead": "Défendez",
+          "accent": "votre budget.",
+          "note": "Chiffrez les besoins de maintenance et d’équipement.",
+          "image": "ssiap-3/budget-maintenance.webp"
+        }
+      ],
+      "invitation": [
+        "Inscrivez-vous",
+        "en SSIAP 3."
+      ]
+    },
+    "sst": {
+      "label": "SST",
+      "fullName": "Sauveteur secouriste du travail",
+      "title": "Porter secours à un collègue",
+      "heroImage": "sst/manuel/formation.webp",
+      "scenes": [
+        {
+          "lead": "Repérez",
+          "accent": "les risques.",
+          "note": "Apprenez à reconnaître les situations dangereuses au travail.",
+          "image": "illustrations-2026/sst-prevention.webp"
+        },
+        {
+          "lead": "Donnez",
+          "accent": "l’alerte.",
+          "note": "En exercice, décrivez la situation aux secours.",
+          "image": "sst/manuel/alerte.webp"
+        },
+        {
+          "lead": "Entraînez-vous",
+          "accent": "sur mannequin.",
+          "note": "Pratiquez les gestes de secours avec votre formateur.",
+          "image": "sst/manuel/reanimation.webp"
+        },
+        {
+          "lead": "Deux jours",
+          "accent": "en présentiel.",
+          "note": "Des mises en situation au centre de Puget-sur-Argens.",
+          "image": "formation-scenes-manuel/sst-pedagogie.webp"
+        }
+      ],
+      "invitation": [
+        "Inscrivez-vous",
+        "en formation SST."
+      ]
+    },
+    "bts-mos": {
+      "label": "BTS MOS",
+      "fullName": "Management opérationnel de la sécurité",
+      "title": "Organiser une prestation de sécurité",
+      "heroImage": "formation-scenes-manuel/bts-mos-accueil.webp",
+      "scenes": [
+        {
+          "lead": "Préparez",
+          "accent": "la mission.",
+          "note": "Répartissez les postes à partir du plan du site.",
+          "image": "bts/mos-unifie-2026/organiser.webp"
+        },
+        {
+          "lead": "Animez",
+          "accent": "le briefing.",
+          "note": "Transmettez les consignes à votre équipe.",
+          "image": "bts/mos-unifie-2026/manager.webp"
+        },
+        {
+          "lead": "Présentez",
+          "accent": "le bilan.",
+          "note": "Faites le point avec le client après la prestation.",
+          "image": "bts/mos-unifie-2026/bilan-client.webp"
+        },
+        {
+          "lead": "2 ans",
+          "accent": "en alternance.",
+          "note": "0 € de frais de scolarité pour l’apprenti si le contrat est pris en charge.",
+          "image": "bts/mos-unifie-2026/atelier-pedagogique.webp"
+        }
+      ],
+      "invitation": [
+        "Candidatez",
+        "en BTS MOS."
+      ]
+    },
+    "bts-mco": {
+      "label": "BTS MCO",
+      "fullName": "Management commercial opérationnel",
+      "title": "Faire vivre un point de vente",
+      "heroImage": "bts/tenues-2026/mco-accueil.webp",
+      "scenes": [
+        {
+          "lead": "Trouvez",
+          "accent": "le bon produit.",
+          "note": "Écoutez le client et conseillez-le en magasin.",
+          "image": "bts/manuel/mco.webp"
+        },
+        {
+          "lead": "Préparez",
+          "accent": "une animation.",
+          "note": "Mettez en scène une nouvelle gamme en rayon.",
+          "image": "bts/mixite-2026/mco-ventes.webp"
+        },
+        {
+          "lead": "Organisez",
+          "accent": "le magasin.",
+          "note": "Répartissez les tâches avant l’ouverture des portes.",
+          "image": "formation-scenes-manuel/bts-mco-parcours.webp"
+        },
+        {
+          "lead": "2 ans",
+          "accent": "en alternance.",
+          "note": "0 € de frais de scolarité pour l’apprenti si le contrat est pris en charge.",
+          "image": "bts/tenues-2026/mco-carte.webp"
+        }
+      ],
+      "invitation": [
+        "Candidatez",
+        "en BTS MCO."
+      ]
+    },
+    "bts-ndrc": {
+      "label": "BTS NDRC",
+      "fullName": "Négociation et digitalisation de la relation client",
+      "title": "De la prospection à la négociation",
+      "heroImage": "bts/mixite-2026/ndrc-accueil.webp",
+      "scenes": [
+        {
+          "lead": "Décrochez",
+          "accent": "un rendez-vous.",
+          "note": "Identifiez un prospect et préparez votre prise de contact.",
+          "image": "bts/manuel/ndrc.webp"
+        },
+        {
+          "lead": "Négociez",
+          "accent": "une offre.",
+          "note": "Défendez votre proposition face au client.",
+          "image": "bts/tenues-2026/ndrc-negociation.webp"
+        },
+        {
+          "lead": "Gardez",
+          "accent": "le contact.",
+          "note": "Suivez le même client par téléphone, par mail et en ligne.",
+          "image": "bts/tenues-2026/ndrc-mission.webp"
+        },
+        {
+          "lead": "2 ans",
+          "accent": "en alternance.",
+          "note": "0 € de frais de scolarité pour l’apprenti si le contrat est pris en charge.",
+          "image": "formation-scenes-manuel/bts-campus-mixte.webp"
+        }
+      ],
+      "invitation": [
+        "Candidatez",
+        "en BTS NDRC."
+      ]
+    },
+    "bts-ci": {
+      "label": "BTS CI",
+      "fullName": "Commerce international",
+      "title": "Du premier contact à l’expédition",
+      "heroImage": "bts/tenues-2026/ci-accueil.webp",
+      "scenes": [
+        {
+          "lead": "Prospectez",
+          "accent": "à l’étranger.",
+          "note": "Rencontrez de futurs partenaires sur un salon.",
+          "image": "bts/tenues-2026/ci-mission.webp"
+        },
+        {
+          "lead": "Échangez",
+          "accent": "en anglais.",
+          "note": "Faites avancer un dossier avec un partenaire étranger.",
+          "image": "bts/mixite-2026/ci-prospection.webp"
+        },
+        {
+          "lead": "Suivez",
+          "accent": "l’expédition.",
+          "note": "Coordonnez le transport et les documents d’exportation.",
+          "image": "formation-scenes-manuel/bts-ci-logistique.webp"
+        },
+        {
+          "lead": "2 ans",
+          "accent": "en alternance.",
+          "note": "0 € de frais de scolarité pour l’apprenti si le contrat est pris en charge.",
+          "image": "bts/manuel/ci.webp"
+        }
+      ],
+      "invitation": [
+        "Candidatez",
+        "en BTS CI."
+      ]
+    },
+    "bts-pi": {
+      "label": "BTS PI",
+      "fullName": "Professions immobilières",
+      "title": "Du projet immobilier à la remise des clés",
+      "heroImage": "bts/tenues-2026/pi-accueil.webp",
+      "scenes": [
+        {
+          "lead": "Cernez",
+          "accent": "le projet.",
+          "note": "Échangez avec un acquéreur sur ses critères et son budget.",
+          "image": "bts/tenues-2026/pi-client.webp"
+        },
+        {
+          "lead": "Faites visiter",
+          "accent": "un logement.",
+          "note": "Présentez le bien et répondez aux questions des visiteurs.",
+          "image": "bts/manuel/pi.webp"
+        },
+        {
+          "lead": "Réalisez",
+          "accent": "l’état des lieux.",
+          "note": "Consignez l’état du logement pour le dossier de location.",
+          "image": "bts/tenues-2026/pi-parcours.webp"
+        },
+        {
+          "lead": "2 ans",
+          "accent": "en alternance.",
+          "note": "0 € de frais de scolarité pour l’apprenti si le contrat est pris en charge.",
+          "image": "bts/tenues-2026/pi-carte.webp"
+        }
+      ],
+      "invitation": [
+        "Candidatez",
+        "en BTS PI."
+      ]
+    },
+    "bts-cg": {
+      "label": "BTS CG",
+      "fullName": "Comptabilité et gestion",
+      "title": "Ce que les comptes disent d’une entreprise",
+      "heroImage": "bts/mixite-2026/cg-accueil.webp",
+      "scenes": [
+        {
+          "lead": "Contrôlez",
+          "accent": "les factures.",
+          "note": "Vérifiez les pièces avant d’enregistrer les écritures.",
+          "image": "bts/manuel/cg.webp"
+        },
+        {
+          "lead": "Rapprochez",
+          "accent": "les comptes.",
+          "note": "Pointez les opérations avec le relevé bancaire.",
+          "image": "bts/tenues-2026/cg-parcours.webp"
+        },
+        {
+          "lead": "Expliquez",
+          "accent": "les écarts.",
+          "note": "Comparez le budget aux résultats de l’entreprise.",
+          "image": "bts/tenues-2026/cg-budget.webp"
+        },
+        {
+          "lead": "2 ans",
+          "accent": "en alternance.",
+          "note": "0 € de frais de scolarité pour l’apprenti si le contrat est pris en charge.",
+          "image": "bts/tenues-2026/cg-carte.webp"
+        }
+      ],
+      "invitation": [
+        "Candidatez",
+        "en BTS CG."
+      ]
+    },
+    "bts-gpme": {
+      "label": "BTS GPME",
+      "fullName": "Gestion de la PME",
+      "title": "Dans les coulisses d’une PME",
+      "heroImage": "bts/tenues-2026/atelier-equipe.webp",
+      "scenes": [
+        {
+          "lead": "Suivez",
+          "accent": "une commande.",
+          "note": "Du devis à la livraison, coordonnez client et fournisseur.",
+          "image": "bts/tenues-2026/atelier-pilotage.webp"
+        },
+        {
+          "lead": "Anticipez",
+          "accent": "les échéances.",
+          "note": "Suivez les paiements et la trésorerie avec la direction.",
+          "image": "fiches-tp/gestionnaire-de-paie/hero.webp"
+        },
+        {
+          "lead": "Accueillez",
+          "accent": "une recrue.",
+          "note": "Préparez son dossier et organisez sa première semaine.",
+          "image": "fiches-tp/assistant-ressources-humaines/pratique-1.webp"
+        },
+        {
+          "lead": "2 ans",
+          "accent": "en alternance.",
+          "note": "0 € de frais de scolarité pour l’apprenti si le contrat est pris en charge.",
+          "image": "bts/tenues-2026/atelier-projet.webp"
+        }
+      ],
+      "invitation": [
+        "Candidatez",
+        "en BTS GPME."
+      ]
+    }
+  }
+}

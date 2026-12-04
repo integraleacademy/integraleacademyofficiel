@@ -13,10 +13,13 @@ type Props = {
   duration: string;
   assetVersion: number;
   transcriptId: string;
+  action?: { href: string; label: string };
   children: ReactNode;
 };
 
-export function LocalCourseFilm({ film, label, title, duration, assetVersion, transcriptId, children }: Props) {
+const sessionAction = { href: '#dates-tarifs', label: 'Voir les prochaines sessions' };
+
+export function LocalCourseFilm({ film, label, title, duration, assetVersion, transcriptId, action = sessionAction, children }: Props) {
   const asset = (filename: string) => `/videos/${film}/${filename}?v=${assetVersion}`;
   const wide = asset('paysage.mp4');
   const portrait = asset('portrait.mp4');
@@ -119,7 +122,7 @@ export function LocalCourseFilm({ film, label, title, duration, assetVersion, tr
             }
           }}>{muted ? 'Activer le son' : 'Couper le son'}</button>
         )}
-        <a href="#dates-tarifs">Voir les prochaines sessions <span aria-hidden="true">↓</span></a>
+        <a href={action.href}>{action.label} <span aria-hidden="true">↓</span></a>
       </>}>
       <div className={`${styles.stage} ${styles.localStage}`}>
         <video ref={ref} controls playsInline muted tabIndex={started && !failed ? 0 : -1} preload="none" aria-label={title} aria-describedby={transcriptId}
