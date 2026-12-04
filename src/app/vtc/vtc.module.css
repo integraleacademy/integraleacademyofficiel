@@ -1,79 +1,51 @@
 .page {
   composes: editorialCourse from '../../components/TrainingReferenceLayout.module.css';
-  --accent: #6f3ca1;
+  --accent:#7c3aed;
 }
-.page [data-page-hero] { min-height: auto; padding-block: clamp(2rem, 4vw, 4.1rem); }
-.page [data-page-hero] a:global([class*='outline']) {
-  border-color: transparent; background: transparent; color: #f0e5ff;
-  padding-inline: .5rem; text-decoration: underline; text-underline-offset: .25em;
+.page [data-session-overview] h2 { margin-top: 0; font-size: clamp(1.25rem, 2vw, 1.9rem); line-height: 1.15; }
+.page [data-session-overview] > p { font-size: 1rem; line-height: 1.55; }
+.mobileExamDates { display: none; }
+@media (max-width: 767px) {
+  .page .mobileExamDates { display: grid; gap: .15rem; margin-top: .85rem; padding-inline-start: .8rem; border-inline-start: 3px solid var(--course-pale); color: white; font-size: .94rem; line-height: 1.4; }
+  .page .mobileExamDates > span { color: var(--course-pale); }
+  .page [data-page-hero]:has(.mobileExamDates) [data-session-overview] { display: none; }
 }
-.page [data-page-hero] :global([class*='heroTagline']) { color: #fff; font-size: clamp(1.65rem, 3.2vw, 2.6rem); line-height: 1.15; }
-.page [data-page-hero] :global([class*='heroBooking']):empty { display: none; }
-.nextExam { display: grid; gap: .12rem; margin-block: 1rem .15rem; padding-left: .85rem; border-inline-start: 3px solid var(--course-pale); color: white; }
-.nextExam span { color: #e6d9f3; font-size: .94rem; }
-.page :is(summary, a, button):focus-visible { outline: 3px solid #a87ad0; outline-offset: 3px; }
-
-.bookingGrid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 3vw, 2.5rem); }
-.dateGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
-.examDate { display: flex; flex-direction: column; align-items: start; min-width: 0; border: 1px solid #dcd5df; border-radius: 1.3rem; padding: clamp(1.05rem, 2.2vw, 1.6rem); background: #fffdf9; color: #211a2a; }
-.examDate[data-next-session] { border-color: #b89acb; }
-.label, .accreditations dt { display: block; color: #653a89; font-size: .72rem; font-weight: 780; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase; }
-.examDate h3 { margin-top: .55rem; font-size: clamp(1.35rem, 2.2vw, 1.95rem); font-weight: 800; line-height: 1.15; letter-spacing: -.035em; }
-.examDate dl { width: 100%; display: grid; gap: .65rem; margin: .95rem 0; padding-top: .9rem; border-top: 1px solid #e3dce6; }
-.examDate dt { color: #594f60; font-size: .85rem; }
-.examDate dd { margin-top: .1rem; font-weight: 680; }
-.examAction { display: inline-flex; gap: .55rem; align-items: center; min-height: 44px; margin-top: auto; font-size: .94rem; font-weight: 750; color: #5b327b; text-decoration: underline; text-underline-offset: .22em; }
-.moreDates { margin-top: .7rem; }
-.moreDates summary { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; padding: .55rem 1rem; cursor: pointer; border: 1px solid #cbb9d8; border-radius: 2rem; background: #fffdf9; color: #593275; font-weight: 700; }
-.moreDates summary::-webkit-details-marker, .disclosure summary::-webkit-details-marker { display: none; }
-.moreDates summary::after { content: '↓'; }
-.moreDates[open] summary::after { content: '↑'; }
-.moreDates summary span:last-child, .moreDates[open] summary span:first-child { display: none; }
-.moreDates[open] summary span:last-child { display: inline; }
-.moreDates[open] .dateGrid { margin-top: .75rem; }
-.calendarNote { margin-top: .85rem; color: #615869; font-size: .86rem; line-height: 1.6; }
-.calendarNote a, .practiceOnly a, .outcomes a, .textLink { font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
-.practiceOnly, .outcomes { margin-top: 1.4rem; border-top: 1px solid #d9cfdc; padding-top: 1rem; line-height: 1.65; }
-.practiceOnly a, .outcomes a, .textLink { color: var(--course-accent); }
-.practiceOnly strong { margin-right: .25rem; }
-
-.practiceCards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.6rem); }
-.practiceCards article { min-width: 0; overflow: hidden; border: 1px solid #ded5e2; border-radius: 1.2rem; color: #25212c; background: #fff; }
-.practiceCards article > div:last-child { padding: clamp(1rem, 2.1vw, 1.5rem); }
-.practiceCards h3, .pack h3 { font-weight: 780; letter-spacing: -.025em; font-size: clamp(1.25rem, 1.8vw, 1.55rem); line-height: 1.18; }
-.practiceCards p, .pack p { margin-top: .45rem; color: #584f60; line-height: 1.55; }
-.outcomes { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; }
-.checklist, .examSkills { display: grid; gap: .55rem; margin: 1rem 0; }
-.checklist li, .examSkills li { display: flex; align-items: baseline; gap: .65rem; line-height: 1.6; }
-.checklist li::before, .examSkills li::before { content: '✓'; color: var(--accent); font-weight: 800; }
-.examSkills { font-size: .9rem; }
-.examSkills li::before { color: var(--course-pale); }
-
+.immersionIcon { background: #ead8ff; color: #48246c; box-shadow: none; }
+.programLink { margin-bottom: 1.5rem; }
+.driving { background: #f2ecf8; }
+.audience { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem 2rem; margin-top: 1.5rem; padding: clamp(1.3rem, 3vw, 2rem); border: 1px solid #ddd2e7; border-radius: 1.5rem; background: white; }
+.audience h3 { font-size: 1.45rem; font-weight: 750; }
+.audience p { color: #536174; line-height: 1.65; }
 .previewBar { justify-content: flex-start; }
 .previewBar > span:last-child { color: #463059; font-size: .8rem; letter-spacing: 0; }
-.lessonFilm video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #201827; }
-.textLink { display: inline-block; padding-block: .45rem; }
-.disclosure { margin-top: .65rem; border: 1px solid #ded3e4; border-radius: .95rem; background: #fffdf9; color: #261e30; }
-.disclosure:first-of-type { margin-top: 1.6rem; }
-.disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 48px; padding: .95rem 1.2rem; cursor: pointer; font-weight: 730; line-height: 1.4; list-style: none; }
-.disclosure > summary::after { content: '+'; flex: none; color: #664080; font-size: 1.4rem; line-height: 1; }
-.disclosure[open] > summary { border-bottom: 1px solid #e1d7e6; }
-.disclosure[open] > summary::after { content: '−'; }
-.disclosureBody { padding: clamp(.9rem, 2.5vw, 1.8rem); }
-.disclosureBody > a { margin: .85rem 1.5rem 0 0; }
-.pack { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 2.4rem); margin: 1.65rem 0 0; padding: clamp(1.15rem, 2.4vw, 1.65rem); background: #fff; color: #281e32; border: 1px solid #dfd6e1; border-radius: 1.2rem; }
-.packVisual { display: grid; grid-template-columns: 2fr 1fr; align-items: stretch; overflow: hidden; border-radius: .65rem; background: #f5eadd; }
-.packVisual img { display: block; width: 100%; height: auto; }
-.packVisual img:last-child { mask-image: linear-gradient(to right, transparent, #000 8%); }
 
-.quizPair, .workGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(1rem, 3vw, 2.4rem); }
-.quizPair { padding: clamp(.9rem, 2vw, 1.6rem); }
-.quiz, .sampleQuestion, .workInputs { min-width: 0; }
-.sampleQuestion legend { font-weight: 650; line-height: 1.5; }
-.sampleQuestion legend span { margin-bottom: .6rem; }
-.sampleQuestion label { display: flex; align-items: baseline; gap: .7rem; padding: .65rem .85rem; margin-top: .4rem; min-height: 44px; border: 1px solid #d8cedd; border-radius: .65rem; cursor: pointer; }
-.sampleQuestion label:has(input:checked) { background: #f2eaf7; border-color: #734795; }
-.sampleQuestion input { accent-color: #654081; flex: none; }
+.label, .examDate h3 small, .accreditations dt {
+  display: block;
+  color: var(--course-accent);
+  font-size: .72rem;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.textLink, .calendarNote a {
+  color: var(--course-accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.textLink { display: inline-block; margin-top: 1rem; }
+
+.checklist, .examSkills { display: grid; gap: .55rem; }
+.checklist { margin: 1.25rem 0; }
+.checklist li, .examSkills li { display: flex; align-items: baseline; gap: .65rem; line-height: 1.65; }
+.checklist li::before, .examSkills li::before { content: '✓'; color: var(--accent); font-weight: 800; }
+.examSkills { margin-top: 1rem; font-size: .9rem; }
+.examSkills li::before { color: var(--course-pale); }
+
+.quiz { padding: clamp(1rem, 2.5vw, 2rem); color: #292432; }
 .quiz legend { padding: .8rem 0; font-size: 1.15rem; font-weight: 750; line-height: 1.4; }
 .quiz label { display: flex; align-items: center; gap: .7rem; min-height: 44px; margin: .4rem 0; padding: .6rem .9rem; border: 1px solid #d9ccdf; border-radius: .65rem; cursor: pointer; }
 .quiz input { flex: none; accent-color: var(--course-accent); }
@@ -81,10 +53,92 @@
 .checkAnswer { min-height: 44px; margin-top: .75rem; padding: .65rem 1.2rem; border-radius: 99px; background: var(--course-accent); color: white; font-weight: 700; }
 .feedback:not(:empty) { margin-top: 1rem; padding: 1rem; border-inline-start: 3px solid var(--course-accent); }
 .feedback p { margin-top: .35rem; line-height: 1.55; }
-.workshop { padding: clamp(1rem, 2.6vw, 1.8rem); color: #241f2b; }
-.sectionIntro { max-width: 48rem; margin-bottom: 1.3rem; }
-.sectionIntro h3 { margin: .25rem 0 .45rem; font-size: 1.4rem; line-height: 1.2; font-weight: 750; }
-.sectionIntro > p:last-child, .workInputs p { color: #53485b; line-height: 1.6; }
+
+.offerSummary, .outcome {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  border: 1px solid #ded7e1;
+  border-radius: 1.8rem;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  background: #fffcf6;
+  color: #192331;
+}
+.included, .accreditations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2rem; }
+.included > div, .outcome li, .accreditations > div { padding-top: .8rem; border-top: 1px solid #d9d2df; }
+.included dt, .outcome h4 { font-weight: 800; line-height: 1.35; }
+.included dd, .outcome p, .accreditations dd { margin-top: .4rem; color: #536174; font-size: .95rem; line-height: 1.7; }
+
+.examExtras, .dateGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.examExtras { margin-top: 1.5rem; }
+.examExtras p { padding: 1rem 0; border-top: 1px solid #ffffff40; color: #c8d0df; }
+.examExtras strong { display: block; color: #fff; }
+
+.examDate {
+  min-width: 0;
+  border: 1px solid #ded9cf;
+  border-radius: 1.5rem;
+  padding: clamp(1.2rem, 2.6vw, 1.65rem);
+  background: #fffdf8;
+  color: #17212b;
+}
+.examDate h3 { margin-top: 1rem; font-size: clamp(1.3rem, 2vw, 1.65rem); font-weight: 800; line-height: 1.25; letter-spacing: -.025em; }
+.examDate h3 small { color: #586477; font-size: .65rem; margin-bottom: .35rem; }
+.examDate dl { display: grid; gap: .7rem; margin-top: 1.1rem; border-top: 1px solid #ded9cf; padding-top: 1rem; }
+.examDate dt { color: #586477; font-size: .85rem; }
+.examDate dd { margin-top: .12rem; font-weight: 700; }
+.moreDates { margin-top: 1rem; }
+.moreDates summary { display: table; min-height: 44px; padding: .7rem 1.35rem; margin: 0 auto; cursor: pointer; border: 1px solid #d5c3e6; border-radius: 99px; color: var(--course-accent); font-weight: 750; }
+.moreDates summary::-webkit-details-marker { display: none; }
+.moreDates summary::after { content: ' ↓'; }
+.moreDates[open] summary::after { content: ' ↑'; }
+.moreDates summary span:last-child, .moreDates[open] summary span:first-child { display: none; }
+.moreDates[open] summary span:last-child { display: inline; }
+.moreDates[open] .dateGrid { margin-top: 1rem; }
+.calendarNote { margin: 1.25rem 0 0; color: #536174; line-height: 1.7; }
+.practiceBooking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: 1.2rem; margin-top: 1.8rem; border-radius: 1.5rem; padding: clamp(1.2rem, 2.5vw, 2rem); background: #272237; color: #fff; }
+.practiceBooking .label { color: #d8b4fe; }
+.practiceBooking h3, .offerSummary h3, .outcome h3 { margin-top: .45rem; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.15; letter-spacing: -.025em; font-weight: 800; }
+.offerSummary, .outcome { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.offerSummary { margin-top: 2rem; }
+.offerSummary strong { display: block; font-size: 2rem; }
+.outcome ol { display: grid; gap: .8rem; counter-reset: stages; }
+.outcome li { display: grid; grid-template-columns: 2rem 1fr; gap: 0 .5rem; }
+.outcome li::before { grid-row: span 2; counter-increment: stages; content: counter(stages, decimal-leading-zero); color: var(--course-accent); font-weight: 800; font-size: .85rem; }
+.outcome > div > a { margin-top: 1.3rem; }
+
+@media (max-width: 700px) {
+  .audience, .outcome, .offerSummary, .practiceBooking, .dateGrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .page [data-page-hero] h1 { font-size:clamp(2.45rem,12vw,47px); }
+  .included, .accreditations, .examExtras { grid-template-columns: minmax(0, 1fr); }
+}
+
+.wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.reviewStrip { padding: clamp(1.4rem, 3vw, 2.4rem) 0; background: #f1ebf5; color: #291b39; }
+.reviewStrip header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; }
+.reviewStrip h2 { font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 750; }
+.reviewStrip a { color: #563374; text-decoration: underline; text-underline-offset: .2em; }
+.featuredReviews { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.25rem 2.8rem; margin-top: 1.1rem; }
+.featuredReviews figure { padding-inline-start: 1rem; border-inline-start: 3px solid #a583b9; }
+.featuredReviews blockquote { color: #362740; line-height: 1.55; }
+.featuredReviews figcaption { margin-top: .4rem; font-size: .875rem; }
+.sample, .workshop { scroll-margin-top: 6rem; padding-block: clamp(2.3rem, 5vw, 4.8rem); background: #fffdfa; color: #241f2b; }
+.workshop { background: #f4edf7; }
+.sectionIntro { max-width: 50rem; margin-bottom: 1.65rem; }
+.sectionIntro h2 { font-size: clamp(1.85rem, 4vw, 3.3rem); font-weight: 800; letter-spacing: -.042em; line-height: 1.05; margin: .45rem 0 .7rem; }
+.sectionIntro > p:last-child, .workInputs p { color: #53485b; line-height: 1.65; }
+.sampleGrid, .workGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(1.3rem, 4vw, 3.5rem); }
+.lessonFilm video { width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #201827; border-radius: 1rem; }
+.lessonFilm figcaption { display: grid; gap: .2rem; margin-top: .7rem; }
+.lessonFilm figcaption span { color: #64566d; font-size: .9rem; }
+.sampleQuestion fieldset, .workInputs { min-width: 0; }
+.sampleQuestion legend { margin-bottom: .65rem; font-weight: 650; line-height: 1.5; }
+.sampleQuestion legend span { margin-bottom: .6rem; }
+.sampleQuestion label { display: flex; align-items: baseline; gap: .7rem; padding: .6rem .85rem; margin-top: .4rem; min-height: 44px; border: 1px solid #d8cedd; border-radius: .65rem; line-height: 1.45; cursor: pointer; }
+.sampleQuestion label:has(input:checked) { background: #f2eaf7; border-color: #734795; }
+.sampleQuestion input { accent-color: #654081; flex: none; }
 .workInputs legend { font-size: 1.2rem; font-weight: 750; }
 .workInputs p { font-size: .95rem; margin-block: .35rem 1rem; }
 .workInputs > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem 1rem; }
@@ -97,26 +151,5 @@
 .downloads { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
 .downloads a { display: grid; gap: .15rem; padding: .65rem 1rem; border: 1px solid #cab8d4; border-radius: .7rem; background: #fff; color: #503467; font-weight: 750; }
 .downloads a:hover, .downloads a:focus-visible { background: #f8f3fa; border-color: #764997; } .downloads span { color: #64576b; font-size: .83rem; font-weight: 500; }
-
-.referenceTitle { margin-bottom: .85rem; font-size: 1.15rem; font-weight: 750; }
-.accreditations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.accreditations dd { margin-top: .45rem; }
-:global(html.dark) .page :is(.practiceOnly a, .outcomes a, .calendarNote) { color: var(--course-pale); }
-@media (max-width: 900px) {
-  .bookingGrid { grid-template-columns: 1fr; }
-}
-@media (max-width: 700px) {
-  .page [data-page-hero] h1 { font-size: clamp(2.45rem, 10.4vw, 47px); }
-  .practiceCards, .quizPair, .workGrid, .pack { grid-template-columns: minmax(0, 1fr); }
-  .practiceCards article { display: grid; grid-template-columns: minmax(0, .68fr) minmax(0, 1fr); align-items: center; }
-  .practiceCards article > div:last-child { padding: .85rem; }
-  .practiceCards p { font-size: .9rem; }
-  .packVisual { max-width: 28rem; }
-}
-@media (max-width: 520px) {
-  .dateGrid, .accreditations { grid-template-columns: minmax(0, 1fr); }
-  .examDate dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
-}
-@media (max-width: 390px) {
-  .workInputs > div { grid-template-columns: minmax(0, 1fr); }
-}
+@media(max-width: 760px) { .sampleGrid,.workGrid,.featuredReviews { grid-template-columns: minmax(0,1fr); } }
+@media(max-width: 390px) { .workInputs > div { grid-template-columns: minmax(0,1fr); } }
