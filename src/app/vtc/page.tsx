@@ -5,6 +5,7 @@ import { TrainingAdmission, TrainingExamExperience, TrainingOfficialReferences }
 import experience from '@/components/ApsExperience.module.css';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
 import { CourseJourney } from '@/components/CourseJourney';
+import { LocalCourseFilm } from '@/components/LocalCourseFilm';
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
 import { IntegraleWelcomePack } from '@/components/IntegraleWelcomePack';
 import { courseReviewCopy } from '@/components/TrainingCourseTestimonials';
@@ -155,6 +156,12 @@ export default async function VtcPage() {
         ]} />
     </TrainingReferenceHero>
     <TrainingSectionNavigation mark="VTC" title="Chauffeur VTC" items={navigationItems} registrationHref={projectHref} theme="violet" />
+    <LocalCourseFilm film="vtc" label="VTC" title="Devenir chauffeur VTC" duration="30 s" assetVersion={1} transcriptId="vtc-film-transcript">
+      Devenez chauffeur VTC avec Intégrale Academy, centre de formation agréé à Puget-sur-Argens.
+      La formule à 1 500 € tout inclus comprend la formation théorique en ligne, la formation pratique avec un formateur,
+      les frais d’examen et le prêt du véhicule le jour de l’examen pratique. Vous pouvez mobiliser votre CPF selon vos droits disponibles.
+      Pour vous inscrire, contactez-nous vite au 04 22 47 07 68.
+    </LocalCourseFilm>
     {featured.length > 0 && <section className={styles.reviewStrip} aria-label="Témoignages de stagiaires VTC">
       <div className={styles.wrap}><header><h2>Ils ont préparé leur examen avec nous</h2><a href="#avis-vtc">Tous les avis VTC</a></header>
         <div className={styles.featuredReviews}>{featured.map(review => <figure key={review.id}>

@@ -51,6 +51,7 @@
 .soundButton[aria-pressed='false'] { border-color: var(--film-accent); }
 @media (prefers-reduced-motion: reduce) { .soundButton { transition: none; } }
 
+.section[data-film='vtc'] { --film-ground: #30243f; --film-accent: #ead9f6; }
 .section[data-film='ssiap-1'] { --film-ground: #35282d; --film-accent: #ffd1b6; }
 .localVideo, .poster picture, .poster picture img {
   position: absolute;
@@ -60,6 +61,7 @@
   height: 100%;
 }
 .localVideo { object-fit: contain; }
+.localStage { min-height: 0; }
 @media (max-width: 760px) {
-  .section[data-film='ssiap-1'] .stage { aspect-ratio: 4 / 5; min-height: 0; }
+  .localStage { aspect-ratio: 4 / 5; }
 }
