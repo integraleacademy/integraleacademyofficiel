@@ -118,13 +118,18 @@
   .table tbody th { grid-column: 1 / -1; background: #f0e2d4; color: #502f1e; }
   .table tbody tr:first-child th { border-top: 0; }
   .table th, .table td { padding: .7rem .85rem; }
-  .table tbody td { border-top: 0; }
+  .table tbody td { border-top: 0; overflow-wrap: anywhere; }
   .table tbody td:first-of-type { border-left: 0; }
   .mobileTrack { display: block; margin-bottom: .3rem; color: var(--desp-orange); font-size: .9rem; font-weight: 750; }
 }
 
 @media (max-width: 500px) {
   .heading em { display: block; }
+}
+
+@media (max-width: 360px) {
+  .table tbody tr { grid-template-columns: minmax(0, 1fr); }
+  .table tbody td + td { border-left: 0; border-top: 1px solid #e6dfd5; }
 }
 
 @media (prefers-reduced-motion: reduce) {

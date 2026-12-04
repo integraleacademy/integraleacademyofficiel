@@ -31,20 +31,20 @@ const comparison = [
   {
     id: 'format',
     label: 'Durée et format',
-    initial: `7 semaines (${despInitialAdminData.duration.total}). 5 semaines à distance, puis 2 à Paris ou à Puget-sur-Argens, sur la Côte d’Azur.`,
-    vae: 'Un calendrier individuel, défini après l’étude de votre expérience. L’accompagnement peut se faire à distance.',
+    initial: `7 semaines (${despInitialAdminData.duration.total}) dont 5 à distance et 2 en centre, à Paris ou à Puget-sur-Argens (Côte d’Azur).`,
+    vae: 'Calendrier individuel établi après l’étude de votre expérience. Rendez-vous possibles à distance.',
   },
   {
     id: 'travail',
     label: 'Travail à préparer',
-    initial: 'En cours et en études de cas, vous construisez votre projet de création ou de reprise d’entreprise.',
-    vae: 'Vous décrivez des situations vécues dans un dossier de validation et y joignez vos preuves, comme un devis établi ou un budget suivi.',
+    initial: 'Des études de cas et un projet de création ou de reprise d’entreprise.',
+    vae: 'Un dossier qui décrit vos missions, avec des preuves de votre travail (devis, budgets, plannings).',
   },
   {
     id: 'evaluation',
     label: 'Évaluation',
-    initial: 'Vous passez des épreuves écrites et des mises en situation. Vous présentez votre projet d’entreprise devant un jury.',
-    vae: 'Le jury étudie votre dossier et vous interroge sur vos réalisations, vos responsabilités et les décisions que vous avez prises.',
+    initial: 'Épreuves écrites, mises en situation et présentation de votre projet devant un jury.',
+    vae: 'Entretien avec le jury à partir de votre dossier et des décisions que vous avez prises en poste.',
   },
   {
     id: 'tarif',
