@@ -1,9 +1,12 @@
 import { despArtwork, type ManualIllustration, type ManualIllustrationMap } from './manualIllustrations';
 import { originalArtwork } from './originalArtwork';
 
-export type BtsArtworkCode = 'mos' | 'mco' | 'ndrc' | 'ci' | 'pi' | 'cg';
+import type { BtsCode } from './btsRhythms';
+
+export type BtsArtworkCode = Lowercase<BtsCode>;
 
 export const btsArtwork: Record<BtsArtworkCode, ManualIllustration> = {
+  gpme: { src: '/images/bts/tenues-2026/planning.webp', alt: 'Deux collègues préparent le suivi des dossiers de leur PME.' },
   mos: { src: '/images/bts/mixite-2026/mos-carte.webp?v=manuel-aps-3', alt: 'Illustration du BTS MOS : un étudiant prépare un briefing avec une équipe au poste de sécurité.' },
   mco: { src: '/images/bts/tenues-2026/mco-carte.webp?v=manuel-aps-2', alt: 'Illustration du BTS MCO : une alternante participe à la vie du magasin et au conseil client.' },
   ndrc: { src: '/images/bts/mixite-2026/ndrc-carte.webp?v=manuel-aps-3', alt: 'Illustration du BTS NDRC : un alternant échange avec un client en visioconférence.' },
@@ -13,6 +16,7 @@ export const btsArtwork: Record<BtsArtworkCode, ManualIllustration> = {
 };
 
 export const btsHeroArtwork: Record<BtsArtworkCode, ManualIllustration> = {
+  gpme: { src: '/images/bts/tenues-2026/atelier-equipe.webp', alt: 'Dans une PME, trois collègues font le point sur les commandes et les dossiers en cours.' },
   mos: originalArtwork['bts-mos-accueil'],
   mco: originalArtwork['bts-mco-accueil'],
   ndrc: originalArtwork['bts-ndrc-accueil'],
@@ -34,6 +38,7 @@ export const btsLearningArtwork = {
 } satisfies Record<string, ManualIllustration>;
 
 export const btsPracticeArtwork: Record<BtsArtworkCode, ManualIllustrationMap> = {
+  gpme: { commercial: btsLearningArtwork.client, compliance: btsLearningArtwork.conformite, finance: btsLearningArtwork.finances, team: btsLearningArtwork.projet },
   mos: { 'mission-map': despArtwork.organisation, compliance: btsLearningArtwork.conformite, 'site-check': btsLearningArtwork.supervision, 'fire-panel': btsArtwork.mos, team: btsLearningArtwork.management, briefing: btsLearningArtwork.direction },
   mco: { 'profile-review': btsLearningArtwork.client, commercial: originalArtwork['bts-mco-ventes'], business: btsArtwork.mco, evidence: btsLearningArtwork.finances, finance: btsLearningArtwork.finances, team: btsLearningArtwork.direction },
   ndrc: { 'risk-radar': btsLearningArtwork.projet, 'emergency-call': btsArtwork.ndrc, commercial: originalArtwork['bts-ndrc-negociation'], briefing: btsLearningArtwork.direction, 'profile-review': btsLearningArtwork.client, competencies: btsLearningArtwork.pilotage },
@@ -42,7 +47,17 @@ export const btsPracticeArtwork: Record<BtsArtworkCode, ManualIllustrationMap> =
   cg: { evidence: btsLearningArtwork.projet, feasibility: btsLearningArtwork.projet, compliance: btsLearningArtwork.conformite, finance: originalArtwork['bts-cg-budget'], 'risk-radar': btsLearningArtwork.finances, approval: btsLearningArtwork.pilotage },
 };
 
+export const btsProgramArtwork: Record<Exclude<BtsArtworkCode, 'mos'>, ManualIllustration> = {
+  mco: { src: '/images/bts/manuel/mco.webp', alt: 'Deux vendeurs conseillent leurs clients dans un magasin de vêtements.' },
+  ndrc: { src: '/images/bts/manuel/ndrc.webp', alt: 'Une apprentie prépare un rendez-vous client en visioconférence.' },
+  ci: { src: '/images/bts/manuel/ci.webp', alt: 'Deux collègues examinent un dossier commercial face au terminal portuaire.' },
+  pi: { src: '/images/bts/manuel/pi.webp', alt: 'Une conseillère présente le plan d’un logement pendant une visite.' },
+  cg: { src: '/images/bts/manuel/cg.webp', alt: 'Un apprenti comptable vérifie des pièces et des écritures avec sa tutrice.' },
+  gpme: { src: '/images/fiches-tp/assistant-ressources-humaines/pratique-2.webp', alt: 'Deux collègues vérifient les prochaines échéances sur un planning mural.' },
+};
+
 export const btsMissionArtwork: Record<BtsArtworkCode, ManualIllustration> = {
+  gpme: btsLearningArtwork.pilotage,
   mos: originalArtwork['bts-mos-mission'],
   mco: btsLearningArtwork.pilotage,
   ndrc: originalArtwork['bts-ndrc-mission'],

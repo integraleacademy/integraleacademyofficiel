@@ -20,19 +20,14 @@ test('les quatre pages affichent leur animation métier dédiée', () => {
   }
 });
 
-test('les six pages BTS affichent chacune une scène métier dédiée', () => {
-  for (const [path, variant] of [
-    ['src/components/BtsMosReferencePage.tsx', 'mos'],
-    ['src/components/BtsNdrcReferencePage.tsx', 'ndrc'],
-    ['src/components/BtsMcoReferencePage.tsx', 'mco'],
-    ['src/components/BtsCiReferencePage.tsx', 'ci'],
-    ['src/components/BtsCgReferencePage.tsx', 'cg'],
-    ['src/components/BtsPiReferencePage.tsx', 'pi'],
-  ]) {
-    const source = read(path);
-    assert.ok(source.includes("import { MissionAnimation } from '@/components/MissionAnimation';"), `import manquant : ${path}`);
-    assert.match(source, new RegExp(`<MissionAnimation variant="${variant}"`), `animation ${variant} manquante : ${path}`);
-  }
+test('la mission de chaque BTS utilise ses illustrations et ses commandes de progression', () => {
+  const page = read('src/components/BtsReferencePage.tsx');
+  const experience = read('src/components/BtsExperience.tsx');
+  assert.match(page, /<BtsMission code=\{code\} steps=\{missionSteps\}/);
+  assert.match(page, /btsPracticeArtwork\[code\]\[mission.scene\]/);
+  assert.match(experience, /role="tablist"/);
+  assert.match(experience, /role="tabpanel"/);
+  assert.match(experience, /Revoir la mission/);
 });
 
 test('les parcours DESP initial et VAE sélectionnent deux animations différentes', () => {

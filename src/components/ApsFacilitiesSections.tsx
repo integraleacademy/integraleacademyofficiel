@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { listApsPhotos } from '@/lib/aps-gallery-data';
+import type { BtsArtworkCode } from '@/data/btsIllustrations';
 import type { ApsPhoto } from '@/lib/aps-gallery';
 import styles from './ApsFacilitiesSections.module.css';
 
@@ -28,9 +29,10 @@ function EquipmentIcon({ kind }: { kind: typeof equipment[number][0] }) {
 }
 
 
-export async function ApsFacilitiesSections({ course = 'aps', children }: { course?: 'aps' | 'bts-mos'; children?: ReactNode } = {}) {
+export async function ApsFacilitiesSections({ course = 'aps', children }: { course?: 'aps' | `bts-${BtsArtworkCode}`; children?: ReactNode } = {}) {
   const isMos = course === 'bts-mos';
-  const schoolId = isMos ? 'ecole-mos' : 'ecole-aps';
+  const btsCode = course === 'aps' ? undefined : course.slice(4);
+  const schoolId = `ecole-${btsCode ?? 'aps'}`;
   const mosEquipmentDescriptions = [
     'Analyser une situation et organiser la surveillance des accès.',
     'Préparer les consignes et coordonner la réponse à une alerte.',
@@ -47,7 +49,7 @@ export async function ApsFacilitiesSections({ course = 'aps', children }: { cour
     { id: 'pause-aps', gallery: 'ecole', slot: 3, src: '/images/campus/espace-detente.webp', caption: 'Une pause entre deux ateliers.' },
   ];
   return <>
-    <section id="pc-securite" aria-labelledby="pc-securite-title" className={`${styles.section} ${styles.security}`}>
+    {(!btsCode || isMos) && <section id="pc-securite" aria-labelledby="pc-securite-title" className={`${styles.section} ${styles.security}`}>
       <div className="page-container">
         <div className={styles.heading}><div><p className={styles.eyebrow}>Au cœur de votre centre de formation</p><h2 id="pc-securite-title">Un PC sécurité équipé.<br /><em>Chez Intégrale Academy</em></h2></div><p>{isMos ? 'Sur le campus de Puget-sur-Argens, le poste central de sécurité permet de relier les outils du terrain au management : préparer les consignes, organiser les moyens, coordonner les agents et analyser les événements. Ces équipements accompagnent les mises en situation du parcours en présentiel.' : 'À Puget-sur-Argens, notre centre dispose de son propre poste central de sécurité et de matériel pédagogique dédié. Vous vous entraînerez à observer, donner l’alerte et coordonner une intervention, avec les outils de vos futures missions.'}</p></div>
         <div className={styles.pcGallery} role="group" aria-label="Photos du PC sécurité et du matériel Intégrale Academy">
@@ -68,10 +70,10 @@ export async function ApsFacilitiesSections({ course = 'aps', children }: { cour
         {!isMos && <details className={styles.regulationNote}><summary>Les équipements pédagogiques prévus pour la formation APS <span aria-hidden="true">+</span></summary><p>Le poste central de sécurité et les moyens de surveillance font partie des équipements prévus par l’<a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000050398597" target="_blank" rel="noopener noreferrer">article 12 de l’arrêté du 23 octobre 2024</a>.</p></details>}
         {children}
       </div>
-    </section>
+    </section>}
     <CourseTeamBanner />
-    <TrainingSchoolWelcome id={schoolId} photos={schoolPhotos} description={isMos ? 'Depuis 2018, notre équipe vous accueille à Puget-sur-Argens. En BTS MOS, vous retrouvez votre promotion dans une école à taille humaine : des salles de cours, des espaces pour travailler ensemble et une équipe qui suit votre projet pendant les deux années. Le parcours 100 % en ligne conserve ses cours en direct en visioconférence.' : 'Depuis 2018, notre équipe vous accueille à Puget-sur-Argens. Des salles de cours aux espaces de pratique, vous apprenez dans une école à taille humaine.'}
-      groupLabel={isMos ? 'Votre parcours BTS' : 'Par session APS'} groupSize={isMos ? '2 ans' : '12 maximum'}
-      extraFooter={isMos && <a href="#experience">L’iPad et Londres <span aria-hidden="true">↓</span></a>} />
+    <TrainingSchoolWelcome id={schoolId} photos={schoolPhotos} description={btsCode ? `Depuis 2018, notre équipe vous accueille à Puget-sur-Argens. En BTS ${btsCode.toUpperCase()}, vous retrouvez votre promotion dans une école à taille humaine : des salles de cours, des espaces pour travailler ensemble et une équipe qui suit votre projet pendant les deux années. Le parcours 100 % en ligne conserve ses cours en direct en visioconférence.` : 'Depuis 2018, notre équipe vous accueille à Puget-sur-Argens. Des salles de cours aux espaces de pratique, vous apprenez dans une école à taille humaine.'}
+      groupLabel={btsCode ? 'Votre parcours BTS' : 'Par session APS'} groupSize={btsCode ? '2 ans' : '12 maximum'}
+      extraFooter={btsCode && <a href="#experience">L’iPad et Londres <span aria-hidden="true">↓</span></a>} />
   </>;
 }

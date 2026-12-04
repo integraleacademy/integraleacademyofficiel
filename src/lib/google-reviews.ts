@@ -1,7 +1,7 @@
 export const REVIEW_CATEGORIES = [
   'APS', 'MAC APS', 'A3P', 'DESP', 'VAE DESP', 'SSIAP 1', 'SSIAP 2', 'SSIAP 3',
   'Recyclage SSIAP', 'VTC', 'SST', 'MAC SST', 'Habilitations électriques',
-  'BTS MOS', 'BTS MCO', 'BTS NDRC', 'BTS CI', 'BTS PI', 'BTS CG',
+  'BTS MOS', 'BTS MCO', 'BTS NDRC', 'BTS CI', 'BTS PI', 'BTS CG', 'BTS GPME',
 ] as const;
 
 export type ReviewCategory = (typeof REVIEW_CATEGORIES)[number];

@@ -37,18 +37,17 @@ test('les barres propres aux pages respectent aussi la zone sûre des téléphon
     'SsiapReferencePage.tsx',
     'SstReferencePage.tsx',
     'A3pReferencePage.tsx',
-    'BtsMosReferencePage.tsx',
-    'BtsMcoReferencePage.tsx',
-    'BtsNdrcReferencePage.tsx',
-    'BtsCiReferencePage.tsx',
-    'BtsPiReferencePage.tsx',
-    'BtsCgReferencePage.tsx',
   ];
 
   for (const filename of dedicatedPages) {
     const source = readFileSync(`src/components/${filename}`, 'utf8');
     assert.match(source, /pb-\[calc\(\.75rem\+env\(safe-area-inset-bottom\)\)\]/, filename);
   }
+
+  const btsPage = readFileSync('src/components/BtsReferencePage.tsx', 'utf8');
+  const btsStyles = readFileSync('src/components/BtsMosExperience.module.css', 'utf8');
+  assert.match(btsPage, /data-fixed-actions="course" className=\{styles.mobileActions\}/);
+  assert.match(btsStyles, /\.mobileActions \{[^}]*env\(safe-area-inset-bottom\)/);
 
   const planning = readFileSync('src/app/planning/PlanningClient.tsx', 'utf8');
   assert.match(planning, /bottom-\[calc\(\.75rem\+env\(safe-area-inset-bottom\)\)\]/);

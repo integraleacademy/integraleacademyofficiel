@@ -1,4 +1,4 @@
-type BrochureCardContent = { title: string; category: string; cover: string; file?: string };
+type BrochureCardContent = { title: string; category: string; cover: string; file?: string; referenceUrl?: string };
 
 const cover = (index: number) => '/images/dossiers/cover-' + String(index).padStart(2, '0') + '.png';
 
@@ -22,5 +22,10 @@ export const courseBrochures: Record<string, BrochureCardContent | undefined> = 
   'ndrc': { title: 'Négociation et digitalisation de la relation client', category: 'BTS en alternance', cover: cover(10) },
   'commerce-international': { title: 'Commerce international', category: 'BTS en alternance', cover: cover(11) },
   'professions-immobilieres': { title: 'Professions immobilières', category: 'BTS en alternance', cover: cover(8) },
+  gpme: {
+    title: 'Gestion de la PME', category: 'BTS GPME · Session 2029',
+    cover: '/images/fiches-tp/charge-accueil-gestion-administrative/examen.webp',
+    referenceUrl: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055058068',
+  },
   'comptabilite-gestion': { title: 'Comptabilité et gestion', category: 'BTS en alternance', cover: '/images/bts/tenues-2026/cg-carte.webp' },
 };

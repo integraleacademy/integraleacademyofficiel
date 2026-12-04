@@ -114,14 +114,14 @@ export default async function Home() {
           <div className="page-container">
             <div className={carouselStyles.heading}>
               <h2 id="bts-heading">BTS en alternance</h2>
-              <p>6 diplômes d’État · Bac +2 · 2 ans</p>
+              <p>7 diplômes d’État · Bac +2 · 2 ans</p>
             </div>
             <BtsTrainingGrid items={btsHighlights} />
             <div className={carouselStyles.footer}>
               <p className={carouselStyles.formats}>Sur notre campus à <strong>{btsCommon.onsiteLocation}</strong> ou <strong>en visioconférence</strong>.</p>
               <div className={carouselStyles.actions}>
                 <BtsTrainingComparisonModal items={btsHighlights} className={carouselStyles.secondary} />
-                <Link href="/bts#formations-bts" className={carouselStyles.secondary}>Découvrir les six BTS <span aria-hidden="true">→</span></Link>
+                <Link href="/bts#formations-bts" className={carouselStyles.secondary}>Découvrir les sept BTS <span aria-hidden="true">→</span></Link>
               </div>
             </div>
           </div>

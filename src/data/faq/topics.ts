@@ -22,6 +22,7 @@ export const faqTopics = [
   { id: 'bts-ndrc', label: 'BTS NDRC · Négociation et digitalisation de la relation client', family: 'BTS en alternance', path: '/bts/ndrc' },
   { id: 'bts-ci', label: 'BTS CI · Commerce international', family: 'BTS en alternance', path: '/bts/commerce-international' },
   { id: 'bts-pi', label: 'BTS PI · Professions immobilières', family: 'BTS en alternance', path: '/bts/professions-immobilieres' },
+  { id: 'bts-gpme', label: 'BTS GPME · Gestion de la PME', family: 'BTS en alternance', path: '/bts/gpme' },
   { id: 'bts-cg', label: 'BTS CG · Comptabilité et gestion', family: 'BTS en alternance', path: '/bts/comptabilite-gestion' },
   { id: 'cpiaa', label: 'CPIAA · Chef de produit IA et automatisation', family: 'Projets de certification', path: '/certifications/cpiaa' },
   { id: 'eiag', label: 'EIAG · Ingénierie de l’IA générative', family: 'Projets de certification', path: '/certifications/eiag' },

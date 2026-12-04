@@ -65,4 +65,13 @@ export const btsHighlights: BtsTrainingHighlight[] = [
     description: 'Maîtrisez la comptabilité, la gestion et le pilotage financier.',
     visual: 'cg',
   },
+  {
+    ...btsCommon,
+    slug: '/bts/gpme',
+    shortTitle: 'BTS GPME',
+    title: 'Gestion de la PME',
+    category: 'Gestion d’entreprise',
+    description: 'Suivez les clients et les fournisseurs, accompagnez le personnel et aidez la direction à piloter une petite ou moyenne entreprise.',
+    visual: 'gpme',
+  },
 ];

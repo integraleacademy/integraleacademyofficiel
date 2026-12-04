@@ -181,6 +181,15 @@ export const btsProgrammeIllustrations = {
     scene('programmes-metiers/cg/unite-7', 'Une contrôleuse présente un budget prévisionnel et les écarts observés à une direction.'),
     scene('programmes-metiers/cg/unite-8', 'Un comptable et une collègue vérifient la circulation des factures dans un logiciel de gestion.'),
   ],
+  gpme: [
+    common.expression,
+    common.langues,
+    common.economie,
+    scene('programmes-metiers/ci/unite-4', 'Deux professionnels étudient une commande au cours d’un rendez-vous commercial.'),
+    scene('programmes-metiers/accueil/unite-2', 'Un collaborateur classe les pièces d’un dossier et vérifie leur suivi.'),
+    scene('programmes-metiers/cg/unite-7', 'Une collaboratrice présente à sa direction les résultats et le budget de l’entreprise.'),
+    scene('fiches-tp/assistant-ressources-humaines/pratique-1', 'Une équipe prépare le suivi administratif d’un dossier de ressources humaines.'),
+  ],
   mos: [
     scene('bts/mos-unifie-2026/reperer', 'Une professionnelle de sécurité examine les lieux de la prestation.'),
     scene('bts/mos-unifie-2026/organiser', 'Un responsable répartit les missions de son équipe.'),

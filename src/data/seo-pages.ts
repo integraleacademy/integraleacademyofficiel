@@ -127,7 +127,7 @@ export const seoPages: Record<string, SeoPage> = {
   },
   '/bts': {
     title: 'BTS en alternance dans le Var et à distance',
-    description: 'Préparez un BTS en alternance à Puget-sur-Argens ou à distance : MOS, MCO, NDRC, commerce international, immobilier ou comptabilité. Découvrez les parcours.',
+    description: 'Préparez un BTS en alternance à Puget-sur-Argens ou à distance : MOS, MCO, NDRC, commerce international, immobilier, comptabilité ou gestion de PME. Découvrez les parcours.',
     label: 'BTS en alternance', type: 'CollectionPage',
   },
   '/bts/mos': {
@@ -154,6 +154,11 @@ export const seoPages: Record<string, SeoPage> = {
     title: 'BTS Professions immobilières en alternance',
     description: 'Préparez le BTS Professions immobilières en alternance, à Puget-sur-Argens ou à distance : transaction, gestion locative, copropriété et conseil immobilier.',
     label: 'BTS Professions immobilières', parent: '/bts',
+  },
+  '/bts/gpme': {
+    title: 'BTS GPME en alternance – Gestion de la PME',
+    description: 'Préparez le BTS Gestion de la PME à Puget-sur-Argens ou à distance en visioconférence. Découvrez les missions, le programme et la candidature pour septembre 2027.',
+    label: 'BTS Gestion de la PME', parent: '/bts',
   },
   '/bts/comptabilite-gestion': {
     title: 'BTS Comptabilité et gestion en alternance',

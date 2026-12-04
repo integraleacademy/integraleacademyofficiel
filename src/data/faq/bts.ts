@@ -288,3 +288,24 @@ export const btsCgFaq = [
       'Précisez votre formation actuelle et l’environnement de travail que vous recherchez, par exemple un cabinet comptable ou le service financier d’une entreprise. Si vous avez déjà trouvé un employeur, préparez aussi un descriptif des tâches qu’il envisage de vous confier.',
   },
 ];
+
+export const btsGpmeFaq = [
+  {
+    q: 'Quelles missions puis-je exercer en alternance en BTS GPME ?',
+    a: 'Dans une petite ou moyenne entreprise, vous pouvez préparer des devis, suivre les commandes et les règlements, organiser l’arrivée d’un salarié ou mettre à jour un tableau de bord pour la direction.',
+  },
+  {
+    q: 'Comment se répartissent les cours et le temps en entreprise ?',
+    a: 'Le rythme prévu est de deux jours de cours et trois jours en entreprise par semaine. Les cours ont lieu à Puget-sur-Argens ou en ligne, en direct avec les formateurs. Le calendrier de votre promotion précise les jours de présence.',
+  },
+  {
+    q: 'Quel programme prépare la promotion de septembre 2027 ?',
+    a: 'La promotion prépare la session d’examen 2029. Les enseignements professionnels couvrent les relations avec les clients et les fournisseurs, la qualité et les risques, le fonctionnement et le développement de la PME ainsi que la gestion des ressources humaines.',
+    links: [{ href: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055058068', label: 'Consulter le référentiel applicable à la session 2029' }],
+  },
+  {
+    q: 'Comment candidater au BTS Gestion de la PME ?',
+    a: 'Dans le portail des admissions, ouvrez la candidature BTS et choisissez GPME. Vous pouvez déposer votre dossier après le bac, même si vous recherchez encore une entreprise.',
+    links: [{ href: '/bts/gpme#admission', label: 'Accéder à la candidature du BTS GPME' }],
+  },
+];

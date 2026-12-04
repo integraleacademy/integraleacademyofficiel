@@ -1,4 +1,4 @@
-export type BtsCode = 'MOS' | 'MCO' | 'NDRC' | 'CI' | 'PI' | 'CG';
+export type BtsCode = 'MOS' | 'MCO' | 'NDRC' | 'CI' | 'PI' | 'CG' | 'GPME';
 
 type BtsRhythm = {
   schoolDays: number;
@@ -30,4 +30,5 @@ export const btsRhythms: Record<BtsCode, BtsRhythm> = {
   CI: weeklyRhythm,
   PI: weeklyRhythm,
   CG: weeklyRhythm,
+  GPME: weeklyRhythm,
 };

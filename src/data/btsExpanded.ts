@@ -1,3 +1,4 @@
+import type { BtsCode } from './btsRhythms';
 import { btsRhythms } from '@/data/btsRhythms';
 
 export type BtsExamUnit = {
@@ -16,6 +17,7 @@ export type BtsExpandedCourse = {
   fullName: string;
   rncp: string;
   rncpUrl: string;
+  examReference?: { label: string; url: string };
   summary: string;
   objective: string[];
   profile: string[];
@@ -40,7 +42,7 @@ export type BtsExpandedCourse = {
   };
 };
 
-export type BtsExpandedCourseKey = 'mos' | 'mco' | 'ndrc' | 'ci' | 'pi';
+export type BtsExpandedCourseKey = Lowercase<BtsCode>;
 
 export const btsExpandedCourses: Record<BtsExpandedCourseKey, BtsExpandedCourse> = {
   mos: {
@@ -641,5 +643,66 @@ export const btsExpandedCourses: Record<BtsExpandedCourseKey, BtsExpandedCourse>
         'Démarches à effectuer auprès de la CCI compétente après le diplôme',
       ],
     },
+  },
+
+  cg: {
+    shortName: 'BTS CG', fullName: 'BTS Comptabilité et Gestion',
+    rncp: '39159', rncpUrl: 'https://www.francecompetences.fr/recherche/rncp/39159/',
+    examReference: { label: 'Règlement des épreuves du BTS CG', url: 'https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049926378' },
+    summary: 'Vous apprenez à produire une information comptable fiable, respecter les obligations fiscales et sociales et analyser les résultats d’une organisation.',
+    objective: ['Enregistrer et contrôler les opérations.', 'Justifier les comptes et préparer les déclarations.', 'Analyser la performance pour éclairer une décision de gestion.'],
+    profile: ['S’intéresser aux chiffres et à la vie des organisations.', 'Travailler avec précision, méthode et discrétion.', 'Aimer expliquer les résultats et travailler en équipe.'],
+    missions: ['Contrôler des factures et effectuer un rapprochement bancaire.', 'Préparer un dossier fiscal ou social.', 'Calculer un coût et expliquer un écart budgétaire.', 'Mettre à jour un tableau de bord.'],
+    competencyBlocks: [
+      { title: 'Traitement et contrôle des opérations comptables, fiscales et sociales', items: ['Enregistrer les pièces, justifier les écritures et préparer les travaux de clôture.', 'Suivre les obligations fiscales et sociales.'] },
+      { title: 'Situations de contrôle de gestion et d’analyse financière', items: ['Établir des budgets, interpréter les écarts et analyser la situation financière.'] },
+      { title: 'Organisation du système d’information comptable', items: ['Contrôler les données, documenter les procédures et utiliser un progiciel de gestion.'] },
+    ],
+    examUnits: [
+      { title: 'E1 · Culture générale et expression', coefficient: '4', format: 'Écrit · 3 h' },
+      { title: 'E2 · Anglais', coefficient: '3', format: 'Oral · 20 min après préparation' },
+      { title: 'E3 · Mathématiques appliquées', coefficient: '3', format: 'Écrit · 2 h' },
+      { title: 'E4 · Culture économique, juridique et managériale', coefficient: '6', format: 'Écrit · 4 h' },
+      { title: 'E5 · Étude de cas comptable, fiscale et sociale', coefficient: '9', format: 'Écrit · 4 h 30' },
+      { title: 'E6 · Pratiques comptables, fiscales et sociales', coefficient: '4', format: 'Oral pratique · 30 min' },
+      { title: 'E7 · Contrôle de gestion et analyse financière', coefficient: '5', format: 'Oral pratique · 30 min' },
+      { title: 'E8 · Parcours de professionnalisation', coefficient: '5', format: 'Oral · 30 min' },
+    ],
+    rhythm: btsRhythms.CG.description,
+    examLocation: 'Les épreuves ponctuelles ont lieu en présentiel dans le centre indiqué sur votre convocation académique.',
+    admission: ['Baccalauréat ou titre équivalent.', 'Étude du dossier et du projet en comptabilité et gestion.'],
+    employers: ['Cabinet d’expertise comptable.', 'Service comptable d’une PME, d’une association ou d’une grande entreprise.'],
+    jobs: ['Assistant comptable', 'Collaborateur comptable', 'Comptable en entreprise', 'Assistant de gestion'],
+    furtherStudies: ['Diplôme de comptabilité et de gestion (DCG).', 'Licence professionnelle en comptabilité, gestion ou finance.'],
+  },
+  gpme: {
+    shortName: 'BTS GPME', fullName: 'BTS Gestion de la PME',
+    rncp: '38363', rncpUrl: 'https://www.francecompetences.fr/recherche/rncp/38363/',
+    examReference: { label: 'Référentiel applicable à la session 2029', url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055058068' },
+    summary: 'Dans une petite ou moyenne entreprise, vous travaillez aux côtés de la direction. Vous suivez les commandes et les règlements, organisez les dossiers du personnel et préparez les informations nécessaires aux décisions.',
+    objective: ['Prendre en charge un dossier client ou fournisseur de bout en bout.', 'Repérer un risque et proposer une amélioration.', 'Organiser le travail administratif et produire des indicateurs utiles à la direction.', 'Participer à la gestion du personnel.'],
+    profile: ['Aimer passer d’un dossier commercial à une question d’organisation.', 'Savoir écrire clairement et communiquer avec différents interlocuteurs.', 'Faire preuve de rigueur et respecter la confidentialité des dossiers.'],
+    missions: ['Préparer un devis, enregistrer une commande et vérifier sa facturation.', 'Comparer deux offres fournisseurs et suivre un règlement.', 'Organiser l’accueil d’un nouveau salarié.', 'Documenter une procédure et suivre un projet d’amélioration.', 'Présenter les chiffres d’activité lors d’une réunion.'],
+    competencyBlocks: [
+      { title: 'Relations avec les clients et les fournisseurs', items: ['Préparer et suivre les ventes et les achats.', 'Traiter une réclamation ou une relance et assurer le suivi des règlements.'] },
+      { title: 'Démarche qualité et gestion des risques', items: ['Identifier un risque et organiser une veille.', 'Conduire un projet d’amélioration et en mesurer les résultats.'] },
+      { title: 'Fonctionnement et développement de la PME', items: ['Organiser et partager l’information.', 'Analyser les coûts et les indicateurs commerciaux pour préparer une décision.'] },
+      { title: 'Gestion des ressources humaines', items: ['Tenir les dossiers du personnel et préparer les éléments de paie.', 'Contribuer au recrutement, à l’intégration et au développement des compétences.'] },
+    ],
+    examUnits: [
+      { title: 'E1 · Culture générale et expression', coefficient: '3', format: 'Écrit · 3 h' },
+      { title: 'E2 · Langue vivante étrangère', coefficient: '2', format: 'Écrit · 2 h et oral · 20 min après préparation' },
+      { title: 'E3 · Culture économique, juridique et managériale', coefficient: '4', format: 'Écrit · 4 h' },
+      { title: 'E4 · Relations clients et fournisseurs', coefficient: '4', format: 'Oral et pratique · 40 min après préparation' },
+      { title: 'E5 · Qualité et gestion des risques', coefficient: '4', format: 'Oral sur dossier · 30 min' },
+      { title: 'E6 · Fonctionnement et développement de la PME', coefficient: '5', format: 'Écrit · 4 h' },
+      { title: 'E7 · Gestion des ressources humaines', coefficient: '4', format: 'Écrit · 3 h' },
+    ],
+    rhythm: btsRhythms.GPME.description,
+    examLocation: 'Les épreuves ponctuelles se passent dans le centre désigné sur votre convocation académique.',
+    admission: ['Être titulaire du baccalauréat ou d’un titre équivalent.', 'Présenter son parcours et son projet de formation à l’équipe admissions.'],
+    employers: ['PME artisanale, industrielle, commerciale ou de services.', 'Petite structure proposant des missions de gestion auprès de sa direction.'],
+    jobs: ['Assistant de gestion en PME', 'Assistant administratif', 'Assistant commercial', 'Assistant de direction en PME'],
+    furtherStudies: ['Licence professionnelle en gestion des organisations ou en ressources humaines.', 'Parcours de niveau bac +3 en gestion ou en management, sur dossier.'],
   },
 };

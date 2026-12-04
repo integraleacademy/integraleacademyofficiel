@@ -189,9 +189,11 @@
   align-items: stretch;
 }
 
-.comparisonGrid[data-columns='6'] {
-  min-width: 81rem;
-  grid-template-columns: repeat(6, minmax(12.7rem, 1fr));
+.comparisonGrid[data-layout='bts'] {
+  min-width: 100%;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(12.7rem, 1fr);
 }
 
 .courseCard {
@@ -768,9 +770,9 @@
     gap: .75rem;
   }
 
-  .comparisonGrid[data-columns='6'] {
+  .comparisonGrid[data-layout='bts'] {
     min-width: 0;
-    grid-template-columns: none;
+    grid-auto-columns: minmax(82vw, 1fr);
   }
 
   .courseCard {

@@ -17,12 +17,12 @@ test('le bouton Comparer les BTS ouvre une modale sans quitter la page', () => {
   assert.match(component, /createPortal/);
 });
 
-test('les six BTS présentent compétences, débouchés et certifications', () => {
-  for (const key of ['mos', 'mco', 'ndrc', 'ci', 'pi', 'cg']) {
+test('les sept BTS présentent compétences, débouchés et certifications', () => {
+  for (const key of ['mos', 'mco', 'ndrc', 'ci', 'pi', 'cg', 'gpme']) {
     assert.match(component, new RegExp(`\\n  ${key}: \\{`));
   }
 
-  for (const rncp of ['41000', '38362', '38368', '41759', '38380', '39159']) {
+  for (const rncp of ['41000', '38362', '38368', '41759', '38380', '39159', '38363']) {
     assert.ok(component.includes(`RNCP ${rncp}`), `RNCP manquant : ${rncp}`);
   }
 
@@ -33,10 +33,10 @@ test('les six BTS présentent compétences, débouchés et certifications', () =
   assert.match(component, /Voyage à Londres pris en charge/);
 });
 
-test('la comparaison BTS conserve six colonnes et un mode mobile glissable', () => {
-  assert.match(component, /data-columns="6"/);
-  assert.match(styles, /comparisonGrid\[data-columns='6'\]/);
-  assert.match(styles, /grid-template-columns: repeat\(6, minmax\(12\.7rem, 1fr\)\)/);
+test('la comparaison BTS affiche toutes les colonnes et un mode mobile glissable', () => {
+  assert.match(component, /data-layout="bts"/);
+  assert.match(styles, /comparisonGrid\[data-layout='bts'\]/);
+  assert.match(styles, /grid-auto-columns: minmax\(12\.7rem, 1fr\)/);
   assert.match(styles, /grid-auto-flow: column/);
   assert.match(styles, /scroll-snap-type: x mandatory/);
 });

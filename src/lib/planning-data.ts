@@ -4,7 +4,7 @@ import { canonicalSiteHref } from '@/lib/site-urls';
 
 export function isBtsTraining(slug = '', category?: string | null) {
   return category?.toLowerCase() === 'bts' || slug === 'bts' || slug.startsWith('bts-')
-    || ['mos', 'mco', 'ndrc', 'commerce-international', 'professions-immobilieres', 'comptabilite-gestion'].includes(slug);
+    || ['mos', 'mco', 'ndrc', 'commerce-international', 'professions-immobilieres', 'comptabilite-gestion', 'gpme'].includes(slug);
 }
 
 export { planningSsiapCourse, type SsiapPlanningCourse } from '@/lib/planning-ssiap';

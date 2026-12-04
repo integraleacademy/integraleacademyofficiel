@@ -29,7 +29,7 @@ const scenes = [
   {
     label: 'BTS en alternance', href: '#bts',
     title: 'Un diplôme officiel et de l’expérience',
-    description: 'Découvrez nos six BTS en alternance et construisez votre avenir.',
+    description: 'Découvrez nos sept BTS en alternance et construisez votre avenir.',
     action: 'Découvrir nos BTS en alternance',
     image: '/images/formation-scenes-manuel/bts-campus-mixte.webp?v=manuel-aps-4', alt: 'Une étudiante et un étudiant en BTS préparent ensemble un projet en classe.',
   },

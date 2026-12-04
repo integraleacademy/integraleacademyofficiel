@@ -21,9 +21,9 @@ export default function BtsPage() {
     <CatalogueHero
       id="bts-title"
       title={<>Choisissez votre BTS <em>en alternance</em></>}
-      description="De la sécurité au commerce, de l’immobilier à la comptabilité, préparez un diplôme d’État de niveau bac +2 en deux ans. Suivez les cours à Puget-sur-Argens ou en visioconférence selon le parcours."
+      description="De la sécurité au commerce, de l’immobilier à la gestion de PME, préparez un diplôme d’État de niveau bac +2 en deux ans. Suivez les cours à Puget-sur-Argens ou en visioconférence selon le parcours."
       artwork={originalArtwork['bts-ndrc-parcours']}
-      actions={[{ label: 'Découvrir les six BTS', href: '#formations-bts' }, { label: 'Déposer ma candidature', href: ADMISSIONS_URL }]}
+      actions={[{ label: 'Découvrir les sept BTS', href: '#formations-bts' }, { label: 'Déposer ma candidature', href: ADMISSIONS_URL }]}
     />
     <section id="formations-bts" aria-labelledby="catalogue-bts-title" className={styles.catalogue}>
       <header className={styles.catalogueHeading}>
@@ -62,7 +62,7 @@ export default function BtsPage() {
           <h2 id="alternance-title">Entre l’école <em>et l’entreprise</em></h2>
           <div className={styles.rhythms}>
             <article><h3>BTS MOS</h3><p>{btsRhythms.MOS.description}</p></article>
-            <article><h3>BTS MCO, NDRC, CI, PI et CG</h3><p>{btsRhythms.MCO.description}</p></article>
+            <article><h3>BTS MCO, NDRC, CI, PI, CG et GPME</h3><p>{btsRhythms.MCO.description}</p></article>
             <article><h3>Votre candidature</h3><p>L’équipe admissions étudie votre dossier et vous accompagne dans la recherche d’une entreprise et la préparation du contrat.</p><Link href={ADMISSIONS_URL}>Commencer mon dossier <span aria-hidden="true">→</span></Link></article>
           </div>
           <Link className={styles.funding} href="/financements#alternance">Financer mon BTS <span aria-hidden="true">→</span></Link>

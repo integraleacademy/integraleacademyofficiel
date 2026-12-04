@@ -232,7 +232,6 @@ type BtsJourneyProfile = {
   missions: Three<PracticeRow>;
   outcome: string;
   competencyHref: '#metier' | '#competences';
-  hasBenefitsSection?: boolean;
 };
 
 function btsJourney(profile: BtsJourneyProfile): FullJourney {
@@ -254,8 +253,8 @@ function btsJourney(profile: BtsJourneyProfile): FullJourney {
     practice: { heading: ['Votre formation.', 'La réalité du métier'], eyebrow: `EN ENTREPRISE · BTS ${profile.code}`, rows: profile.missions, note: rhythm.note },
     outcome: { heading: ['Votre talent.', 'De nouvelles possibilités'], code: `BTS ${profile.code}`, role: profile.name, milestones: [
       { label: '01 · BAC+2', title: 'Le diplôme', text: 'Préparer les compétences et les épreuves', href: '#programme' },
-      { label: '02 · ALTERNANCE', title: 'L’expérience', text: 'Apprendre au sein d’une entreprise', href: profile.hasBenefitsSection === false ? '#alternance' : '#avantages-bts' },
-    ], note: profile.hasBenefitsSection === false ? 'Un diplôme national et une expérience professionnelle à valoriser.' : profile.code === 'MOS' ? 'iPad offert · Londres en 2ᵉ année · Sous réserve de signature d’un contrat d’apprentissage.' : 'iPad dès le contrat d’apprentissage · Londres en 2ᵉ année.' },
+      { label: '02 · ALTERNANCE', title: 'L’expérience', text: 'Apprendre au sein d’une entreprise', href: '#avantages-bts' },
+    ], note: profile.code === 'MOS' ? 'iPad offert · Londres en 2ᵉ année · Sous réserve de signature d’un contrat d’apprentissage.' : 'iPad dès le contrat d’apprentissage · Londres en 2ᵉ année.' },
   };
 }
 
@@ -320,8 +319,20 @@ const btsJourneys = {
       { title: 'Suivre la gestion', text: 'Contribuer au suivi locatif et à la copropriété.' },
     ], outcome: 'Transaction, gestion locative ou copropriété : préparez-vous aux différentes facettes des métiers de l’immobilier.',
   }),
+  'bts-gpme': btsJourney({
+    code: 'GPME', name: 'Gestion de la PME', competencyHref: '#metier',
+    headline: ['Une commande à suivre.', 'Une équipe à accompagner'],
+    pitch: 'Du premier devis au suivi des règlements, vous travaillez avec les clients, les fournisseurs et la direction d’une PME.',
+    verbs: ['Organiser', 'Coordonner', 'Suivre'],
+    skills: ['Relations commerciales', 'Qualité et risques', 'Pilotage', 'Ressources humaines'],
+    missions: [
+      { title: 'Suivre une commande', text: 'Préparer un devis, vérifier la livraison et suivre la facture.' },
+      { title: 'Accompagner le personnel', text: 'Préparer une arrivée et tenir les dossiers à jour.' },
+      { title: 'Éclairer une décision', text: 'Mettre à jour un tableau de bord et signaler un écart.' },
+    ], outcome: 'Vous pouvez devenir assistant de gestion, assistant commercial ou assistant administratif en PME.',
+  }),
   'bts-cg': btsJourney({
-    code: 'CG', name: 'Comptabilité et Gestion', competencyHref: '#competences', hasBenefitsSection: false,
+    code: 'CG', name: 'Comptabilité et Gestion', competencyHref: '#competences',
     headline: ['Donnez du sens', 'aux chiffres'],
     pitch: 'Comptabilité, fiscalité et analyse : apprenez à produire une information fiable et à éclairer les décisions de l’entreprise.',
     verbs: ['Vérifier', 'Analyser', 'Éclairer'],
@@ -338,23 +349,23 @@ const btsOverviewJourney: CourseJourneyConfig = {
   id: 'parcours-bts', name: 'BTS en alternance', theme: 'blue', eyebrow: 'VOTRE AVENIR · BTS EN ALTERNANCE',
   heading: ['Un BTS qui vous ressemble.', 'Un avenir à construire'],
   steps: [
-    copy('Votre projet', 'Choisissez le domaine qui vous donne envie d’avancer', 'Sécurité, commerce, relation client, international, immobilier ou comptabilité : découvrez nos six BTS et les compétences qu’ils permettent de développer.', '#formations-bts', 'Découvrir les six BTS'),
-    copy('Votre alternance', 'Un diplôme et une expérience qui se construisent ensemble', `BTS MOS : ${btsRhythms.MOS.description} Pour les BTS MCO, NDRC, CI, PI et CG : ${btsRhythms.MCO.description} Les modalités de présentiel ou de visioconférence sont précisées sur chaque parcours.`, '#alternance-bts', 'Comprendre le rythme'),
+    copy('Votre projet', 'Choisissez le domaine qui vous donne envie d’avancer', 'Sécurité, commerce, relation client, international, immobilier, comptabilité ou gestion de PME : découvrez nos sept BTS et les compétences qu’ils permettent de développer.', '#formations-bts', 'Découvrir les sept BTS'),
+    copy('Votre alternance', 'Un diplôme et une expérience qui se construisent ensemble', `BTS MOS : ${btsRhythms.MOS.description} Pour les BTS MCO, NDRC, CI, PI, CG et GPME : ${btsRhythms.MCO.description} Les modalités de présentiel ou de visioconférence sont précisées sur chaque parcours.`, '#alternance-bts', 'Comprendre le rythme'),
     copy('Votre expérience', 'Apprendre un métier en participant à la vie d’une entreprise', 'Conseiller un client, préparer une prestation, suivre une opération ou analyser des résultats : les missions dépendent du BTS et de l’entreprise qui vous accueille.', '#formations-bts', 'Trouver mon domaine'),
     copy('Votre prochain chapitre', 'Faites le premier pas vers votre BTS', 'L’équipe admissions étudie votre dossier et votre projet. Elle vous accompagne dans les étapes de candidature, de recherche d’entreprise et de préparation du contrat d’apprentissage.', 'https://admissions.integraleconnect.com/', 'Préparer ma candidature'),
   ],
-  opening: { kicker: 'VOTRE TALENT A DE L’AVENIR', heading: ['Trouvez votre voie.', 'Prenez votre élan'], text: 'Six BTS, des univers différents et une même ambition : vous aider à construire votre avenir professionnel.', verbs: ['Choisir', 'Apprendre', 'Avancer'] },
+  opening: { kicker: 'VOTRE TALENT A DE L’AVENIR', heading: ['Trouvez votre voie.', 'Prenez votre élan'], text: 'Sept BTS, des univers différents et une même ambition : vous aider à construire votre avenir professionnel.', verbs: ['Choisir', 'Apprendre', 'Avancer'] },
   study: { value: '2', unit: 'ANS · EN ALTERNANCE', heading: ['Un pied à l’école.', 'Un pied en entreprise'], panels: [
     { label: 'BTS MOS', value: '15 / 15', unit: 'jours', detail: '15 jours à l’école, puis 15 jours en entreprise' },
-    { label: 'LES CINQ AUTRES BTS', value: '2 / 3', unit: 'jours', detail: '2 jours à l’école, 3 jours en entreprise par semaine' },
+    { label: 'LES AUTRES BTS', value: '2 / 3', unit: 'jours', detail: '2 jours à l’école, 3 jours en entreprise par semaine' },
   ], skills: ['Compétences métier', 'Matières générales', 'Projets professionnels', 'Préparation du diplôme'] },
-  practice: { heading: ['Votre curiosité.', 'Votre terrain de jeu'], eyebrow: 'SIX PARCOURS À DÉCOUVRIR', rows: [
+  practice: { heading: ['Votre curiosité.', 'Votre terrain de jeu'], eyebrow: 'SEPT PARCOURS À DÉCOUVRIR', rows: [
     { title: 'Sécurité et commerce', text: 'BTS MOS · BTS MCO' },
     { title: 'Client et international', text: 'BTS NDRC · BTS Commerce International' },
-    { title: 'Immobilier et gestion', text: 'BTS PI · BTS Comptabilité et Gestion' },
+    { title: 'Immobilier et gestion', text: 'BTS PI · BTS CG · BTS GPME' },
   ], note: 'Explorez chaque BTS pour choisir le parcours adapté à votre projet.' },
   outcome: { heading: ['Votre choix.', 'Le début de la suite'], code: 'BTS', role: 'Un diplôme Bac+2 et une expérience en entreprise', milestones: [
-    { label: '01 · MON PARCOURS', title: 'Je découvre', text: 'Comparer les six spécialités', href: '#formations-bts' },
+    { label: '01 · MON PARCOURS', title: 'Je découvre', text: 'Comparer les sept spécialités', href: '#formations-bts' },
     { label: '02 · MA CANDIDATURE', title: 'Je me lance', text: 'Préparer mon dossier en ligne', href: 'https://admissions.integraleconnect.com/' },
   ], note: 'Admission après étude du dossier et du projet d’alternance.' },
 };

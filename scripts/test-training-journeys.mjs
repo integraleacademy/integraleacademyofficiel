@@ -6,7 +6,7 @@ const base = process.env.UI_TEST_BASE_URL || 'http://127.0.0.1:3000';
 const routes = [
   ...['aps', 'a3p-apr', 'ssiap-1', 'ssiap-2', 'ssiap-3', 'sst'].map(slug => '/formations-securite/' + slug),
   '/despvaeouinitial', '/dirigeant', '/vaedirigeant', '/vtc', '/bts',
-  ...['mos', 'mco', 'ndrc', 'commerce-international', 'professions-immobilieres', 'comptabilite-gestion'].map(slug => '/bts/' + slug),
+  ...['mos', 'mco', 'ndrc', 'commerce-international', 'professions-immobilieres', 'comptabilite-gestion', 'gpme'].map(slug => '/bts/' + slug),
 ];
 
 const browser = await chromium.launch();

@@ -27,7 +27,7 @@ export const coreTrainingNavigation: TrainingMenuFamily[] = [
     ],
   },
   {
-    label: 'BTS en alternance', href: '/#bts', icon: 'bts', description: 'Six spécialités pour préparer un Bac +2',
+    label: 'BTS en alternance', href: '/#bts', icon: 'bts', description: 'Sept spécialités pour préparer un Bac +2',
     courses: btsHighlights.map(course => ({
       label: `${course.shortTitle} – ${course.title}`,
       shortLabel: `${course.category.toLowerCase()} (${course.shortTitle.replace('BTS ', '')})`,

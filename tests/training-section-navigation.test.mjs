@@ -8,7 +8,7 @@ const navigation = read('src/components/TrainingSectionNavigation.tsx');
 const navigationStyles = read('src/components/TrainingSectionNavigation.module.css');
 const responsive = read('src/components/ResponsiveSectionLinks.tsx');
 const responsiveStyles = read('src/components/ResponsiveSectionLinks.module.css');
-const btsNavigation = read('src/components/BtsSectionNavigation.tsx');
+const btsPage = read('src/components/BtsReferencePage.tsx');
 
 const pages = {
   a3p: read('src/components/A3pReferencePage.tsx'),
@@ -16,15 +16,6 @@ const pages = {
   despInitial: read('src/app/formations-securite/desp-initial/page.tsx'),
   despVae: read('src/app/formations-securite/desp-vae/page.tsx'),
 };
-
-const btsPages = [
-  ['MOS', 'src/components/BtsMosReferencePage.tsx', '#metier', '#faq-mos'],
-  ['MCO', 'src/components/BtsMcoReferencePage.tsx', '#metier', '#faq-mco'],
-  ['NDRC', 'src/components/BtsNdrcReferencePage.tsx', '#competences', '#faq-ndrc'],
-  ['CI', 'src/components/BtsCiReferencePage.tsx', '#competences', '#faq-ci'],
-  ['PI', 'src/components/BtsPiReferencePage.tsx', '#competences', '#faq-pi'],
-  ['CG', 'src/components/BtsCgReferencePage.tsx', '#competences', '#faq-cg'],
-];
 
 test('le nouveau sommaire reprend le comportement lisible et fixe de la page APS', () => {
   assert.match(navigation, /^'use client';/);
@@ -78,20 +69,15 @@ test('les sommaires des formations courtes pointent vers des rubriques présente
   }
 });
 
-test('les six pages BTS ont le nouveau sommaire, sans ancienne barre masquée sur mobile', () => {
-  for (const [code, path, competencyHref, faqHref] of btsPages) {
-    const page = read(path);
-    assert.ok(page.includes(`<BtsSectionNavigation code="${code}"`), `${code} : composant absent`);
-    assert.ok(page.includes(`competencyHref="${competencyHref}"`), `${code} : rubrique métier incorrecte`);
-    assert.ok(page.includes(`faqHref="${faqHref}"`), `${code} : FAQ incorrecte`);
-    assert.match(page, /<main className="relative overflow-x-clip/);
-    assert.doesNotMatch(page, /<nav aria-label="Sommaire du BTS/);
-    assert.doesNotMatch(page, /sticky top-0 z-30 hidden/);
+test('les pages BTS utilisent le sommaire de la fiche MOS avec des ancres propres à la spécialité', () => {
+  assert.match(btsPage, /<TrainingSectionNavigation mark=\{upperCode\} title=\{shortName\} items=\{navigation\}/);
+  for (const id of ['metier', 'alternance', 'formats', 'programme', 'experience', 'admission']) {
+    assert.ok(btsPage.includes(`href: '#${id}'`));
+    assert.ok(btsPage.includes(`id="${id}"`));
   }
-
-  assert.match(btsNavigation, /label: 'Admissions'/);
-  assert.match(btsNavigation, /registrationLabel="Je candidate"/);
-  assert.match(btsNavigation, /externalRegistration/);
+  assert.ok(btsPage.includes('id={`faq-${code}`}'));
+  assert.ok(btsPage.includes('href: `#faq-${code}`'));
+  assert.match(btsPage, /registrationHref="#admission"/);
 });
 
 test('les boutons des formations courtes ouvrent le formulaire de demande demandé', () => {

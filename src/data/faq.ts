@@ -2,11 +2,11 @@ export const globalFaq = [
   {
     q: 'Quelles formations propose Intégrale Academy ?',
     a: 'Intégrale Academy forme aux métiers de la sécurité privée, de la protection rapprochée, de la sécurité incendie et du transport de personnes. Vous pouvez par exemple préparer l’APS pour travailler dans la surveillance, l’A3P pour la protection de personnes, le DESP pour diriger une entreprise de sécurité ou l’examen de chauffeur VTC.\n\n' +
-      'Le catalogue rassemble aussi six spécialités de BTS en alternance. Si vous visez une poursuite d’études, les fiches des bachelors, mastères et titres professionnels indiquent leur statut. Le planning permet de distinguer les parcours déjà programmés et les formations annoncées pour une prochaine rentrée.',
+      'Le catalogue rassemble aussi sept spécialités de BTS en alternance. Si vous visez une poursuite d’études, les fiches des bachelors, mastères et titres professionnels indiquent leur statut. Le planning permet de distinguer les parcours déjà programmés et les formations annoncées pour une prochaine rentrée.',
     links: [
       { href: '/formations-securite', label: 'Les métiers de la sécurité' },
       { href: '/vtc', label: 'La formation chauffeur VTC' },
-      { href: '/bts', label: 'Nos six BTS en alternance' },
+      { href: '/bts', label: 'Nos sept BTS en alternance' },
     ],
   },
   {
@@ -55,10 +55,10 @@ export const globalFaq = [
   },
   {
     q: 'Quels BTS peut-on préparer en alternance ?',
-    a: 'Le catalogue présente six spécialités. Le BTS Management opérationnel de la sécurité (MOS) prépare à l’encadrement en sécurité, le BTS Management commercial opérationnel (MCO) à l’activité d’un point de vente et le BTS Négociation et digitalisation de la relation client (NDRC) à la vente et au suivi commercial sur plusieurs canaux.\n\n' +
-      'Le BTS Commerce international (CI) porte sur les échanges avec l’étranger, le BTS Professions immobilières (PI) sur la transaction et la gestion immobilières, et le BTS Comptabilité et gestion (CG) sur le suivi comptable. Consultez la fiche du diplôme puis vérifiez auprès d’Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, les promotions et modalités proposées pour votre rentrée.',
+    a: 'Le catalogue présente sept spécialités. Le BTS Management opérationnel de la sécurité (MOS) prépare à l’encadrement en sécurité, le BTS Management commercial opérationnel (MCO) à l’activité d’un point de vente et le BTS Négociation et digitalisation de la relation client (NDRC) à la vente et au suivi commercial sur plusieurs canaux.\n\n' +
+      'Le BTS Commerce international (CI) porte sur les échanges avec l’étranger, le BTS Professions immobilières (PI) sur la transaction et la gestion immobilières, le BTS Comptabilité et gestion (CG) sur le suivi comptable et le BTS Gestion de la PME (GPME) sur la gestion quotidienne d’une entreprise. Consultez la fiche du diplôme puis vérifiez auprès d’Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, les promotions et modalités proposées pour votre rentrée.',
     links: [
-      { href: '/bts#formations-bts', label: 'Découvrir et comparer nos six BTS' },
+      { href: '/bts#formations-bts', label: 'Découvrir et comparer nos sept BTS' },
     ],
   },
   {

@@ -24,7 +24,7 @@
 .page * { box-sizing: border-box; }
 .page img { max-width: 100%; }
 .page a { text-decoration: none; }
-.page section[id], .page [id='contact-mos'], .page [id='pour-qui'], .page details[id], .page [id='candidature-parcoursup'], .page [id='faq-mos'] { scroll-margin-top: 160px; }
+.page section[id], .page [id^='contact-'], .page [id='pour-qui'], .page [id='competences'], .page [id='guide-complet'], .page details[id], .page [id='candidature-parcoursup'], .page [id^='faq-'] { scroll-margin-top: 160px; }
 .page a:focus-visible, .page button:focus-visible, .page summary:focus-visible, .page [role='tabpanel']:focus-visible { outline: 3px solid #e8ab31; outline-offset: 5px; }
 .container { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
 .section { padding-block: calc(clamp(64px, 7vw, 100px) * var(--site-desktop-scale)); }

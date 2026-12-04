@@ -79,6 +79,13 @@ const btsComparisonDetails: Record<BtsVisual, BtsComparisonDetails> = {
     rncp: 'RNCP 38380',
     cta: 'Découvrir le BTS PI',
   },
+  gpme: {
+    idealFor: 'Seconder la direction et suivre plusieurs activités dans une PME.',
+    capabilities: ['Suivre les clients et les fournisseurs', 'Participer à la qualité et à la gestion des risques', 'Suivre l’activité et les projets', 'Accompagner la gestion du personnel'],
+    careers: 'Assistant de gestion · assistant administratif · assistant commercial',
+    rncp: 'RNCP 38363 (fiche en vigueur)',
+    cta: 'Découvrir le BTS GPME',
+  },
   cg: {
     idealFor: 'Comprendre les chiffres et sécuriser la gestion d’une organisation.',
     capabilities: [
@@ -225,7 +232,7 @@ export function BtsTrainingComparisonModal({ items, className = '' }: { items: B
             <div className={styles.mobileHint}><span aria-hidden="true">↔</span> Faites glisser pour comparer les BTS</div>
 
             <div className={styles.scrollRegion}>
-              <div className={styles.comparisonGrid} data-columns="6">
+              <div className={styles.comparisonGrid} data-layout="bts">
                 {items.map((item) => <BtsComparisonCard key={item.slug} item={item} />)}
               </div>
             </div>

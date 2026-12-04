@@ -13,12 +13,6 @@ const pages = {
   sst: read('src/components/SstReferencePage.tsx'),
   despVae: read('src/app/formations-securite/desp-vae/page.tsx'),
   despInitial: read('src/app/formations-securite/desp-initial/page.tsx'),
-  btsMos: read('src/components/BtsMosReferencePage.tsx'),
-  btsMco: read('src/components/BtsMcoReferencePage.tsx'),
-  btsNdrc: read('src/components/BtsNdrcReferencePage.tsx'),
-  btsCi: read('src/components/BtsCiReferencePage.tsx'),
-  btsPi: read('src/components/BtsPiReferencePage.tsx'),
-  btsCg: read('src/components/BtsCgReferencePage.tsx'),
   vtc: read('src/app/vtc/page.tsx'),
 };
 
@@ -55,21 +49,18 @@ test('chaque formation affiche ses scènes dans la galerie ou les cartes métier
       for (const scene of scenes) assert.ok(source.includes(`kind: '${scene}'`), `${variant} : visuel manquant ${scene}`);
       continue;
     }
-    if (variant.startsWith('bts') || variant === 'vtc') {
-      const vtc = variant === 'vtc';
-      const sectionId = vtc ? 'programme' : ['btsMos', 'btsMco'].includes(variant) ? 'metier' : 'competences';
-      const items = vtc ? 'program' : ['btsMos', 'btsMco', 'btsNdrc'].includes(variant) ? 'careerSteps' : 'skillCards';
-      const sectionStart = source.indexOf(`id="${sectionId}"`);
-      const section = source.slice(sectionStart, source.indexOf(vtc ? '</section>' : '</Section>', sectionStart));
-      assert.ok(section.includes(`<TrainingIllustratedCards items={${items}} theme="${vtc ? 'violet' : 'blue'}" />`), `${variant} : visuels absents des cartes existantes`);
+    if (variant === 'vtc') {
+      const sectionStart = source.indexOf('id="programme"');
+      const section = source.slice(sectionStart, source.indexOf('</section>', sectionStart));
+      assert.ok(section.includes('<TrainingIllustratedCards items={program} theme="violet" />'), 'VTC : visuels absents des cartes existantes');
       assert.doesNotMatch(source, /<TrainingMotionGallery/);
-      const dataStart = source.indexOf(`const ${items} = [`);
+      const dataStart = source.indexOf('const program = [');
       const data = source.slice(dataStart, source.indexOf('] as const satisfies readonly TrainingIllustratedCard[];', dataStart));
-      assert.equal((data.match(/\btitle:/g) || []).length, vtc ? 7 : 4, `${variant} : cartes manquantes`);
-      const galleryStart = gallery.indexOf(`  ${variant}: {`);
+      assert.equal((data.match(/\btitle:/g) || []).length, 7, 'VTC : cartes manquantes');
+      const galleryStart = gallery.indexOf('  vtc: {');
       const originalGallery = gallery.slice(galleryStart, gallery.indexOf('\n  },', galleryStart));
       for (const [, scene] of originalGallery.matchAll(/\['([^']+)',/g)) {
-        assert.ok(data.includes(`kind: "${scene}"`), `${variant} : ancien visuel manquant ${scene}`);
+        assert.ok(data.includes(`kind: "${scene}"`), `VTC : ancien visuel manquant ${scene}`);
       }
       continue;
     }
@@ -110,17 +101,10 @@ test('SSIAP conserve sa scène principale en plus des cartes détaillées', () =
   assert.match(pages.ssiap, /<MissionAnimation variant="ssiap"/);
 });
 
-test('les six BTS conservent leur scène principale en plus de leurs cartes détaillées', () => {
-  for (const [variant, animation] of [
-    ['btsMos', 'mos'],
-    ['btsMco', 'mco'],
-    ['btsNdrc', 'ndrc'],
-    ['btsCi', 'ci'],
-    ['btsPi', 'pi'],
-    ['btsCg', 'cg'],
-  ]) {
-    assert.match(pages[variant], new RegExp(`<MissionAnimation variant="${animation}"`));
-  }
+test('les BTS conservent leurs mises en situation et leurs illustrations de spécialité', () => {
+  const page = read('src/components/BtsReferencePage.tsx');
+  assert.match(page, /<BtsMission code=\{code\} steps=\{missionSteps\}/);
+  assert.match(page, /<MissionAnimation variant=\{code\} illustration=\{btsMissionArtwork\[code\]\}/);
 });
 
 test('la page VTC conserve son animation d’itinéraire et illustre les cartes en violet', () => {

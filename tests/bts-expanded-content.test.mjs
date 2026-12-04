@@ -1,51 +1,48 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
+import { require as load } from 'tsx/cjs/api';
 
-const pages = [
-  ['BtsMosReferencePage.tsx', 'mos'],
-  ['BtsMcoReferencePage.tsx', 'mco'],
-  ['BtsNdrcReferencePage.tsx', 'ndrc'],
-  ['BtsCiReferencePage.tsx', 'ci'],
-  ['BtsPiReferencePage.tsx', 'pi'],
-];
+const { btsHighlights } = load('../src/data/bts-highlights.ts', import.meta.url);
+const { btsExpandedCourses } = load('../src/data/btsExpanded.ts', import.meta.url);
+const { btsSpecialtyContent } = load('../src/data/btsSpecialtyContent.ts', import.meta.url);
+const { btsProgrammeIllustrations } = load('../src/data/programme-illustrations.ts', import.meta.url);
+const { btsRhythms } = load('../src/data/btsRhythms.ts', import.meta.url);
+const { faqTopics } = load('../src/data/faq/topics.ts', import.meta.url);
+const { seoPages } = load('../src/data/seo-pages.ts', import.meta.url);
+const { questionsByTopic } = load('../src/data/faq/catalogue.ts', import.meta.url);
+const route = readFileSync('src/app/bts/[slug]/page.tsx', 'utf8');
+const page = readFileSync('src/components/BtsReferencePage.tsx', 'utf8');
 
-for (const [filename, course] of pages) {
-  test(`${course}: les deux avantages et le guide complet sont présents`, () => {
-    const source = readFileSync(new URL(`../src/components/${filename}`, import.meta.url), 'utf8');
-
-    assert.match(source, /iPad offert dès la signature/);
-    assert.match(source, /Londres en 2ᵉ année · 100 % pris en charge/);
-    assert.match(source, /<BtsStudentBenefits courseName=/);
-    if (course === 'mos') {
-      // The MOS guide is integrated into the relevant sections instead of repeated.
-      assert.match(source, /const course = btsExpandedCourses\.mos/);
-      for (const field of ['objective', 'profile', 'missions', 'competencyBlocks', 'examUnits', 'admission', 'employers', 'jobs', 'furtherStudies', 'specificPanel', 'campusEquipment']) {
-        assert.ok(source.includes(`course.${field}`), `Le contenu MOS doit conserver ${field}`);
-      }
-      assert.equal((source.match(/id="programme"/g) ?? []).length, 1);
-      assert.doesNotMatch(source, /<BtsCompleteInformation/);
-    } else {
-      assert.match(source, new RegExp(`<BtsCompleteInformation course="${course}"`));
+test('chaque entrée du catalogue dispose du gabarit MOS, de ses métadonnées et de sa FAQ', () => {
+  assert.deepEqual(btsHighlights.map(item => item.visual), ['mos', 'mco', 'ndrc', 'ci', 'pi', 'cg', 'gpme']);
+  assert.match(route, /<BtsReferencePage training=/);
+  for (const { visual, slug, shortTitle } of btsHighlights) {
+    const course = btsExpandedCourses[visual];
+    assert.equal(course.shortName, shortTitle);
+    assert.ok(seoPages[slug]);
+    assert.ok(faqTopics.some(topic => topic.path === slug && topic.id === `bts-${visual}`));
+    assert.ok(questionsByTopic[`bts-${visual}`].length);
+    assert.equal(course.rncpUrl, `https://www.francecompetences.fr/recherche/rncp/${course.rncp}/`);
+    for (const field of ['objective', 'profile', 'missions', 'competencyBlocks', 'examUnits', 'admission', 'employers', 'jobs', 'furtherStudies']) {
+      assert.ok(course[field].length, `${shortTitle} · ${field}`);
+      assert.ok(page.includes(`course.${field}`));
     }
-  });
-}
-
-test('le bloc avantages explicite les conditions iPad et Londres', () => {
-  const source = readFileSync(new URL('../src/components/BtsExpandedContent.tsx', import.meta.url), 'utf8');
-
-  assert.match(source, /Un iPad offert à chaque étudiant/);
-  assert.match(source, /dès la signature de votre contrat d’apprentissage/);
-  assert.match(source, /voyage à Londres en 2ᵉ année/);
-  assert.match(source, /100 % pris en charge pour les étudiants/);
-});
-
-test('les cinq fiches utilisent les références RNCP actuelles', () => {
-  const source = readFileSync(new URL('../src/data/btsExpanded.ts', import.meta.url), 'utf8');
-
-  for (const rncp of ['41000', '38362', '38368', '41759', '38380']) {
-    assert.match(source, new RegExp(`rncp: '${rncp}'`));
-    assert.match(source, new RegExp(`/rncp/${rncp}/`));
+    const rhythm = btsRhythms[visual.toUpperCase()];
+    assert.deepEqual([rhythm.schoolDays, rhythm.companyDays], visual === 'mos' ? [15, 15] : [2, 3]);
+    const art = btsProgrammeIllustrations[visual];
+    if (visual !== 'mos') {
+      assert.equal(btsSpecialtyContent[visual].missions.length, 4);
+      assert.equal(art.length, btsSpecialtyContent[visual].subjects.length);
+    }
+    for (const image of art) assert.ok(existsSync('public' + image.src.split('?')[0]), image.src);
   }
+  assert.match(page, /<BtsIllustratedBenefits courseName=\{shortName\}/);
 });
 
+test('la promotion GPME de septembre 2027 prépare les épreuves de la session 2029', () => {
+  const { examUnits, examReference } = btsExpandedCourses.gpme;
+  assert.equal(examUnits.length, 7);
+  assert.deepEqual(examUnits.map(unit => unit.coefficient), ['3', '2', '4', '4', '4', '5', '4']);
+  assert.match(examReference.url, /JORFTEXT000055058068$/);
+});
