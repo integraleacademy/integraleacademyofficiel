@@ -4,9 +4,12 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { CourseFilmSection } from './CourseFilmSection';
 import styles from './CourseFilm.module.css';
 
-const folder = '/videos/ssiap-1';
-const wide = folder + '/paysage.mp4';
-const portrait = folder + '/portrait.mp4';
+function filmAsset(filename: string) {
+  return `/videos/ssiap-1/${filename}?v=2`;
+}
+
+const wide = filmAsset('paysage.mp4');
+const portrait = filmAsset('portrait.mp4');
 const mobile = '(max-width: 760px)';
 const title = 'Devenir agent de sécurité incendie';
 
@@ -122,8 +125,8 @@ export function SsiapCourseFilm() {
         {(!started || failed) && (
           <a className={styles.poster} href={file} onClick={playFromPoster} aria-label={failed ? 'Ouvrir le film SSIAP 1 (MP4)' : 'Lire « Devenir agent de sécurité incendie »'}>
             <picture>
-              <source media={mobile} srcSet={folder + '/portrait.webp'} />
-              <img src={folder + '/paysage.webp'} width="1280" height="720" alt="" loading="lazy" decoding="async" />
+              <source media={mobile} srcSet={filmAsset('portrait.webp')} />
+              <img src={filmAsset('paysage.webp')} width="1280" height="720" alt="" loading="lazy" decoding="async" />
             </picture>
             <span className={styles.play}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3.5v13L16 10z" /></svg>
               {failed ? 'Ouvrir le film (MP4)' : 'Lire la vidéo'}
