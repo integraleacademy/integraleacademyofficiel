@@ -5,16 +5,9 @@
 .page .hero h1 { font-size: clamp(42px, 4.6vw, 66px); }
 .page .hero h1 em { margin-top: 5px; }
 .heroCenters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; min-width: 0; }
-.heroCenter { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 22px; background: #182b3d; color: white; }
-.heroCenter img, .campusPhoto img { object-fit: cover; transition: transform .35s ease; }
-.heroCenter:first-child img { object-position: 23% center; }
-.heroCenter::after { content: ''; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgb(8 22 38 / .86)); pointer-events: none; }
-.heroCenter > span { position: absolute; z-index: 1; inset: auto 0 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; padding: clamp(12px, 1.4vw, 22px); font-size: clamp(16px, 1.5vw, 23px); font-weight: 800; letter-spacing: -.035em; line-height: 1.15; }
-.heroCenter svg { width: 20px; height: 20px; flex-shrink: 0; transform: rotate(90deg); }
+.heroCenter { aspect-ratio: 4 / 5; border-radius: 22px; }
+.heroCenter:first-child .photoSlide:first-child img { object-position: 23% center; }
 .page [data-contact-revealed='true'] { animation: contactReveal .7s cubic-bezier(.22, 1, .36, 1) both; }
-@media (hover: hover) {
-  .heroCenter:hover img, .campusPhoto:hover img { transform: scale(1.035); }
-}
 .channels { padding-block: 30px; background: var(--navy); color: #fffaf0; }
 .channelGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
 .channel { display: flex; min-width: 0; align-items: flex-start; gap: 14px; padding: 8px 20px 8px 0; border-right: 1px solid #354454; }
@@ -32,9 +25,27 @@
 .campuses { border-top: 1px solid #354454; }
 .campuses .campusGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.5vw, 36px); }
 .campusCard { display: flex; flex-direction: column; min-width: 0; border-radius: 24px; background: #fffcf6; color: #122335; scroll-margin-top: calc(var(--site-header-height, 80px) + var(--site-section-nav-height, 56px) + 18px); }
-.campusPhoto { position: relative; isolation: isolate; display: block; overflow: hidden; aspect-ratio: 2 / 1; border-radius: 24px 24px 0 0; background: #d6cec1; }
-.campusPhoto > span { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: rgb(8 22 38 / .88); color: #fff; font-size: 13px; font-weight: 700; }
-.campusPhoto svg, .campusCourses svg, .directions svg { width: 18px; height: 18px; flex-shrink: 0; }
+.heroCenter, .campusPhoto { position: relative; isolation: isolate; min-width: 0; overflow: hidden; background: #243648; color: white; }
+.campusPhoto { aspect-ratio: 2 / 1; border-radius: 24px 24px 0 0; }
+.photoTrack { position: absolute; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.photoTrack::-webkit-scrollbar { display: none; }
+.photoSlide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.photoSlide img { object-fit: cover; }
+.photoCaption { position: absolute; inset: auto 0 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 38px 16px 13px; background: linear-gradient(transparent, rgb(8 22 38 / .85)); pointer-events: none; }
+.photoCaption strong { font-size: 14px; line-height: 1.35; }
+.photoCount { flex-shrink: 0; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.heroCenter .photoCaption { padding: 28px 0 0; }
+.photoCaption a { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 6px clamp(12px, 1.4vw, 22px) 14px; gap: 6px; color: white; font-size: clamp(16px, 1.5vw, 23px); font-weight: 800; letter-spacing: -.035em; line-height: 1.2; pointer-events: auto; }
+.previousPhoto, .nextPhoto, .expandPhoto { position: absolute; display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; color: white; cursor: pointer; }
+.previousPhoto::before, .nextPhoto::before, .expandPhoto::before { content: ''; position: absolute; inset: 3px; border: 1px solid rgb(255 255 255 / .45); border-radius: inherit; background: rgb(8 22 38 / .78); }
+.previousPhoto:hover::before, .nextPhoto:hover::before, .expandPhoto:hover::before { background: #182b3d; }
+.previousPhoto svg, .nextPhoto svg, .expandPhoto svg { position: relative; width: 20px; height: 20px; }
+.previousPhoto, .nextPhoto { top: 50%; transform: translateY(-50%); }
+.previousPhoto { left: 5px; }
+.nextPhoto { right: 5px; }
+.expandPhoto { top: 5px; right: 5px; }
+.heroCenter :focus-visible, .campusPhoto :focus-visible { outline: 3px solid #f5c55f; outline-offset: -3px; }
+.campusCourses svg, .directions svg { width: 18px; height: 18px; flex-shrink: 0; }
 .campusBody { display: flex; flex: 1; min-width: 0; flex-direction: column; padding: clamp(20px, 2.35vw, 34px); }
 .campusBody .region { color: #765516; font-size: 12px; font-weight: 800; letter-spacing: .085em; text-transform: uppercase; }
 .campusBody h3 { margin-top: 4px; font-size: clamp(27px, 2.6vw, 39px); line-height: 1.15; letter-spacing: -.045em; }
@@ -52,12 +63,8 @@
 .campusCourses summary::-webkit-details-marker { display: none; }
 .campusCourses details[open] summary svg { transform: rotate(180deg); }
 .campusCourses > a:hover, .campusCourses summary:hover { text-decoration: underline; text-underline-offset: 3px; }
-.campusActions { display: flex; align-items: stretch; flex-wrap: wrap; gap: 10px; }
-.campusActions > * { min-height: 46px; }
-.campusActions > button { gap: 10px; padding: 12px 19px; background: #efbd54; color: #152431; cursor: pointer; }
-.campusActions > button:focus-visible { outline: 3px solid #8a641c; outline-offset: 4px; }
-.directions { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 17px; border: 1px solid #b8b2a7; border-radius: 999px; color: #213647; font-size: 14px; font-weight: 750; line-height: 1.4; }
-.directions:hover { border-color: #3b4e5e; background: #f3efe6; }
+.directions { display: inline-flex; align-self: flex-start; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 10px 20px; border-radius: 999px; background: #efbd54; color: #152431; font-size: 14px; font-weight: 750; line-height: 1.4; }
+.directions:hover { background: #f5c766; }
 .quickLinks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .quickLink { display: flex; min-width: 0; flex-direction: column; padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: rgb(var(--surface)); transition: transform .2s, border-color .2s; }
 .quickLink:hover { transform: translateY(-4px); border-color: var(--gold); }
@@ -95,11 +102,13 @@
   .page .hero h1 { font-size: clamp(38px, 10.5vw, 46px); }
   .heroCenters { gap: 8px; }
   .heroCenter { aspect-ratio: 1.05; border-radius: 16px; }
-  .heroCenter > span { align-items: center; padding: 11px; font-size: 15px; }
-  .heroCenter svg { width: 16px; height: 16px; }
+  .heroCenter .photoCaption a { padding: 8px 11px; font-size: 15px; }
+  .heroCenter .previousPhoto { left: 0; }
+  .heroCenter .nextPhoto { right: 0; }
+  .heroCenter button::before { inset: 6px; }
   .campusPhoto { aspect-ratio: 1.68; }
   .campusBody { padding: 20px 16px; }
-  .campusActions > * { flex: 1 1 auto; }
+  .directions { align-self: stretch; }
   .quickLinks { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .quickLink { padding: 22px; }
 }
