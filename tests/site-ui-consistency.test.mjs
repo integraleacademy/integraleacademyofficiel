@@ -40,11 +40,15 @@ test('Only the FAQ directory renders the native question accordions', () => {
 });
 
 
-test('La page de choix DESP mène aux deux parcours et au simulateur', () => {
+test('La page de choix DESP compare les deux parcours et mène aux fiches et au simulateur', () => {
   const page = read('src/components/DespChoiceReferencePage.tsx');
   assert.match(page, /href: '\/dirigeant'/);
   assert.match(page, /href: '\/vaedirigeant'/);
   assert.match(page, /<VaeEligibilityModal label="Lancer le simulateur VAE"/);
+  assert.match(page, /<table\b[^>]+aria-labelledby="desp-comparatif"/);
+  for (const label of ['Durée et format', 'Travail à préparer', 'Évaluation', 'Tarif 2027']) {
+    assert.ok(page.includes(label), label);
+  }
   assert.doesNotMatch(page, /CourseFilm|CourseBrochureCard|TrainingDatesPricingSection|FaqDirectoryLink/);
 });
 
