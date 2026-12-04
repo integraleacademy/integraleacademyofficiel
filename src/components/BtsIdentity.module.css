@@ -1,4 +1,4 @@
-/* A single palette per BTS, shared by its page, home card and comparison card. */
+/* All detail pages use the MOS palette. Catalogue and comparison cards retain their course colours. */
 .page, .identity {
   --shadow-gold: 0 24px 70px rgb(var(--bts-600) / .18);
   --bts-50: 239 246 255;
@@ -17,7 +17,7 @@
   --bts-600-comma: 37, 99, 235;
 }
 
-.page[data-bts='gpme'], .identity[data-bts='gpme'] {
+.identity[data-bts='gpme'] {
   --bts-50: 240 253 250;
   --bts-100: 204 251 241;
   --bts-200: 153 246 228;
@@ -34,7 +34,7 @@
   --bts-700-comma: 15, 118, 110;
 }
 
-.page[data-bts='mco'], .identity[data-bts='mco'] {
+.identity[data-bts='mco'] {
   --bts-50: 255 247 237;
   --bts-100: 255 237 213;
   --bts-200: 254 215 170;
@@ -51,7 +51,7 @@
   --bts-600-comma: 234, 88, 12;
 }
 
-.page[data-bts='ndrc'], .identity[data-bts='ndrc'] {
+.identity[data-bts='ndrc'] {
   --bts-50: 245 243 255;
   --bts-100: 237 233 254;
   --bts-200: 221 214 254;
@@ -68,7 +68,7 @@
   --bts-600-comma: 124, 58, 237;
 }
 
-.page[data-bts='ci'], .identity[data-bts='ci'] {
+.identity[data-bts='ci'] {
   --bts-50: 240 253 250;
   --bts-100: 204 251 241;
   --bts-200: 153 246 228;
@@ -85,7 +85,7 @@
   --bts-600-comma: 13, 148, 136;
 }
 
-.page[data-bts='pi'], .identity[data-bts='pi'] {
+.identity[data-bts='pi'] {
   --bts-50: 250 248 244;
   --bts-100: 241 235 225;
   --bts-200: 228 214 191;
@@ -102,7 +102,7 @@
   --bts-700-comma: 110, 68, 43;
 }
 
-.page[data-bts='cg'], .identity[data-bts='cg'] {
+.identity[data-bts='cg'] {
   --bts-50: 236 253 245;
   --bts-100: 209 250 229;
   --bts-200: 167 243 208;
@@ -156,8 +156,6 @@
   .roadmapSteps > div > span:last-child { grid-column: auto; }
   .roadmap > div:last-child { grid-template-columns: minmax(0, 1fr); gap: .5rem; margin-top: 0; }
   .roadmap > div:last-child > div { padding: .5rem; }
-  .page[data-bts='ndrc'] .roadmap > div:last-child > div { display: flex; align-items: center; gap: .5rem; }
-  .page[data-bts='ndrc'] .roadmap > div:last-child p { margin-top: 0; }
   .heroFacts { margin-top: 1rem; }
   .heroFacts > div { padding-block: .7rem; }
 }

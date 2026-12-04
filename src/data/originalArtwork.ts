@@ -72,7 +72,7 @@ export const originalArtwork = {
   "bts-pi-parcours": { src: "/images/bts/tenues-2026/pi-parcours.webp", alt: "Un apprenti BTS PI accompagne son tuteur lors d’un état des lieux." },
   "bts-pi-client": { src: "/images/bts/tenues-2026/pi-client.webp", alt: "Une conseillère immobilière définit le projet d’un acquéreur à l’agence." },
   "bts-cg-accueil": { src: "/images/bts/mixite-2026/cg-accueil.webp?v=manuel-aps-4", alt: "Un étudiant en BTS Comptabilité et Gestion contrôle des pièces avant leur enregistrement." },
-  "bts-gpme-parcours": { src: "/images/bts/tenues-2026/atelier-pilotage.webp", alt: "Une tutrice et un apprenti vérifient les prochaines échéances sur un planning." },
+  "bts-gpme-parcours": { src: "/images/bts/tenues-2026/cg-accueil.webp", alt: "Une assistante de gestion vérifie les pièces d’un dossier et les reporte dans un tableau de suivi." },
   "bts-cg-parcours": { src: "/images/bts/tenues-2026/cg-parcours.webp", alt: "Un apprenti BTS CG découvre le rapprochement bancaire avec sa tutrice." },
   "bts-cg-budget": { src: "/images/bts/tenues-2026/cg-budget.webp", alt: "Un contrôleur de gestion présente les écarts entre le budget et les résultats." },
 } satisfies Record<string, ManualIllustration>;

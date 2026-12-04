@@ -1,3 +1,5 @@
+import { PlanningIcon } from './PlanningIcon';
+import { campusPhotos } from '@/data/campus-photos';
 import { TrainingSchoolWelcome } from './TrainingCampusVisit';
 import { CourseTeamBanner } from './CourseTeamBanner';
 import Image from 'next/image';
@@ -28,10 +30,28 @@ function EquipmentIcon({ kind }: { kind: typeof equipment[number][0] }) {
   </svg>;
 }
 
+const securityPhotos = [
+  { src: '/images/aps/experience/pc-centre.webp', alt: 'Le véritable poste central de sécurité d’Intégrale Academy : poste informatique, écran de surveillance, SSI, alarme et moyens de communication', title: 'Votre PC sécurité, au centre.' },
+  { src: '/images/aps/experience/pc-alarme.webp', alt: 'Déclencheur manuel d’alarme incendie dans le centre Intégrale Academy', title: 'Des équipements à manipuler.' },
+  { src: '/images/aps/experience/pc-extincteurs.webp', alt: 'Extincteurs pédagogiques du centre de formation Intégrale Academy', title: 'Du matériel pour pratiquer.' },
+];
+const workshopPhotos = [campusPhotos.puget[1], campusPhotos.puget[4], campusPhotos.puget[5]];
+const workshopActivities = [
+  ['screen', 'Travail sur écran', 'Présenter un dossier et commenter les documents avec la promotion.'],
+  ['people', 'Travail en équipe', 'Répartir les rôles et construire une réponse commune.'],
+  ['search', 'Études de cas', 'Analyser les pièces d’un dossier et repérer les informations utiles.'],
+  ['calendar', 'Organisation', 'Planifier un projet et suivre ses échéances.'],
+  ['clock', 'Préparation orale', 'S’entraîner à présenter ses choix dans le temps imparti.'],
+  ['check', 'Bilan de pratique', 'Relire un travail avec le formateur et identifier les progrès à faire.'],
+] as const;
+
 
 export async function ApsFacilitiesSections({ course = 'aps', children }: { course?: 'aps' | `bts-${BtsArtworkCode}`; children?: ReactNode } = {}) {
   const isMos = course === 'bts-mos';
   const btsCode = course === 'aps' ? undefined : course.slice(4);
+  const isWorkshop = course !== 'aps' && !isMos;
+  const practiceId = isWorkshop ? `ateliers-${btsCode}` : 'pc-securite';
+  const practicePhotos = isWorkshop ? workshopPhotos : securityPhotos;
   const schoolId = `ecole-${btsCode ?? 'aps'}`;
   const mosEquipmentDescriptions = [
     'Analyser une situation et organiser la surveillance des accès.',
@@ -44,33 +64,33 @@ export async function ApsFacilitiesSections({ course = 'aps', children }: { cour
   const { photos } = await listApsPhotos();
   const uploadedSchoolPhotos = photos.filter(photo => photo.gallery === 'ecole');
   const schoolPhotos: ApsPhoto[] = uploadedSchoolPhotos.length ? uploadedSchoolPhotos : [
-    { id: 'salle-aps', gallery: 'ecole', slot: 1, src: isMos ? '/images/campus/salle-lumineuse.webp' : '/images/campus/salle-formation.webp', caption: 'Des espaces pour apprendre ensemble.' },
+    { id: 'salle-aps', gallery: 'ecole', slot: 1, src: btsCode ? '/images/campus/salle-lumineuse.webp' : '/images/campus/salle-formation.webp', caption: 'Des espaces pour apprendre ensemble.' },
     { id: 'accueil-aps', gallery: 'ecole', slot: 2, src: '/images/campus/accueil-centre.webp', caption: 'Un accueil, une équipe.' },
     { id: 'pause-aps', gallery: 'ecole', slot: 3, src: '/images/campus/espace-detente.webp', caption: 'Une pause entre deux ateliers.' },
   ];
   return <>
-    {(!btsCode || isMos) && <section id="pc-securite" aria-labelledby="pc-securite-title" className={`${styles.section} ${styles.security}`}>
+    <section id={practiceId} aria-labelledby={`${practiceId}-title`} className={`${styles.section} ${styles.security}`}>
       <div className="page-container">
-        <div className={styles.heading}><div><p className={styles.eyebrow}>Au cœur de votre centre de formation</p><h2 id="pc-securite-title">Un PC sécurité équipé.<br /><em>Chez Intégrale Academy</em></h2></div><p>{isMos ? 'Sur le campus de Puget-sur-Argens, le poste central de sécurité permet de relier les outils du terrain au management : préparer les consignes, organiser les moyens, coordonner les agents et analyser les événements. Ces équipements accompagnent les mises en situation du parcours en présentiel.' : 'À Puget-sur-Argens, notre centre dispose de son propre poste central de sécurité et de matériel pédagogique dédié. Vous vous entraînerez à observer, donner l’alerte et coordonner une intervention, avec les outils de vos futures missions.'}</p></div>
-        <div className={styles.pcGallery} role="group" aria-label="Photos du PC sécurité et du matériel Intégrale Academy">
-          <figure className={`${styles.pcPhoto} ${styles.pcMainPhoto}`}>
-            <Image src="/images/aps/experience/pc-centre.webp" alt="Le véritable poste central de sécurité d’Intégrale Academy : poste informatique, écran de surveillance, SSI, alarme et moyens de communication" fill sizes="(max-width: 700px) 92vw, 65vw" />
-            <figcaption><span>Votre PC sécurité, au centre.</span><small>Intégrale Academy · Puget-sur-Argens</small></figcaption>
-          </figure>
-          <figure className={styles.pcPhoto}>
-            <Image src="/images/aps/experience/pc-alarme.webp" alt="Déclencheur manuel d’alarme incendie dans le centre Intégrale Academy" fill sizes="(max-width: 700px) 44vw, 35vw" />
-            <figcaption>Des équipements à manipuler.</figcaption>
-          </figure>
-          <figure className={styles.pcPhoto}>
-            <Image src="/images/aps/experience/pc-extincteurs.webp" alt="Extincteurs pédagogiques du centre de formation Intégrale Academy" fill sizes="(max-width: 700px) 44vw, 35vw" />
-            <figcaption>Du matériel pour pratiquer.</figcaption>
-          </figure>
+        <div className={styles.heading}>
+          <div><p className={styles.eyebrow}>Au cœur de votre centre de formation</p><h2 id={`${practiceId}-title`}>{isWorkshop ? 'Vos ateliers de BTS.' : 'Un PC sécurité équipé.'}<br /><em>Chez Intégrale Academy</em></h2></div>
+          <p>{isWorkshop ? `Sur le campus de Puget-sur-Argens, les salles de cours et de réunion accueillent les travaux du BTS ${btsCode?.toUpperCase()}. Vous y analysez des dossiers, préparez vos présentations et mettez en commun vos expériences en entreprise.` : isMos ? 'Sur le campus de Puget-sur-Argens, le poste central de sécurité permet de relier les outils du terrain au management : préparer les consignes, organiser les moyens, coordonner les agents et analyser les événements. Ces équipements accompagnent les mises en situation du parcours en présentiel.' : 'À Puget-sur-Argens, notre centre dispose de son propre poste central de sécurité et de matériel pédagogique dédié. Vous vous entraînerez à observer, donner l’alerte et coordonner une intervention, avec les outils de vos futures missions.'}</p>
         </div>
-        <div className={styles.equipment}>{equipment.map(([kind, title, description], index) => <article key={title}><span className={styles.equipmentIcon}><EquipmentIcon kind={kind} /></span><div><h3>{title}</h3><p>{isMos ? mosEquipmentDescriptions[index] : description}</p></div></article>)}</div>
-        {!isMos && <details className={styles.regulationNote}><summary>Les équipements pédagogiques prévus pour la formation APS <span aria-hidden="true">+</span></summary><p>Le poste central de sécurité et les moyens de surveillance font partie des équipements prévus par l’<a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000050398597" target="_blank" rel="noopener noreferrer">article 12 de l’arrêté du 23 octobre 2024</a>.</p></details>}
+        <div className={styles.pcGallery} role="group" aria-label={isWorkshop ? 'Les espaces de travail du campus de Puget-sur-Argens' : 'Photos du PC sécurité et du matériel Intégrale Academy'}>
+          {practicePhotos.map((photo, index) => <figure key={photo.src} className={index === 0 ? `${styles.pcPhoto} ${styles.pcMainPhoto}` : styles.pcPhoto}>
+            <Image src={photo.src} alt={photo.alt} fill sizes={index === 0 ? '(max-width: 700px) 92vw, 65vw' : '(max-width: 700px) 44vw, 35vw'} />
+            <figcaption>{index === 0 ? <><span>{photo.title}</span><small>Intégrale Academy · Puget-sur-Argens</small></> : photo.title}</figcaption>
+          </figure>)}
+        </div>
+        <div className={styles.equipment}>
+          {(isWorkshop
+            ? workshopActivities.map(([kind, title, description]) => ({ title, description, icon: <PlanningIcon name={kind} /> }))
+            : equipment.map(([kind, title, description], i) => ({ title, description: isMos ? mosEquipmentDescriptions[i] : description, icon: <EquipmentIcon kind={kind} /> }))
+          ).map(({ title, description, icon }) => <article key={title}><span className={styles.equipmentIcon}>{icon}</span><div><h3>{title}</h3><p>{description}</p></div></article>)}
+        </div>
+        {course === 'aps' && <details className={styles.regulationNote}><summary>Les équipements pédagogiques prévus pour la formation APS <span aria-hidden="true">+</span></summary><p>Le poste central de sécurité et les moyens de surveillance font partie des équipements prévus par l’<a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000050398597" target="_blank" rel="noopener noreferrer">article 12 de l’arrêté du 23 octobre 2024</a>.</p></details>}
         {children}
       </div>
-    </section>}
+    </section>
     <CourseTeamBanner />
     <TrainingSchoolWelcome id={schoolId} photos={schoolPhotos} description={btsCode ? `Depuis 2018, notre équipe vous accueille à Puget-sur-Argens. En BTS ${btsCode.toUpperCase()}, vous retrouvez votre promotion dans une école à taille humaine : des salles de cours, des espaces pour travailler ensemble et une équipe qui suit votre projet pendant les deux années. Le parcours 100 % en ligne conserve ses cours en direct en visioconférence.` : 'Depuis 2018, notre équipe vous accueille à Puget-sur-Argens. Des salles de cours aux espaces de pratique, vous apprenez dans une école à taille humaine.'}
       groupLabel={btsCode ? 'Votre parcours BTS' : 'Par session APS'} groupSize={btsCode ? '2 ans' : '12 maximum'}

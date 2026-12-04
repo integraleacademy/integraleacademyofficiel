@@ -1,5 +1,6 @@
 'use client';
 
+import { isBtsCoursePath } from '@/lib/bts-paths';
 import { isUpcomingCoursePath } from '@/data/upcoming-trainings';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -11,7 +12,7 @@ type Props = { embedded?: boolean; compact?: boolean; id?: string; theme?: FAQTh
 
 export function FaqDirectoryLink({ embedded = false, compact = false, id, theme = 'gold' }: Props) {
   const path = usePathname()?.replace(/\/+$/, '') || '/';
-  if ((!embedded && (isUpcomingCoursePath(path) || path === '/centres')) || path === '/faq' || path === '/gestion' || path.startsWith('/admin')) return null;
+  if ((!embedded && (isBtsCoursePath(path) || isUpcomingCoursePath(path) || path === '/centres')) || path === '/faq' || path === '/gestion' || path.startsWith('/admin')) return null;
   const topic = faqTopics.find(item => item.path === path);
   if (!embedded && topic && topic.id !== 'bts') return null;
 

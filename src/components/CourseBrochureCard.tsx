@@ -9,10 +9,10 @@ const relatedCourses: Record<string, { href: string; label: string } | undefined
   mos: { href: '/#bachelors', label: 'Explorer nos Bachelors en sécurité' },
 };
 
-export function CourseBrochureCard({ course }: { course: string }) {
+export function CourseBrochureCard({ course, related }: { course: string; related?: { href: string; label: string } }) {
   const brochure = courseBrochures[course];
   if (!brochure) return null;
-  const relatedCourse = relatedCourses[course];
+  const relatedCourse = related ?? relatedCourses[course];
   const icon = <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
             </svg>;

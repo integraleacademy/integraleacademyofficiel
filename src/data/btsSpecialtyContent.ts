@@ -6,7 +6,7 @@ type Mission = {
   label: string; title: string; text: string; scene: SceneKind; result: string; items: readonly string[];
 };
 type CourseContent = {
-  subjects: readonly { title: string; description: string }[];
+  subjects: readonly { title: string; description: string; blocks?: readonly number[]; workshop?: boolean }[];
   missions: readonly Mission[];
   studentTitle: string; studentDetails: readonly string[];
   parentTitle: string; parentDetails: readonly string[];
@@ -44,10 +44,10 @@ export const btsSpecialtyContent: Record<Specialty, CourseContent> = {
       { title: "Culture générale et expression", description: "Développer votre capacité à comprendre, argumenter, synthétiser et communiquer avec précision." },
       { title: "Langue vivante étrangère", description: "Communiquer dans un contexte professionnel et mobiliser le vocabulaire utile aux situations de travail." },
       { title: "Culture économique, juridique et managériale", description: "Comprendre l’environnement économique, le droit et les décisions de management qui structurent une organisation." },
-      { title: "Développement de la relation client et vente conseil", description: "Assurer la veille, réaliser des études commerciales, vendre en omnicanal et fidéliser la clientèle." },
-      { title: "Animation et dynamisation de l’offre commerciale", description: "Adapter l’offre, organiser l’espace commercial, développer sa performance et concevoir la communication." },
-      { title: "Gestion opérationnelle", description: "Gérer les opérations courantes, prévoir les budgets et analyser les performances commerciales." },
-      { title: "Management de l’équipe commerciale", description: "Organiser le travail, recruter, animer l’équipe et évaluer les performances individuelles et collectives." },
+      { blocks: [0], title: "Développement de la relation client et vente conseil", description: "Assurer la veille, réaliser des études commerciales, vendre en omnicanal et fidéliser la clientèle." },
+      { blocks: [1], title: "Animation et dynamisation de l’offre commerciale", description: "Adapter l’offre, organiser l’espace commercial, développer sa performance et concevoir la communication." },
+      { blocks: [2], title: "Gestion opérationnelle", description: "Gérer les opérations courantes, prévoir les budgets et analyser les performances commerciales." },
+      { blocks: [3], title: "Management de l’équipe commerciale", description: "Organiser le travail, recruter, animer l’équipe et évaluer les performances individuelles et collectives." },
     ],
   },
   ndrc: {
@@ -81,10 +81,10 @@ export const btsSpecialtyContent: Record<Specialty, CourseContent> = {
       { title: "Culture générale et expression", description: "Développer votre capacité à comprendre, argumenter, synthétiser et communiquer avec précision." },
       { title: "Langue vivante étrangère", description: "Communiquer dans un contexte professionnel et commercial avec une clientèle variée." },
       { title: "Culture économique, juridique et managériale", description: "Comprendre l’environnement des organisations et analyser leurs décisions économiques, juridiques et managériales." },
-      { title: "Relation client et négociation-vente", description: "Cibler, prospecter, négocier, accompagner le client, organiser un événement et exploiter l’information commerciale." },
-      { title: "Relation client à distance et digitalisation", description: "Maîtriser la relation omnicanale, animer la relation client digitale et développer le e-commerce." },
-      { title: "Relation client et animation de réseaux", description: "Promouvoir une offre chez des distributeurs et développer des réseaux de partenaires ou de vente directe." },
-      { title: "Atelier de professionnalisation", description: "Préparer les situations professionnelles, les dossiers, les outils numériques et les épreuves du BTS." },
+      { blocks: [0], title: "Relation client et négociation-vente", description: "Cibler, prospecter, négocier, accompagner le client, organiser un événement et exploiter l’information commerciale." },
+      { blocks: [1], title: "Relation client à distance et digitalisation", description: "Maîtriser la relation omnicanale, animer la relation client digitale et développer le e-commerce." },
+      { blocks: [2], title: "Relation client et animation de réseaux", description: "Promouvoir une offre chez des distributeurs et développer des réseaux de partenaires ou de vente directe." },
+      { workshop: true, title: "Atelier de professionnalisation", description: "Préparer les situations professionnelles, les dossiers, les outils numériques et les épreuves du BTS." },
     ],
   },
   ci: {
@@ -118,9 +118,9 @@ export const btsSpecialtyContent: Record<Specialty, CourseContent> = {
       { title: "Culture générale et expression", description: "Développer votre capacité à comprendre, synthétiser, argumenter et communiquer avec précision." },
       { title: "Anglais et seconde langue vivante", description: "Communiquer avec des clients, fournisseurs et partenaires dans un contexte professionnel international." },
       { title: "Culture économique, juridique et managériale", description: "Comprendre l’environnement économique, le droit et les décisions qui structurent les organisations." },
-      { title: "Relation commerciale dans un environnement interculturel", description: "Prospecter, négocier, exploiter les données clients et entretenir une relation commerciale internationale." },
-      { title: "Mise en œuvre des opérations internationales", description: "Organiser, sécuriser et suivre les opérations import-export, de la commande jusqu’à la livraison." },
-      { title: "Développement commercial international", description: "Étudier les marchés, repérer des opportunités et contribuer au développement de l’entreprise à l’étranger." },
+      { blocks: [0], title: "Relation commerciale dans un environnement interculturel", description: "Prospecter, négocier, exploiter les données clients et entretenir une relation commerciale internationale." },
+      { blocks: [1], title: "Mise en œuvre des opérations internationales", description: "Organiser, sécuriser et suivre les opérations import-export, de la commande jusqu’à la livraison." },
+      { blocks: [2], title: "Développement commercial international", description: "Étudier les marchés, repérer des opportunités et contribuer au développement de l’entreprise à l’étranger." },
     ],
   },
   pi: {
@@ -154,9 +154,9 @@ export const btsSpecialtyContent: Record<Specialty, CourseContent> = {
       { title: "Culture générale et expression", description: "Développer votre capacité à comprendre, synthétiser, argumenter et communiquer avec précision." },
       { title: "Anglais professionnel", description: "Communiquer avec les clients et les partenaires dans les principales situations des métiers immobiliers." },
       { title: "Environnement juridique et économique des activités immobilières", description: "Comprendre le droit, l’économie et la réglementation qui encadrent les opérations immobilières." },
-      { title: "Conduite du projet immobilier du client en vente ou location", description: "Prospecter, conseiller, constituer les dossiers, négocier et accompagner le client jusqu’à la conclusion de son projet." },
-      { title: "Administration des copropriétés et de l’habitat social", description: "Préparer les décisions, suivre la gestion administrative et financière et accompagner les occupants." },
-      { title: "Professionnalité immobilière et gestion du bâti", description: "Construire votre identité professionnelle et conseiller sur le bâti, les travaux, les risques et les enjeux climatiques." },
+      { blocks: [0], title: "Conduite du projet immobilier du client en vente ou location", description: "Prospecter, conseiller, constituer les dossiers, négocier et accompagner le client jusqu’à la conclusion de son projet." },
+      { blocks: [1], title: "Administration des copropriétés et de l’habitat social", description: "Préparer les décisions, suivre la gestion administrative et financière et accompagner les occupants." },
+      { blocks: [2, 3], title: "Professionnalité immobilière et gestion du bâti", description: "Construire votre identité professionnelle et conseiller sur le bâti, les travaux, les risques et les enjeux climatiques." },
     ],
   },
   cg: {
@@ -191,10 +191,10 @@ export const btsSpecialtyContent: Record<Specialty, CourseContent> = {
       { title: "Anglais professionnel", description: "Communiquer dans les principales situations de travail et exploiter une documentation professionnelle." },
       { title: "Mathématiques appliquées", description: "Mobiliser les outils mathématiques utiles à l’analyse, à la gestion et à la prise de décision." },
       { title: "Culture économique, juridique et managériale", description: "Comprendre l’environnement des organisations et analyser les décisions économiques, juridiques et managériales." },
-      { title: "Analyse comptable, fiscale et sociale", description: "Traiter et justifier les obligations comptables, fiscales et sociales dans le respect des normes en vigueur." },
-      { title: "Pratiques comptables, fiscales et sociales", description: "Utiliser le système d’information comptable pour produire, contrôler et présenter une information fiable." },
-      { title: "Analyse de gestion et analyse financière", description: "Analyser les coûts, les budgets, la rentabilité, la trésorerie et la situation financière de l’organisation." },
-      { title: "Système d’information et outils numériques", description: "Structurer les données, utiliser un PGI, automatiser les contrôles et sécuriser l’information comptable." },
+      { blocks: [0], title: "Analyse comptable, fiscale et sociale", description: "Traiter et justifier les obligations comptables, fiscales et sociales dans le respect des normes en vigueur." },
+      { blocks: [0], title: "Pratiques comptables, fiscales et sociales", description: "Utiliser le système d’information comptable pour produire, contrôler et présenter une information fiable." },
+      { blocks: [1], title: "Analyse de gestion et analyse financière", description: "Analyser les coûts, les budgets, la rentabilité, la trésorerie et la situation financière de l’organisation." },
+      { blocks: [2], title: "Système d’information et outils numériques", description: "Structurer les données, utiliser un PGI, automatiser les contrôles et sécuriser l’information comptable." },
     ],
   },
   gpme: {
@@ -228,10 +228,10 @@ export const btsSpecialtyContent: Record<Specialty, CourseContent> = {
       { title: "Culture générale et expression", description: "Lire des documents, construire un raisonnement et rédiger une réponse argumentée." },
       { title: "Langue vivante étrangère", description: "Échanger avec un client ou un fournisseur et traiter une correspondance professionnelle." },
       { title: "Culture économique, juridique et managériale", description: "Comprendre le contexte économique et juridique des décisions prises en PME." },
-      { title: "Relations clients et fournisseurs", description: "Du devis au règlement, traiter les dossiers de vente et d’achat." },
-      { title: "Démarche qualité et gestion des risques", description: "Étudier un dysfonctionnement et conduire un projet pour le corriger." },
-      { title: "Fonctionnement et développement de la PME", description: "Organiser l’information, suivre les indicateurs et accompagner le développement de l’activité." },
-      { title: "Gestion des ressources humaines", description: "Suivre les dossiers des salariés et contribuer à leur intégration et à la formation." },
+      { blocks: [0], title: "Relations clients et fournisseurs", description: "Du devis au règlement, traiter les dossiers de vente et d’achat." },
+      { blocks: [1], title: "Démarche qualité et gestion des risques", description: "Étudier un dysfonctionnement et conduire un projet pour le corriger." },
+      { blocks: [2], title: "Fonctionnement et développement de la PME", description: "Organiser l’information, suivre les indicateurs et accompagner le développement de l’activité." },
+      { blocks: [3], title: "Gestion des ressources humaines", description: "Suivre les dossiers des salariés et contribuer à leur intégration et à la formation." },
     ],
   },
 };

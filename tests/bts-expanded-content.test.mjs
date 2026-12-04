@@ -46,3 +46,28 @@ test('la promotion GPME de septembre 2027 prépare les épreuves de la session 2
   assert.deepEqual(examUnits.map(unit => unit.coefficient), ['3', '2', '4', '4', '4', '5', '4']);
   assert.match(examReference.url, /JORFTEXT000055058068$/);
 });
+
+
+test('la fiche BTS assure elle-même le contact en bas de page et sur mobile', () => {
+  const { isBtsCoursePath } = load('../src/lib/bts-paths.ts', import.meta.url);
+  for (const { slug } of btsHighlights) {
+    assert.equal(isBtsCoursePath(slug), true);
+    assert.equal(isBtsCoursePath(`${slug}/`), true);
+  }
+  for (const path of ['/', '/bts', '/bts/', '/dossiersbts', '/bts/mos/avis', null]) {
+    assert.equal(isBtsCoursePath(path), false);
+  }
+  for (const component of ['GlobalContactCTA', 'GlobalMobileCTA', 'ProjectTrainingPopup', 'FaqDirectoryLink']) {
+    const source = readFileSync(`src/components/${component}.tsx`, 'utf8');
+    assert.match(source, /isBtsCoursePath\((?:pathname|normalizedPath|path)\)/);
+  }
+});
+
+test('l’illustration GPME du carrousel est distincte des six autres et de son visuel de parcours', () => {
+  const { btsArtwork } = load('../src/data/btsIllustrations.ts', import.meta.url);
+  const { originalArtwork } = load('../src/data/originalArtwork.ts', import.meta.url);
+  const sources = Object.values(btsArtwork).map(art => art.src.split('?')[0]);
+  assert.equal(new Set(sources).size, btsHighlights.length);
+  assert.equal(btsArtwork.gpme.src, '/images/bts/tenues-2026/atelier-pilotage.webp');
+  assert.notEqual(btsArtwork.gpme.src, originalArtwork['bts-gpme-parcours'].src);
+});

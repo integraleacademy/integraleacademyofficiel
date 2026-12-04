@@ -5,11 +5,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ApsFacilitiesSections } from '@/components/ApsFacilitiesSections';
-import { TrainingProgramExplorer } from '@/components/TrainingProgramExplorer';
+import { TrainingProgramExplorer, type TrainingProgramUnit } from '@/components/TrainingProgramExplorer';
 import { TrainingCourseTestimonials } from '@/components/TrainingCourseTestimonials';
 import { BtsIllustratedBenefits } from '@/components/BtsIllustratedBenefits';
+import { BtsPreparationPanel } from '@/components/BtsPreparationPanel';
 import { BtsMission, BtsCalendar } from '@/components/BtsExperience';
-import { MissionAnimation } from '@/components/MissionAnimation';
 import { btsSpecialtyContent } from '@/data/btsSpecialtyContent';
 import { courseJourneys } from '@/data/courseJourneys';
 import { btsRhythms, type BtsCode } from '@/data/btsRhythms';
@@ -93,7 +93,8 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
   const contactHref = `#contact-${code}`;
   const email = isMos ? subjectLink('Mon projet BTS MOS') : mailbox;
   const mailCourse = ['ci', 'pi', 'cg'].includes(code) ? course.fullName : shortName;
-  const campusHref = isMos ? '#pc-securite' : `#ecole-${code}` as const;
+  const campusHref = isMos ? '#pc-securite' : `#ateliers-${code}` as const;
+  const preparationId = isMos ? 'carte-professionnelle' : `preparer-${code}`;
   const navigation = [
     { label: 'Le métier', href: '#metier' }, { label: 'Alternance', href: '#alternance' },
     { label: 'Formats', href: '#formats' }, { label: 'Le campus', href: campusHref },
@@ -104,15 +105,25 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
     const artwork = btsPracticeArtwork[code][mission.scene] ?? btsMissionArtwork[code];
     return { ...mission, image: artwork.src, alt: artwork.alt, caption: artwork.alt };
   });
-  const units = specialty
-    ? specialty.subjects.map((subject, index) => ({
-      ...subject, number: String(index + 1).padStart(2, '0'), illustration: btsProgrammeIllustrations[code][index],
-      delivery: `Enseignement du ${shortName}`,
-    }))
-    : [
-      ...course.competencyBlocks.map((block, index) => ({ number: `Bloc ${index + 1}`, illustration: btsProgrammeIllustrations.mos[index], title: block.title, items: block.items, delivery: 'Enseignement professionnel · cours, cas pratiques et expérience en entreprise' })),
-      ...generalSubjects.map((subject, index) => ({ number: `Gén. ${index + 1}`, illustration: btsProgrammeIllustrations.mos[course.competencyBlocks.length + index], title: subject.title, items: subject.items, delivery: 'Enseignement général · en présentiel ou en live à distance' })),
-    ];
+  const professionalUnits: TrainingProgramUnit[] = [];
+  const otherUnits: TrainingProgramUnit[] = [];
+  for (const [index, subject] of (specialty?.subjects ?? []).entries()) {
+    const illustration = btsProgrammeIllustrations[code][index];
+    if (subject.blocks || subject.workshop) {
+      professionalUnits.push({
+        number: subject.workshop ? 'Atelier' : `Pro. ${professionalUnits.length + 1}`,
+        title: subject.title, description: subject.description, illustration,
+        items: subject.blocks?.flatMap(block => course.competencyBlocks[block].items),
+        delivery: 'Enseignement professionnel · cours, cas pratiques et expérience en entreprise',
+      });
+    } else {
+      otherUnits.push({ number: `Gén. ${otherUnits.length + 1}`, title: subject.title, illustration, items: [subject.description], delivery: 'Enseignement général · en présentiel ou en live à distance' });
+    }
+  }
+  const units = specialty ? [...professionalUnits, ...otherUnits] : [
+    ...course.competencyBlocks.map((block, index) => ({ number: `Bloc ${index + 1}`, illustration: btsProgrammeIllustrations.mos[index], title: block.title, items: block.items, delivery: 'Enseignement professionnel · cours, cas pratiques et expérience en entreprise' })),
+    ...generalSubjects.map((subject, index) => ({ number: `Gén. ${index + 1}`, illustration: btsProgrammeIllustrations.mos[course.competencyBlocks.length + index], title: subject.title, items: subject.items, delivery: 'Enseignement général · en présentiel ou en live à distance' })),
+  ];
 
   return <main data-bts={code} className={`${identity.page} ${styles.page}`}>
     <TrainingReferencePage theme="blue">
@@ -131,7 +142,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
       description={<><p>{isMos ? 'Organiser les missions, encadrer une équipe, accompagner un client. Construisez votre avenir dans la sécurité avec l’expérience de l’alternance.' : course.summary}</p><p>Déposez votre dossier sur le portail des admissions.{parcoursup && ' Vous pouvez aussi formuler un vœu sur Parcoursup.'}</p></>}
       illustration={btsHeroArtwork[code]} caption={isMos ? 'Du terrain au management' : training.category}
       primaryAction={{ href: ADMISSIONS_URL, label: 'S’inscrire en ligne', newTab: true }}
-      secondaryAction={parcoursup ? { href: '#candidature-parcoursup', label: <span className={styles.heroParcoursup}><span>Formuler un vœu sur</span><ParcoursupLogo /><Arrow /></span> } : { href: '#programme', label: 'Découvrir le programme' }}
+      secondaryAction={parcoursup ? { href: '#candidature-parcoursup', label: <span className={styles.heroParcoursup}><span>Formuler un vœu sur</span><ParcoursupLogo /><Arrow /></span> } : { href: '#programme', label: <span className={styles.heroParcoursup}>Découvrir le programme <Arrow /></span> }}
       additionalAction={<a href={contactHref} className={styles.heroAdviser}>Une question ? Parler à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS <Arrow /></a>}
       highlights={['Après le bac', isGpme ? '2 ans en alternance' : '1 350 heures de formation', 'Puget-sur-Argens ou à distance']}
     >
@@ -140,7 +151,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
         <div className={styles.summaryFact}><span>La durée</span><strong>2 ans</strong><small>de formation</small></div>
         <div className={styles.summaryFact}><span>Le rythme</span><strong>Alternance</strong><small>école + entreprise</small></div>
         <div className={styles.summaryFact}><span>Votre format</span><strong>Présentiel ou 100 % en ligne</strong><small>à distance, en visioconférence</small></div>
-        <div className={styles.summaryFooter}><p>* Sous réserve de la conclusion et de la prise en charge du contrat d’apprentissage.</p><a className={styles.summaryReview} href="#avis-google">{isMos ? 'Avis Google · 4,8 / 5' : 'Les avis des étudiants'} <span aria-hidden="true">↗</span></a><a href="#metier">Découvrir le BTS <span aria-hidden="true">↓</span></a></div>
+        <div className={styles.summaryFooter}><p>* Sous réserve de la conclusion et de la prise en charge du contrat d’apprentissage.</p><a className={styles.summaryReview} href="#avis-google">Avis Google · 4,8 / 5 <span aria-hidden="true">↗</span></a><a href="#metier">Découvrir le BTS <span aria-hidden="true">↓</span></a></div>
       </aside>
     </TrainingReferenceHero>
 
@@ -152,13 +163,17 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
         <div className={styles.container}>
           <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>01 / Votre futur métier</p><h2 id={`${code}-mission-title`}>{isMos ? 'Un site à sécuriser.' : journey.opening.heading[0]}<br /><span>{isMos ? 'Une équipe à guider' : journey.opening.heading[1]}</span></h2></div><p>{isMos ? 'Découvrez une mise en situation : quatre décisions qui relient le terrain, l’organisation et la relation client. À vous de faire avancer la mission.' : journey.opening.text}</p></div>
           <div id="competences"><BtsMission code={code} steps={missionSteps} /></div>
-          {code !== 'mos' && code !== 'gpme' && <Disclosure title="Voir la mission en entreprise"><MissionAnimation variant={code} illustration={btsMissionArtwork[code]} /></Disclosure>}
           <div id="pour-qui" className={styles.profile}>
             <div><p className={styles.eyebrow}>Ce BTS est-il fait pour vous ?</p><h3>{specialty ? specialty.studentTitle : <>Le sens du terrain.<br />L’envie de manager</>}</h3></div>
-            <div><p>{specialty ? specialty.studentDetails[0] : 'Vous aimez le travail en équipe, vous êtes rigoureux et vous voulez prendre des responsabilités ? Le BTS MOS vous apprend à organiser une prestation et à faire progresser un collectif.'}</p><Disclosure title="Voir le profil et les qualités attendues"><List items={specialty ? [...course.profile, ...specialty.studentDetails.slice(1)] : course.profile} /></Disclosure>
-              {specialty && <Disclosure title="Les repères pour les parents"><h4>{specialty.parentTitle}</h4><List items={specialty.parentDetails} /><a href={subjectLink(`Question d’un parent sur le ${mailCourse}`)} className={styles.textLink}>Poser une question à Aurélie <Arrow /></a></Disclosure>}</div>
+            <div>
+              <p>{specialty ? specialty.studentDetails[0] : 'Vous aimez le travail en équipe, vous êtes rigoureux et vous voulez prendre des responsabilités ? Le BTS MOS vous apprend à organiser une prestation et à faire progresser un collectif.'}</p>
+              <Disclosure title="Voir le profil et les qualités attendues">
+                <List items={specialty ? [...course.profile, ...specialty.studentDetails.slice(1)] : course.profile} />
+                {specialty && <><h4>{specialty.parentTitle}</h4><List items={specialty.parentDetails} /><a href={subjectLink(`Question d’un parent sur le ${mailCourse}`)} className={styles.textLink}>Poser une question à Aurélie <Arrow /></a></>}
+              </Disclosure>
+            </div>
           </div>
-          <div className={styles.careers}><p className={styles.eyebrow}>Après le diplôme</p><h3>Des responsabilités qui se construisent</h3><p>{isMos ? 'Chef de poste, chef d’équipe, assistant d’exploitation ou coordinateur : votre évolution dépend aussi de vos missions et de votre expérience.' : course.jobs.slice(0, 3).join(' · ')}</p><div className={styles.twoColumns}><Disclosure title="Les métiers et les perspectives d’évolution"><List items={course.jobs} /></Disclosure><Disclosure title="Poursuivre ses études après le BTS"><List items={course.furtherStudies} /></Disclosure></div></div>
+          <div id="apres-le-bts" className={styles.careers}><p className={styles.eyebrow}>Après le diplôme</p><h3>Des responsabilités qui se construisent</h3><p>{isMos ? 'Chef de poste, chef d’équipe, assistant d’exploitation ou coordinateur : votre évolution dépend aussi de vos missions et de votre expérience.' : course.jobs.slice(0, 3).join(' · ')}</p><div className={styles.twoColumns}><Disclosure title="Les métiers et les perspectives d’évolution"><List items={course.jobs} /></Disclosure><Disclosure title="Poursuivre ses études après le BTS"><List items={course.furtherStudies} /></Disclosure></div></div>
         </div>
       </section>
     </CourseJourney>
@@ -219,14 +234,14 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
     </section>
 
     <ApsFacilitiesSections course={journeyId}>
-      {isMos && <div className={styles.campusResourceSummary}>
-        <div><p className={styles.eyebrow}>Apprendre par la pratique</p><h3>Des situations de métier.<br />Des équipements pour s’entraîner</h3><p>{course.campusEquipment?.intro}</p><p className={styles.small}>Préparer une mission en équipe.</p></div>
-        <Disclosure title="Découvrir les équipements pédagogiques"><List items={course.campusEquipment?.items ?? []} /></Disclosure>
-      </div>}
+      <div className={styles.campusResourceSummary}>
+        <div><p className={styles.eyebrow}>Apprendre par la pratique</p><h3>Des situations de métier.<br />Des équipements pour s’entraîner</h3><p>{course.campusEquipment?.intro ?? `En ${shortName}, les exercices en salle reprennent des situations que vous pouvez rencontrer en entreprise.`}</p><p className={styles.small}>Préparer une mission en équipe.</p></div>
+        <Disclosure title={isMos ? "Découvrir les équipements pédagogiques" : "Découvrir les ateliers de ma spécialité"}><List items={course.campusEquipment?.items ?? course.missions} /></Disclosure>
+      </div>
     </ApsFacilitiesSections>
 
     <div className="page-container flex flex-wrap items-center justify-between gap-3 py-4"><strong>Prochaine rentrée · {SEPTEMBER_INTAKE}</strong></div>
-    <CourseBrochureCard course={slug} />
+    <CourseBrochureCard course={slug} related={isMos ? undefined : { href: '#apres-le-bts', label: `Les débouchés et les poursuites d’études du ${shortName}` }} />
     <section id="programme" className={`${styles.section} ${styles.program}`}>
       <div id="guide-complet" className={styles.container}>
         <Heading label="04 / Le programme complet"
@@ -242,13 +257,12 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
         <TrainingProgramExplorer
           idPrefix={isMos ? 'mos-program' : `bts-${code}-programme`}
           hours={isGpme ? '2' : '1 350'} unitLabel={isGpme ? ' ans' : 'h'}
-          overview={isMos ? 'Les 4 blocs professionnels' : 'La formation en alternance'} subtitle="Les enseignements généraux et professionnels"
-          facts={[['Votre diplôme', 'Bac+2'], ['La durée', '2 ans'], ['Les enseignements', isMos ? '4 blocs + 3 matières' : `${units.length} rubriques`]]}
+          overview={`Les ${course.competencyBlocks.length} blocs professionnels`} subtitle="Les enseignements généraux et professionnels"
+          facts={[['Votre diplôme', 'Bac+2'], ['La durée', '2 ans'], ['Les enseignements', `${course.competencyBlocks.length} blocs + ${specialty ? otherUnits.length : generalSubjects.length} matières`]]}
           menuTitle="Explorez le programme" tabListLabel={`Les enseignements du programme ${shortName}`}
           illustration={isMos ? btsMosArtwork.equipment : btsProgramArtwork[code]}
           units={units} nextLabel="Enseignement suivant" restartLabel="Revenir au premier enseignement"
         />
-        {specialty && <Disclosure title="Les blocs de compétences en détail">{course.competencyBlocks.map(block => <div key={block.title}><h4>{block.title}</h4><List items={block.items} /></div>)}</Disclosure>}
         <Disclosure title="Les objectifs de la formation"><List items={course.objective} /></Disclosure>
       </div>
     </section>
@@ -257,7 +271,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
       <div className={styles.container}>
         <Heading label="Le diplôme & les épreuves" title={<>Deux ans pour se préparer.<br /><span>Un diplôme d’État à la clé</span></>} text="Des épreuves écrites et orales pour mobiliser vos connaissances, présenter votre travail et expliquer vos décisions professionnelles." />
         <div className={styles.examHighlights}>
-          <article><span>01</span><h3>{isMos ? '7 épreuves' : 'Les épreuves du BTS'}</h3><p>{isMos ? 'Des enseignements généraux et quatre domaines professionnels, avec leurs coefficients et leurs formats.' : 'Retrouvez les coefficients et les modalités d’évaluation de chaque unité.'}</p></article>
+          <article><span>01</span><h3>{course.examUnits.length} {isMos ? 'épreuves' : 'unités d’évaluation'}</h3><p>{isMos ? 'Des enseignements généraux et quatre domaines professionnels, avec leurs coefficients et leurs formats.' : 'Retrouvez les coefficients et les modalités d’évaluation de chaque unité.'}</p></article>
           <article><span>02</span><h3>En présentiel</h3><p>{isMos ? 'Les épreuves finales se déroulent dans le centre indiqué sur votre convocation de l’Académie de Nice, même pour le parcours en ligne.' : course.examLocation}</p></article>
           <article><span>03</span><h3>En deuxième année</h3><p>Vous préparez progressivement les épreuves pendant les deux années de formation, avec vos cours et vos situations en entreprise.</p></article>
         </div>
@@ -269,7 +283,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
       <div className={styles.container}>
         <Heading label="05 / Votre vie à l’école" title={<>Votre {shortName},<br /><span>avec l’iPad et Londres</span></>} text="iPad offert dès la signature du contrat d’apprentissage. Londres en 2ᵉ année · 100 % pris en charge. Ces deux avantages sont proposés sous réserve de signature d’un contrat d’apprentissage." />
       </div>
-      <BtsIllustratedBenefits courseName={shortName} artwork={isMos ? { ipad: btsMosArtwork.ipad, london: btsMosArtwork.london } : undefined} />
+      <BtsIllustratedBenefits courseName={shortName} artwork={btsMosArtwork} />
     </section>
 
     <section id="admission" className={`${styles.section} ${styles.admission}`}>
@@ -280,68 +294,30 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
         </AcademyNotification>
         <div className={styles.applicationChoices}>
           <article className={styles.applicationCard}><p className={styles.eyebrow}>{parcoursup ? 'Option 01 · Auprès de l’école' : 'Auprès de l’école'}</p><h3>Votre dossier<br />de pré-inscription en ligne</h3><p>Présentez votre parcours et votre projet directement à Intégrale Academy. Vous pouvez candidater avant d’avoir trouvé votre entreprise.</p><Apply href={ADMISSIONS_URL}>S’inscrire en ligne</Apply><p className={styles.small}>L’équipe admissions vous accompagne pour la suite.</p></article>
-          {parcoursup ? <article id="candidature-parcoursup" className={`${styles.applicationCard} ${styles.parcoursupCard}`}><p className={styles.eyebrow}>Option 02 · Sur Parcoursup</p><ParcoursupLogo /><h3>Choisissez votre format<br />et formulez votre vœu</h3><div className={styles.parcoursupLinks}><a href={parcoursupBase + parcoursup[0]} target="_blank" rel="noopener noreferrer"><span><strong>{shortName} en présentiel</strong><small>Intégrale Academy · Puget-sur-Argens</small></span><Arrow /></a><a href={parcoursupBase + parcoursup[1]} target="_blank" rel="noopener noreferrer"><span><strong>{shortName} 100 % à distance</strong><small>Intégrale Academy Paris · Cours en live sur ZOOM</small></span><Arrow /></a></div><p className={styles.small}>Selon le calendrier Parcoursup. Pour une candidature en cours d’année, utilisez le dossier en ligne ou contactez Aurélie BAYARD-CHAUSSEZ, Responsable des BTS.</p></article>
-          : <article className={styles.applicationCard}>
-              <p className={styles.eyebrow}>Votre projet d’alternance</p><h3>Préparer votre candidature<br />avec Aurélie</h3>
-              <p>Vous hésitez sur le choix du BTS, le format des cours ou les missions à proposer à une entreprise ? Échangez avec la responsable des BTS avant de déposer votre dossier.</p>
-              <Apply href={contactHref}>Contacter Aurélie</Apply>
-            </article>}
+          <article id={parcoursup ? 'candidature-parcoursup' : `orientation-${code}`} className={`${styles.applicationCard} ${styles.parcoursupCard}`}>
+            <p className={styles.eyebrow}>{parcoursup ? 'Option 02 · Sur Parcoursup' : 'Votre projet d’alternance'}</p>
+            {parcoursup ? <ParcoursupLogo /> : <span className={styles.admissionsBrand}><Image src="/images/favicon.png" alt="" width={32} height={32} />Intégrale Academy</span>}
+            <h3>{parcoursup ? <>Choisissez votre format<br />et formulez votre vœu</> : <>Préparez votre candidature<br />avec Aurélie</>}</h3>
+            <div className={styles.parcoursupLinks}>
+              {(parcoursup ? [
+                { href: parcoursupBase + parcoursup[0], title: `${shortName} en présentiel`, detail: 'Intégrale Academy · Puget-sur-Argens' },
+                { href: parcoursupBase + parcoursup[1], title: `${shortName} 100 % à distance`, detail: 'Intégrale Academy Paris · Cours en live sur ZOOM' },
+              ] : [
+                { href: phone, title: 'Appeler Aurélie', detail: 'Ligne directe · 04 87 83 06 15' },
+                { href: email, title: 'Écrire à Aurélie', detail: 'aurelie@integraleacademy.com' },
+              ]).map(link => <a key={link.href} href={link.href} target={parcoursup ? '_blank' : undefined} rel={parcoursup ? 'noopener noreferrer' : undefined}><span><strong>{link.title}</strong><small>{link.detail}</small></span><Arrow /></a>)}
+            </div>
+            <p className={styles.small}>{parcoursup ? 'Selon le calendrier Parcoursup. Pour une candidature en cours d’année, utilisez le dossier en ligne ou contactez Aurélie BAYARD-CHAUSSEZ, Responsable des BTS.' : 'Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, vous accompagne pour choisir votre format et préparer la recherche d’une entreprise.'}</p>
+          </article>
         </div>
         <div className={styles.admissionIntro}><p className={styles.eyebrow}>Et ensuite ?</p><h3>De votre candidature à votre rentrée</h3></div>
         <ol className={styles.admissionSteps}>{admissionSteps(Boolean(parcoursup)).map(([title, text], i) => <li key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
-        <Disclosure title="Les conditions d’admission et d’alternance"><p>Le BTS est accessible après un baccalauréat ou un titre équivalent, sous réserve de l’étude de votre dossier.</p><List items={course.admission} />{isMos && <a className={styles.textLink} href="#carte-professionnelle">Comprendre les démarches de carte professionnelle <Arrow /></a>}</Disclosure>
-        {isMos && <section id="carte-professionnelle" className={styles.cnapsPanel} aria-labelledby="cnaps-title">
-          <div className={styles.cnapsHeading}>
-            <div>
-              <p className={styles.eyebrow}>À préparer avec votre inscription</p>
-              <h3 id="cnaps-title">La carte professionnelle.<br /><span>Une étape à préparer ensemble</span></h3>
-              <p className={styles.cnapsIntro}>{course.specificPanel?.body}</p>
-            </div>
-            <div className={styles.cnapsVisual} aria-hidden="true">
-              <div className={styles.cnapsCardArt}>
-                <div className={styles.cnapsCardTop}><span>Sécurité privée</span><svg width="42" height="46" viewBox="0 0 42 46" fill="none"><path d="M21 3 37 9v12c0 10-7 17-16 22C12 38 5 31 5 21V9L21 3Z" stroke="currentColor" strokeWidth="1.8" /><path d="m13 22 5 5 11-12" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg></div>
-                <strong>Carte<br />professionnelle</strong>
-                <div className={styles.cnapsCardBottom}><span>Surveillance humaine<br />&amp; gardiennage</span><span>CNAPS</span></div>
-              </div>
-              <span className={styles.cnapsVisualCaption}>Votre accès aux missions de sécurité privée</span>
-            </div>
-          </div>
-          <div className={styles.cnapsContent}>
-            <div className={styles.cnapsCases}>
-              <article className={styles.cnapsDiploma}>
-                <div>
-                  <div className={styles.cnapsCaseLabel}><span className={styles.cnapsCaseIcon} aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="m2 8 10-5 10 5-10 5L2 8Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><path d="M6 10v6c3 3 9 3 12 0v-6M22 8v8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span><p className={styles.eyebrow}>Bac pro « Métiers de la sécurité »</p></div>
-                  <h4>Votre bac pro ouvre l’accès<br />à la carte professionnelle</h4>
-                </div>
-                <p>Une fois votre bac pro « Métiers de la sécurité » obtenu, vous pourrez demander la carte professionnelle « surveillance humaine et gardiennage » au CNAPS, <strong>sans suivre de formation APS supplémentaire.</strong> Notre équipe vous accompagne pour déposer votre demande. La carte vous sera délivrée après validation de votre dossier par le CNAPS.</p>
-              </article>
-              <article className={styles.cnapsReady}>
-                <div className={styles.cnapsCaseLabel}><span className={styles.cnapsCaseIcon} aria-hidden="true">✓</span><p className={styles.eyebrow}>Vous avez déjà votre carte</p></div>
-                <h4>Vous êtes dispensé<br />de la formation APS</h4>
-                <p>Vous êtes dispensé de la formation APS si votre carte professionnelle « surveillance humaine et gardiennage » est en cours de validité. Notre équipe vérifiera avec vous les activités autorisées et sa date d’expiration.</p>
-              </article>
-              <article className={styles.cnapsPrepare}>
-                <div className={styles.cnapsCaseLabel}><span className={styles.cnapsCaseIcon}><Arrow /></span><p className={styles.eyebrow}>Vous avez besoin de la formation APS</p></div>
-                <h4>Nous préparons<br />votre parcours APS</h4>
-                <p>Si vous n’avez ni carte valide ni diplôme reconnu pour la demander, notre équipe vérifie votre situation et vous oriente vers la formation Agent de prévention et de sécurité (TFP APS). Contactez-nous dès votre pré-inscription pour préparer les démarches et choisir une session.</p>
-              </article>
-            </div>
-            <div className={styles.cnapsJourney}>
-              <div className={styles.cnapsJourneyHeading}><p className={styles.eyebrow}>Si une formation APS est nécessaire</p><h4>Trois étapes, avec notre équipe</h4></div>
-              <ol className={styles.cnapsSteps}>{course.specificPanel?.items.map((item, index) => {
-                const separator = item.indexOf(' : ');
-                const description = item.slice(separator + 3);
-                return <li key={item}><span className={styles.cnapsStepNumber} aria-hidden="true">0{index + 1}</span><div><h5>{item.slice(0, separator)}</h5><p>{description.charAt(0).toUpperCase() + description.slice(1)}</p></div></li>;
-              })}</ol>
-            </div>
-            <div className={styles.cnapsFooter}>
-              <div><p className={styles.eyebrow}>Tarif spécial futurs étudiants BTS MOS</p><p className={styles.cnapsPrice}>950 € <span>pour la formation APS</span></p><p>Ce tarif concerne uniquement les étudiants ayant besoin de la formation APS. Elle est à la charge de l’apprenti, en complément du BTS en alternance. Notre équipe vous communiquera les prochaines sessions disponibles.</p></div>
-              <div className={styles.cnapsActions}><Link className={styles.button} href="/formations-securite/aps">Découvrir la formation APS <Arrow /></Link><a className={styles.textLink} href={contactHref}>Préparer mes démarches avec Aurélie BAYARD-CHAUSSEZ, Responsable des BTS <Arrow /></a></div>
-            </div>
-            <p className={styles.cnapsNote}>L’autorisation préalable permet d’entrer en formation APS ; elle ne permet pas d’exercer une activité de sécurité privée en entreprise. La délivrance de la carte professionnelle reste soumise à l’examen de votre dossier par le CNAPS. <a href="https://www.cnaps.interieur.gouv.fr/Demarches-en-ligne/Vous-etes-un-particulier/Se-former-aux-metiers-de-la-securite-privee/Se-former-aux-metiers-de-la-securite-privee" target="_blank" rel="noopener noreferrer">Consulter les démarches officielles.</a></p>
-          </div>
-        </section>}
-        {!isMos && course.specificPanel && <Disclosure title={course.specificPanel.title}><p>{course.specificPanel.body}</p><List items={course.specificPanel.items} /></Disclosure>}
+        <Disclosure title="Les conditions d’admission et d’alternance">
+          <p>Le BTS est accessible après un baccalauréat ou un titre équivalent, sous réserve de l’étude de votre dossier.</p><List items={course.admission} />
+          {!isMos && course.specificPanel && <><h4>{course.specificPanel.title}</h4><p>{course.specificPanel.body}</p><List items={course.specificPanel.items} /></>}
+          <a className={styles.textLink} href={`#${preparationId}`}>{isMos ? 'Comprendre les démarches de carte professionnelle' : 'Préparer mes démarches en entreprise'} <Arrow /></a>
+        </Disclosure>
+        <BtsPreparationPanel id={preparationId} course={course} isMos={isMos} schoolDays={rhythm.schoolDays} contactHref={contactHref} />
         <div id={`contact-${code}`} className={styles.adviser}>
           <div className={styles.adviserCopy}><p className={styles.eyebrow}>Un interlocuteur pour vous et votre famille</p><h2>Vos questions ont<br /><span>un visage</span></h2><p>Votre projet, le choix du format, la candidature ou le contrat : Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, vous aide à comprendre la suite, avant toute décision définitive.</p><div className={styles.parentTrust}><span>Diplôme d’État</span><span>Suivi pédagogique</span><span>Équipe identifiée</span></div><Apply href={ADMISSIONS_URL}>Déposer ma candidature</Apply></div>
           <div className={styles.adviserCard}>

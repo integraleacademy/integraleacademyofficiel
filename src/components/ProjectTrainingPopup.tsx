@@ -1,5 +1,7 @@
 'use client';
 
+import { isBtsCoursePath } from '@/lib/bts-paths';
+
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { isCertificationProjectPath } from '@/lib/certification-project-paths';
 
@@ -13,12 +15,14 @@ const STORAGE_KEY = 'integrale-academy-project-popup-dismissed';
 export function ProjectTrainingPopup() {
   const pathname = usePathname();
   const isFinancingPage = pathname?.replace(/\/+$/, '') === '/financements';
+  const hidePopup = isBtsCoursePath(pathname) || isCertificationProjectPath(pathname) || isFinancingPage
+    || ['/', '/ecole', '/entreprises', '/contact', '/planning'].includes(pathname ?? '');
   const isBts = pathname?.startsWith('/bts');
   const contactName = isBts ? 'Aurélie BAYARD-CHAUSSEZ, Responsable des BTS' : 'Cassandre MENARD, Responsable commerciale';
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    if (isCertificationProjectPath(pathname) || pathname === '/bts/mos' || pathname === '/' || pathname === '/ecole' || pathname === '/entreprises' || pathname === '/contact' || pathname === '/planning' || isFinancingPage) {
+    if (hidePopup) {
       return;
     }
 
@@ -28,14 +32,14 @@ export function ProjectTrainingPopup() {
 
     const timer = window.setTimeout(() => setIsOpen(true), 700);
     return () => window.clearTimeout(timer);
-  }, [pathname, isFinancingPage]);
+  }, [pathname, hidePopup]);
 
   function closePopup() {
     window.sessionStorage.setItem(STORAGE_KEY, 'true');
     setIsOpen(false);
   }
 
-  if (isCertificationProjectPath(pathname) || pathname === '/bts/mos' || pathname === '/' || pathname === '/ecole' || pathname === '/entreprises' || pathname === '/contact' || pathname === '/planning' || isFinancingPage || !isOpen) {
+  if (hidePopup || !isOpen) {
     return null;
   }
 

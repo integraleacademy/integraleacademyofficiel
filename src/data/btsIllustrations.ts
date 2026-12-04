@@ -6,7 +6,7 @@ import type { BtsCode } from './btsRhythms';
 export type BtsArtworkCode = Lowercase<BtsCode>;
 
 export const btsArtwork: Record<BtsArtworkCode, ManualIllustration> = {
-  gpme: { src: '/images/bts/tenues-2026/planning.webp', alt: 'Deux collègues préparent le suivi des dossiers de leur PME.' },
+  gpme: { src: '/images/bts/tenues-2026/atelier-pilotage.webp', alt: 'Un alternant et sa tutrice planifient les échéances de la PME à partir des dossiers et du calendrier mural.' },
   mos: { src: '/images/bts/mixite-2026/mos-carte.webp?v=manuel-aps-3', alt: 'Illustration du BTS MOS : un étudiant prépare un briefing avec une équipe au poste de sécurité.' },
   mco: { src: '/images/bts/tenues-2026/mco-carte.webp?v=manuel-aps-2', alt: 'Illustration du BTS MCO : une alternante participe à la vie du magasin et au conseil client.' },
   ndrc: { src: '/images/bts/mixite-2026/ndrc-carte.webp?v=manuel-aps-3', alt: 'Illustration du BTS NDRC : un alternant échange avec un client en visioconférence.' },

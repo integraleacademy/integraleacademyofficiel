@@ -104,7 +104,8 @@ test('SSIAP conserve sa scène principale en plus des cartes détaillées', () =
 test('les BTS conservent leurs mises en situation et leurs illustrations de spécialité', () => {
   const page = read('src/components/BtsReferencePage.tsx');
   assert.match(page, /<BtsMission code=\{code\} steps=\{missionSteps\}/);
-  assert.match(page, /<MissionAnimation variant=\{code\} illustration=\{btsMissionArtwork\[code\]\}/);
+  assert.match(page, /btsPracticeArtwork\[code\]\[mission.scene\]/);
+  assert.doesNotMatch(page, /<MissionAnimation/);
 });
 
 test('la page VTC conserve son animation d’itinéraire et illustre les cartes en violet', () => {

@@ -1,5 +1,7 @@
 'use client';
 
+import { isBtsCoursePath } from '@/lib/bts-paths';
+
 import { isUpcomingCoursePath } from '@/data/upcoming-trainings';
 import { isCertificationProjectPath } from '@/lib/certification-project-paths';
 
@@ -25,7 +27,7 @@ export function hasDedicatedMobileCta(pathname: string) {
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
 
   return normalizedPath === '/planning'
-    || /^\/bts\/[^/]+$/.test(normalizedPath)
+    || isBtsCoursePath(normalizedPath)
     || dedicatedCoursePages.has(normalizedPath);
 }
 
