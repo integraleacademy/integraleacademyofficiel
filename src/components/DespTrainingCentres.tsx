@@ -8,7 +8,7 @@ export function DespTrainingCentres({ id }: { id: string }) {
     <TrainingCampusVisit id={id} heading={<>
       <div>
         <p className={styles.eyebrow}>Vos deux centres de formation</p>
-        <h2 id={`${id}-title`}>Bienvenue chez <em>Intégrale Academy</em></h2>
+        <h2 id={`${id}-title`}>Bienvenue chez<br /><em>Intégrale Academy</em></h2>
       </div>
       <p>Pour vos deux semaines en présentiel, choisissez la session qui vous convient à Paris ou sur la Côte d’Azur. Découvrez les salles où vous travaillerez avec votre groupe.</p>
     </>} footer={<>
