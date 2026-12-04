@@ -21,7 +21,7 @@ const interests = [
     id: family.id, label: family.label, detail: family.level ?? 'Formation en alternance', icon: 'book',
     image: family.items[0].imageSrc, imageAlt: family.items[0].imageAlt, message: `Je souhaite découvrir vos ${family.label.toLowerCase()}.`,
     response: 'Notre équipe vous accompagne du choix de la formation au dépôt du dossier.', topics: ['La rentrée', 'Les prérequis', 'La candidature'],
-    next: 'Préparons votre candidature', description: 'Retrouvez la formation qui vous intéresse sur le portail des admissions.',
+    next: 'Préparons votre candidature', description: family.id === 'titres-professionnels' ? 'Retrouvez les titres professionnels sur le portail des admissions.' : 'Échangez avec l’équipe sur le programme, les prérequis et les modalités de candidature.',
   })),
   { id: 'parcoursalternance', label: 'Parcours sécurité en alternance', detail: 'APS, A3P et SSIAP 1', icon: 'shield',
     image: '/images/illustrations-2026/parcours-pratique.webp', imageAlt: 'Un groupe étudie le plan d’un site avec son formateur.',
@@ -61,10 +61,10 @@ function Avatar({ bts, large = false }: { bts: boolean; large?: boolean }) {
   return <span className={`${styles.avatar} ${large ? styles.largeAvatar : ''}`} aria-hidden="true"><TeamPortrait person={bts ? 'aurelie' : 'cassandre'} size={large ? 176 : 48} sizes={large ? '176px' : '48px'} /></span>;
 }
 
-export function ContactExperience({ initialInterest = 'undecided', requestLinks, hours, securityChoice }: {
+export function ContactExperience({ initialInterest = 'undecided', actions, hours, securityChoice }: {
   securityChoice?: ReactNode;
   initialInterest?: ContactInterest;
-  requestLinks: { general: string; security: string; vtc: string };
+  actions: Record<ContactInterest, { href: string; label: string }>;
   hours: string;
 }) {
   const [interest, setInterest] = useState<ContactInterest>(initialInterest);
@@ -76,7 +76,8 @@ export function ContactExperience({ initialInterest = 'undecided', requestLinks,
   const adviser = isBts ? advisers.bts : advisers.security;
   const visibleAdvisers = interest === 'undecided' ? [advisers.security, advisers.bts] : [adviser];
   const schoolEmailHref = 'mailto:ecole@integraleacademy.com?subject=Mon%20projet%20de%20formation';
-  const requestHref = interest === 'vtc' ? requestLinks.vtc : interest === 'security' ? requestLinks.security : requestLinks.general;
+  const action = actions[interest];
+  const ProjectActionLink = action.href.startsWith('#') ? 'a' : TrainingActionLink;
 
   function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number, total: number, select: (index: number) => void, refs: (HTMLButtonElement | null)[]) {
     let next: number;
@@ -93,8 +94,8 @@ export function ContactExperience({ initialInterest = 'undecided', requestLinks,
   return <section id="demande" className={`${school.section} ${styles.experience}`} aria-labelledby="contact-experience-title">
     <div className={school.container}>
       <div className={school.sectionHeading} data-contact-reveal>
-        <div><p className={school.eyebrow}>02 / Votre premier échange</p><h2 id="contact-experience-title">Une question.<br /><em>Un premier pas</em></h2></div>
-        <p>Vous avez un projet en tête ? Ou simplement envie d’explorer vos possibilités ? Faisons le point ensemble.</p>
+        <h2 id="contact-experience-title">Votre projet <em>de formation</em></h2>
+        <p>Sélectionnez la formation qui vous intéresse pour retrouver votre interlocutrice et préparer votre demande.</p>
       </div>
 
       <p className={styles.selectorLabel}>Quelle formation vous intéresse ?</p>
@@ -170,9 +171,10 @@ export function ContactExperience({ initialInterest = 'undecided', requestLinks,
             <span className={styles.projectBadge}><Icon name={selected.icon} />{selected.label}</span>
             <h3>{selected.next}</h3>
             <p>{selected.description}</p>
-            <TrainingActionLink href={isBts ? ADMISSIONS_URL : requestHref} className={`${school.button} ${styles.primaryAction}`}>
-              {isBts ? 'Déposer ma candidature' : 'Parler de mon projet'}<Icon name="arrow" />
-            </TrainingActionLink>
+            <ProjectActionLink href={action.href} className={`${school.button} ${styles.primaryAction}`}>
+              {action.label}<Icon name="arrow" />
+            </ProjectActionLink>
+            {interest === 'bachelors' && action.href !== ADMISSIONS_URL && <Link href={ADMISSIONS_URL} className={school.textLink}>Admissions Bachelor DMS <Icon name="arrow" /></Link>}
             <div className={styles.directContact}>
               <a href={contactInfo.phoneHref} aria-label={`Appeler le standard au ${contactInfo.phone}`}>
                 <Icon name="phone" /><span><small>Standard Intégrale Academy</small>{contactInfo.phone}</span><Icon name="diagonal" />
