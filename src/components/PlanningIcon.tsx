@@ -1,5 +1,7 @@
 export type PlanningIconName =
   | 'arrow'
+  | 'book'
+  | 'briefcase'
   | 'calendar'
   | 'check'
   | 'clock'
@@ -23,6 +25,12 @@ export function PlanningIcon({ name, className = 'h-5 w-5' }: { name: PlanningIc
 
   if (name === 'arrow') {
     return <svg {...common}><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
+  }
+  if (name === 'book') {
+    return <svg {...common}><path d="M12 6c-2.7-2.1-6-2.5-9-1.6v14.2c3-.9 6.3-.5 9 1.4 2.7-1.9 6-2.3 9-1.4V4.4c-3-.9-6.3-.5-9 1.6Zm0 0v14" /></svg>;
+  }
+  if (name === 'briefcase') {
+    return <svg {...common}><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3.5 11.5a21 21 0 0 0 17 0M10 14h4" /></svg>;
   }
   if (name === 'calendar') {
     return <svg {...common}><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" /></svg>;
