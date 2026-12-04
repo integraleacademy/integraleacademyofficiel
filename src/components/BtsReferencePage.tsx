@@ -6,7 +6,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ApsFacilitiesSections } from '@/components/ApsFacilitiesSections';
 import { TrainingProgramExplorer, type TrainingProgramUnit } from '@/components/TrainingProgramExplorer';
-import { TrainingCourseTestimonials } from '@/components/TrainingCourseTestimonials';
+import { BtsStudentReviews } from '@/components/TrainingCourseTestimonials';
 import { BtsIllustratedBenefits } from '@/components/BtsIllustratedBenefits';
 import { BtsPreparationPanel } from '@/components/BtsPreparationPanel';
 import { BtsMission, BtsCalendar } from '@/components/BtsExperience';
@@ -329,7 +329,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
       </div>
     </section>
 
-    <TrainingCourseTestimonials category={shortName} layout="home" audience="étudiants" />
+    <BtsStudentReviews />
 
     <div id={`faq-${code}`} className={styles.faq}>
       <FaqDirectoryLink embedded theme="bts" />

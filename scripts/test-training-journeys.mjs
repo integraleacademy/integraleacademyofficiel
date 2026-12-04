@@ -30,6 +30,7 @@ try {
           colour: getComputedStyle(root).getPropertyValue('--bts-700').trim(),
           accordions: ['metier', 'alternance', 'programme', 'examens', 'admission'].map(id => root.querySelectorAll(`#${id} details`).length),
           benefits: [...root.querySelectorAll('#avantages-bts img')].map(img => img.getAttribute('src')),
+          reviews: [...root.querySelectorAll('#avis-google article')].map(card => card.querySelector('h3')?.textContent),
           footerActions: [...document.querySelectorAll('[data-fixed-actions]')].map(el => el.getAttribute('data-fixed-actions')),
         };
       });

@@ -71,3 +71,13 @@ test('l’illustration GPME du carrousel est distincte des six autres et de son 
   assert.equal(btsArtwork.gpme.src, '/images/bts/tenues-2026/atelier-pilotage.webp');
   assert.notEqual(btsArtwork.gpme.src, originalArtwork['bts-gpme-parcours'].src);
 });
+
+
+test('la sélection commune des BTS conserve les catégories des témoignages publiés', () => {
+  const { selectBtsReviews } = load('../src/lib/google-reviews.ts', import.meta.url);
+  const mos = { id: '1', excerpt: 'Une promotion à taille humaine.', categories: ['APS', 'BTS MOS'] };
+  const gpme = { id: '2', excerpt: 'Des cours appliqués à mon entreprise.', categories: ['BTS GPME'] };
+  const reviews = [mos, { id: '3', excerpt: 'Merci !', categories: ['APS'] }, gpme, { id: '4', excerpt: '  ', categories: ['BTS PI'] }];
+  assert.deepEqual(selectBtsReviews(reviews), [mos, gpme]);
+  assert.ok(page.includes('<BtsStudentReviews />'));
+});

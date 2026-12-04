@@ -17,6 +17,10 @@ export type PublicGoogleReview = {
   reviewedAt: string | null;
 };
 
+export function selectBtsReviews(reviews: PublicGoogleReview[]) {
+  return reviews.filter(review => review.excerpt.trim() && review.categories.some(category => category.startsWith('BTS ')));
+}
+
 export type AdminGoogleReview = PublicGoogleReview & {
   originalText: string;
   published: boolean;

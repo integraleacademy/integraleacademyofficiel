@@ -1,5 +1,5 @@
 import { listPublicGoogleReviews } from '@/lib/google-reviews-data';
-import { GOOGLE_REVIEWS_URL } from '@/lib/google-reviews';
+import { GOOGLE_REVIEWS_URL, selectBtsReviews } from '@/lib/google-reviews';
 import styles from './SsiapReferencePage.module.css';
 import cards from './GoogleReviewsSection.module.css';
 import { GoogleReviewsSection, type ReviewSectionCopy } from './GoogleReviewsSection';
@@ -9,6 +9,18 @@ export const courseReviewCopy: ReviewSectionCopy = {
   empty: 'Découvrez les expériences de nos stagiaires sur la fiche Google d’Intégrale Academy.',
   sourceLabel: 'Consulter les avis sur Google ↗',
 };
+
+const btsReviewCopy: ReviewSectionCopy = {
+  headingId: 'bts-student-reviews-title', title: 'Ce sont nos étudiants qui en parlent le mieux',
+  eyebrow: 'Les BTS d’Intégrale Academy · Toutes spécialités',
+  empty: 'Retrouvez les témoignages de nos étudiants sur la fiche Google de l’école.',
+  sourceLabel: 'Consulter tous les avis sur Google ↗︎',
+};
+
+export async function BtsStudentReviews() {
+  const reviews = selectBtsReviews(await listPublicGoogleReviews());
+  return <GoogleReviewsSection reviews={reviews} audience="étudiants" copy={btsReviewCopy} />;
+}
 
 function ReviewQuote({ text }: { text: string }) {
   if (text.length <= 240) return <blockquote>« {text} »</blockquote>;
