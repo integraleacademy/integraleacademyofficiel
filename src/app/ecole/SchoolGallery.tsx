@@ -13,6 +13,43 @@ function GalleryIcon({ kind }: { kind: 'expand' | 'next' | 'previous' | 'close' 
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={kind === 'expand' ? 'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5' : kind === 'next' ? 'm9 5 7 7-7 7' : kind === 'previous' ? 'm15 5-7 7 7 7' : 'm6 6 12 12M6 18 18 6'} /></svg>;
 }
 
+function usePhotoViewer(campus: SchoolVisitCampus) {
+  const [selected, setSelected] = useState<number | null>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  function open(index: number, button: HTMLButtonElement) { opener.current = button; setSelected(index); }
+  function close() { setSelected(null); requestAnimationFrame(() => opener.current?.focus({ preventScroll: true })); }
+
+  const viewer = selected !== null && createPortal(
+    <PhotoDialog campus={campus} selected={selected} onSelect={setSelected} onClose={close} />, document.body,
+  );
+  return { open, viewer };
+}
+
+export function SchoolCampusCover({ campus, title, description }: {
+  campus: SchoolVisitCampus;
+  title: string;
+  description: string;
+}) {
+  const { open, viewer } = usePhotoViewer(campus);
+  const photos = campusPhotos[campus];
+  const photo = photos[0];
+
+  return <article className={styles.cover}>
+    <button type="button" className={styles.coverPhoto} onClick={event => open(0, event.currentTarget)}
+      aria-label={`Voir les ${photos.length} photos du centre de ${schoolVisitCampuses[campus]}`}>
+      <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height}
+        sizes="(max-width: 700px) 94vw, (min-width: 1500px) 680px, 46vw" />
+      <span><GalleryIcon kind="expand" />Voir les {photos.length} photos</span>
+    </button>
+    <div className={styles.coverCopy}>
+      <h3>{title}</h3>
+      <address>{campus === 'paris' ? PARIS_ADDRESS : PUGET_ADDRESS}</address>
+      <p>{description}</p>
+    </div>
+    {viewer}
+  </article>;
+}
+
 export function SchoolGallery({ campus, id = 'photos', compact = false }: { campus: SchoolVisitCampus; id?: string; compact?: boolean }) {
   const photos = campusPhotos[campus];
   const previews = compact ? photos : photos.slice(0, 5);
@@ -20,10 +57,7 @@ export function SchoolGallery({ campus, id = 'photos', compact = false }: { camp
   const thumbnailSizes = compact
     ? '(max-width: 520px) 94vw, (max-width: 899px) 48vw, (min-width: 1600px) 340px, 24vw'
     : '(max-width: 800px) 50vw, 25vw';
-  const [selected, setSelected] = useState<number | null>(null);
-  const opener = useRef<HTMLButtonElement | null>(null);
-  function open(index: number, button: HTMLButtonElement) { opener.current = button; setSelected(index); }
-  function close() { setSelected(null); requestAnimationFrame(() => opener.current?.focus({ preventScroll: true })); }
+  const { open, viewer } = usePhotoViewer(campus);
 
   return <section id={id} className={compact ? styles.compact : `${school.page} ${school.section} ${styles.gallery}`} aria-labelledby={`${id}-title`}>
     <div className={compact ? undefined : school.container}>
@@ -43,7 +77,7 @@ export function SchoolGallery({ campus, id = 'photos', compact = false }: { camp
       </div>
       <div className={styles.galleryFooter}><p>{address}</p><button type="button" onClick={event => open(0, event.currentTarget)}>Voir les {photos.length} photos <GalleryIcon kind="expand" /></button></div>
     </div>
-    {selected !== null && createPortal(<PhotoDialog campus={campus} selected={selected} onSelect={setSelected} onClose={close} />, document.body)}
+    {viewer}
   </section>;
 }
 

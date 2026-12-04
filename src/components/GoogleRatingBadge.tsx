@@ -31,7 +31,7 @@ export function GoogleRatingBadge(){
     return () => observer.disconnect();
   }, [pathname]);
 
-  if (isCertificationProjectPath(pathname)) {
+  if (pathname?.replace(/\/+$/, '') === '/despvaeouinitial' || isCertificationProjectPath(pathname)) {
     return null;
   }
 

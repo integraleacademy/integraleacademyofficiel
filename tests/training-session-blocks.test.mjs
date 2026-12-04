@@ -6,7 +6,6 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 
 const section = read('src/components/TrainingDatesPricingSection.tsx');
 const cards = read('src/components/TrainingSessionCards.tsx');
-const desp = read('src/components/DespChoiceReferencePage.tsx');
 const despInitial = read('src/app/formations-securite/desp-initial/page.tsx');
 const a3p = read('src/components/A3pReferencePage.tsx');
 const ssiap = read('src/components/SsiapReferencePage.tsx');
@@ -28,11 +27,10 @@ test('les capacités administrées sont transmises jusqu’aux cartes publiques'
   assert.ok(cards.includes('seatsTotal?: number | string | null'));
   assert.ok(a3p.includes('seatCapacity={12}'));
   assert.ok(ssiap.includes('seatCapacity={12}'));
-  assert.ok(desp.includes('seatCapacity={12}'));
   assert.ok(despInitial.includes('seatCapacity={12}'));
   assert.ok(sst.includes('seatCapacity={10}'));
 });
 
-test('DESP conserve son filtre de centre et affiche ses périodes détaillées', () => {
-  assert.match(desp, /<TrainingDatesPricingSection[\s\S]*?showDeliveryPeriods[\s\S]*?showLocationFilter/);
+test('Le DESP initial conserve son filtre de centre et affiche ses périodes détaillées', () => {
+  assert.match(despInitial, /<TrainingDatesPricingSection[\s\S]*?showDeliveryPeriods[\s\S]*?showLocationFilter/);
 });

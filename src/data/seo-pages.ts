@@ -105,12 +105,12 @@ export const seoPages: Record<string, SeoPage> = {
   },
   '/despvaeouinitial': {
     title: 'DESP : formation initiale ou VAE ?',
-    description: 'Vous souhaitez diriger une entreprise de sécurité privée ? Comparez le DESP en formation initiale et la VAE selon votre expérience, votre projet et vos besoins.',
+    description: 'Formation initiale ou validation des acquis de l’expérience pour devenir dirigeant d’entreprise de sécurité privée ? Choisissez votre parcours ou testez votre profil VAE.',
     label: 'Dirigeant d’entreprise de sécurité privée', parent: '/formations-securite', type: 'CollectionPage',
   },
   '/dirigeant': {
     title: 'Formation DESP initial – Dirigeant d’entreprise de sécurité privée',
-    description: 'Préparez le titre de dirigeant d’entreprise de sécurité privée avec le DESP initial : formation à distance et en présentiel, gestion, réglementation et management.',
+    description: 'Préparez le titre de dirigeant d’entreprise de sécurité privée en cinq semaines à distance et deux semaines en centre à Paris ou à Puget-sur-Argens, sur la Côte d’Azur.',
     label: 'DESP en formation initiale', parent: '/despvaeouinitial',
     courseName: 'Formation DESP initial – Dirigeant d’entreprise de sécurité privée',
   },

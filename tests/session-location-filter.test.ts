@@ -42,10 +42,12 @@ test('une ville sans session datée ne récupère pas celle d’une autre ville'
   assert.equal(nextSessionForLocation([], 'cote-azur'), undefined);
 });
 
-test('les pages DESP et DESP initial activent le sélecteur de centre', () => {
-  const despPage = readFileSync('src/components/DespChoiceReferencePage.tsx', 'utf8');
+test('la formation initiale présente les deux centres et filtre les sessions par lieu', () => {
+  const centres = readFileSync('src/components/DespTrainingCentres.tsx', 'utf8');
   const despInitialPage = readFileSync('src/app/formations-securite/desp-initial/page.tsx', 'utf8');
 
-  assert.match(despPage, /<TrainingDatesPricingSection[\s\S]*?showLocationFilter/);
+  assert.match(despInitialPage, /<DespTrainingCentres id="ecole-desp-initial"/);
+  assert.match(centres, /<SchoolCampusCover campus="paris"/);
+  assert.match(centres, /<SchoolCampusCover campus="puget"/);
   assert.match(despInitialPage, /<TrainingDatesPricingSection[\s\S]*?showLocationFilter/);
 });
