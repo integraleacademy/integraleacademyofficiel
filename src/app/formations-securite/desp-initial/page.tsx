@@ -11,7 +11,7 @@ import layout from '@/components/TrainingReferenceLayout.module.css';
 import experience from '@/components/ApsExperience.module.css';
 import { CourseFilm } from '@/components/CourseFilm';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
-import { TrainingCourseSections, TrainingReferencePage, TrainingReferenceSection, TrainingReferenceCampus, TrainingReferenceContact, TrainingReferenceMobileBar } from '@/components/TrainingReferenceLayout';
+import { TrainingCourseSections, TrainingReferencePage, TrainingReferenceSection, TrainingReferenceContact, TrainingReferenceMobileBar } from '@/components/TrainingReferenceLayout';
 import { TrainingCourseTestimonials, courseReviewCopy } from '@/components/TrainingCourseTestimonials';
 import { originalArtwork } from '@/data/originalArtwork';
 import { CourseJourney } from '@/components/CourseJourney';
@@ -25,6 +25,8 @@ import { DespIllustratedCards, type DespIllustratedCard } from '@/components/Des
 import { ConversionStrip, FeatureCard } from '@/components/ui';
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
 import { DespHero } from '@/components/DespHero';
+import { DespTrainingCentres } from '@/components/DespTrainingCentres';
+import { CourseTeamBanner } from '@/components/CourseTeamBanner';
 import { MissionAnimation } from '@/components/MissionAnimation';
 import { listPublicSessions as listSessions } from '@/lib/training-data';
 import { despActivities, despEnrollmentSteps, despFinancingCards, despInitialAdminData, despOutcomes } from '@/data/despInitial';
@@ -37,6 +39,7 @@ const contactHref = '/contact?formation=desp-initial';
 const navigationItems = [
   { label: 'Métier', href: '#metier' },
   { label: 'Immersion', href: '#pratique' },
+  { label: 'Nos deux centres', href: '#ecole-desp-initial' },
   { label: 'Programme', href: '#programme' },
   { label: 'Examen', href: '#examen' },
   { label: 'Dates & tarifs', href: '#dates-tarifs' },
@@ -96,7 +99,7 @@ const cnaps = ['la condition de nationalité applicable','l’honorabilité','l�
 const project = ['choix des activités','étude du marché','modèle économique','organisation de l’entreprise','prévisionnel financier','politique commerciale','besoins en recrutement','obligations CNAPS','plan de développement'];
 const evaluation = ['épreuve écrite sous forme de QCU','études de cas','mises en situation professionnelles','projet de création ou de reprise','évaluations portant sur la gestion financière et administrative','évaluations commerciales','évaluations de management','soutenances orales devant un jury professionnel'];
 const outcomes = despOutcomes;
-const why = ['Parcours structuré pour apprendre le métier étape par étape.','Modalités hybrides avec centres Paris et la Côte d’Azur selon planning.','Accompagnement pédagogique et administratif jusqu’à l’examen.'];
+const why = ['Parcours structuré pour apprendre le métier étape par étape.','Cinq semaines à distance, puis deux semaines à Paris ou sur la Côte d’Azur selon la session.','Accompagnement pédagogique et administratif jusqu’à l’examen.'];
 const programAxes = [
   ['Axe 1 — Créer ou reprendre une entreprise',['analyser le marché','définir le positionnement','choisir les activités','construire le projet','réaliser un business plan','comparer les formes juridiques','prévoir les besoins financiers','effectuer les démarches de création ou de reprise']],
   ['Axe 2 — Sécuriser la conformité réglementaire',['Livre VI du Code de la sécurité intérieure','rôle et pouvoirs du CNAPS','agrément dirigeant','autorisation d’exercice de l’entreprise','cartes professionnelles des salariés','déontologie','sous-traitance','contrats de prestations','obligations de contrôle','règles propres aux différentes activités de sécurité privée']],
@@ -110,7 +113,10 @@ async function getSessions(){return (await listSessions()).filter((session:any)=
 export default async function DespInitialPage(){
   const sessions = await getSessions();
   return <TrainingReferencePage theme="orange" className={layout.editorialCourse}>
-    <DespHero variant="initial" title="Formation dirigeant d’entreprise de sécurité privée" subtitle={<p>Apprenez à créer, reprendre ou diriger une entreprise de sécurité privée. Préparez le titre DESP avec un parcours hybride, de la réglementation CNAPS au management et à la gestion.</p>} stats={[["Durée","245 h","175 h à distance + 70 h en présentiel"],["Rythme","7 semaines","parcours intensif"],["Tarif 2027",despInitialAdminData.priceLabel,"TTC"],["Lieux","2 sites","Paris ou la Côte d’Azur"],["RNCP",despInitialAdminData.rncpCode,"niveau 5"],["Objectif","CNAPS","préparer l’agrément dirigeant"]]} sessions={sessions}/>
+    <DespHero variant="initial" title="Formation dirigeant d’entreprise de sécurité privée" subtitle={<>
+      <p>Préparez le titre DESP, de la réglementation CNAPS au management et à la gestion.</p>
+      <p>Après cinq semaines à distance, suivez vos deux semaines en présentiel <a href="#ecole-desp-initial" className="font-bold text-orange-200 underline decoration-orange-300/60 underline-offset-4">à Paris ou sur la Côte d’Azur, à Puget-sur-Argens</a>.</p>
+    </>} stats={[["Durée","245 h","175 h à distance + 70 h en présentiel"],["Rythme","7 semaines","parcours intensif"],["Tarif 2027",despInitialAdminData.priceLabel,"TTC"],["Lieux","2 sites","Paris ou la Côte d’Azur"],["RNCP",despInitialAdminData.rncpCode,"niveau 5"],["Objectif","CNAPS","préparer l’agrément dirigeant"]]} sessions={sessions}/>
     <TrainingSectionNavigation
       mark="DESP"
       title="DESP initial"
@@ -163,7 +169,7 @@ export default async function DespInitialPage(){
           <Note>Les travaux réalisés pendant la formation restent pédagogiques et ne remplacent pas les conseils personnalisés d’un avocat, d’un expert-comptable ou d’un professionnel du droit.</Note>
         </TrainingReferenceSection>
       }
-      campus={<TrainingReferenceCampus editorialId="ecole-desp-initial" groupLabel="Présentiel selon la session" groupSize="Paris ou Côte d’Azur" description="Découvrez notre centre de Puget-sur-Argens. Le parcours DESP propose aussi Paris selon le calendrier des sessions." />}
+      campus={<><CourseTeamBanner /><DespTrainingCentres id="ecole-desp-initial" /></>}
       brochure={<CourseBrochureCard course="dirigeant" />}
       program={
         <TrainingReferenceSection id="programme" eyebrow="04 — Programme" title="Programme détaillé" tone="paper">
@@ -175,7 +181,7 @@ export default async function DespInitialPage(){
       }
       format={
         <TrainingReferenceSection id="format" eyebrow="05 — Distanciel & présentiel" title="Une formation hybride de 245 heures" tone="stone">
-          <div className="grid gap-4 md:grid-cols-2"><ListCard title="5 semaines à distance – 175 heures" items={['plateforme pédagogique accessible en ligne','cours et ressources numériques','études de cas','travaux individuels','préparation du projet professionnel','accompagnement par l’équipe pédagogique','évaluations et suivi de progression']}/><ListCard title="2 semaines en présentiel – 70 heures" items={['mises en situation','études de cas collectives','entraînements aux évaluations','travail sur la création ou la reprise d’entreprise','gestion financière et commerciale','management','préparation aux soutenances et au jury']}/></div><p className="mt-5 text-sm font-semibold leading-6 text-academy-muted">Lieux possibles selon les sessions administrées : Paris ou Puget-sur-Argens.</p>
+          <div className="grid gap-4 md:grid-cols-2"><ListCard title="5 semaines à distance – 175 heures" items={['plateforme pédagogique accessible en ligne','cours et ressources numériques','études de cas','travaux individuels','préparation du projet professionnel','accompagnement par l’équipe pédagogique','évaluations et suivi de progression']}/><ListCard title="2 semaines en présentiel – 70 heures" items={['mises en situation','études de cas collectives','entraînements aux évaluations','travail sur la création ou la reprise d’entreprise','gestion financière et commerciale','management','préparation aux soutenances et au jury']}/></div><p className="mt-5 text-sm font-semibold leading-6 text-academy-muted">Les deux semaines en présentiel se déroulent à Paris ou à Puget-sur-Argens, sur la Côte d’Azur, selon la session choisie.</p>
         </TrainingReferenceSection>
       }
       pack={<IntegraleWelcomePack course="desp-initial" />}

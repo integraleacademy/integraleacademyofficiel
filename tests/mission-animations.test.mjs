@@ -7,10 +7,10 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 const component = read('src/components/MissionAnimation.tsx');
 const styles = read('src/components/MissionAnimation.module.css');
 
-test('les quatre pages affichent leur animation métier dédiée', () => {
+test('les fiches de formation affichent leur animation métier dédiée', () => {
   for (const [path, variant] of [
     ['src/components/A3pReferencePage.tsx', 'a3p'],
-    ['src/components/DespChoiceReferencePage.tsx', 'desp'],
+    ['src/app/formations-securite/desp-initial/page.tsx', 'despInitial'],
     ['src/components/SsiapReferencePage.tsx', 'ssiap'],
     ['src/app/vtc/page.tsx', 'vtc'],
   ]) {

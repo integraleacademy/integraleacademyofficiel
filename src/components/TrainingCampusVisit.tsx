@@ -14,16 +14,16 @@ function PhotoGallery({ photos }: { photos: readonly CampusPhoto[] }) {
   </div>;
 }
 
-export function TrainingCampusVisit({ id, heading, photos, footer }: {
+export function TrainingCampusVisit({ id, heading, children, footer }: {
   id: string;
   heading: ReactNode;
-  photos: readonly CampusPhoto[];
+  children: ReactNode;
   footer: ReactNode;
 }) {
   return <section id={id} aria-labelledby={`${id}-title`} className={`${styles.section} ${styles.school}`}>
     <div className="page-container">
       <div className={styles.heading}>{heading}</div>
-      <PhotoGallery photos={photos} />
+      {children}
       <div className={styles.schoolFooter}>{footer}</div>
     </div>
   </section>;
@@ -34,7 +34,9 @@ export function TrainingSchoolWelcome({ id, description, photos, groupLabel, gro
 }) {
   return <TrainingCampusVisit id={id} heading={<>
       <div><p className={styles.eyebrow}>Votre école sur la Côte d’Azur</p><h2 id={`${id}-title`}>Bienvenue chez<br /><em>Intégrale Academy</em></h2></div><div><p>{description}</p><Link className={styles.schoolLink} href="/ecole">Entrez, on vous fait visiter <span aria-hidden="true">↗</span></Link></div>
-    </>} photos={photos} footer={<>
+    </>} footer={<>
       <dl><div><dt>Espaces de formation</dt><dd>400 m²</dd></div><div><dt>Pour apprendre & pratiquer</dt><dd>4 salles</dd></div><div><dt>{groupLabel}</dt><dd>{groupSize}</dd></div></dl><Link href="/ecole#equipe">Rencontrer l’équipe <span aria-hidden="true">↗</span></Link>{extraFooter}
-    </>} />;
+    </>}>
+    <PhotoGallery photos={photos} />
+  </TrainingCampusVisit>;
 }

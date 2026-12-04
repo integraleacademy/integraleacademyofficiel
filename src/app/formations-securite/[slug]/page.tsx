@@ -39,7 +39,18 @@ const apsCpfUrl = 'https://www.moncompteformation.gouv.fr/espace-prive/html/#/fo
 function matchesTrainingSlug(session:any, slug:string){const trainingSlug=session.training?.slug; if(trainingSlug===slug)return true; if(slug==='desp'&&['desp','desp-dssp','desp-initial','desp-vae'].includes(trainingSlug))return true; return false;}
 async function sessionsForSlug(slug:string){const rows=(await listSessions()).filter((session:any)=>isPublicUpcomingSession(session)&&matchesTrainingSlug(session,slug));return rows;}
 
-export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const f=formations.find(x=>x.slug===canonicalSiteHref(`/formations-securite/${slug}`));if(!f)notFound();const sessions=await sessionsForSlug(slug);if(slug==='aps')return <ApsReferencePage sessions={sessions}/>;if(slug==='a3p-apr')return <A3pReferencePage sessions={sessions}/>;if(slug==='desp')return <DespChoiceReferencePage sessions={sessions}/>;if(slug==='ssiap-1')return <SsiapReferencePage sessions={sessions}/>;if(slug==='sst')return <SstReferencePage sessions={sessions}/>;return <SecurityTrainingPage f={f} sessions={sessions} slug={slug}/>}
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (slug === 'desp') return <DespChoiceReferencePage />;
+  const formation = formations.find(item => item.slug === canonicalSiteHref(`/formations-securite/${slug}`));
+  if (!formation) notFound();
+  const sessions = await sessionsForSlug(slug);
+  if (slug === 'aps') return <ApsReferencePage sessions={sessions} />;
+  if (slug === 'a3p-apr') return <A3pReferencePage sessions={sessions} />;
+  if (slug === 'ssiap-1') return <SsiapReferencePage sessions={sessions} />;
+  if (slug === 'sst') return <SstReferencePage sessions={sessions} />;
+  return <SecurityTrainingPage f={formation} sessions={sessions} slug={slug} />;
+}
 
 function formatTrainingLabel(f:typeof formations[number]){return f.title.replace(/^Formation\s+/i,'')}
 function trainingContactSlug(slug:string){return slug.replace(/[^a-z0-9-]/gi,'-')}

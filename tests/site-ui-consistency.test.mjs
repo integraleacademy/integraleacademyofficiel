@@ -32,11 +32,20 @@ test('Only the FAQ directory renders the native question accordions', () => {
   const directory = read('src/app/faq/FaqDirectory.tsx');
   assert.match(directory, /<FAQ\b/);
   assert.match(directory, /type="search"/);
-  for (const file of ['src/app/page.tsx', 'src/app/financements/page.tsx', 'src/app/entreprises/page.tsx', 'src/components/DespChoiceReferencePage.tsx']) {
+  for (const file of ['src/app/page.tsx', 'src/app/financements/page.tsx', 'src/app/entreprises/page.tsx']) {
     const page = read(file);
     assert.match(page, /<FaqDirectoryLink embedded/);
     assert.doesNotMatch(page, /<FAQ\b|FAQPage/);
   }
+});
+
+
+test('La page de choix DESP mène aux deux parcours et au simulateur', () => {
+  const page = read('src/components/DespChoiceReferencePage.tsx');
+  assert.match(page, /href: '\/dirigeant'/);
+  assert.match(page, /href: '\/vaedirigeant'/);
+  assert.match(page, /<VaeEligibilityModal label="Lancer le simulateur VAE"/);
+  assert.doesNotMatch(page, /CourseFilm|CourseBrochureCard|TrainingDatesPricingSection|FaqDirectoryLink/);
 });
 
 test('Company brochure, contact form and contextual planning actions are retained', () => {

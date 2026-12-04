@@ -31,14 +31,15 @@ test('A3P utilise le vert sur toute sa page de référence', () => {
 test('DESP utilise l’orange sur le choix, l’initial et la VAE', () => {
   const route = read('src/app/formations-securite/[slug]/page.tsx');
   const paths = [
-    'src/components/DespChoiceReferencePage.tsx',
     'src/components/DespHero.tsx',
     'src/app/formations-securite/desp-initial/page.tsx',
     'src/app/formations-securite/desp-vae/page.tsx',
-    'src/components/VaeEligibilityModal.tsx',
   ];
 
-  assert.match(route, /slug==='desp'\)return <DespChoiceReferencePage sessions=\{sessions\}/);
+  assert.match(route, /slug === 'desp'\) return <DespChoiceReferencePage/);
+  for (const path of ['src/components/DespChoiceReferencePage.module.css', 'src/components/VaeEligibilityModal.module.css']) {
+    assert.match(read(path), /#ac4b23/i, `accent orange absent : ${path}`);
+  }
   for (const path of paths) {
     const source = read(path);
     assert.match(source, /orange-/, `accent orange absent : ${path}`);
@@ -72,7 +73,7 @@ test('Chauffeur VTC conserve le violet sur sa page de formation', () => {
 test('les CTA, FAQ et sessions reçoivent la couleur du parcours', () => {
   for (const [path, theme] of [
     ['src/components/A3pReferencePage.tsx', 'green'],
-    ['src/components/DespChoiceReferencePage.tsx', 'orange'],
+    ['src/app/formations-securite/desp-initial/page.tsx', 'orange'],
     ['src/components/SsiapReferencePage.tsx', 'red'],
   ]) {
     const source = read(path);

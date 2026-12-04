@@ -42,7 +42,6 @@ test('Institutional pages use gold; each training retains its own colour', () =>
     'src/components/SsiapCoursePage.tsx': 'red',
     'src/app/formations-securite/ssiap/page.tsx': 'red',
     'src/app/vtc/page.tsx': 'violet',
-    'src/components/DespChoiceReferencePage.tsx': 'orange',
     'src/app/formations-securite/desp-initial/page.tsx': 'orange',
     'src/app/formations-securite/desp-vae/page.tsx': 'orange',
     'src/components/BtsReferencePage.tsx': 'bts',

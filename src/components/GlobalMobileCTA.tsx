@@ -19,6 +19,7 @@ const dedicatedCoursePages = new Set([
   '/formations-securite/a3p-apr',
   '/formations-securite/desp-initial',
   '/formations-securite/desp-vae',
+  '/despvaeouinitial',
   '/dirigeant',
   '/vaedirigeant',
 ]);
