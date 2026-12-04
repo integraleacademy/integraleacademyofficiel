@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { loadYouTubePlayer, type YouTubePlayer } from '@/lib/youtube-player';
+import { CourseFilmSection } from './CourseFilmSection';
 import styles from './CourseFilm.module.css';
 import reportage from './NeoReportage.module.css';
 
@@ -313,22 +314,13 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
   );
 
   return (
-    <section id={anchor} data-film={film} aria-labelledby={`${anchor}-titre`} className={styles.section}>
-      <div className={styles.layout}>
-        <header className={styles.heading}>
-          <p className={styles.credit}>{video.credit}<span>{video.duration}</span></p>
-          <h2 id={`${anchor}-titre`} className={styles.title}>{title}</h2>
-          <div className={styles.summary}>
-            {description && <p>{description}</p>}
-            <div className={styles.actions}>
-              {soundButton}
-            {soundHint}
-              <a href={watchUrl} target="_blank" rel="noopener noreferrer">Voir sur YouTube <span aria-hidden="true">↗︎</span></a>
-            </div>
-          </div>
-        </header>
-        {playerStage}
-      </div>
-    </section>
+    <CourseFilmSection film={film} credit={video.credit} duration={video.duration} title={title} description={description}
+      actions={<>
+        {soundButton}
+        {soundHint}
+        <a href={watchUrl} target="_blank" rel="noopener noreferrer">Voir sur YouTube <span aria-hidden="true">↗︎</span></a>
+      </>}>
+      {playerStage}
+    </CourseFilmSection>
   );
 }

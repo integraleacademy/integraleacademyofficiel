@@ -1,4 +1,5 @@
 import { SsiapInitialNavigation, SsiapInitialSections, SsiapInitialContact, SsiapSkills } from './SsiapInitialSections';
+import { SsiapCourseFilm } from './SsiapCourseFilm';
 import { CourseJourney } from '@/components/CourseJourney';
 import { SsiapExamExperience } from './SsiapExperienceSections';
 import { SsiapProgramExplorer } from './SsiapExperienceInteractions';
@@ -122,6 +123,7 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
     </TrainingReferenceHero>
 
     <SsiapInitialNavigation label="SSIAP 1" />
+    <SsiapCourseFilm />
 
     <CourseJourney course="ssiap-1">
       <Section id="metier" label="01 — Le métier" title={<>Un rôle essentiel dans les <em>ERP et les IGH</em></>}
