@@ -6,19 +6,23 @@ import sitemap from '../src/app/sitemap';
 import { informationRequestHref, INFORMATION_REQUEST_URL } from '../src/lib/contact-request';
 import config from '../next.config';
 
-test('les liens directs aux dossiers de la préversion ouvrent le formulaire CRM', async () => {
+test('la galerie des brochures est accessible directement sur le site et sur Render', async () => {
   const rules = await config.redirects!();
-  for (const source of ['/dossiersfc', '/dossiersbts']) {
-    const rule = rules.find(entry => entry.source === source);
-    assert.ok(rule);
-    assert.equal(rule.destination, INFORMATION_REQUEST_URL);
-    assert.equal(rule.permanent, false);
-    const host = rule.has?.find(condition => condition.type === 'host')?.value;
-    assert.ok(host);
-    const matches = new RegExp(`^(?:${host})$`);
-    assert.ok(matches.test('integraleacademyofficiel-1.onrender.com'));
-    assert.ok(!matches.test('www.integraleacademy.com'));
-  }
+  assert.ok(!rules.some(rule => rule.source === '/dossiersfc'));
+  assert.equal(canonicalSiteHref('/dossiersfc?utm_source=email#vtc'), '/dossiersfc?utm_source=email#vtc');
+});
+
+test('la règle des dossiers BTS sur le domaine de préversion conserve le formulaire CRM', async () => {
+  const rules = await config.redirects!();
+  const rule = rules.find(entry => entry.source === '/dossiersbts');
+  assert.ok(rule);
+  assert.equal(rule.destination, INFORMATION_REQUEST_URL);
+  assert.equal(rule.permanent, false);
+  const host = rule.has?.find(condition => condition.type === 'host')?.value;
+  assert.ok(host);
+  const matches = new RegExp(`^(?:${host})$`);
+  assert.ok(matches.test('integraleacademyofficiel-1.onrender.com'));
+  assert.ok(!matches.test('www.integraleacademy.com'));
 });
 
 test('les trois pages DESP conservent les adresses historiques demandées', () => {

@@ -9,11 +9,10 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   images: { ...imageWidths, loader: 'custom', loaderFile: './src/lib/static-image-loader.ts' },
   async redirects() {
-    // Existing CRM emails link to the galleries on the public domain.
-    const previewDossiers = ['/dossiersfc', '/dossiersbts'].map(source => ({
-      source, has: renderHost, destination: INFORMATION_REQUEST_URL, permanent: false,
-    }));
-    return [...previewDossiers, ...urlRedirects.map(redirect => ({ ...redirect, permanent: true }))];
+    return [
+      { source: '/dossiersbts', has: renderHost, destination: INFORMATION_REQUEST_URL, permanent: false },
+      ...urlRedirects.map(redirect => ({ ...redirect, permanent: true })),
+    ];
   },
   async headers() {
     return [

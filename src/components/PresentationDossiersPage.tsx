@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import Image from 'next/image';
 import { Button, Highlight } from '@/components/ui';
 import type { PresentationDossier } from '@/data/presentation-dossiers';
+import { SITE_ORIGIN } from '@/lib/site-urls';
 
 type PresentationDossiersPageProps = {
   variant: 'professional' | 'bts';
@@ -96,11 +96,11 @@ export function PresentationDossiersPage({ variant, dossiers }: PresentationDoss
       <div className="page-container grid gap-10 lg:grid-cols-[1.08fr_.92fr] lg:items-center">
         <div className="reveal">
           <span className={`inline-flex rounded-full px-4 py-2 text-xs font-black uppercase tracking-[.18em] ${isBts ? 'bg-blue-50 text-blue-800 ring-1 ring-blue-200 dark:bg-blue-950/50 dark:text-blue-200 dark:ring-blue-700/50' : 'bg-academy-gold/20 text-academy-gold-strong ring-1 ring-academy-gold/25'}`}>Dossiers de présentation</span>
-          <h1 className="mt-5 max-w-4xl text-4xl font-black tracking-tight sm:text-5xl md:text-6xl">{isBts ? <>Découvrez nos <Highlight>BTS en alternance</Highlight></> : <>Découvrez nos <Highlight>formations professionnelles</Highlight></>}</h1>
+          <h1 className="mt-5 max-w-4xl text-4xl font-black tracking-tight sm:text-5xl md:text-6xl">{isBts ? <>Découvrez nos <Highlight>BTS en alternance</Highlight></> : <>Les brochures de nos <Highlight>formations professionnelles</Highlight></>}</h1>
           <p className="mt-6 max-w-2xl text-lg font-medium leading-8 text-academy-muted">{isBts ? 'Programme, rythme, diplôme, débouchés et alternance : consultez chaque dossier pour comparer les BTS proposés par Intégrale Academy.' : 'Programme, durée, prérequis, certification, financement et débouchés : retrouvez les informations essentielles de chaque parcours.'}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="#dossiers" variant={isBts ? 'blue' : 'primary'}>Voir les dossiers</Button>
-            <Button href={isBts ? '/dossiersfc' : '/dossiersbts'} variant="ghost">{isBts ? 'Formations professionnelles' : 'Voir les dossiers BTS'}</Button>
+            <Button href="#dossiers" variant={isBts ? 'blue' : 'primary'}>{isBts ? 'Voir les dossiers' : 'Voir les brochures'}</Button>
+            <Button href={isBts ? '/dossiersfc' : `${SITE_ORIGIN}/dossiersbts`} variant="ghost">{isBts ? 'Formations professionnelles' : 'Voir les dossiers BTS'}</Button>
           </div>
           <p className="mt-5 flex items-center gap-2 text-sm font-bold text-academy-muted"><span className="grid h-6 w-6 place-items-center rounded-full bg-academy-green/15 text-xs text-academy-green" aria-hidden="true">✓</span> Consultation gratuite</p>
         </div>
