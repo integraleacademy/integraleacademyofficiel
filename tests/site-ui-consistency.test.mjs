@@ -45,8 +45,11 @@ test('La page de choix DESP compare les deux parcours et mène aux fiches et au 
   assert.match(page, /href: '\/dirigeant'/);
   assert.match(page, /href: '\/vaedirigeant'/);
   assert.match(page, /<VaeEligibilityModal label="Lancer le simulateur VAE"/);
-  assert.match(page, /<table\b[^>]+aria-labelledby="desp-comparatif"/);
-  for (const label of ['Durée et format', 'Travail à préparer', 'Évaluation', 'Tarif 2027']) {
+  assert.match(page, /<section id="desp-comparatif"/);
+  assert.match(page, /<article\b/);
+  assert.match(page, /<dl className=\{styles.facts\}/);
+  assert.match(page, /<Link href=\{path.href\} className=\{styles.planLink\}/);
+  for (const label of ['Durée et format', 'Travail à préparer', 'Évaluation', 'Tarifs 2027']) {
     assert.ok(page.includes(label), label);
   }
   assert.doesNotMatch(page, /CourseFilm|CourseBrochureCard|TrainingDatesPricingSection|FaqDirectoryLink/);
