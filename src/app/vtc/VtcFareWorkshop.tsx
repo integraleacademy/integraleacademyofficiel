@@ -20,21 +20,23 @@ export function VtcFareWorkshop() {
   const time = Number(values.minutes) * Number(values.hourly) / 60;
   const extras = Number(values.extras);
   return <section id="premiere-course" className={styles.workshop} aria-labelledby="atelier-titre">
-    <header className={styles.sectionIntro}><p className={styles.label}>Atelier pratique</p>
-      <h3 id="atelier-titre">Votre première course sur la Côte d’Azur</h3>
-      <p>Un hôtel de Cannes vous demande un devis pour accueillir un client à l’aéroport de Nice. Votre véhicule doit ensuite rentrer à vide. Quel montant proposeriez-vous&nbsp;?</p>
-    </header>
-    <div className={styles.workGrid}>
-      <fieldset className={styles.workInputs}><legend>Faites varier les hypothèses</legend>
-        <p>Les valeurs de départ sont un exemple pédagogique. Remplacez-les par vos propres chiffres.</p>
-        <div>{inputs.map(({ name, label }) => <label key={name}>{label}<input type="number" inputMode="decimal" min="0" step="any" value={values[name]} onChange={event => setValues({ ...values, [name]: event.target.value })} /></label>)}</div>
-      </fieldset>
-      <div className={styles.fareResult}><p>Votre base de devis</p><output aria-live="polite" aria-atomic="true">{valid ? currency.format(vehicle + time + extras) : 'À compléter'}</output>
-        {valid && <dl><div><dt>Coût du véhicule aller et retour</dt><dd>{currency.format(vehicle)}</dd></div>
-          <div><dt>Valeur du temps mobilisé</dt><dd>{currency.format(time)}</dd></div><div><dt>Stationnement et péages</dt><dd>{currency.format(extras)}</dd></div></dl>}
-        <small>Ce calcul pédagogique précède l’ajout éventuel de vos autres charges, de votre marge et des taxes applicables.</small>
+    <div className={styles.wrap}>
+      <header className={styles.sectionIntro}><p className={styles.label}>Atelier pratique</p>
+        <h2 id="atelier-titre">Votre première course sur la Côte d’Azur</h2>
+        <p>Un hôtel de Cannes vous demande un devis pour accueillir un client à l’aéroport de Nice. Votre véhicule doit ensuite rentrer à vide. Quel montant proposeriez-vous&nbsp;?</p>
+      </header>
+      <div className={styles.workGrid}>
+        <fieldset className={styles.workInputs}><legend>Faites varier les hypothèses</legend>
+          <p>Les valeurs de départ sont un exemple pédagogique. Remplacez-les par vos propres chiffres.</p>
+          <div>{inputs.map(({ name, label }) => <label key={name}>{label}<input type="number" inputMode="decimal" min="0" step="any" value={values[name]} onChange={event => setValues({ ...values, [name]: event.target.value })} /></label>)}</div>
+        </fieldset>
+        <div className={styles.fareResult}><p>Votre base de devis</p><output aria-live="polite" aria-atomic="true">{valid ? currency.format(vehicle + time + extras) : 'À compléter'}</output>
+          {valid && <dl><div><dt>Coût du véhicule aller et retour</dt><dd>{currency.format(vehicle)}</dd></div>
+            <div><dt>Valeur du temps mobilisé</dt><dd>{currency.format(time)}</dd></div><div><dt>Stationnement et péages</dt><dd>{currency.format(extras)}</dd></div></dl>}
+          <small>Ce calcul pédagogique précède l’ajout éventuel de vos autres charges, de votre marge et des taxes applicables.</small>
+        </div>
       </div>
+      <div className={styles.downloads}><a href="/atelier-vtc/modele-devis-vtc.docx" download>Modèle de devis <span>Word · modifiable</span></a><a href="/atelier-vtc/fiche-calcul-course.xlsx" download>Fiche de calcul d’une course <span>Excel · avec formules</span></a></div>
     </div>
-    <div className={styles.downloads}><a href="/atelier-vtc/modele-devis-vtc.docx" download>Modèle de devis <span>Word · modifiable</span></a><a href="/atelier-vtc/fiche-calcul-course.xlsx" download>Fiche de calcul d’une course <span>Excel · avec formules</span></a></div>
   </section>;
 }

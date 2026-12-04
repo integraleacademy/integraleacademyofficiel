@@ -23,18 +23,45 @@ const screens = {
 } as const;
 
 const views = [
-  ['video', 'Extrait vidéo'],
-  ['cours', 'Leçon illustrée'],
-  ['parcours', 'Espace stagiaire'],
+  ['parcours', 'Mon parcours'],
+  ['cours', 'Voir le cours'],
+  ['exercice', 'Essayer un exercice'],
 ] as const;
 
 type View = typeof views[number][0];
 
-export function VtcElearningPreview() {
-  const [view, setView] = useState<View>('video');
-  const screen = view === 'video' ? null : screens[view];
+// Gestion Stagiaires, module H, atelier H.02 « Préparer un itinéraire », question q1.
+const departureTimes = ['8 h 15', '8 h 35', '8 h 25'];
+const correctTime = '8 h 15';
 
-  return <div id="extrait-vtc" className={experience.demoPreview} role="region" aria-label="Aperçu du parcours e-learning VTC">
+function RouteExercise() {
+  const [submitted, setSubmitted] = useState<string | null>(null);
+
+  return <form className={styles.quiz} onSubmit={event => {
+    event.preventDefault();
+    setSubmitted(String(new FormData(event.currentTarget).get('departure')));
+  }} onChange={() => setSubmitted(null)} onReset={() => setSubmitted(null)}>
+    <p className={styles.label}>Atelier H.02 · Préparer un itinéraire</p>
+    <fieldset>
+      <legend>Arrivée souhaitée 9 h, trajet 35 min et marge 10 min. Quel départ au plus tard selon ces hypothèses&nbsp;?</legend>
+      {departureTimes.map(time => <label key={time}>
+        <input type="radio" name="departure" value={time} required />{time}
+      </label>)}
+    </fieldset>
+    <button type="submit" className={styles.checkAnswer}>Vérifier ma réponse</button>
+    <div className={styles.feedback} role="status">{submitted !== null && <>
+      <strong>{submitted === correctTime ? 'Bonne réponse !' : 'La réponse attendue est 8 h 15.'}</strong>
+      <p>On remonte depuis l’arrivée. 9 h − 35 min − 10 min = 8 h 15, avant de compter le temps d’installation.</p>
+    </>}</div>
+    {submitted !== null && <button type="reset" className={styles.textLink}>Recommencer l’exercice</button>}
+  </form>;
+}
+
+export function VtcElearningPreview() {
+  const [view, setView] = useState<View>('parcours');
+  const screen = view === 'exercice' ? null : screens[view];
+
+  return <div className={experience.demoPreview} role="region" aria-label="Aperçu du parcours e-learning VTC">
     <div className={`${experience.browserBar} ${styles.previewBar}`}><span aria-hidden="true">● ● ●</span><span>Votre espace e-learning VTC</span></div>
     <div className={experience.slideChoices} role="group" aria-label="Choisir un aperçu du parcours VTC">
       {views.map(([key, label]) => <button key={key} type="button" aria-pressed={view === key} aria-controls="vtc-elearning-panel" onClick={() => setView(key)}>{label}</button>)}
@@ -48,13 +75,7 @@ export function VtcElearningPreview() {
           <h4>{screen.title}</h4><p>{screen.description}</p>
           <a href={screen.src} className={styles.textLink} target="_blank" rel="noopener noreferrer">Agrandir la capture ↗</a>
         </figcaption>
-      </figure> : <figure className={styles.lessonFilm}>
-        <video controls preload="none" playsInline poster="/videos/vtc/preparer-un-itineraire.webp" aria-label="Extrait du cours Préparer un itinéraire">
-          <source src="/videos/vtc/preparer-un-itineraire.mp4" type="video/mp4" />
-          <track kind="captions" src="/videos/vtc/preparer-un-itineraire.vtt" srcLang="fr" label="Français" default />
-        </video>
-        <figcaption className={experience.slideCaption}><h4>Préparer un itinéraire</h4><p>Un extrait de 45 secondes du module H.</p></figcaption>
-      </figure>}
+      </figure> : <RouteExercise />}
     </div>
   </div>;
 }
