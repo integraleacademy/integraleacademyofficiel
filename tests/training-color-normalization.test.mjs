@@ -101,8 +101,9 @@ test('le planning conserve la charte avec des repères colorés subtils', () => 
   assert.match(planning, /const themeClass = planningThemeForSession\(session\)/);
   assert.match(planning, /planning-accent-card/);
   assert.match(planning, /planning-accent-indicator/);
-  assert.match(planning, /planning-calendar-bar/);
-  assert.match(planning, /planning-formation-card-selected/);
+  assert.match(planning, /themeForSession=\{planningThemeForSession\}/);
+  assert.match(read('src/app/planning/PlanningCalendar.tsx'), /styles\.calendarRow\} \$\{themeForSession\(session\)/);
+  assert.match(planning, /planningThemeClass\(selectedFormationDetails\?\.accent/);
   assert.match(planning, /planning-neutral-action/);
   assert.doesNotMatch(planning, /planning-accent-bg|planning-accent-shadow|planning-accent-chip/);
   assert.match(globals, /\.planning-accent-selected \{[^}]*rgb\(var\(--planning-accent\) \/ \.075\)/);
