@@ -1,3 +1,5 @@
+import { TrainingImmersionSection } from './TrainingImmersionSection';
+import { btsImmersion } from '@/data/bts-immersion';
 import { btsProgrammeIllustrations } from '@/data/programme-illustrations';
 import { ADMISSIONS_URL, SEPTEMBER_INTAKE } from '@/data/admissions';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
@@ -213,6 +215,8 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
       </div>
     </section>
 
+    <TrainingImmersionSection intro={`En ${shortName}, les ateliers reprennent des situations que vous pouvez rencontrer en alternance. Voici trois exercices de votre spécialité.`}
+      examples={btsImmersion[code]} />
     <ApsFacilitiesSections course={journeyId}>
       <div className={styles.campusResourceSummary}>
         <div><p className={styles.eyebrow}>Apprendre par la pratique</p><h3>Des situations de métier.<br />Des équipements pour s’entraîner</h3><p>{course.campusEquipment?.intro ?? `En ${shortName}, les exercices en salle reprennent des situations que vous pouvez rencontrer en entreprise.`}</p><p className={styles.small}>Préparer une mission en équipe.</p></div>

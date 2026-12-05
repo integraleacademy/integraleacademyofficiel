@@ -1,3 +1,4 @@
+import { ViewportVideo } from './ViewportVideo';
 import Image from 'next/image';
 import Link from 'next/link';
 import { despInitialAdminData } from '@/data/despInitial';
@@ -83,10 +84,10 @@ export function DespChoiceReferencePage() {
         description="Découvrez le déroulement de la formation initiale, puis les étapes de la VAE pour faire reconnaître votre expérience de dirigeant."
         actions={<a href="#desp-comparatif">Comparer les deux parcours ↓</a>}>
         <div className={filmStyles.stage}>
-          <video className={filmStyles.localVideo} controls playsInline preload="none" aria-labelledby="presentation-video-titre"
+          <ViewportVideo className={filmStyles.localVideo} controls preload="none" aria-labelledby="presentation-video-titre"
             poster="/videos/desp/initiale-ou-vae.webp" src="/videos/desp/initiale-ou-vae.mp4">
             <a href="/videos/desp/initiale-ou-vae.mp4">Ouvrir la vidéo de présentation du DESP</a>
-          </video>
+          </ViewportVideo>
         </div>
       </CourseFilmSection>
 

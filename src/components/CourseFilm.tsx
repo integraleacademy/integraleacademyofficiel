@@ -47,7 +47,7 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
     const host = mount.current;
     const screen = stage.current;
     const page = screen.closest('[data-course-design]') ?? screen;
-    const preference = (followPageSound && pageSound.get(page)) || { muted: false };
+    const preference = (followPageSound && pageSound.get(page)) || { muted: true };
     if (followPageSound) pageSound.set(page, preference);
     let waitingForSound = false;
     let wasAudible = false;
@@ -116,12 +116,12 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
         updateSoundControl();
         volumeTimer = window.setInterval(updateSoundControl, 500);
       }
-      if (!manual && (visibleRatio <= .5 || !resume)) return;
+      if (!manual && (visibleRatio <= 0 || !resume)) return;
       if (!frame) {
         frame = document.createElement('iframe');
         const url = new URL(`https://www.youtube-nocookie.com/embed/${video.id}`);
         url.search = new URLSearchParams({
-          ...(followPageSound ? { autoplay: '1', mute: preference.muted ? '1' : '0' } : {}),
+          autoplay: '1', mute: preference.muted ? '1' : '0',
           enablejsapi: '1', origin: window.location.origin, playsinline: '1', controls: '1', rel: '0', hl: 'fr',
         }).toString();
         frame.title = fullTitle;
@@ -169,7 +169,7 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
               waitingForSound = !preference.muted;
               wasAudible = false;
               setSound('off');
-              if (document.hidden || (!manual && visibleRatio <= .5)) return;
+              if (document.hidden || (!manual && visibleRatio <= 0)) return;
               if (triedMutedPlayback) {
                 manual = false;
                 resume = false;
@@ -202,7 +202,7 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
 
     function retrySound(event: Event) {
       if (!event.isTrusted || !waitingForSound || preference.muted || !ready || !player || disposed || failed) return;
-      if (document.hidden || visibleRatio <= .5 || (activePlayer && activePlayer !== player)) return;
+      if (document.hidden || visibleRatio <= 0 || (activePlayer && activePlayer !== player)) return;
       if (event.target instanceof Element && event.target.closest('[data-film-control]')) return;
       if (event instanceof KeyboardEvent && (event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.key === 'Escape')) return;
       // Browsers can require a fresh, trusted gesture in order to upgrade muted autoplay.
@@ -235,10 +235,19 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
     };
     startManually.current = () => { manual = true; resume = true; sync(); };
     const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
-      visibleRatio = entry.intersectionRatio;
+      visibleRatio = entry.isIntersecting ? Math.max(entry.intersectionRatio, Number.EPSILON) : 0;
       sync();
-    }, { threshold: [0, .51, 1] });
+    }, { threshold: 0 });
+    function measure() {
+      const bounds = screen.getBoundingClientRect();
+      visibleRatio = bounds.height > 0 && bounds.bottom > 0 && bounds.top < innerHeight ? 1 : 0;
+      sync();
+    }
     observer?.observe(screen);
+    if (!observer) {
+      window.addEventListener('scroll', measure, { passive: true });
+      measure();
+    }
     document.addEventListener('visibilitychange', sync);
     if (followPageSound) {
       document.addEventListener('click', retrySound);
@@ -250,6 +259,7 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
       changeSound.current = null;
       stopWatchingVolume();
       observer?.disconnect();
+      window.removeEventListener('scroll', measure);
       document.removeEventListener('visibilitychange', sync);
       document.removeEventListener('click', retrySound);
       document.removeEventListener('keydown', retrySound);

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { ViewportVideo } from './ViewportVideo';
 import { CourseFilmSection } from './CourseFilmSection';
 import styles from './CourseFilm.module.css';
 
@@ -35,32 +36,9 @@ export function LocalCourseFilm({ film, label, title, duration, assetVersion, tr
     if (!element) return;
     const video = element;
     const viewport = window.matchMedia(mobile);
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
-    let ratio = 0;
-    let observed = false;
-    let firstPlay = true;
-    let resume = false;
     let savedTime = 0;
     let continueAfterResize = false;
 
-    const tryPlay = () => { void video.play().catch(() => { /* The poster or native controls allow a manual start. */ }); };
-    function sync() {
-      if (document.hidden || (observed && ratio === 0)) {
-        if (!video.paused) {
-          resume = true;
-          video.pause();
-        }
-      } else if (ratio > .5 && (resume || (firstPlay && !motion.matches && !connection?.saveData))) {
-        firstPlay = false;
-        resume = false;
-        tryPlay();
-      }
-    }
-    function onPlay() {
-      firstPlay = false;
-      sync();
-    }
     function onLayoutChange() {
       setFile(viewport.matches ? portrait : wide);
       setFailed(false);
@@ -75,27 +53,16 @@ export function LocalCourseFilm({ film, label, title, duration, assetVersion, tr
     function onMetadata() {
       if (savedTime > 0) video.currentTime = Math.min(savedTime, video.duration);
       savedTime = 0;
-      if (continueAfterResize && !document.hidden && ratio > 0) tryPlay();
+      if (continueAfterResize && !document.hidden && video.autoplay) void video.play().catch(() => {});
       continueAfterResize = false;
     }
 
     setFile(viewport.matches ? portrait : wide);
-    const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
-      ratio = entry.intersectionRatio;
-      observed = true;
-      sync();
-    }, { threshold: [0, .51, 1] });
-    observer?.observe(video);
-    video.addEventListener('play', onPlay);
     video.addEventListener('loadedmetadata', onMetadata);
     viewport.addEventListener('change', onLayoutChange);
-    document.addEventListener('visibilitychange', sync);
     return () => {
-      observer?.disconnect();
-      video.removeEventListener('play', onPlay);
       video.removeEventListener('loadedmetadata', onMetadata);
       viewport.removeEventListener('change', onLayoutChange);
-      document.removeEventListener('visibilitychange', sync);
     };
   }, [wide, portrait]);
 
@@ -125,13 +92,13 @@ export function LocalCourseFilm({ film, label, title, duration, assetVersion, tr
         <a href={action.href}>{action.label} <span aria-hidden="true">↓</span></a>
       </>}>
       <div className={`${styles.stage} ${styles.localStage}`}>
-        <video ref={ref} controls playsInline muted tabIndex={started && !failed ? 0 : -1} preload="none" aria-label={title} aria-describedby={transcriptId}
+        <ViewportVideo videoRef={ref} controls loop tabIndex={started && !failed ? 0 : -1} preload="none" aria-label={title} aria-describedby={transcriptId}
           className={styles.localVideo} onPlaying={() => setStarted(true)} onError={() => setFailed(true)}
           onVolumeChange={event => setMuted(event.currentTarget.muted || event.currentTarget.volume === 0)}>
           <source media={mobile} src={portrait} type="video/mp4" />
           <source src={wide} type="video/mp4" />
           <a href={wide}>{openLabel}</a>
-        </video>
+        </ViewportVideo>
         {(!started || failed) && (
           <a className={styles.poster} href={file} onClick={playFromPoster} aria-label={failed ? openLabel : `Lire « ${title} »`}>
             <picture>

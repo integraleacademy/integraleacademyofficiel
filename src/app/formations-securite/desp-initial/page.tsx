@@ -1,6 +1,6 @@
+import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { programmeIllustrations } from '@/data/programme-illustrations';
-import { TrainingPracticeCards, TrainingPracticeArtwork } from '@/components/TrainingPracticeCards';
 import { despArtwork } from '@/data/manualIllustrations';
 import Image from 'next/image';
 import { TrainingAdmission, TrainingExamExperience } from '@/components/ApsExperienceSections';
@@ -155,20 +155,18 @@ export default async function DespInitialPage(){
         </TrainingReferenceSection>
       }
       immersion={
-        <TrainingReferenceSection id="pratique" eyebrow="03 — Immersion & pédagogie" title="Construisez votre véritable projet d’entreprise"
-          intro="La formation ne se limite pas à l’apprentissage de la réglementation. Le candidat travaille sur un projet concret de création, de reprise ou de développement d’une entreprise de sécurité privée." tone="dark">
-          <TrainingPracticeCards items={[
-            { icon: '◎', title: 'Étude du marché', text: jobMissions[0].description, artwork: originalArtwork['desp-initial-agrement'] },
-            { icon: '↗', title: 'Prévisionnel financier', text: jobMissions[1].description, artwork: despArtwork.finances },
-            { icon: '◇', title: 'Organisation de l’entreprise', text: jobMissions[3].description, artwork: despArtwork.organisation },
-            { icon: '⇄', title: 'Politique commerciale', text: jobMissions[4].description, artwork: despArtwork.client },
-          ].map(({icon,title,text,artwork}) => ({icon,title,text,visuals:[{kind:title,illustration:<TrainingPracticeArtwork illustration={artwork} />}] }))} />
+        <TrainingImmersionSection intro="Travaillez sur un projet de création ou de reprise d’entreprise de sécurité privée. Chaque atelier fait avancer une partie de votre dossier."
+          examples={[
+            { title: 'Étudier son marché', text: 'Identifiez les clients potentiels, comparez les offres locales et préparez votre proposition commerciale.', illustration: despArtwork.client },
+            { title: 'Chiffrer une prestation', text: 'Construisez le budget prévisionnel de votre projet à partir des besoins en personnel et des coûts de fonctionnement.', illustration: despArtwork.finances },
+            { title: 'Organiser le service', text: 'Répartissez les responsabilités et préparez un planning cohérent avec les prestations proposées à votre client.', illustration: despArtwork.organisation },
+          ]} detailLabel="Découvrir les travaux du projet de création ou de reprise">
           <div className="mt-7 grid items-center gap-6 lg:grid-cols-2">
             <MissionAnimation variant="despInitial" compact illustration={originalArtwork['desp-initial-mission']} />
             <div><h3 className="mb-4 text-2xl font-black">Votre projet de création ou de reprise</h3><BulletList items={project} /></div>
           </div>
           <Note>Les travaux réalisés pendant la formation restent pédagogiques et ne remplacent pas les conseils personnalisés d’un avocat, d’un expert-comptable ou d’un professionnel du droit.</Note>
-        </TrainingReferenceSection>
+        </TrainingImmersionSection>
       }
       campus={<><CourseTeamBanner /><DespTrainingCentres id="ecole-desp-initial" /></>}
       brochure={<CourseBrochureCard course="dirigeant" />}

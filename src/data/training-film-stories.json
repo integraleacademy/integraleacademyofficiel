@@ -10,6 +10,42 @@
     }
   },
   "films": {
+    "ssiap-2": {
+      "label": "SSIAP 2",
+      "fullName": "Chef d’équipe de sécurité incendie",
+      "title": "Encadrer une équipe de sécurité incendie",
+      "heroImage": "ssiap-2/chef-equipe.webp",
+      "scenes": [
+        {
+          "lead": "Préparez",
+          "accent": "le briefing.",
+          "note": "Répartissez les postes et transmettez les consignes.",
+          "image": "formation-scenes-manuel/ssiap-2-galerie-briefing.webp"
+        },
+        {
+          "lead": "Coordonnez",
+          "accent": "les agents.",
+          "note": "Suivez les informations au poste de sécurité.",
+          "image": "ssiap-2/coordination-pc.webp"
+        },
+        {
+          "lead": "Formez",
+          "accent": "votre équipe.",
+          "note": "Animez un exercice et accompagnez les agents.",
+          "image": "ssiap-2/formation-equipe.webp"
+        },
+        {
+          "lead": "Présentez",
+          "accent": "le bilan.",
+          "note": "Transmettez un compte rendu au chef de service.",
+          "image": "ssiap-2/compte-rendu.webp"
+        }
+      ],
+      "invitation": [
+        "Inscrivez-vous",
+        "en SSIAP 2."
+      ]
+    },
     "ssiap-3": {
       "label": "SSIAP 3",
       "fullName": "Chef de service de sécurité incendie",

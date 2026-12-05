@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import { ADMISSIONS_URL } from '@/data/admissions';
-import { AdmissionsBrand } from './AdmissionsBrand';
 import type { ReactNode } from 'react';
 import styles from './BtsMosExperience.module.css';
 
@@ -40,7 +39,6 @@ export function DirectAdmissionsCard({ label, description, note = 'L’équipe a
 }) {
   return <article className={styles.applicationCard}>
     <p className={styles.eyebrow}>{label}</p>
-    <AdmissionsBrand />
     <h3>Votre dossier<br />de pré-inscription en ligne</h3>
     <p>{description}</p><Apply href={ADMISSIONS_URL}>S’inscrire en ligne</Apply><p className={styles.small}>{note}</p>
   </article>;

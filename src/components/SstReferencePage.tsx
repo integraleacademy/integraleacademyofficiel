@@ -1,3 +1,4 @@
+import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
 import { programmeIllustrations, programmeOverviews } from '@/data/programme-illustrations';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
 import { TrainingPresentationFilm } from '@/components/TrainingPresentationFilm';
@@ -184,8 +185,12 @@ export function SstReferencePage({ sessions }: { sessions: TrainingDatesPricingS
         </Section>
       }
       immersion={
-        <Section id="pratique" eyebrow="03 — Immersion & pédagogie" title="Une pédagogie très concrète" tone="dark"
-          intro="Démonstrations, entraînements guidés et scénarios proches de votre environnement de travail.">
+        <TrainingImmersionSection intro="Avec le formateur, vous jouez une situation d’accident du travail. Chaque stagiaire s’exerce, observe les autres et reçoit un retour sur ses gestes."
+          examples={[
+            { title: 'Repérer un danger', text: 'Sur un poste de travail reconstitué, repérez ce qui peut encore blesser une personne et expliquez votre choix au groupe.', illustration: sstArtwork.prevention },
+            { title: 'Passer l’alerte', text: 'Un stagiaire joue le témoin et un autre les secours. Entraînez-vous à décrire le lieu et la situation au téléphone.', illustration: sstArtwork.alerte },
+            { title: 'S’entraîner sur mannequin', text: 'Sous la conduite du formateur, pratiquez les gestes de secours avec un mannequin et un défibrillateur pédagogique.', illustration: sstArtwork.defibrillateur },
+          ]} detailLabel="Découvrir les six ateliers de secourisme">
           <TrainingMotionGallery variant="sst" illustrations={sstPracticeArtwork} practiceCards={{
             hazard: { icon: '◇', text: emergencySteps[0][2], focus: '50% 37%' },
             examine: { icon: '◎', text: emergencySteps[1][2], focus: '50% 44%' },
@@ -194,7 +199,7 @@ export function SstReferencePage({ sessions }: { sessions: TrainingDatesPricingS
             cpr: { icon: '♡', text: 'S’entraîner sur un mannequin de formation.', focus: '50% 55%' },
             dae: { icon: 'ϟ', text: 'S’exercer à utiliser le défibrillateur avec le formateur.', focus: '50% 55%' },
           }} />
-        </Section>
+        </TrainingImmersionSection>
       }
       campus={<TrainingReferenceCampus editorialId="ecole-sst" groupLabel="Par session SST" groupSize="4 à 10" />}
       brochure={<CourseBrochureCard course="sst" />}

@@ -2,8 +2,8 @@
  * Render one of the films described in src/data/training-film-stories.json.
  * Example: node scripts/render-training-film.cjs bts-gpme portrait
  * Authoring uses @napi-rs/canvas, ffmpeg and the Manrope 550/700/800 and
- * Instrument Serif Italic TTFs in FILM_FONTS. FILM_AUDIO is the licensed
- * 30-second stereo music master. Pass an optional fourth argument `poster`
+ * Instrument Serif Italic TTFs in FILM_FONTS. The default 30-second stereo score is Élan.
+ * FILM_AUDIO and FILM_AUDIO_CREDIT can override it for a different production. Pass an optional fourth argument `poster`
  * to generate only the cover and review frames (FILM_REVIEW_DIR).
  */
 const fs = require('node:fs');
@@ -218,9 +218,10 @@ async function main() {
     }
     return;
   }
-  if (!process.env.FILM_AUDIO) throw new Error('Set FILM_AUDIO to the licensed music master.');
+  const music = process.env.FILM_AUDIO || path.join(publicDir, 'videos/musique/elan.m4a');
+  const credit = process.env.FILM_AUDIO_CREDIT || (process.env.FILM_AUDIO ? '' : 'Élan · Composition originale pour Intégrale Academy');
   const outfile = path.join(dest, `${format}.mp4`);
-  const ff = spawn('ffmpeg', ['-nostdin', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pixel_format', 'rgba', '-video_size', `${canvas.width}x${canvas.height}`, '-framerate', String(framesPerSecond), '-i', 'pipe:0', '-i', process.env.FILM_AUDIO, '-map', '0:v:0', '-map', '1:a:0', '-t', String(duration), '-filter_threads', '1', '-vf', 'scale=iw:ih:in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-threads', '2', '-g', '60', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '144k', '-ac', '2', '-ar', '48000', '-map_metadata', '-1', '-metadata', `title=${story.label} – ${story.title}`, '-metadata', 'artist=Intégrale Academy', '-metadata', 'comment=Musique : Epical Drums 05 – Grigoriy Nuzhny. Mixkit Stock Music Free License.', '-movflags', '+faststart', outfile], { stdio: ['pipe', 'ignore', 'inherit'] });
+  const ff = spawn('ffmpeg', ['-nostdin', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pixel_format', 'rgba', '-video_size', `${canvas.width}x${canvas.height}`, '-framerate', String(framesPerSecond), '-i', 'pipe:0', '-i', music, '-map', '0:v:0', '-map', '1:a:0', '-t', String(duration), '-filter_threads', '1', '-vf', 'scale=iw:ih:in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-threads', '2', '-g', '60', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '144k', '-ac', '2', '-ar', '48000', '-map_metadata', '-1', '-metadata', `title=${story.label} – ${story.title}`, '-metadata', 'artist=Intégrale Academy', '-metadata', `comment=${credit}`, '-movflags', '+faststart', outfile], { stdio: ['pipe', 'ignore', 'inherit'] });
   const finished = once(ff, 'exit');
   for (let i = 0; i < framesPerSecond * duration; i++) {
     const t = i / framesPerSecond;

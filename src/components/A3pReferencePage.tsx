@@ -1,3 +1,4 @@
+import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { EnrollmentContact } from './EnrollmentContact';
 import { programmeIllustrations, programmeOverviews } from '@/data/programme-illustrations';
@@ -97,7 +98,7 @@ const salaryFactors = ['Niveau de risque', 'Durée', 'Horaires', 'Mobilité', 'C
 const registrationFormUrl = informationRequestHref({ formation: a3pConfig.slug });
 const a3pNavigationItems = [
   { label: 'Métier', href: '#metier' },
-  { label: 'Immersion', href: '#pedagogie' },
+  { label: 'Immersion', href: '#pratique' },
   { label: 'Programme', href: '#programme' },
   { label: 'Examen', href: '#examen' },
   { label: 'Dates & tarifs', href: '#dates-tarifs' },
@@ -206,7 +207,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
       }
       immersion={
         <>
-          <Section id="competences" label="03 — Compétences" title={<>Ce que vous saurez faire <em>en fin de formation</em></>}>
+          <Section id="competences" label="Compétences du métier" title={<>Ce que vous saurez faire <em>en fin de formation</em></>}>
             <div className={styles.skillsGrid}>
               {skillPillars.map(skill => (
                 <article key={skill.title} className={styles.skillCard}>
@@ -221,7 +222,12 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
               ))}
             </div>
           </Section>
-          <Section id="pedagogie" label="04 — Immersion & pédagogie" title={<>Comment se déroule <span className="text-emerald-300">un exercice&nbsp;?</span></>} intro="Entre Cannes et Saint-Tropez, les stagiaires s’entraînent en groupe avec leur formateur. Voici un exemple de séance." tone="dark">
+          <TrainingImmersionSection anchor="pedagogie" intro="Sur la Côte d’Azur, les stagiaires alternent les rôles de client et de professionnel pendant les exercices encadrés."
+            examples={[
+              { title: 'Préparer un rendez-vous', text: 'En équipe, reprenez le programme du client et convenez des horaires et des responsabilités de chacun.', illustration: a3pArtwork.briefing },
+              { title: 'Accueillir un client', text: 'Un stagiaire joue le client. Présentez-vous, écoutez ses demandes et reformulez les consignes utiles à son accompagnement.', illustration: a3pArtwork.discretion },
+              { title: 'Accompagner un déplacement', text: 'Accompagnez le client à son rendez-vous puis échangez avec le formateur sur la communication de l’équipe.', illustration: a3pArtwork.deplacement },
+            ]} detailLabel="Voir le déroulement d’un exercice complet">
             <article className={styles.exercise}>
               <div>
                 <h3>Accompagner un client à un rendez-vous</h3>
@@ -231,7 +237,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
                 {exerciseSteps.map(([title, description]) => <li key={title}><strong>{title}</strong><p>{description}</p></li>)}
               </ol>
             </article>
-          </Section>
+          </TrainingImmersionSection>
         </>
       }
       campus={<TrainingReferenceCampus editorialId="ecole-a3p" groupLabel="Par session A3P" />}
