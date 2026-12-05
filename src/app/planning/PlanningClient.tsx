@@ -6,7 +6,6 @@ import { scheduledIntakes } from '@/data/intakes';
 import { upcomingFamilies } from '@/data/upcoming-trainings';
 import { publicIntakePeriod } from '@/lib/planning-data';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { formatSessionDate, formatSessionPeriod, formatSplitInPersonPeriod, hasDetailedDeliveryPeriods } from '@/lib/public-sessions';
 import { getSessionSeatAvailability, resolveSessionSeatCapacity } from '@/lib/session-seat-availability';
@@ -18,7 +17,7 @@ import { SsiapCourseChoices } from './SsiapCourseChoices';
 import { DirectorLocationChoices } from './DirectorLocationChoices';
 import { formatVtcExamDate, vtcCourse, vtcRegistrationMessage } from '@/data/vtc';
 import styles from './planning.module.css';
-import { PlanningPreview, OtherPlanningFormations, isMainPlanningFormation, type PlanningFormationKey } from './PlanningPreview';
+import { PlanningHero, type PlanningFormationKey } from './PlanningHero';
 import { NextSessionSummary } from '@/components/NextSessionSummary';
 import { PlanningIcon as Icon, type PlanningIconName as IconName } from '@/components/PlanningIcon';
 import { PlanningCalendar } from './PlanningCalendar';
@@ -43,21 +42,15 @@ const formationFilters: {
   key: Exclude<FormationFilterKey, 'all'>;
   label: string;
   previewDetail?: string;
-  eyebrow: string;
-  description: string;
   category: CategoryKey;
   slugs: string[];
   accent: PlanningAccent;
   image: string;
-  filterImage: string;
 }[] = [
   {
     key: 'aps',
     image: '/images/planning-metiers/aps.webp',
-    filterImage: '/images/formation-scenes-manuel/aps-mission-ronde.webp',
     label: 'APS',
-    eyebrow: 'Surveillance humaine',
-    description: 'Agent de prévention et de sécurité',
     category: 'security',
     slugs: ['aps'],
     accent: 'blue',
@@ -65,10 +58,7 @@ const formationFilters: {
   {
     key: 'a3p',
     image: '/images/planning-metiers/a3p.webp?v=manuel-aps-4',
-    filterImage: '/images/formation-scenes-manuel/a3p-mission-trajets.webp',
     label: 'A3P',
-    eyebrow: 'Protection rapprochée',
-    description: 'Agent de protection physique des personnes',
     category: 'security',
     slugs: ['a3p', 'a3p-apr'],
     accent: 'green',
@@ -76,10 +66,7 @@ const formationFilters: {
   {
     key: 'director',
     image: '/images/planning-metiers/dirigeant.webp',
-    filterImage: '/images/formation-scenes-manuel/desp-initial-appel-offres.webp',
     label: 'DIRIGEANT',
-    eyebrow: 'DESP / DSSP',
-    description: 'Diriger une entreprise de sécurité privée',
     category: 'security',
     slugs: ['desp', 'desp-dssp', 'desp-initial', 'desp-vae'],
     accent: 'orange',
@@ -87,11 +74,8 @@ const formationFilters: {
   {
     key: 'ssiap',
     image: '/images/ssiap-1/manuel/recyclage.webp',
-    filterImage: '/images/formation-scenes-manuel/ssiap-1-mission-ensemble.webp',
     label: 'Sécurité incendie',
     previewDetail: 'SSIAP 1, 2 et 3',
-    eyebrow: 'SSIAP 1, 2 et 3',
-    description: 'Formations initiales, recyclages et remises à niveau',
     category: 'fire',
     slugs: ['ssiap-1', 'ssiap1', 'ssiap-2', 'ssiap2', 'ssiap-3', 'ssiap3', 'recyclage-remise-a-niveau-ssiap'],
     accent: 'red',
@@ -99,23 +83,20 @@ const formationFilters: {
   {
     key: 'vtc',
     image: '/images/planning-metiers/vtc.webp',
-    filterImage: '/images/formation-scenes-manuel/vtc-parcours.webp',
     label: vtcCourse.label,
-    eyebrow: 'Transport de personnes',
-    description: 'Préparer les épreuves théorique et pratique',
     category: 'vtc',
     slugs: ['vtc'],
     accent: 'violet',
   },
-  { key: 'poei', label: 'POEI sécurité privée', eyebrow: 'Entreprises', description: 'Préparation opérationnelle à l’emploi', category: 'security', accent: 'green', slugs: ['poei'], image: '/images/formation-scenes-manuel/aps-mission-incident.webp', filterImage: '/images/formation-scenes-manuel/aps-mission-incident.webp' },
-  { key: 'cpsp', label: 'Chef de poste', eyebrow: 'Sécurité privée', description: 'Chef de poste en sécurité privée (CPSP)', category: 'security', accent: 'blue', slugs: ['cpsp'], image: '/images/formation-scenes-manuel/aps-pc-pedagogique.webp', filterImage: '/images/formation-scenes-manuel/aps-pc-pedagogique.webp' },
-  { key: 'sst', label: 'SST', eyebrow: 'Secourisme', description: 'Sauveteur secouriste du travail', category: 'security', accent: 'green', slugs: ['sst'], image: '/images/sst/manuel/formation.webp', filterImage: '/images/formation-scenes-manuel/sst-pedagogie.webp' },
-  { key: 'parcoursalternance', label: 'Parcours sécurité en alternance', eyebrow: 'Apprentissage', description: 'APS, A3P et SSIAP 1 en un an', category: 'alternance', accent: 'blue', slugs: ['parcoursalternance'], image: '/images/illustrations-2026/parcours-pratique.webp', filterImage: '/images/illustrations-2026/parcours-pratique.webp' },
-  { key: 'bts', label: 'BTS', eyebrow: 'Bac +2', description: 'Sept BTS en alternance', category: 'alternance', accent: 'violet', slugs: scheduledIntakes.filter(intake => intake.training.category === 'bts').map(intake => intake.training.slug), image: '/images/formation-scenes-manuel/bts-campus-mixte.webp', filterImage: '/images/formation-scenes-manuel/bts-campus-mixte.webp' },
+  { key: 'poei', label: 'POEI sécurité privée', category: 'security', accent: 'green', slugs: ['poei'], image: '/images/formation-scenes-manuel/aps-mission-incident.webp' },
+  { key: 'cpsp', label: 'Chef de poste', category: 'security', accent: 'blue', slugs: ['cpsp'], image: '/images/formation-scenes-manuel/aps-pc-pedagogique.webp' },
+  { key: 'sst', label: 'SST', category: 'security', accent: 'green', slugs: ['sst'], image: '/images/sst/manuel/formation.webp' },
+  { key: 'parcoursalternance', label: 'Parcours sécurité en alternance', category: 'alternance', accent: 'blue', slugs: ['parcoursalternance'], image: '/images/illustrations-2026/parcours-pratique.webp' },
+  { key: 'bts', label: 'BTS', category: 'alternance', accent: 'violet', slugs: scheduledIntakes.filter(intake => intake.training.category === 'bts').map(intake => intake.training.slug), image: '/images/formation-scenes-manuel/bts-campus-mixte.webp' },
   ...upcomingFamilies.map(family => ({
-    key: family.id, label: family.label, eyebrow: family.level ?? 'Alternance', description: family.items.map(course => course.tabLabel).join(' · '),
+    key: family.id, label: family.label,
     category: 'alternance' as const, accent: 'gold' as const, slugs: family.items.map(course => course.anchorId),
-    image: family.items[0].imageSrc, filterImage: family.items[0].imageSrc,
+    image: family.items[0].imageSrc,
   })),
 ];
 
@@ -522,10 +503,6 @@ export function PlanningClient({ initialSessions, initialLocation = 'all', reque
   const [registrationSession, setRegistrationSession] = useState<Session | null>(linkedSession);
   const sessionTrigger = useRef<HTMLElement | null>(null);
 
-  const formationSessionCounts = useMemo(
-    () => Object.fromEntries(formationFilters.map((formation) => [formation.key, sortedSessions.filter((session) => formationMatchesSlug(formation, session.training?.slug)).length])) as Record<Exclude<FormationFilterKey, 'all'>, number>,
-    [sortedSessions],
-  );
   const selectedFormationDetails = activeFormation === 'all' ? null : formationFilters.find((formation) => formation.key === activeFormation) || null;
   const activePlanningTheme = planningThemeClass(selectedFormationDetails?.accent || 'gold');
   const selectedSsiapCourse = activeFormation === 'ssiap' ? ssiapPlanningCourses.find(course => course.key === activeSsiapCourse) : undefined;
@@ -617,82 +594,15 @@ export function PlanningClient({ initialSessions, initialLocation = 'all', reque
 
   return (
     <main className={styles.page}>
-      <section className={`${styles.hero} relative isolate overflow-hidden border-b border-academy-line/70 bg-[#f7f1e7] px-4 py-14 text-[#141820] sm:py-16 lg:py-20`} data-page-hero>
-        <div className="absolute -right-40 -top-48 -z-10 h-[34rem] w-[34rem] rounded-full bg-academy-gold/20" />
-        <div className="absolute -bottom-48 left-[38%] -z-10 h-[28rem] w-[28rem] rounded-full border border-academy-gold/20" />
-
-        <div className={`page-container ${styles.heroLayout}`}>
-          <div className={`reveal ${styles.heroIntro}`}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#d9b548] bg-white/60 px-4 py-2 text-[10px] font-black uppercase tracking-[.2em] text-[#8f6810]">
-              <Icon name="calendar" className="h-4 w-4" />
-              Planning des formations
-            </span>
-            <h1 className={`mt-6 font-black tracking-[-.045em] ${styles.heroTitle}`}>
-              Consultez les dates,<br />{' '}
-              <em className="text-[#926400]">trouvez votre formation</em>
-            </h1>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href="#choisir-formation" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#111b2a] px-6 py-4 text-sm font-black text-white transition hover:-translate-y-0.5">
-                Choisir ma formation
-                <Icon name="arrow" className="h-4 w-4 text-academy-gold" />
-              </a>
-              <button type="button" onClick={() => showFormationDates('all')} className="inline-flex items-center justify-center gap-2 rounded-full border border-[#cfc3ae] bg-white/70 px-6 py-4 text-sm font-black text-[#141820] transition hover:-translate-y-0.5 hover:border-academy-gold">
-                Voir toutes les dates
-                <Icon name="calendar" className="h-4 w-4 text-[#926400]" />
-              </button>
-            </div>
-          </div>
-
-          <PlanningPreview key={`${activeFormation}-${activeSsiapCourse}-${selectedDirectorLocation?.key}`} formations={previewFormations} initialFormation={activeFormation} initialSsiapCourse={activeSsiapCourse} initialDirectorLocation={selectedDirectorLocation?.key} onChoose={showFormationDates} renderSession={session => <NextSessionSummary session={session} price={displayPrice(session)} availability={planningSeatAvailability(session)} />} />
-        </div>
-      </section>
-
-      <section id="choisir-formation" className="relative overflow-hidden bg-[#101a29] py-14 text-white sm:py-16">
-        <div className="absolute -left-40 -top-40 h-80 w-80 rounded-full bg-academy-gold/[.07]" />
-        <div className="page-container relative">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="text-[10px] font-black uppercase tracking-[.2em] text-academy-gold">Accès direct</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Quelle formation recherchez-vous ?</h2>
-              <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-white/58 sm:text-base">Cliquez sur votre parcours pour afficher immédiatement les dates correspondantes.</p>
-            </div>
-            <button type="button" onClick={() => chooseFormation('all')} className={'w-fit rounded-full px-5 py-3 text-xs font-black transition ' + (activeFormation === 'all' ? 'bg-academy-gold text-academy-gold-text' : 'border border-white/15 bg-white/5 text-white hover:bg-white/10')}>
-              Toutes les formations
-            </button>
-          </div>
-
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {formationFilters.filter(isMainPlanningFormation).map(formation => {
-              const count = formationSessionCounts[formation.key];
-              const selected = activeFormation === formation.key;
-              return (
-                <button
-                  key={formation.key}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => chooseFormation(formation.key)}
-                  className={styles.formationCard + ' ' + planningThemeClass(formation.accent) + ' planning-formation-card group flex min-h-[13.5rem] flex-col rounded-[1.45rem] border p-5 text-left transition duration-300 hover:-translate-y-1 ' + (selected ? 'planning-formation-card-selected' : '')}
-                >
-                  <span className={styles.formationImage}><Image src={formation.filterImage} alt="" width={300} height={190} sizes="(max-width: 640px) 90vw, (max-width: 1280px) 33vw, 200px" /><span className={styles.formationCheck} aria-hidden="true"><Icon name="check" className="h-4 w-4" /></span></span>
-                  <span className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[.14em] text-white/55">
-                    <span aria-hidden="true" className="planning-accent-indicator h-2 w-2 shrink-0 rounded-full" />
-                    {formation.eyebrow}
-                  </span>
-                  <span className="mt-5 block text-xl font-black tracking-tight">{formation.label}</span>
-                  <span className="mt-2 block text-xs font-semibold leading-5 text-white/48">{formation.description}</span>
-                  <span className="mt-auto flex items-center justify-between border-t border-white/10 pt-4 text-[10px] font-black uppercase tracking-[.08em]">
-                    {formation.key === 'director' ? 'Choisir mon centre' : formation.key === 'ssiap' ? 'Choisir mon parcours' : count ? count + (count > 1 ? ' sessions' : ' session') : 'Créer une alerte'}
-                    <span className={'grid h-7 w-7 place-items-center rounded-full transition group-hover:translate-x-1 ' + (selected ? 'bg-academy-gold text-academy-gold-text' : 'bg-white/10 text-white')}>
-                      <Icon name="arrow" className="h-3.5 w-3.5" />
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          <OtherPlanningFormations formations={formationFilters} onChoose={chooseFormation} />
-        </div>
-      </section>
+      <PlanningHero
+        key={`${activeFormation}-${activeSsiapCourse}-${selectedDirectorLocation?.key}`}
+        formations={previewFormations}
+        initialFormation={activeFormation}
+        initialSsiapCourse={activeSsiapCourse}
+        initialDirectorLocation={selectedDirectorLocation?.key}
+        onChoose={showFormationDates}
+        renderSession={session => <NextSessionSummary session={session} price={displayPrice(session)} availability={planningSeatAvailability(session)} />}
+      />
 
       {requestedSession && !linkedSession && activeFormation === 'vtc' && <p role="status" className="page-container py-4 font-semibold text-academy-ink">Cette session VTC n’est plus ouverte. Choisissez une autre date dans le planning.</p>}
       <section id="sessions" className={activePlanningTheme + ' page-container py-14 sm:py-20'}>
