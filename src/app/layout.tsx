@@ -6,7 +6,6 @@ import { OrganizationSeo } from '@/components/OrganizationSeo';
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
 import { PageSeo } from '@/components/PageSeo';
 import './globals.css';
-import './admissions-brand.css';
 import './global-contact-cta-continuous.css';
 import { Header, Footer } from '@/components/ui';
 import { GoogleRatingBadge } from '@/components/GoogleRatingBadge';

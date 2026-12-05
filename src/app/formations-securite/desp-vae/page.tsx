@@ -1,3 +1,4 @@
+import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
 import { programmeIllustrations } from '@/data/programme-illustrations';
 import Image from 'next/image';
 import { TrainingAdmission, TrainingExamExperience } from '@/components/ApsExperienceSections';
@@ -165,9 +166,17 @@ export default async function DespVaePage(){
         </TrainingReferenceSection>
       }
       immersion={
-        <TrainingReferenceSection id="parcours" eyebrow="03 — Immersion & pédagogie" title="Le parcours VAE en six étapes" tone="dark">
+        <>
+        <TrainingImmersionSection intro="En VAE, le travail porte sur votre expérience de dirigeant. Voici trois exemples de ce que vous préparez avec votre accompagnateur."
+          examples={[
+            { title: 'Décrire une décision vécue', text: 'Reprenez une situation réelle de votre parcours. Précisez votre rôle, la décision que vous avez prise et son résultat.', illustration: originalArtwork['desp-vae-parcours-entretien'] },
+            { title: 'Réunir ses preuves', text: 'Sélectionnez les documents professionnels qui étayent votre récit et expliquez ce que chacun démontre.', illustration: originalArtwork['desp-vae-preuves'] },
+            { title: 'Préparer l’entretien', text: 'Présentez une expérience à votre accompagnateur et entraînez-vous à expliquer vos choix devant le jury.', illustration: originalArtwork['desp-vae-jury'] },
+          ]} />
+        <TrainingReferenceSection id="parcours" eyebrow="Votre démarche de validation" title="Le parcours VAE en six étapes" tone="dark">
           <DespIllustratedCards items={steps} variant="vae" />
         </TrainingReferenceSection>
+        </>
       }
       campus={<TrainingReferenceCampus editorialId="ecole-desp-vae" groupLabel="Accompagnement VAE" groupSize="Individualisé"
         description="L’accompagnement peut être réalisé à distance selon l’organisation convenue. Le lieu, la date et le format du jury dépendent de la convocation du certificateur." />}

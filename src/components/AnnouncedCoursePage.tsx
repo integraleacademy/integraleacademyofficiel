@@ -1,4 +1,3 @@
-import { AdmissionsBrand } from './AdmissionsBrand';
 import { BachelorReferencePage } from './BachelorReferencePage';
 import { TrainingPresentationFilm } from './TrainingPresentationFilm';
 import { programmeIllustrations } from '@/data/programme-illustrations';
@@ -128,7 +127,7 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
     <TrainingCourseSections
       admission={<Section id="admission" eyebrow="02 — Admission" title={<>Votre dossier est-il prêt <em>pour cette formation ?</em></>} tone="stone">
         <TrainingAdmission course={course.anchorId} action={registrationHref} actionLabel={registrationLabel}
-          lead={<><AdmissionsBrand /><h3>Votre parcours,<br /><em>votre candidature</em></h3><p>{tp ? 'Retrouvez ce titre professionnel sur le portail des admissions d’Intégrale Academy pour préparer votre candidature en alternance.' : project ? 'Voici les conditions envisagées dans le projet publié par l’école.' : 'Votre formation et votre expérience sont le point de départ de l’échange avec l’équipe.'}</p></>}
+          lead={<><h3>Votre parcours,<br /><em>votre candidature</em></h3><p>{tp ? 'Retrouvez ce titre professionnel sur le portail des admissions d’Intégrale Academy pour préparer votre candidature en alternance.' : project ? 'Voici les conditions envisagées dans le projet publié par l’école.' : 'Votre formation et votre expérience sont le point de départ de l’échange avec l’équipe.'}</p></>}
           points={detail.admission.map(([title, content]) => ({ title, content: <p>{content}</p> }))}
           note="Un besoin lié au handicap ? Échangez avec l’équipe sur les aménagements possibles."
           steps={tp ? 'Choix du titre → Dossier sur le portail des admissions → Suivi de la candidature' : 'Choisir la formation → Déposer son dossier en ligne → Échanger avec l’école'} />

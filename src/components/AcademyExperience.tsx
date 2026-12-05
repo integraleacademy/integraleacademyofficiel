@@ -1,5 +1,6 @@
 'use client';
 
+import { ViewportVideo } from './ViewportVideo';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { homeEditorialArtwork } from '@/data/siteIllustrations';
 import { TeamPortrait } from '@/components/TeamPortrait';
@@ -13,40 +14,22 @@ const appointmentUrl = 'https://assistance-alw9.onrender.com/demande-information
 
 export function AcademyFilm({ compact = false }: { compact?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const pausedByUser = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const [failed, setFailed] = useState(false);
   const titleId = useId();
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    let visible = false;
-    const sync = () => {
-      if (!visible || document.hidden || motion.matches || saveData) video.pause();
-      else if (!pausedByUser.current && !motion.matches && !saveData) void video.play().catch(() => {});
-    };
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: .25 });
-    observer.observe(video);
-    document.addEventListener('visibilitychange', sync);
-    motion.addEventListener('change', sync);
-    return () => { observer.disconnect(); document.removeEventListener('visibilitychange', sync); motion.removeEventListener('change', sync); };
-  }, []);
-
   const togglePlayback = () => {
     const video = videoRef.current;
     if (!video) return;
-    if (video.paused) { pausedByUser.current = false; void video.play().catch(() => setFailed(true)); }
-    else { pausedByUser.current = true; video.pause(); }
+    if (video.paused) { void video.play().catch(() => setFailed(true)); }
+    else { video.pause(); }
   };
 
   return <section className={`${styles.filmSection} ${compact ? styles.filmCompact : ''}`} aria-labelledby={titleId}>
     <div className={styles.container}>
       <div className={styles.cinema}>
-        <video ref={videoRef} src={filmUrl} poster={posterUrl} muted loop playsInline preload="none" aria-label="Présentation animée d’Intégrale Academy" aria-describedby={`${titleId}-transcript`} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} onTimeUpdate={() => { const v = videoRef.current; if (v && Number.isFinite(v.duration) && v.duration > 0) setProgress(v.currentTime / v.duration * 100); }} />
+        <ViewportVideo videoRef={videoRef} src={filmUrl} poster={posterUrl} loop preload="none" aria-label="Présentation animée d’Intégrale Academy" aria-describedby={`${titleId}-transcript`} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} onTimeUpdate={() => { const v = videoRef.current; if (v && Number.isFinite(v.duration) && v.duration > 0) setProgress(v.currentTime / v.duration * 100); }} />
         {!playing && !failed && <button type="button" className={styles.bigPlay} onClick={togglePlayback} aria-label="Lire le film de présentation"><span aria-hidden="true">▶︎</span></button>}
         {failed && <div className={styles.filmFallback}><p>Découvrez notre école et nos formations.</p><Link href="/ecole">Visiter l’école <span aria-hidden="true">↗︎</span></Link></div>}
         <div className={styles.filmControls}>

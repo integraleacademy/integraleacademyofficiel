@@ -1,6 +1,7 @@
+import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { EnrollmentContact } from './EnrollmentContact';
-import { SsiapInitialNavigation, SsiapInitialSections, SsiapInitialContact, SsiapSkills } from './SsiapInitialSections';
+import { SsiapInitialNavigation, SsiapInitialSections, SsiapInitialContact, SsiapRoleComparison, SsiapSkills } from './SsiapInitialSections';
 import { SsiapCourseFilm } from './SsiapCourseFilm';
 import { CourseJourney } from '@/components/CourseJourney';
 import { SsiapExamExperience } from './SsiapExperienceSections';
@@ -25,9 +26,8 @@ import { SsiapPracticeQuestion } from './SsiapDiscovery';
 import { SsiapTestimonials } from './SsiapTestimonials';
 import { ssiapRegistrationHref, ssiapSessionFormula } from '@/lib/ssiap-registration';
 import styles from './SsiapReferencePage.module.css';
-import { TrainingMotionGallery } from '@/components/TrainingMotionGallery';
 import { ManualArtwork } from '@/components/ManualArtwork';
-import { ssiapArtwork, ssiapPracticeArtwork } from '@/data/manualIllustrations';
+import { ssiapArtwork } from '@/data/manualIllustrations';
 import { originalArtwork } from '@/data/originalArtwork';
 import { ssiapEditorialArtwork } from '@/data/siteIllustrations';
 
@@ -141,7 +141,9 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
           <ul className="grid gap-3 sm:grid-cols-2">{audiences.map(item => <li key={item} className="flex items-center gap-3 rounded-2xl bg-academy-bg p-4 font-bold">
             <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-red-100 text-xs text-red-800">✓</span>{item}</li>)}</ul>
         </article>
-        <div className="mt-8 rounded-[2rem] bg-[#EFE7D9] dark:bg-[#18232f] p-6 lg:p-8"><div className="grid gap-7 lg:grid-cols-[.65fr_1.35fr]"><div><Eyebrow>SSIAP 1 ou APS ?</Eyebrow><h3 className="mt-3 text-3xl font-black">Deux qualifications, deux missions</h3><p className="mt-3 leading-7 text-academy-muted">Le SSIAP 1 concerne la sécurité incendie. L’APS concerne la surveillance humaine et le gardiennage. L’un ne remplace pas l’autre.</p></div><div className="grid gap-4 sm:grid-cols-2"><div className="rounded-[1.5rem] bg-white dark:bg-[#202c39] p-5"><p className="text-xs font-black uppercase tracking-[.2em] text-red-700">SSIAP 1</p><p className="mt-3 text-xl font-black">Prévention et intervention incendie</p></div><div className="rounded-[1.5rem] bg-[#0D1725] p-5 text-white"><p className="text-xs font-black uppercase tracking-[.2em] text-blue-300">APS</p><p className="mt-3 text-xl font-black">Surveillance et sécurité privée</p></div></div></div></div>
+        <SsiapRoleComparison question="SSIAP 1 ou APS ?" title="Deux qualifications, deux missions"
+          description="Le SSIAP 1 concerne la sécurité incendie. L’APS concerne la surveillance humaine et le gardiennage."
+          roles={[['SSIAP 1', 'Prévention et intervention incendie'], ['APS', 'Surveillance et sécurité privée']]} />
       </Section>
     </CourseJourney>
 
@@ -160,19 +162,15 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
           </div>} />
       </Section>
     } immersion={<>
-      <Section id="competences" label="03 — Compétences" title="Ce que vous saurez faire sur le terrain">
+      <Section id="competences" label="Compétences du métier" title="Ce que vous saurez faire sur le terrain">
         <SsiapSkills skills={skills} />
       </Section>
-      <Section id="pedagogie" label="05 — Immersion & pédagogie" title={<span id="terrain-title">Comprendre en cours.<br /><em>Apprendre en pratiquant</em></span>} tone="dark"
-        intro="À Puget-sur-Argens, les connaissances prennent forme dans les exercices. Découvrez votre environnement de formation et les gestes que vous travaillerez.">
-        <TrainingMotionGallery variant="ssiap" illustrations={ssiapPracticeArtwork} practiceCards={{
-          'fire-round': { icon: '◎', text: 'Repérer les anomalies et vérifier les dégagements pendant la ronde.', focus: '50% 38%' },
-          extinguisher: { icon: '✓', text: 'Contrôler le matériel et les moyens de secours.', focus: '50% 48%' },
-          'fire-panel': { icon: '▤', text: 'Lire une information sur le système de sécurité incendie et identifier la zone concernée.' },
-          'fire-alert': { icon: '⌖', text: 'Vérifier l’origine du signal et transmettre les informations utiles.' },
-          evacuation: { icon: '→', text: 'Guider les occupants vers une sortie de secours.', focus: '50% 40%' },
-          'rescue-arrival': { icon: '⇄', text: 'Orienter les secours et leur transmettre les éléments recueillis sur place.' },
-        }} />
+      <TrainingImmersionSection anchor="pedagogie" intro="En salle et sur les installations du centre de formation, vous alternez les rôles d’agent en ronde et d’opérateur au poste de sécurité."
+        examples={[
+          { title: 'Effectuer une ronde', text: 'Parcourez un étage, repérez un dégagement encombré et consignez votre observation dans la main courante.', illustration: originalArtwork['ssiap-1-galerie-ronde'], focus: '50% 38%' },
+          { title: 'Traiter une alarme au poste de sécurité', text: 'À partir du signal affiché sur la centrale pédagogique, identifiez la zone concernée et transmettez l’information à votre binôme.', illustration: originalArtwork['ssiap-1-galerie-ssi'] },
+          { title: 'Guider une évacuation', text: 'Jouez le rôle de l’agent qui oriente les occupants vers une sortie, puis faites le point avec le formateur.', illustration: ssiapArtwork.evacuation },
+        ]} detailLabel="Voir les autres exercices et essayer le quiz">
         <div className={styles.fieldLesson}><div><Eyebrow light>Pédagogie terrain</Eyebrow><h3>On apprend en faisant</h3>
           <p>Cours réglementaires, démonstrations et entraînements sont complétés par des rondes, des manipulations et des scénarios proches du terrain.</p>
           <ul>{['Manipulation des équipements', 'Rondes avec anomalies', 'Visites applicatives', 'Mises en situation', 'Entraînement au QCM', 'Préparation à l’examen'].map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, '0')}</span>{item}</li>)}</ul></div>
@@ -181,7 +179,7 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
         <div id="mise-en-situation" className={styles.practicePanel}><SsiapPracticeQuestion />
       <div className={styles.trainer}><div><p className={styles.eyebrow}>La pratique accompagnée</p><h3>Un formateur à vos côtés</h3><p>Manipulations, rondes, mises en situation : vous vous entraînez avec un formateur et bénéficiez de retours pour progresser. L’effectif est limité à 12 stagiaires pour favoriser la pratique encadrée.</p></div><Link href="/ecole#equipe" className={styles.textLink}>Rencontrer les personnes qui vous accompagnent ↗</Link></div>
         </div>
-      </Section>
+      </TrainingImmersionSection>
     </>}
     program={
       <Section id="programme" label="04 — Programme" title={<>67 heures pour devenir <em>opérationnel</em></>}

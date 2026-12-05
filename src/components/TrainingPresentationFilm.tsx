@@ -16,7 +16,7 @@ export function TrainingPresentationFilm({ film }: { film: PresentationFilmId })
 
   return (
     <LocalCourseFilm film={film} label={story.label} title={story.title} duration="30 s"
-      assetVersion={2} transcriptId={`${film}-film-transcript`}
+      assetVersion={3} transcriptId={`${film}-film-transcript`}
       action={isBts ? { href: '#admission', label: 'Voir les modalités d’admission' } : 'series' in story ? { href: '#programme', label: 'Découvrir le programme' } : undefined}>
       {transcript}
     </LocalCourseFilm>

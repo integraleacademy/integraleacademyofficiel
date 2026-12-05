@@ -1,3 +1,6 @@
+import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
+import { ssiapArtwork } from '@/data/manualIllustrations';
+import { ssiapCourseVisuals } from '@/data/ssiapCourseVisuals';
 import { TrainingProgramExplorer } from './TrainingProgramExplorer';
 import { programmeIllustrations } from '@/data/programme-illustrations';
 import { SsiapLeadershipPage } from './SsiapLeadershipPage';
@@ -31,14 +34,13 @@ const relatedCourses = [
 const navigationItems = [
   { label: 'Missions', href: '#missions' },
   { label: 'Admission', href: '#admission' },
+  { label: 'Immersion', href: '#pratique' },
   { label: 'Programme', href: '#programme' },
-  { label: 'Pédagogie', href: '#pedagogie' },
   { label: 'Validation', href: '#validation' },
   { label: 'Dates & tarifs', href: '#dates-tarifs' },
   { label: 'FAQ', href: '#faq-ssiap' },
 ] as const;
 
-const refresherNavigationItems = navigationItems.filter(item => item.href !== '#pedagogie');
 
 function contactHref(config: SsiapCourseConfig, subject = 'inscription') {
   return `/contact?formation=${config.slug}&objet=${encodeURIComponent(subject)}`;
@@ -233,7 +235,7 @@ export function SsiapCoursePage({ config, sessions = [], datesSection }: {
       <TrainingSectionNavigation
         mark="SSIAP"
         title={config.label}
-        items={refresherNavigationItems}
+        items={navigationItems}
         registrationHref={contactHref(config, 'inscription')}
         theme="red"
       />
@@ -259,6 +261,12 @@ export function SsiapCoursePage({ config, sessions = [], datesSection }: {
         </div>
       </Section>
 
+      <TrainingImmersionSection anchor="pedagogie" intro="Les exercices de recyclage et de remise à niveau reprennent les responsabilités de votre qualification. Voici un exemple pour chaque niveau SSIAP."
+        examples={[
+          { title: 'SSIAP 1 · Reprendre une ronde', text: 'Repérez une anomalie lors d’une ronde simulée et présentez votre compte rendu au chef d’équipe.', illustration: ssiapArtwork.ronde },
+          { title: 'SSIAP 2 · Coordonner l’équipe', text: 'Au poste de sécurité, réunissez les informations des agents et faites le point sur les actions engagées.', illustration: ssiapCourseVisuals['ssiap-2'].scenes[1].illustration },
+          { title: 'SSIAP 3 · Conseiller la direction', text: 'Étudiez un cas d’établissement et présentez à la direction les mesures que vous préconisez.', illustration: ssiapCourseVisuals['ssiap-3'].scenes[0].illustration },
+        ]} />
       <CourseBrochureCard course={config.slug} />
       <Section id="programme" eyebrow="Programme réglementaire" title={`${config.duration} pour maîtriser votre fonction`} intro={config.durationDetail}>
         <TrainingProgramExplorer idPrefix="ssiap-maintien" hours={String(config.program.length)} unitLabel=""

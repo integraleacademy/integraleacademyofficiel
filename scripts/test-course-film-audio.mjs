@@ -51,7 +51,7 @@ try {
   const scenarios = [
     ['/formations-securite/aps', 'aps', 'allowed', 37, 1440],
     ['/formations-securite/a3p-apr', 'a3p', 'muted-only', 0, 1440],
-    ['/despvaeouinitial', 'desp', 'blocked', 63, 390],
+    ['/formations-securite/aps', 'aps', 'blocked', 63, 390],
     ['/dirigeant', 'desp', 'muted-only', 42, 390],
     ['/vaedirigeant', 'desp', 'allowed', 59, 1440],
   ];
@@ -66,8 +66,9 @@ try {
     await showPlayer(section);
     const frame = section.locator('iframe');
     await frame.waitFor();
-    assert.notEqual(new URL(await frame.getAttribute('src')).searchParams.get('mute'), '1');
-    const attempts = policy === 'allowed' ? [false] : [false, true];
+    assert.equal(new URL(await frame.getAttribute('src')).searchParams.get('mute'), '1');
+    assert.equal(new URL(await frame.getAttribute('src')).searchParams.get('autoplay'), '1');
+    const attempts = policy === 'blocked' ? [true, true] : [true];
     await page.waitForFunction(([key, count]) => window.filmPlayers[key]?.attempts.length >= count, [film, attempts.length]);
     const readPlayer = () => page.evaluate(key => {
       const p = window.filmPlayers[key];
@@ -76,12 +77,11 @@ try {
     const initial = await readPlayer();
     assert.deepEqual(initial.attempts, attempts);
     assert.equal(initial.state === 1, policy !== 'blocked');
-    if (initialVolume) assert.equal(initial.volume, initialVolume);
-    else assert.ok(initial.volume > 0);
+    assert.equal(initial.volume, initialVolume);
 
     const enable = section.getByRole('button', { name: 'Activer le son' });
     const disable = section.getByRole('button', { name: 'Couper le son' });
-    if (policy !== 'allowed') await enable.press('Enter');
+    await enable.press('Enter');
     await disable.waitFor();
     if (policy === 'blocked') {
       const loading = await readPlayer();
@@ -92,6 +92,7 @@ try {
     const audible = await readPlayer();
     assert.equal(audible.state, 1);
     assert.equal(audible.muted, false);
+    assert.ok(audible.volume > 0);
     await disable.click();
     await enable.waitFor();
     assert.equal((await readPlayer()).muted, true);

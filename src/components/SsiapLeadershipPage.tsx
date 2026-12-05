@@ -1,3 +1,4 @@
+import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -8,8 +9,7 @@ import { ManualArtwork } from './ManualArtwork';
 import { TrainingAdmission, TrainingExamExperience } from './ApsExperienceSections';
 import { SsiapPracticeQuestion } from './SsiapDiscovery';
 import { SsiapProgramExplorer } from './SsiapExperienceInteractions';
-import { SsiapInitialContact, SsiapInitialNavigation, SsiapInitialSections, SsiapSkills } from './SsiapInitialSections';
-import { SsiapLeadershipGallery } from './SsiapLeadershipGallery';
+import { SsiapInitialContact, SsiapRoleComparison, SsiapInitialNavigation, SsiapInitialSections, SsiapSkills } from './SsiapInitialSections';
 import { SsiapTestimonials } from './SsiapTestimonials';
 import { TrainingDatesPricingSection, type TrainingDatesPricingSession } from './TrainingDatesPricingSection';
 import { TrainingEnrollmentSection } from './TrainingEnrollmentSection';
@@ -87,7 +87,7 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
         facts={[{ label: 'Certification', value: certification, details: [role] }, { label: 'Durée et format', value: duration, details: [durationDetail, '100 % présentiel'] }, { label: 'Effectif', value: capacity, details: ['Apprentissage sur le terrain'] }]} />
     </TrainingReferenceHero>
     <SsiapInitialNavigation label={label} />
-    {level === 'ssiap-3' && <TrainingPresentationFilm film={level} />}
+    <TrainingPresentationFilm film={level} />
     <CourseJourney course={level}>
       <Section id="metier" label="01 — Le métier" title={<span id="missions">{team ? <>Encadrer les agents, <em>coordonner l’équipe</em></> : <>Diriger le service, <em>conseiller l’établissement</em></>}</span>} intro={config.intro}>
         <TrainingMissionCards items={config.missions.map((mission, i) => ({ title: mission.title, description: mission.text, illustration: visuals.missions[i], landscapeFocus: '50% 42%', body: <a className="mt-3 inline-block text-sm font-bold underline underline-offset-4" href="#programme">Découvrir ce que vous apprendrez ↗</a> }))} />
@@ -95,6 +95,10 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
           <div><p className={styles.eyebrow}>À qui s’adresse la formation ?</p><h3 className="mt-3 text-3xl font-black">{team ? 'De l’agent au chef d’équipe' : 'Prendre la direction d’un service'}</h3></div>
           <div><p className="leading-7">{config.audience}</p><a className={styles.textLink} href="#admission">Vérifier mes conditions d’accès ↗</a></div>
         </article>
+        <SsiapRoleComparison question={team ? 'SSIAP 1 ou SSIAP 2 ?' : 'SSIAP 2 ou SSIAP 3 ?'}
+          title={team ? 'De l’agent au chef d’équipe' : 'De l’équipe au service'}
+          description={team ? 'L’agent SSIAP 1 assure la prévention et intervient sur le terrain. Le chef d’équipe SSIAP 2 organise son travail et coordonne les agents.' : 'Le chef d’équipe SSIAP 2 encadre les agents en service. Le chef de service SSIAP 3 organise les moyens de l’établissement et conseille sa direction.'}
+          roles={team ? [['SSIAP 1', 'Agent de sécurité incendie'], ['SSIAP 2', 'Chef d’équipe']] : [['SSIAP 2', 'Chef d’équipe'], ['SSIAP 3', 'Chef de service']]} />
       </Section>
     </CourseJourney>
     <SsiapInitialSections course={level} label={label} capacity={seats}
@@ -107,9 +111,13 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
           afterPoints={<div className={styles.admissionLinks}>{team && <a href="/documents/certificat-medical-ssiap.pdf" target="_blank" rel="noopener noreferrer">Télécharger le certificat médical (PDF) ↗</a>}<a href="#dates-tarifs">Consulter les dates et le tarif →</a></div>} />
       </Section>}
       immersion={<>
-        <Section id="competences" label="03 — Compétences" title="Ce que vous saurez faire sur le terrain"><SsiapSkills skills={skills[level]} /></Section>
-        <Section id="pedagogie" label="05 — Immersion & pédagogie" title={<>Comprendre en cours.<br /><em>Apprendre en pratiquant</em></>} tone="dark" intro={visuals.galleryIntro}>
-          <SsiapLeadershipGallery level={level} />
+        <Section id="competences" label="Compétences du métier" title="Ce que vous saurez faire sur le terrain"><SsiapSkills skills={skills[level]} /></Section>
+        <TrainingImmersionSection anchor="pedagogie" intro={visuals.galleryIntro}
+          examples={(team ? [0, 1, 2] : [3, 0, 2]).map(index => visuals.scenes[index])}
+          detailLabel="Voir les autres exercices et essayer le quiz">
+          <div id={`${level}-scene`} className="grid gap-4 sm:grid-cols-2">{visuals.scenes.map(scene =>
+            <div key={scene.id}><h3 className="font-bold">{scene.title}</h3><p className="mt-1 text-sm text-white/75">{scene.actions.join(' · ')}</p></div>
+          )}</div>
           <div className={styles.fieldLesson}><div><p className="text-xs font-bold uppercase tracking-widest text-red-300">Pédagogie terrain</p><h3>{visuals.pedagogy.title}</h3><p>{visuals.pedagogy.text}</p>
             <ul>{visuals.pedagogy.activities.map((item, i) => <li key={item}><span>{String(i + 1).padStart(2, '0')}</span>{item}</li>)}</ul></div>
             <figure><ManualArtwork illustration={visuals.pedagogy.illustration} /><figcaption className="mt-3 text-sm text-white/75">{team ? 'Transmettre les consignes, expliquer et accompagner les agents.' : 'Étudier un bâtiment pour préparer les décisions de sécurité.'}</figcaption></figure>
@@ -117,7 +125,7 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
           <div id="mise-en-situation" className={styles.practicePanel}><SsiapPracticeQuestion course={level} />
             <div className={styles.trainer}><div><p className={styles.eyebrow}>La pratique accompagnée</p><h3>Un formateur à vos côtés</h3><p>{capacity} pour travailler sur vos mises en situation et recevoir un retour du formateur.</p></div><Link href="/ecole#equipe" className={styles.textLink}>Rencontrer les personnes qui vous accompagnent ↗</Link></div>
           </div>
-        </Section>
+        </TrainingImmersionSection>
       </>}
       program={<Section id="programme" label="04 — Programme" title={<>{duration} pour maîtriser <em>votre fonction</em></>} intro={durationDetail}>
         <TrainingProgramDownload href={`/documents/programme-${level}.pdf`} course={label} theme="red" className="mb-6 w-full sm:w-auto" />

@@ -252,7 +252,7 @@
 .applicationCard > p:not(.eyebrow) { color: var(--mos-muted); }
 .applicationCard > .button { margin-top: auto; }
 .applicationCard > .small { margin-top: 18px; margin-bottom: 0; }
-.applicationCard > :global(.admissions-signature), .parcoursupCard > .parcoursupLogo, .admissionsBrand { margin-top: 22px; }
+.parcoursupCard > .parcoursupLogo, .admissionsBrand { margin-top: 22px; }
 .admissionsBrand { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 15px; font-weight: 750; color: var(--mos-ink); }
 .parcoursupCard h3 { font-size: 22px; }
 .parcoursupStatus { width: 100%; padding: 18px; border: 1px solid #b9cef3; border-radius: 12px; background: #edf3fe; color: #173eab; }

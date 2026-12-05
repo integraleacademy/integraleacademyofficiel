@@ -16,7 +16,7 @@ import experience from './SsiapExperience.module.css';
 
 const navigationItems = [
   { label: 'Métier', href: '#metier' },
-  { label: 'Immersion', href: '#pedagogie' },
+  { label: 'Immersion', href: '#pratique' },
   { label: 'Programme', href: '#programme' },
   { label: 'Examen', href: '#examen' },
   { label: 'Dates & tarifs', href: '#dates-tarifs' },
@@ -27,6 +27,22 @@ const navigationItems = [
 
 export function SsiapInitialNavigation({ label }: { label: string }) {
   return <TrainingSectionNavigation mark="SSIAP" title={label} items={navigationItems} registrationHref="#dates-tarifs" theme="red" />;
+}
+
+export function SsiapRoleComparison({ question, title, description, roles }: {
+  question: string; title: string; description: string; roles: readonly [readonly [string, string], readonly [string, string]];
+}) {
+  return <div className="mt-8 rounded-[2rem] bg-[#EFE7D9] p-6 dark:bg-[#18232f] lg:p-8">
+    <div className="grid gap-7 lg:grid-cols-[.65fr_1.35fr]">
+      <div><p className="text-[.66rem] font-black uppercase tracking-[.24em] text-red-700 dark:text-red-300">{question}</p>
+        <h3 className="mt-3 text-3xl font-black">{title}</h3><p className="mt-3 leading-7 text-academy-muted">{description}</p></div>
+      <div className="grid gap-4 sm:grid-cols-2">{roles.map(([label, role], index) => (
+        <div key={label} className={`rounded-[1.5rem] p-5 ${index ? 'bg-[#0D1725] text-white' : 'bg-white dark:bg-[#202c39]'}`}>
+          <p className={`text-xs font-black uppercase tracking-[.2em] ${index ? 'text-blue-300' : 'text-red-700 dark:text-red-300'}`}>{label}</p>
+          <p className="mt-3 text-xl font-black">{role}</p>
+        </div>))}</div>
+    </div>
+  </div>;
 }
 
 export function SsiapSkills({ skills }: { skills: readonly (readonly string[])[] }) {

@@ -42,7 +42,7 @@ export function BachelorReferencePage({ course, detail, images, jobs, campus, re
   const name = `Bachelor ${course.shortTitle}`;
   const venue = detail.venue ?? 'Lieu à préciser';
   const admissionSteps = dms ? [
-    ['Je choisis le Bachelor DMS', 'Sur le portail Admissions Intégrale Connect, je sélectionne le Bachelor DMS en alternance.'],
+    ['Je choisis le Bachelor DMS', 'Sur le portail des admissions, je sélectionne le Bachelor DMS en alternance.'],
     ['Je prépare ma candidature', 'Je présente mon projet et je joins mon CV et les justificatifs de mon parcours.'],
     ['L’école étudie mon dossier', 'L’équipe vérifie les conditions d’entrée au DESP et au SSIAP 3 et me précise la suite.'],
     ['Je recherche mon employeur', 'Je contacte les entreprises avec l’appui de l’école. Si j’ai déjà un employeur, je transmets ses coordonnées.'],
