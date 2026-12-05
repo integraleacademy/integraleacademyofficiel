@@ -1,9 +1,10 @@
 import { programmeIllustrations } from '@/data/programme-illustrations';
+import { contactInfo } from '@/data/locations';
 import { RNCP_REVIEW_STATUS } from '@/data/certification-status';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import type { CertificationProject } from '@/data/certification-projects';
-import { TrainingReferencePage, TrainingReferenceHero, TrainingReferenceSection as Section, TrainingReferenceMissions, TrainingReferenceCampus, TrainingReferenceContact, TrainingReferenceAction, TrainingReferenceMobileBar } from '@/components/TrainingReferenceLayout';
+import { TrainingReferencePage, TrainingReferenceHero, TrainingReferenceSection as Section, TrainingReferenceMissions, TrainingReferenceCampus, TrainingReferenceAction, TrainingReferenceMobileBar } from '@/components/TrainingReferenceLayout';
 import { TrainingSectionNavigation, type TrainingSectionNavigationItem } from '@/components/TrainingSectionNavigation';
 import { TrainingProgramExplorer } from '@/components/TrainingProgramExplorer';
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
@@ -83,7 +84,7 @@ export function CertificationProjectPage({ project }: { project: CertificationPr
   const copy = presentation[project.slug];
   const theme = project.slug === 'cpiaa' ? 'turquoise' : 'violet';
   const illustration = { src: `/images/certifications/${project.slug}-hero.webp?v=manuel-aps-2`, alt: copy.heroAlt };
-  const emailHref = `mailto:ecole@integraleacademy.com?subject=${encodeURIComponent(`Information sur le projet ${project.acronym}`)}`;
+  const coursePath = project.slug === 'cpiaa' ? '/masteres/chef-de-produit-ia' : '/masteres/ingenierie-ia-generative';
   const units = project.blocks.map((block, index) => ({
     illustration: programmeIllustrations[project.slug === 'cpiaa' ? 'mastere-chef-de-produit-ia' : 'mastere-ingenierie-ia-generative'][index],
     number: block.code,
@@ -94,7 +95,7 @@ export function CertificationProjectPage({ project }: { project: CertificationPr
 
   return <article className={styles.project} data-certification-project={project.slug}>
     <TrainingReferencePage theme={theme}>
-      <TrainingReferenceHero id={project.slug} badge={`Projet de certification · ${project.acronym}`} heading={copy.heading} accent={copy.accent} title={project.title} tagline={copy.tagline} description={project.introduction} illustration={illustration} caption={copy.caption} primaryAction={{ href: '#competences', label: 'Découvrir les compétences' }}>
+      <TrainingReferenceHero id={project.slug} badge={`Projet de certification · ${project.acronym}`} heading={copy.heading} accent={copy.accent} title={project.title} tagline={copy.tagline} description={project.introduction} illustration={illustration} caption={copy.caption} primaryAction={{ href: '#competences', label: 'Découvrir les compétences' }} secondaryAction={{ href: contactInfo.phoneHref, label: `Appeler le ${contactInfo.phone}` }}>
         <aside className={styles.summary} aria-label={`Le projet ${project.acronym} en bref`}>
           <div className={styles.identity}>
             <Image src={`/images/certifications/${project.slug}.webp`} width={160} height={160} sizes="130px" alt={`Logo ${project.acronym}`} className={styles.logo} />
@@ -163,9 +164,15 @@ export function CertificationProjectPage({ project }: { project: CertificationPr
 
       <FaqDirectoryLink embedded id="faq-projet" theme={project.slug === 'cpiaa' ? 'blue' : 'violet'} />
 
-      <div id="contact"><TrainingReferenceContact href="/contact#demande" title={`Parlons de votre projet ${project.acronym}`} description="Notre équipe vous renseigne sur les compétences visées, les prérequis et les modalités envisagées. Cet échange permet aussi de faire le point sur votre parcours." additionalActions={<a href={emailHref} className={styles.emailLink}>Nous écrire au sujet de {project.acronym} →</a>} /></div>
+      <Section id="contact" eyebrow="Votre contact à l’école" title={`Une question sur le projet ${project.acronym} ?`}
+        intro="Notre équipe vous renseigne sur les prérequis, les compétences visées et les modalités du mastère." tone="paper">
+        <div className="flex flex-wrap gap-3">
+          <TrainingReferenceAction href={contactInfo.phoneHref}>Appeler le {contactInfo.phone}</TrainingReferenceAction>
+          <TrainingReferenceAction outline href={`${coursePath}#presentation-video`}>Voir le mastère en vidéo</TrainingReferenceAction>
+        </div>
+      </Section>
       <div className={styles.legal}><p>Organisme porteur : Intégrale Sécurité Formations · Nom commercial : Intégrale Academy.</p><p>{RNCP_REVIEW_STATUS} Le niveau demandé est le niveau 7 (Bac +5).</p></div>
-      <TrainingReferenceMobileBar href="#contact" label="Nous contacter" />
+      <TrainingReferenceMobileBar phoneHref={contactInfo.phoneHref} phoneLabel={contactInfo.phone} href={coursePath} label="Voir le mastère" />
     </TrainingReferencePage>
   </article>;
 }
