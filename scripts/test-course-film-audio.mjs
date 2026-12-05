@@ -49,7 +49,8 @@ async function showPlayer(section) {
 
 try {
   // The browser may start a native film before the application scripts arrive.
-  const nativeContext = await browser.newContext({ javaScriptEnabled: false });
+  const nativeContext = await browser.newContext();
+  await nativeContext.route('**/_next/static/chunks/**', route => route.abort());
   try {
     const page = await nativeContext.newPage();
     await page.goto(base + '/formations-securite/ssiap-3', { waitUntil: 'domcontentloaded' });
