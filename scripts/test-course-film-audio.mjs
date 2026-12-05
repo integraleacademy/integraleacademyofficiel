@@ -48,6 +48,22 @@ async function showPlayer(section) {
 }
 
 try {
+  // The browser may start a native film before the application scripts arrive.
+  const nativeContext = await browser.newContext();
+  await nativeContext.route('**/_next/static/chunks/**', route => route.abort());
+  try {
+    const page = await nativeContext.newPage();
+    await page.goto(base + '/formations-securite/ssiap-3', { waitUntil: 'domcontentloaded' });
+    const section = page.locator('#presentation-video');
+    const video = section.locator('video');
+    await video.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('#presentation-video video')?.currentTime > .2);
+    assert.ok(await video.evaluate(v => v.controls && v.muted && new URL(v.poster).pathname.endsWith('/paysage.webp')));
+    assert.equal(await section.locator('a[aria-label^="Lire"]').count(), 0);
+    assert.ok(await section.getByRole('button', { name: 'Activer le son' }).isVisible());
+  } finally {
+    await nativeContext.close();
+  }
   const scenarios = [
     ['/formations-securite/aps', 'aps', 'allowed', 37, 1440],
     ['/formations-securite/a3p-apr', 'a3p', 'muted-only', 0, 1440],
