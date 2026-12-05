@@ -1,3 +1,4 @@
+import { EnrollmentContact } from './EnrollmentContact';
 import { SsiapInitialNavigation, SsiapInitialSections, SsiapInitialContact, SsiapSkills } from './SsiapInitialSections';
 import { SsiapCourseFilm } from './SsiapCourseFilm';
 import { CourseJourney } from '@/components/CourseJourney';
@@ -209,7 +210,7 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
         <header className={editorial.intro}><div><h2><span>Du premier appel à votre entrée en formation.</span><span>Nous vous accompagnons de A à Z</span></h2>
           <p><strong>Cinq étapes, un dossier maîtrisé</strong></p></div><CTA href="#dates-tarifs">Commencer mon inscription →</CTA></header>
         <ol className={editorial.steps}>{enrollment.map((item, index) => <li key={item}><span className={editorial.stepNumber}>{String(index + 1).padStart(2, '0')}</span><div><h3>{item}</h3>
-          {index === 0 && <a href="tel:0422470768">Appeler le 04 22 47 07 68 →</a>}
+          {index === 0 && <EnrollmentContact />}
           {index === 1 && <a href="#admission">Consulter les prérequis →</a>}
           {index === 3 && <a href="/documents/certificat-medical-ssiap.pdf" target="_blank" rel="noopener noreferrer">Télécharger le certificat médical (PDF) ↗</a>}
         </div></li>)}</ol>

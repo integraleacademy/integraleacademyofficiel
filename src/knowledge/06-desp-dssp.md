@@ -17,7 +17,7 @@ Certification : DESP, RNCP n°40385, agrément dirigeant CNAPS.
 
 Public : futurs dirigeants, créateurs, repreneurs ou managers en sécurité privée.
 
-Prérequis : niveau 4 ou expérience sécurité privée ; 3 ans minimum dans la sécurité privée.
+Prérequis : niveau 4 (Bac) ou expérience sécurité privée ; 3 ans minimum dans la sécurité privée.
 
 Objectifs : obtenir l’agrément dirigeant CNAPS, piloter juridiquement, financièrement et commercialement une structure, manager les moyens humains et opérationnels.
 

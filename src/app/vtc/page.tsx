@@ -26,14 +26,12 @@ import {
 } from '@/components/TrainingReferenceLayout';
 import { TrainingSectionNavigation } from '@/components/TrainingSectionNavigation';
 import { VtcAutonomousEnrollmentBanner } from '@/components/VtcAutonomousEnrollmentBanner';
-import { AcademyNotification } from '@/components/AcademyNotification';
 import { courseJourneys } from '@/data/courseJourneys';
 import { vtcArtwork } from '@/data/manualIllustrations';
 import { vtcAppointmentHref, vtcCourse, vtcFormation, vtcFundingHref, vtcRegistrationHref } from '@/data/vtc';
 import { loadPlanningSessions } from '@/lib/planning-sessions';
 import { formatSessionNumericDate } from '@/lib/public-sessions';
 import { createPageMetadata } from '@/lib/seo';
-import { VtcExamCalendar } from './VtcExamCalendar';
 import { VtcElearningPreview } from './VtcElearningPreview';
 import { vtcProgram } from './programme';
 import styles from './vtc.module.css';
@@ -86,8 +84,7 @@ const prerequisites = [
 ] as const;
 
 const practice = [
-  ['M9 5H6v16h12V5h-3 M9 3h6v4H9z M8.5 13l2.5 2.5 4.5-5', 'Vérifier le véhicule', 'Préparer le véhicule et vérifier les documents professionnels avant la prise en charge.', vtcArtwork.profession],
-  ['M16 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M17 5a3 3 0 0 1 0 6 M18 14a4 4 0 0 1 3 4v2', 'Accueillir le passager', 'Accueillir le client, confirmer la destination et l’aider à s’installer avec ses bagages.', vtcArtwork.pratique],
+  ['M9 5H6v16h12V5h-3 M9 3h6v4H9z M8.5 13l2.5 2.5 4.5-5', 'Préparer la prise en charge', 'Vérifiez le véhicule et les documents, puis accueillez le passager, confirmez sa destination et installez ses bagages.', vtcArtwork.profession],
   ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M4 10l6 2m10-2-6 2m-2 2v6 M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0', 'Conduire en sécurité', 'Adapter sa vitesse et ses distances pour assurer un trajet souple et confortable.', vtcArtwork.conduite],
   ['M5 3l2 1 2-1 3 1 3-1 2 1 2-1v18l-2-1-2 1-3-1-3 1-2-1-2 1z M8 8h8m-8 4h8m-5 4h5', 'Calculer et facturer', 'Présenter un devis, expliquer le prix au client et établir la facture en fin de course.', vtcArtwork.gestion],
 ] as const;
@@ -156,7 +153,7 @@ export default async function VtcPage() {
         ]} />
     </TrainingReferenceHero>
     <TrainingSectionNavigation mark="VTC" title="Chauffeur VTC" items={navigationItems} registrationHref={projectHref} theme="violet" />
-    <LocalCourseFilm film="vtc" label="VTC" title="Devenir chauffeur VTC" duration="30 s" assetVersion={1} transcriptId="vtc-film-transcript">
+    <LocalCourseFilm film="vtc" label="VTC" title="Devenir chauffeur VTC" duration="30 s" assetVersion={2} transcriptId="vtc-film-transcript">
       Devenez chauffeur VTC avec Intégrale Academy, centre de formation agréé à Puget-sur-Argens.
       La formule à 1 500 € tout inclus comprend la formation théorique en ligne, la formation pratique avec un formateur,
       les frais d’examen et le prêt du véhicule le jour de l’examen pratique. Vous pouvez mobiliser votre CPF selon vos droits disponibles.
@@ -190,13 +187,14 @@ export default async function VtcPage() {
           points={prerequisites.map(([title, text]) => ({ title, content: <p>{text}</p> }))} />
       </Section>}
 
-      immersion={<><Section id="pratique" eyebrow="03 — Immersion & pédagogie" title="Préparez une course de bout en bout"
+      immersion={<><Section id="pratique" eyebrow="03 — Immersion terrain" title="Trois mises en situation au volant"
         intro="Mises en situation réelles avec un formateur spécialisé VTC." tone="dark">
-        <TrainingPracticeCards iconClassName={styles.immersionIcon} items={practice.map(([path, title, text, illustration]) => ({
+        <TrainingPracticeCards columns={3} iconClassName={styles.immersionIcon} items={practice.map(([path, title, text, illustration]) => ({
           icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={path} /></svg>,
           title, text, visuals: [{ kind: title, illustration: <TrainingPracticeArtwork illustration={illustration} /> }],
         }))} />
-      </Section><VtcFareWorkshop /></>}
+        <details id="premiere-course" className={styles.workshopDisclosure}><summary>Essayer l’atelier de calcul du prix d’une course</summary><VtcFareWorkshop /></details>
+      </Section></>}
 
       campus={<TrainingReferenceCampus editorialId="ecole-vtc" title="Apprenez là où vous allez conduire"
         description="Les gares, les hôtels, les aéroports, les événements et les exigences d’une clientèle internationale font de notre territoire un cadre idéal pour apprendre le métier."
@@ -232,7 +230,7 @@ export default async function VtcPage() {
       pack={<div id="formule"><IntegraleWelcomePack course="vtc" title="Pack Intégrale Academy" /></div>}
 
       exam={<Section id="examen" eyebrow="06 — Examen" title="Deux épreuves. Une préparation complète"
-        intro="L’examen est organisé par la Chambre de métiers et de l’artisanat. Nous vous préparons aux connaissances attendues comme aux conditions réelles de l’épreuve pratique." tone="dark">
+        intro="La Chambre de métiers et de l’artisanat (CMA) fixe les dates des deux épreuves et vous adresse votre convocation. Nous vous préparons à la théorie et à la conduite en conditions réelles." tone="dark">
         <TrainingExamExperience metric="2" label="L’examen VTC expliqué simplement" description="Admissibilité puis admission"
           theory={<><p className={experience.kicker}>Admissibilité · L’examen théorique</p><h3>7 épreuves<span>Environ 3 h 50</span></h3>
             <ul><li>5 matières communes Taxi/VTC</li><li>2 matières spécifiques au VTC</li><li>Questions sous forme de QCM et de QRC</li><li>Moyenne pondérée minimale : 10/20</li><li>Certaines notes sont éliminatoires</li></ul></>}
@@ -244,23 +242,23 @@ export default async function VtcPage() {
         </TrainingExamExperience>
       </Section>}
 
-      dates={<TrainingDatesPricingSection id="dates-tarifs" eyebrow="07 — Dates & tarifs" title="Votre calendrier jusqu’à l’examen"
-        intro="Choisissez votre date d’examen théorique et repérez la limite d’inscription correspondante. Vous pouvez commencer les cours en ligne dès que votre inscription est finalisée."
-        compact theme="violet" sessions={sessions} registrationHref={session => vtcRegistrationHref(session.id)} fundingSimulatorHref={vtcFundingHref} defaultPrice={vtcCourse.priceLabel}
-        priceDescription="Prix tout inclus · Finançable par le CPF selon éligibilité" priceAction={{ href: fundingHref, label: 'Étudier mon financement' }}
-        calendar={<VtcExamCalendar dates={dates} />}>
-        <AcademyNotification id="notification-vtc" person="cassandre">
-          Bonne nouvelle, on vous prête la voiture pour l’épreuve pratique. <strong>Les frais d’examen sont aussi inclus.</strong>
-        </AcademyNotification>
-        <p className={styles.calendarNote}>{vtcCourse.examNotice} <a href={cmaCalendar}>Calendrier officiel CMA PACA 2027 (PDF)</a></p>
-        <PracticeBooking />
+      dates={<TrainingDatesPricingSection id="dates-tarifs" eyebrow="07 — Dates & tarifs" title="Choisissez votre prochaine session"
+        intro={<>{vtcCourse.examNotice} La théorie en ligne démarre dès votre inscription. <a className={styles.textLink} href={cmaCalendar}>Calendrier officiel CMA PACA 2027 (PDF)</a></>}
+        compact theme="violet" sessions={sessions} initialSessionLimit={2} showSessionTitle={false} showSessionPrice={false} underlineDisclosure={false}
+        registrationHref={session => vtcRegistrationHref(session.id)} emptyTitle="Prochain examen à confirmer" emptyDescription="Contactez l’équipe pour connaître la prochaine date d’examen et la limite d’inscription." emptyAction={appointmentAction}
+        fundingSimulatorHref={vtcFundingHref} defaultPrice={vtcCourse.priceLabel} defaultLocation={vtcCourse.location}
+        priceDescription="Formule complète · Frais d’examen et véhicule double commande inclus" priceAction={{ href: fundingHref, label: 'Étudier mon financement' }}>
+        <details className={styles.offerDetails}><summary>Ce que comprend la formule et les options de pratique seule</summary>
+          <dl className={styles.included}>{included.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+          <PracticeBooking />
+        </details>
       </TrainingDatesPricingSection>}
 
       enrollment={<>
-        <TrainingEnrollmentSection number="08" title="De votre demande à votre entrée en formation." registrationAnchor={null} fundingSimulatorHref={vtcFundingHref}
+        <TrainingEnrollmentSection number="08" simpleHeading title="Du premier appel à votre entrée en formation" registrationAnchor={null} fundingSimulatorHref={vtcFundingHref}
           intro="Choisissez votre examen et transmettez votre demande en ligne. Cassandre MENARD peut vous accompagner pour vérifier vos prérequis et préparer votre financement."
           steps={[
-            { title: 'Choisissez votre examen', description: <>Envoyez votre demande pour la date souhaitée. Vous pouvez aussi <a href={vtcAppointmentHref}>réserver un appel avec Cassandre MENARD</a>.</> },
+            { title: 'Planifiez votre premier échange', description: 'Choisissez avec Cassandre la date d’examen qui convient à votre projet.' },
             { title: 'Préparez votre projet', description: 'Avec votre conseillère, vérifiez votre permis, les pièces du dossier et la date limite d’inscription à l’examen.' },
             { title: 'Choisissez votre financement', description: <>Étudiez vos droits CPF, une demande auprès de France Travail ou un règlement personnel.<br /><a href={identityUrl} target="_blank" rel="noopener noreferrer">Préparer mon Identité Numérique →</a></> },
             { title: 'Finalisez votre inscription', description: 'Avec l’équipe, validez votre dossier et les modalités de règlement avec votre conseillère.' },
@@ -274,12 +272,7 @@ export default async function VtcPage() {
             ['CPF', 'Mobilisez vos droits. Financement possible selon votre éligibilité et les règles applicables à votre dossier.'],
             ['France Travail', 'Présentez votre projet. Nous préparons avec vous les éléments utiles à transmettre à votre conseiller.'],
             ['Paiement personnel', 'Échelonnez votre règlement. Des solutions en 3, 4 ou 10 fois peuvent être étudiées selon votre situation.'],
-          ]}>
-          <div className={styles.offerSummary}><div><p className={styles.label}>L’offre Intégrale · Formation complète</p><h3>Prix tout inclus</h3><strong>{vtcCourse.priceLabel}</strong>
-            <p><a className={styles.textLink} href="tel:0422470768">Ou appeler le 04 22 47 07 68</a></p>
-            <a className={styles.textLink} href={practiceBooking}>Réserver la pratique seule →</a></div>
-            <dl className={styles.included}>{included.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl></div>
-        </TrainingEnrollmentSection>
+          ]} />
         <VtcAutonomousEnrollmentBanner />
       </>}
 

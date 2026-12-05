@@ -30,7 +30,7 @@ const comparisonDetails: Record<TrainingVisual, ComparisonDetails> = {
       'Prévenir et gérer les incidents',
       'Porter les premiers secours grâce au SST inclus',
     ],
-    certification: 'TFP APS · niveau 3',
+    certification: 'TFP APS · niveau 3 (CAP / BEP)',
     certificationNote: 'Puis demande de carte professionnelle au CNAPS',
     price: '1 700 € TTC',
     priceNote: 'Formation complète · SST inclus',

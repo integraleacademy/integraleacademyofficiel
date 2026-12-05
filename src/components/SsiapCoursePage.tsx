@@ -7,6 +7,7 @@ import { TrainingReferencePage, TrainingReferenceCampus } from '@/components/Tra
 import compactHeroStyles from '@/components/CompactHero.module.css';
 import { serializeCourseJsonLd } from '@/lib/seo';
 import Link from 'next/link';
+import { EnrollmentContact } from './EnrollmentContact';
 
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
 import { TrainingSectionNavigation } from '@/components/TrainingSectionNavigation';
@@ -247,7 +248,7 @@ export function SsiapCoursePage({ config, sessions = [], datesSection }: {
             <article key={item.title} className="rounded-[1.7rem] border border-academy-line bg-white p-5 shadow-soft">
               <div className="flex items-start gap-4">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-red-100 font-black text-red-700">{index + 1}</span>
-                <div><h3 className="text-xl font-black">{item.title}</h3><p className="mt-2 leading-7 text-academy-muted">{item.text}</p></div>
+                <div><h3 className="text-xl font-black">{item.title}</h3><p className="mt-2 leading-7 text-academy-muted">{item.text}</p>{index === 0 && <EnrollmentContact />}</div>
               </div>
             </article>
           ))}

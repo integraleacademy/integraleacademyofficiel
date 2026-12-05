@@ -4,7 +4,7 @@ import { originalArtwork } from '@/data/originalArtwork';
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { TrainingJourney } from './TrainingJourney';
+import { TrainingJourney, type TrainingJourneyStep, type TrainingJourneyTheme } from './TrainingJourney';
 import styles from './ApsJourney.module.css';
 
 const steps = [
@@ -52,16 +52,36 @@ function CardNextAction({ onNext, label }: { onNext: () => void; label: string }
   return <button type="button" onClick={onNext} className={`${styles.cardAction} ${styles.cardNextAction}`} aria-label={`Étape suivante : ${label}`}><span className={styles.actionArrow}><Icon /></span></button>;
 }
 
-function JourneyVisual({ index, onNext }: { index: number; onNext: () => void }) {
+type Pair = readonly [string, string];
+type JourneyStep = Omit<TrainingJourneyStep, 'visual'>;
+export type IllustratedJourneyContent = {
+  id: string; name: string; eyebrow: string; theme: TrainingJourneyTheme; heading: Pair;
+  steps: readonly [JourneyStep, JourneyStep, JourneyStep, JourneyStep];
+  opening: { image: { src: string; alt: string }; heading: Pair; note: string };
+  study: { value: string; label: Pair; panels: readonly [Pair, Pair] };
+  practice: { heading: Pair; image: { src: string; alt: string }; note: string };
+  outcome: { code: string; role: Pair; links: readonly [readonly [string, string, string, string], readonly [string, string, string, string]] };
+};
+
+const aps: IllustratedJourneyContent = {
+  id: 'parcours-aps', name: 'APS', eyebrow: 'DEVENIR AGENT DE SÉCURITÉ · APS', theme: 'blue',
+  heading: ['De votre projet au métier d’APS,', 'passez à l’action'], steps,
+  opening: { image: originalArtwork['aps-arrivee'], heading: ['Votre premier poste', 'dans la sécurité privée'], note: 'Vous pouvez intégrer la formation sans expérience préalable dans le secteur.' },
+  study: { value: '5', label: ['semaines', 'de formation'], panels: [['À distance', 'Des cours à suivre depuis votre espace personnel.'], ['À l’école', 'Des séances en groupe avec vos formateurs.']] },
+  practice: { heading: ['En binôme,', 'à la radio'], image: originalArtwork['aps-atelier-radio'], note: 'Votre collègue a-t-il compris votre message dès la première écoute ?' },
+  outcome: { code: 'APS', role: ['Agent de prévention', 'et de sécurité'], links: [['01 · LE TITRE', 'Le TFP APS', 'Réussir votre examen', '#examen'], ['02 · LA CARTE', 'La carte professionnelle', 'Ministère de l’Intérieur (CNAPS)', '#debouches']] },
+};
+
+function JourneyVisual({ content, index, onNext }: { content: IllustratedJourneyContent; index: number; onNext: () => void }) {
+  const { opening, study, practice, outcome, steps } = content;
   if (index === 0) return <div className={`${styles.card} ${styles.ambitionCard}`}>
-    {/* Illustration from the APS manual. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img className={styles.coverPhoto} src={originalArtwork['aps-arrivee'].src} alt={originalArtwork['aps-arrivee'].alt} width="1536" height="1024" loading="lazy" decoding="async" />
+    <img className={styles.coverPhoto} src={opening.image.src} alt={opening.image.alt} width="1536" height="1024" loading="lazy" decoding="async" />
     <div className={styles.coverOrbit} aria-hidden="true" />
     <CardHeader label="Le déclic" />
     <div className={styles.ambitionBody}>
-      <p className={styles.ambitionTitle}>Votre premier poste<br /><span>dans la sécurité privée</span></p>
-      <p className={styles.subtitle}>Vous pouvez intégrer la formation sans expérience préalable dans le secteur.</p>
+      <p className={styles.ambitionTitle}>{opening.heading[0]}<br /><span>{opening.heading[1]}</span></p>
+      <p className={styles.subtitle}>{opening.note}</p>
       <span className={styles.openingArrow} aria-hidden="true"><Icon kind="rise" /></span>
     </div>
     <CardNextAction onNext={onNext} label={steps[1].label} />
@@ -69,10 +89,10 @@ function JourneyVisual({ index, onNext }: { index: number; onNext: () => void })
 
   if (index === 1) return <div className={`${styles.card} ${styles.trainingCard}`}>
     <CardHeader label="Votre formation" />
-    <p className={styles.durationHeadline}><strong>5</strong><span>semaines<br />de formation</span></p>
+    <p className={styles.durationHeadline}><strong>{study.value}</strong><span>{study.label[0]}<br />{study.label[1]}</span></p>
     <div className={styles.studyPlan}>
-      <div className={styles.remoteStudy}><div className={styles.studyTop}><span>À distance</span><Icon kind="screen" /></div><p>Des cours à suivre depuis votre espace personnel.</p></div>
-      <div className={styles.schoolStudy}><div className={styles.studyTop}><span>À l’école</span><Icon kind="school" /></div><p>Des séances en groupe avec vos formateurs.</p></div>
+      <div className={styles.remoteStudy}><div className={styles.studyTop}><span>{study.panels[0][0]}</span><Icon kind="screen" /></div><p>{study.panels[0][1]}</p></div>
+      <div className={styles.schoolStudy}><div className={styles.studyTop}><span>{study.panels[1][0]}</span><Icon kind="school" /></div><p>{study.panels[1][1]}</p></div>
     </div>
     <CardNextAction onNext={onNext} label={steps[2].label} />
   </div>;
@@ -80,12 +100,12 @@ function JourneyVisual({ index, onNext }: { index: number; onNext: () => void })
   if (index === 2) return <div className={`${styles.card} ${styles.practiceCard}`}>
     <CardHeader label="Immersion terrain" />
     <div className={styles.practiceBody}>
-      <p className={styles.practiceTitle}>En binôme,<br /><span>à la radio</span></p>
+      <p className={styles.practiceTitle}>{practice.heading[0]}<br /><span>{practice.heading[1]}</span></p>
       <figure className={styles.practicePhoto}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={originalArtwork['aps-atelier-radio'].src} alt={originalArtwork['aps-atelier-radio'].alt} width="1536" height="1024" loading="lazy" decoding="async" />
+        <img src={practice.image.src} alt={practice.image.alt} width="1536" height="1024" loading="lazy" decoding="async" />
       </figure>
-      <p className={styles.practiceNote}>Votre collègue a-t-il compris votre message dès la première écoute ?</p>
+      <p className={styles.practiceNote}>{practice.note}</p>
     </div>
     <CardNextAction onNext={onNext} label={steps[3].label} />
   </div>;
@@ -94,23 +114,22 @@ function JourneyVisual({ index, onNext }: { index: number; onNext: () => void })
     <div className={styles.futureOrbit} aria-hidden="true" />
     <CardHeader label="Votre prochain chapitre" />
     <p className={styles.futureHeading}>Du titre<br /><span>au premier poste</span></p>
-    <div className={styles.destination}><strong>APS<span><Icon kind="rise" /></span></strong><p>Agent de prévention<br />et de sécurité</p></div>
+    <div className={styles.destination}><strong data-long={outcome.code.length > 3 || undefined}>{outcome.code}<span><Icon kind="rise" /></span></strong><p>{outcome.role[0]}<br />{outcome.role[1]}</p></div>
     <div className={styles.futureSteps}>
-      <Link href="#examen"><span>01 · LE TITRE<Icon kind="rise" /></span><strong>Le TFP APS</strong><small>Réussir votre examen</small></Link>
-      <Link href="#debouches"><span>02 · LA CARTE<Icon kind="rise" /></span><strong>La carte professionnelle</strong><small>Ministère de l’Intérieur (CNAPS)</small></Link>
+      {outcome.links.map(([label, title, text, href]) => <Link key={href} href={href}><span>{label}<Icon kind="rise" /></span><strong>{title}</strong><small>{text}</small></Link>)}
     </div>
     <CardAction href="#inscription-financement">Préparer mon inscription</CardAction>
   </div>;
 }
 
+export function IllustratedTrainingJourney({ content, children }: { content: IllustratedJourneyContent; children: ReactNode }) {
+  return <TrainingJourney id={content.id} continuationHref="#metier" name={content.name} theme={content.theme} eyebrow={content.eyebrow}
+    title={<>{content.heading[0]}<br /><span>{content.heading[1]}</span></>}
+    steps={content.steps.map((step, index) => ({ ...step, visual: (onNext: () => void) => <JourneyVisual content={content} index={index} onNext={onNext} /> }))}>
+    {children}
+  </TrainingJourney>;
+}
+
 export function ApsJourney({ children }: { children: ReactNode }) {
-  return <TrainingJourney
-    id="parcours-aps"
-    continuationHref="#metier"
-    name="APS"
-    theme="blue"
-    eyebrow="DEVENIR AGENT DE SÉCURITÉ · APS"
-    title={<>De votre projet au métier d’APS,<br /><span>passez à l’action</span></>}
-    steps={steps.map((step, index) => ({ ...step, visual: (onNext: () => void) => <JourneyVisual index={index} onNext={onNext} /> }))}
-  >{children}</TrainingJourney>;
+  return <IllustratedTrainingJourney content={aps}>{children}</IllustratedTrainingJourney>;
 }

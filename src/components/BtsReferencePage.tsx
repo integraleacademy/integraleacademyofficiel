@@ -3,7 +3,8 @@ import { ADMISSIONS_URL, SEPTEMBER_INTAKE } from '@/data/admissions';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
 import Image from 'next/image';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { EnrollmentContact } from './EnrollmentContact';
+import { AcademicSummary, Apply, Arrow, Disclosure, Heading, List } from './AcademicCourseLayout';
 import { ApsFacilitiesSections } from '@/components/ApsFacilitiesSections';
 import { TrainingProgramExplorer, type TrainingProgramUnit } from '@/components/TrainingProgramExplorer';
 import { BtsStudentReviews } from '@/components/TrainingCourseTestimonials';
@@ -57,27 +58,10 @@ function admissionSteps(hasParcoursup: boolean) {
   ];
 }
 
-function Arrow() {
-  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-}
-function Apply({ children = 'Je m’inscris', className = '', href = '#admission' }: { children?: ReactNode; className?: string; href?: string }) {
-  const external = href.startsWith('https://');
-  return <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} className={`${styles.button} ${className}`}>{children}<Arrow /></a>;
-}
 function ParcoursupLogo() {
   // Official asset from the Parcoursup logo kit (parcoursup.gouv.fr).
   return <Image src="/images/parcoursup-logo.png" alt="Parcoursup" width={1000} height={150} className={styles.parcoursupLogo} />;
 }
-function List({ items }: { items: readonly string[] }) {
-  return <ul className={styles.list}>{items.map(item => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul>;
-}
-function Disclosure({ title, children, id }: { title: string; children: ReactNode; id?: string }) {
-  return <details id={id} className={styles.disclosure}><summary>{title}<span aria-hidden="true">+</span></summary><div className={styles.disclosureBody}>{children}</div></details>;
-}
-function Heading({ label, title, text }: { label: string; title: ReactNode; text?: string }) {
-  return <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>{label}</p><h2>{title}</h2></div>{text && <p>{text}</p>}</div>;
-}
-
 export function BtsReferencePage({ training }: { training: BtsTrainingHighlight }) {
   const code = training.visual;
   const isMos = code === 'mos';
@@ -130,7 +114,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
     <TrainingReferencePage theme="blue">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeCourseJsonLd({
       '@context': 'https://schema.org', '@graph': [
-        { '@type': 'Course', name: course.fullName, description: course.summary, educationalCredentialAwarded: isGpme ? 'BTS - diplôme national de niveau 5' : `BTS - diplôme national de niveau 5 - RNCP ${course.rncp}`, provider: { '@type': 'EducationalOrganization', name: 'Intégrale Academy', telephone: '04 87 83 06 15', email: 'aurelie@integraleacademy.com' } },
+        { '@type': 'Course', name: course.fullName, description: course.summary, educationalCredentialAwarded: isGpme ? 'BTS - diplôme national de niveau 5 (Bac +2)' : `BTS - diplôme national de niveau 5 (Bac +2) - RNCP ${course.rncp}`, provider: { '@type': 'EducationalOrganization', name: 'Intégrale Academy', telephone: '04 87 83 06 15', email: 'aurelie@integraleacademy.com' } },
       ],
     }, training.slug) }} />
 
@@ -147,13 +131,10 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
       additionalAction={<a href={contactHref} className={styles.heroAdviser}>Une question ? Parler à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS <Arrow /></a>}
       highlights={['Après le bac', isGpme ? '2 ans en alternance' : '1 350 heures de formation', 'Puget-sur-Argens ou à distance']}
     >
-      <aside className={styles.studySummary} aria-label={`L’essentiel du ${shortName}`}>
-        <div className={styles.summaryFunding}><strong>0 €<sup>*</sup></strong><span>de frais de scolarité<br />pour l’apprenti</span></div>
-        <div className={styles.summaryFact}><span>La durée</span><strong>2 ans</strong><small>de formation</small></div>
-        <div className={styles.summaryFact}><span>Le rythme</span><strong>Alternance</strong><small>école + entreprise</small></div>
-        <div className={styles.summaryFact}><span>Votre format</span><strong>Présentiel ou 100 % en ligne</strong><small>à distance, en visioconférence</small></div>
-        <div className={styles.summaryFooter}><p>* Sous réserve de la conclusion et de la prise en charge du contrat d’apprentissage.</p><a className={styles.summaryReview} href="#avis-google">Avis Google · 4,8 / 5 <span aria-hidden="true">↗</span></a><a href="#metier">Découvrir le BTS <span aria-hidden="true">↓</span></a></div>
-      </aside>
+      <AcademicSummary name={shortName} lead={<>0 €<sup>*</sup></>} caption={<>de frais de scolarité<br />pour l’apprenti</>}
+        facts={[[ 'La durée', '2 ans', 'de formation' ], [ 'Le rythme', 'Alternance', 'école + entreprise' ], [ 'Votre format', 'Présentiel ou 100 % en ligne', 'à distance, en visioconférence' ]]}>
+        <p>* Sous réserve de la conclusion et de la prise en charge du contrat d’apprentissage.</p><a className={styles.summaryReview} href="#avis-google">Avis Google · 4,8 / 5 <span aria-hidden="true">↗</span></a><a href="#metier">Découvrir le BTS <span aria-hidden="true">↓</span></a>
+      </AcademicSummary>
     </TrainingReferenceHero>
 
     <div className={styles.navigation}><TrainingSectionNavigation mark={upperCode} title={shortName} items={navigation} registrationHref="#admission" registrationLabel="Je m’inscris" theme="bts" ariaLabel={`Sommaire du ${shortName}`} /></div>
@@ -314,7 +295,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
           </article>
         </div>
         <div className={styles.admissionIntro}><p className={styles.eyebrow}>Et ensuite ?</p><h3>De votre candidature à votre rentrée</h3></div>
-        <ol className={styles.admissionSteps}>{admissionSteps(Boolean(parcoursup)).map(([title, text], i) => <li key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+        <ol className={styles.admissionSteps}>{admissionSteps(Boolean(parcoursup)).map(([title, text], i) => <li key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{text}</p>{i === 0 && <EnrollmentContact />}</li>)}</ol>
         <Disclosure title="Les conditions d’admission et d’alternance">
           <p>Le BTS est accessible après un baccalauréat ou un titre équivalent, sous réserve de l’étude de votre dossier.</p><List items={course.admission} />
           {!isMos && course.specificPanel && <><h4>{course.specificPanel.title}</h4><p>{course.specificPanel.body}</p><List items={course.specificPanel.items} /></>}

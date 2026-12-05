@@ -13,7 +13,7 @@ export const vtcCourse = {
   priceLabel: '1 500 €',
   location: 'Côte d’Azur',
   startDescription: 'La théorie démarre dès la finalisation de votre inscription.',
-  examNotice: 'La CMA peut ajuster ces dates. Votre convocation précise le jour et l’heure de votre passage.',
+  examNotice: 'La Chambre de métiers et de l’artisanat (CMA) fixe les dates des examens théorique et pratique. Votre convocation confirme le jour, l’heure et le lieu de passage.',
 } as const;
 
 export const vtcCpfEnrollmentHref = 'https://assistance-alw9.onrender.com/inscriptions';

@@ -19,7 +19,7 @@ export function VtcFareWorkshop() {
   const vehicle = (Number(values.outward) + Number(values.returnTrip)) * Number(values.kmCost);
   const time = Number(values.minutes) * Number(values.hourly) / 60;
   const extras = Number(values.extras);
-  return <section id="premiere-course" className={styles.workshop} aria-labelledby="atelier-titre">
+  return <section className={styles.workshop} aria-labelledby="atelier-titre">
     <div className={styles.wrap}>
       <header className={styles.sectionIntro}><p className={styles.label}>Atelier pratique</p>
         <h2 id="atelier-titre">Votre première course sur la Côte d’Azur</h2>

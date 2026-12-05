@@ -19,7 +19,7 @@
 .previewBar { justify-content: flex-start; }
 .previewBar > span:last-child { color: #463059; font-size: .8rem; letter-spacing: 0; }
 
-.label, .examDate h3 small, .accreditations dt {
+.label, .accreditations dt {
   display: block;
   color: var(--course-accent);
   font-size: .72rem;
@@ -69,33 +69,12 @@
 .included dt, .outcome h4 { font-weight: 800; line-height: 1.35; }
 .included dd, .outcome p, .accreditations dd { margin-top: .4rem; color: #536174; font-size: .95rem; line-height: 1.7; }
 
-.examExtras, .dateGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.examExtras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .examExtras { margin-top: 1.5rem; }
 .examExtras p { padding: 1rem 0; border-top: 1px solid #ffffff40; color: #c8d0df; }
 .examExtras strong { display: block; color: #fff; }
 
-.examDate {
-  min-width: 0;
-  border: 1px solid #ded9cf;
-  border-radius: 1.5rem;
-  padding: clamp(1.2rem, 2.6vw, 1.65rem);
-  background: #fffdf8;
-  color: #17212b;
-}
-.examDate h3 { margin-top: 1rem; font-size: clamp(1.3rem, 2vw, 1.65rem); font-weight: 800; line-height: 1.25; letter-spacing: -.025em; }
-.examDate h3 small { color: #586477; font-size: .65rem; margin-bottom: .35rem; }
-.examDate dl { display: grid; gap: .7rem; margin-top: 1.1rem; border-top: 1px solid #ded9cf; padding-top: 1rem; }
-.examDate dt { color: #586477; font-size: .85rem; }
-.examDate dd { margin-top: .12rem; font-weight: 700; }
-.moreDates { margin-top: 1rem; }
-.moreDates summary { display: table; min-height: 44px; padding: .7rem 1.35rem; margin: 0 auto; cursor: pointer; border: 1px solid #d5c3e6; border-radius: 99px; color: var(--course-accent); font-weight: 750; }
-.moreDates summary::-webkit-details-marker { display: none; }
-.moreDates summary::after { content: ' ↓'; }
-.moreDates[open] summary::after { content: ' ↑'; }
-.moreDates summary span:last-child, .moreDates[open] summary span:first-child { display: none; }
-.moreDates[open] summary span:last-child { display: inline; }
-.moreDates[open] .dateGrid { margin-top: 1rem; }
-.calendarNote { margin: 1.25rem 0 0; color: #536174; line-height: 1.7; }
+
 .practiceBooking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: 1.2rem; margin-top: 1.8rem; border-radius: 1.5rem; padding: clamp(1.2rem, 2.5vw, 2rem); background: #272237; color: #fff; }
 .practiceBooking .label { color: #d8b4fe; }
 .practiceBooking h3, .offerSummary h3, .outcome h3 { margin-top: .45rem; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.15; letter-spacing: -.025em; font-weight: 800; }
@@ -108,7 +87,7 @@
 .outcome > div > a { margin-top: 1.3rem; }
 
 @media (max-width: 700px) {
-  .audience, .outcome, .offerSummary, .practiceBooking, .dateGrid { grid-template-columns: minmax(0, 1fr); }
+  .audience, .outcome, .offerSummary, .practiceBooking { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
   .page [data-page-hero] h1 { font-size:clamp(2.45rem,12vw,47px); }
@@ -153,3 +132,9 @@
 .downloads a:hover, .downloads a:focus-visible { background: #f8f3fa; border-color: #764997; } .downloads span { color: #64576b; font-size: .83rem; font-weight: 500; }
 @media(max-width: 760px) { .sampleGrid,.workGrid,.featuredReviews { grid-template-columns: minmax(0,1fr); } }
 @media(max-width: 390px) { .workInputs > div { grid-template-columns: minmax(0,1fr); } }
+
+.workshopDisclosure, .offerDetails { margin-top: 1.5rem; border-top: 1px solid currentColor; }
+.workshopDisclosure > summary, .offerDetails > summary { cursor: pointer; padding-block: 1rem; font-weight: 700; }
+.workshopDisclosure .workshop { padding: 1.25rem 0; border-radius: 1rem; }
+.workshopDisclosure { scroll-margin-top: 7rem; }
+.offerDetails .included { margin-top: .5rem; }

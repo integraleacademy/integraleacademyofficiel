@@ -1,9 +1,9 @@
 import stories from '@/data/training-film-stories.json';
 import { LocalCourseFilm } from './LocalCourseFilm';
 
-type Film = keyof typeof stories.films;
+export type PresentationFilmId = keyof typeof stories.films;
 
-export function TrainingPresentationFilm({ film }: { film: Film }) {
+export function TrainingPresentationFilm({ film }: { film: PresentationFilmId }) {
   const story = stories.films[film];
   const isBts = film.startsWith('bts-');
   const contact = isBts ? stories.contacts.bts : stories.contacts.centre;
@@ -16,8 +16,8 @@ export function TrainingPresentationFilm({ film }: { film: Film }) {
 
   return (
     <LocalCourseFilm film={film} label={story.label} title={story.title} duration="30 s"
-      assetVersion={1} transcriptId={`${film}-film-transcript`}
-      action={isBts ? { href: '#admission', label: 'Voir les modalités d’admission' } : undefined}>
+      assetVersion={2} transcriptId={`${film}-film-transcript`}
+      action={isBts ? { href: '#admission', label: 'Voir les modalités d’admission' } : 'series' in story ? { href: '#programme', label: 'Découvrir le programme' } : undefined}>
       {transcript}
     </LocalCourseFilm>
   );

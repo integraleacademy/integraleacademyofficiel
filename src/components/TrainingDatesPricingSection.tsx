@@ -17,6 +17,7 @@ export type TrainingDatesPricingSession = {
   remoteStartDate?: string | Date | null;
   remoteEndDate?: string | Date | null;
   examDate?: string | Date | null;
+  vtcDates?: { deadline: string | Date; theory?: string | Date | null; practical?: string | Date | null } | null;
   status?: string | null;
   seatsTotal?: number | string | null;
   seatsLeft?: number | string | null;
@@ -188,6 +189,11 @@ function serializeSession(
     remoteStartDate: serializeDate(session.remoteStartDate),
     remoteEndDate: serializeDate(session.remoteEndDate),
     examDate: serializeDate(session.examDate),
+    vtcDates: session.vtcDates ? {
+      deadline: serializeDate(session.vtcDates.deadline),
+      theory: serializeDate(session.vtcDates.theory),
+      practical: serializeDate(session.vtcDates.practical),
+    } : undefined,
     status: session.status,
     seatsTotal: session.seatsTotal,
     seatsLeft: session.seatsLeft,

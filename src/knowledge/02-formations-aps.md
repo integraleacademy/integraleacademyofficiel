@@ -7,13 +7,13 @@ updated: 2026-09-05
 
 # Formation APS – Agent de Prévention et de Sécurité
 
-La formation APS prépare au Titre à Finalité Professionnelle Agent de Prévention et de Sécurité, enregistré au RNCP sous le numéro 36648 au niveau 3. Le titre atteste l’aptitude professionnelle nécessaire pour demander ensuite la carte professionnelle « surveillance humaine ou surveillance par les systèmes électroniques de sécurité ou gardiennage » auprès du CNAPS.
+La formation APS prépare au Titre à Finalité Professionnelle Agent de Prévention et de Sécurité, enregistré au RNCP sous le numéro 36648 au niveau 3 (CAP / BEP). Le titre atteste l’aptitude professionnelle nécessaire pour demander ensuite la carte professionnelle « surveillance humaine ou surveillance par les systèmes électroniques de sécurité ou gardiennage » auprès du CNAPS.
 
 ## Références officielles
 
 - Certification : TFP Agent de Prévention et de Sécurité
 - Répertoire : RNCP36648
-- Niveau : niveau 3
+- Niveau : niveau 3 (CAP / BEP)
 - Certificateurs : CPNE des entreprises de prévention et de sécurité / ADEF
 - Échéance indiquée sur la fiche de certification : 1er juillet 2027
 - Programme : CPNEFP version V3.2, mis à jour le 23 juillet 2026

@@ -45,7 +45,7 @@ export function DespHero({ variant, title, subtitle, stats, sessions }: {
       examLabel="Jury le"
       registrationHref="/contact?formation=desp-vae"
       facts={[
-        { label: 'Certification visée', value: 'Titre DESP', details: ['Dirigeant d’entreprise de sécurité privée', `Niveau 5 · ${rncp}`] },
+        { label: 'Certification visée', value: 'Titre DESP', details: ['Dirigeant d’entreprise de sécurité privée', `Niveau 5 (Bac +2) · ${rncp}`] },
         { label: 'Parcours VAE', value: 'Durée variable', details: ['Selon votre dossier et le jury'] },
         { label: 'Accompagnement', value: 'Individualisé', details: ['Dossier de preuves', 'Préparation du jury'] },
       ]}

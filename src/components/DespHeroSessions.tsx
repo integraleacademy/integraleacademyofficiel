@@ -25,7 +25,7 @@ export function DespHeroSessions({ sessions, defaultPrice, rncp }: {
       {directorPlanningLocations.map(item => <button key={item.key} type="button" aria-pressed={location.key === item.key} onClick={() => setLocation(item)}>{item.label}</button>)}
     </div>}
     facts={[
-      { label: 'Certification', value: 'Titre DESP', details: ['Dirigeant d’entreprise de sécurité privée', `Niveau 5 · ${rncp}`] },
+      { label: 'Certification', value: 'Titre DESP', details: ['Dirigeant d’entreprise de sécurité privée', `Niveau 5 (Bac +2) · ${rncp}`] },
       { label: 'Durée et format', value: despInitialAdminData.duration.total, details: [despInitialAdminData.duration.remote, despInitialAdminData.duration.inPerson] },
       { label: 'Rythme et objectif', value: '7 semaines', details: ['Parcours intensif', 'Préparer l’agrément dirigeant CNAPS'] },
     ]}

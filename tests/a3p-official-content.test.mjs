@@ -54,7 +54,7 @@ test('les repères officiels A3P reprennent la structure visuelle de la page APS
   assert.match(component, /intro="Certification, conditions d’exercice et données d’insertion"/);
   assert.match(component, /conditionsLabel="Réalités du métier"/);
   assert.match(component, /qualification="TFP A3P" level=\{a3pConfig.level\}/);
-  assert.match(data, /level: 'Niveau 4'/);
+  assert.match(data, /level: 'Niveau 4 \(Bac\)'/);
   assert.match(shared, /Insertion nationale/);
   assert.match(shared, /Métier visé à 2 ans/);
   assert.match(component, /Autres informations de la fiche RNCP/);

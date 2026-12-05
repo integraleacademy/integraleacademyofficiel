@@ -17,7 +17,7 @@ export const btsSpecialtyContent: Record<Specialty, CourseContent> = {
     studentTitle: "Vous aimez convaincre, créer et relever des défis",
     studentDetails: ["Le BTS MCO transforme votre énergie en compétences : vente, digital, gestion, animation commerciale et management d’équipe.", "Des missions commerciales dès la formation", "Un quotidien vivant, humain et concret", "Des compétences pour évoluer rapidement"],
     parentTitle: "Vous cherchez un diplôme solide et un cadre sérieux",
-    parentDetails: ["Le parcours associe un diplôme national, deux années d’expérience professionnelle et le suivi d’une équipe identifiée.", "Diplôme d’État de niveau 5 — RNCP 38362", "Sans frais de scolarité pour l’apprenti*", "Accompagnement de la candidature jusqu’au contrat"],
+    parentDetails: ["Le parcours associe un diplôme national, deux années d’expérience professionnelle et le suivi d’une équipe identifiée.", "Diplôme d’État de niveau 5 (Bac +2) — RNCP 38362", "Sans frais de scolarité pour l’apprenti*", "Accompagnement de la candidature jusqu’au contrat"],
     missions: [
       {
         label: "Vendre", title: "Conseiller et fidéliser", scene: "profile-review",
@@ -54,7 +54,7 @@ export const btsSpecialtyContent: Record<Specialty, CourseContent> = {
     studentTitle: "Vous aimez convaincre, créer du lien et bouger",
     studentDetails: ["Le BTS NDRC transforme votre énergie en compétences commerciales : prospecter, négocier, vendre, communiquer en ligne et développer un réseau.", "Des missions concrètes dès l’alternance", "Du terrain, de la visio et des réseaux sociaux", "Un diplôme qui ouvre de nombreux secteurs"],
     parentTitle: "Vous cherchez un diplôme reconnu et une équipe disponible",
-    parentDetails: ["Le parcours associe un diplôme national, deux années d’expérience professionnelle et le suivi d’une équipe identifiée.", "Diplôme d’État de niveau 5 — RNCP 38368", "Sans frais de scolarité pour l’apprenti*", "Accompagnement de la candidature jusqu’au contrat"],
+    parentDetails: ["Le parcours associe un diplôme national, deux années d’expérience professionnelle et le suivi d’une équipe identifiée.", "Diplôme d’État de niveau 5 (Bac +2) — RNCP 38368", "Sans frais de scolarité pour l’apprenti*", "Accompagnement de la candidature jusqu’au contrat"],
     missions: [
       {
         label: "Prospecter", title: "Créer des opportunités", scene: "risk-radar",
@@ -91,7 +91,7 @@ export const btsSpecialtyContent: Record<Specialty, CourseContent> = {
     studentTitle: "Vous êtes curieux, à l’aise avec les langues et attiré par l’ailleurs",
     studentDetails: ["Le BTS CI transforme cette ouverture en compétences concrètes : négociation, import-export, logistique, langues et communication interculturelle.", "De vraies missions à dimension internationale", "L’anglais professionnel au quotidien", "Des compétences utiles dans tous les secteurs"],
     parentTitle: "Vous cherchez un diplôme solide et un cadre sérieux",
-    parentDetails: ["Le parcours associe un diplôme national, deux années d’expérience professionnelle et le suivi d’une équipe BTS clairement identifiée.", "Diplôme d’État de niveau 5 — RNCP 41759", "Sans frais de scolarité pour l’apprenti*", "Accompagnement de la candidature jusqu’au contrat"],
+    parentDetails: ["Le parcours associe un diplôme national, deux années d’expérience professionnelle et le suivi d’une équipe BTS clairement identifiée.", "Diplôme d’État de niveau 5 (Bac +2) — RNCP 41759", "Sans frais de scolarité pour l’apprenti*", "Accompagnement de la candidature jusqu’au contrat"],
     missions: [
       {
         label: "Relier", title: "Créer la relation", scene: "mission-map",
@@ -127,7 +127,7 @@ export const btsSpecialtyContent: Record<Specialty, CourseContent> = {
     studentTitle: "Vous aimez convaincre, conseiller et voir les projets prendre vie",
     studentDetails: ["Le BTS PI transforme cette énergie en compétences concrètes : prospection, estimation, visite, négociation, location et gestion.", "Des missions concrètes dès l’alternance", "Un métier de relation et de terrain", "Plusieurs voies : vente, location ou syndic"],
     parentTitle: "Vous cherchez un diplôme solide et un cadre sérieux",
-    parentDetails: ["Le parcours associe un diplôme national, deux années d’expérience professionnelle et le suivi d’une équipe BTS clairement identifiée.", "Diplôme d’État de niveau 5 — RNCP 38380", "Sans frais de scolarité pour l’apprenti*", "Accompagnement de la candidature jusqu’au contrat"],
+    parentDetails: ["Le parcours associe un diplôme national, deux années d’expérience professionnelle et le suivi d’une équipe BTS clairement identifiée.", "Diplôme d’État de niveau 5 (Bac +2) — RNCP 38380", "Sans frais de scolarité pour l’apprenti*", "Accompagnement de la candidature jusqu’au contrat"],
     missions: [
       {
         label: "Vendre", title: "Conduire le projet client", scene: "profile-review",
@@ -163,7 +163,7 @@ export const btsSpecialtyContent: Record<Specialty, CourseContent> = {
     studentTitle: "Vous aimez comprendre comment une entreprise fonctionne vraiment",
     studentDetails: ["Le BTS CG transforme votre rigueur et votre goût des chiffres en compétences concrètes : comptabilité, paie, fiscalité, budgets et analyse financière.", "Des missions concrètes dès l’alternance", "Des outils numériques et des cas réels", "Un métier présent dans tous les secteurs"],
     parentTitle: "Vous cherchez un diplôme reconnu et un cadre sérieux",
-    parentDetails: ["Le parcours associe un diplôme national, deux années d’expérience professionnelle et le suivi d’une équipe BTS clairement identifiée.", "Diplôme d’État de niveau 5 — RNCP 39159", "Sans frais de scolarité pour l’apprenti*", "Accompagnement de la candidature jusqu’au contrat"],
+    parentDetails: ["Le parcours associe un diplôme national, deux années d’expérience professionnelle et le suivi d’une équipe BTS clairement identifiée.", "Diplôme d’État de niveau 5 (Bac +2) — RNCP 39159", "Sans frais de scolarité pour l’apprenti*", "Accompagnement de la candidature jusqu’au contrat"],
     missions: [
       {
         label: "Comptabiliser", title: "Fiabiliser les opérations", scene: "evidence",

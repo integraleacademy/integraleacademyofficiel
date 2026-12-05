@@ -1,3 +1,4 @@
+import { HeaderContactAction } from './HeaderContactAction';
 import { FooterFundingLink } from './FooterFundingLink';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { CampusFormationTags } from './CampusFormationTags';
@@ -201,10 +202,6 @@ export function Hero({badge,title,subtitle,actions,visual,theme='gold',fillViewp
 }
 export const appointmentFormUrl = 'https://assistance-alw9.onrender.com/demande-informations-formations';
 
-function AppointmentButton(){
-  return <TrainingActionLink className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-academy-gold via-academy-gold to-academy-gold px-5 py-3 text-sm font-black text-academy-gold-text shadow-gold ring-1 ring-academy-gold/70 transition hover:-translate-y-0.5 hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-academy-gold focus:ring-offset-2" href={appointmentFormUrl}><span>Prendre un rendez-vous téléphonique</span><span className="transition group-hover:translate-x-0.5" aria-hidden="true">→</span></TrainingActionLink>
-}
-
 function BrandSigle({ placement }: { placement: 'header' | 'footer' }){
   const size = placement === 'header'
     ? 'h-[var(--site-header-logo-height)] w-[calc(var(--site-header-logo-height)*1.05)]'
@@ -216,7 +213,7 @@ function BrandSigle({ placement }: { placement: 'header' | 'footer' }){
 }
 
 export function Header(){
-  return <header className="site-header sticky top-0 z-50 border-b border-white/15 bg-[linear-gradient(90deg,#40506a_0%,#344259_48%,#2b384d_100%)] text-white shadow-[0_16px_42px_rgba(31,42,58,.24)]"><div className="page-container flex items-center justify-between gap-2 px-0 py-1.5"><Link href="/" aria-label="Retour à l’accueil Intégrale Academy" className="group flex min-w-0 shrink items-center gap-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-academy-gold sm:gap-3"><BrandSigle placement="header"/><span className="min-w-0 whitespace-nowrap text-[11px] font-black tracking-[.06em] sm:text-[15px] sm:tracking-[.08em] xl:text-[calc(20px*var(--site-desktop-scale))]"><span className="text-white">INTÉGRALE</span><span className="ml-1 text-academy-gold sm:ml-1.5">ACADEMY</span></span></Link><nav className="hidden items-center gap-1 text-sm font-bold xl:flex" aria-label="Navigation principale">{navigation.map(item=>'children' in item?<DesktopTrainingDropdown key={item.label} label={item.label}/>:<Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-white/80 transition hover:bg-white/10 hover:text-academy-gold focus:bg-white/10 focus:text-academy-gold">{item.label}</Link>)}</nav><div className="hidden items-center gap-2 xl:flex"><div className="hidden items-center gap-2 min-[1440px]:flex"><Button href="tel:0422470768" variant="ghost">Appeler</Button><AppointmentButton/></div></div><div className="flex shrink-0 items-center gap-2 xl:hidden"><MobileHeaderMenu appointmentFormUrl={appointmentFormUrl}/></div></div></header>
+  return <header className="site-header sticky top-0 z-50 border-b border-white/15 bg-[linear-gradient(90deg,#40506a_0%,#344259_48%,#2b384d_100%)] text-white shadow-[0_16px_42px_rgba(31,42,58,.24)]"><div className="page-container flex items-center justify-between gap-2 px-0 py-1.5"><Link href="/" aria-label="Retour à l’accueil Intégrale Academy" className="group flex min-w-0 shrink items-center gap-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-academy-gold sm:gap-3"><BrandSigle placement="header"/><span className="min-w-0 whitespace-nowrap text-[11px] font-black tracking-[.06em] sm:text-[15px] sm:tracking-[.08em] xl:text-[calc(20px*var(--site-desktop-scale))]"><span className="text-white">INTÉGRALE</span><span className="ml-1 text-academy-gold sm:ml-1.5">ACADEMY</span></span></Link><nav className="hidden items-center gap-1 text-sm font-bold xl:flex" aria-label="Navigation principale">{navigation.map(item=>'children' in item?<DesktopTrainingDropdown key={item.label} label={item.label}/>:<Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-white/80 transition hover:bg-white/10 hover:text-academy-gold focus:bg-white/10 focus:text-academy-gold">{item.label}</Link>)}</nav><div className="hidden items-center gap-2 xl:flex"><div className="hidden items-center gap-2 min-[1440px]:flex"><Button href="tel:0422470768" variant="ghost">Appeler</Button><HeaderContactAction /></div></div><div className="flex shrink-0 items-center gap-2 xl:hidden"><MobileHeaderMenu/></div></div></header>
 }
 export function Footer(){
   const footerLinks=[

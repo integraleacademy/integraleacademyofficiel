@@ -1,3 +1,4 @@
+import { EnrollmentContact } from './EnrollmentContact';
 import { programmeIllustrations, programmeOverviews } from '@/data/programme-illustrations';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
 import { CallNotification } from '@/components/CallNotification';
@@ -109,7 +110,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeCourseJsonLd({
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'Course', name: 'Formation A3P : devenez agent de protection rapprochée', description: `Formation officielle TFP A3P à Puget-sur-Argens, ${a3pConfig.durationHours}, RNCP niveau 4.`, provider: { '@type': 'Organization', name: 'Intégrale Academy', telephone: a3pConfig.advisor.phone } },
+        { '@type': 'Course', name: 'Formation A3P : devenez agent de protection rapprochée', description: `Formation officielle TFP A3P à Puget-sur-Argens, ${a3pConfig.durationHours}, RNCP niveau 4 (Bac).`, provider: { '@type': 'Organization', name: 'Intégrale Academy', telephone: a3pConfig.advisor.phone } },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: '/' }, { '@type': 'ListItem', position: 2, name: 'Formations sécurité', item: '/formations-securite' }, { '@type': 'ListItem', position: 3, name: 'A3P APR', item: a3pConfig.pageUrl }] },
       ],
     }, "/formations-securite/a3p-apr") }} />
@@ -311,7 +312,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
               </div><CTA href={registrationFormUrl}>Commencer mon inscription →</CTA></header>
               <ol className={editorial.steps}>{a3pEnrollmentSteps.map(([number, title, body]) => (
                 <li key={number}><span className={editorial.stepNumber}>{number.padStart(2, '0')}</span><div><h3>{title}</h3><p>{body}</p>
-                  {number === '1' && <a href={a3pConfig.advisor.phoneHref}>Appeler le {a3pConfig.advisor.phone} →</a>}
+                  {number === '1' && <EnrollmentContact />}
                   {number === '3' && <a href={a3pContact('financement-a3p')}>Étudier mon financement →</a>}
                 </div></li>
               ))}</ol>
@@ -351,7 +352,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
             ['Votre parcours', 'Élargir vos possibilités', 'La double compétence permet aussi de candidater à des missions de prévention et de surveillance.', 'border-yellow-300 bg-yellow-50'],
           ].map(([label, title, body, color]) => <article key={title} className={`${reference.outcomeCard} rounded-[1.7rem] border p-6 ${color}`}><Label>{label}</Label><h3 className="mt-3 text-2xl font-black">{title}</h3><p className="mt-3 leading-7 text-academy-muted">{body}</p></article>)}</div>
           <ol className="grid gap-4 md:grid-cols-4">{[
-            ['Réussir le TFP A3P', 'Valider les épreuves'], ['Recevoir le titre de niveau 4', 'Obtenir la certification'],
+            ['Réussir le TFP A3P', 'Valider les épreuves'], ['Recevoir le titre de niveau 4 (Bac)', 'Obtenir la certification'],
             ['Demander la carte CNAPS', 'Constituer le dossier'], ['Commencer à exercer', 'Après délivrance de la carte'],
           ].map(([title, body], index) => <li key={title} className={`${reference.examCard} rounded-[1.7rem] border border-academy-line bg-white p-5 text-center`}>
             <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-academy-gold font-black">0{index + 1}</span><h3 className="mt-6 text-lg font-black">{title}</h3><p className="mt-2 text-sm text-academy-muted">{body}</p>

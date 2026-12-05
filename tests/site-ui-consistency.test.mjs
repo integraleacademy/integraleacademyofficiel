@@ -52,7 +52,10 @@ test('La page de choix DESP compare les deux parcours et mène aux fiches et au 
   for (const label of ['Durée et format', 'Travail à préparer', 'Évaluation', 'Tarifs 2027']) {
     assert.ok(page.includes(label), label);
   }
-  assert.doesNotMatch(page, /CourseFilm|CourseBrochureCard|TrainingDatesPricingSection|FaqDirectoryLink/);
+  assert.match(page, /href="#presentation-video"/);
+  assert.match(page, /<CourseFilmSection film="desp"/);
+  assert.match(page, /src="\/videos\/desp\/initiale-ou-vae\.mp4"/);
+  assert.doesNotMatch(page, /CourseBrochureCard|TrainingDatesPricingSection|FaqDirectoryLink/);
 });
 
 test('Company brochure, contact form and contextual planning actions are retained', () => {

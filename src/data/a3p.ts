@@ -5,7 +5,7 @@ export const a3pConfig = {
   abbreviation: 'A3P',
   rncp: 'RNCP38002',
   previousRncp: 'RNCP35098',
-  level: 'Niveau 4',
+  level: 'Niveau 4 (Bac)',
   certificateur: 'ADEF / CPNEFP Prévention-Sécurité',
   certificateurLegalName: 'Association pour le développement de la formation professionnelle dans la branche sécurité privée',
   rncpExpiry: '20 septembre 2028',
@@ -196,7 +196,7 @@ export const a3pEnrollmentSteps = [
 export const a3pFaq = [
   {
     q: 'Quelle est la différence entre A3P, APR et garde du corps ?',
-    a: 'A3P est l’abréviation d’« agent de protection physique des personnes », l’intitulé du titre à finalité professionnelle enregistré au niveau 4 sous le numéro RNCP38002. « Agent de protection rapprochée » (APR) et « garde du corps » sont des appellations que vous pouvez rencontrer dans les offres d’emploi.\n\n' +
+    a: 'A3P est l’abréviation d’« agent de protection physique des personnes », l’intitulé du titre à finalité professionnelle enregistré au niveau 4 (Bac) sous le numéro RNCP38002. « Agent de protection rapprochée » (APR) et « garde du corps » sont des appellations que vous pouvez rencontrer dans les offres d’emploi.\n\n' +
       'Ces termes renvoient à la protection d’un client, par exemple lors de ses déplacements privés ou professionnels. Si vous comparez deux formations, recherchez l’intitulé de la certification et son numéro RNCP pour identifier le titre préparé et l’activité professionnelle visée.',
   },
   {
@@ -239,7 +239,7 @@ export const a3pFaq = [
   },
   {
     q: 'Jusqu’à quand le RNCP38002 est-il enregistré ?',
-    a: 'France compétences fixe au 20 septembre 2028 l’échéance d’enregistrement du TFP « Agent de protection physique des personnes » sous le numéro RNCP38002. La fiche officielle permet de vérifier le niveau 4, l’identité du certificateur, les modalités d’évaluation et les métiers visés.\n\n' +
+    a: 'France compétences fixe au 20 septembre 2028 l’échéance d’enregistrement du TFP « Agent de protection physique des personnes » sous le numéro RNCP38002. La fiche officielle permet de vérifier le niveau 4 (Bac), l’identité du certificateur, les modalités d’évaluation et les métiers visés.\n\n' +
       'Cette date concerne l’enregistrement de la certification. Pour votre calendrier personnel, distinguez-la de la date d’examen de votre session et de la date de validité figurant ensuite sur votre propre carte professionnelle délivrée par le CNAPS.',
     links: [
       { href: 'https://www.francecompetences.fr/recherche/rncp/38002/', label: 'Consulter la certification A3P' },

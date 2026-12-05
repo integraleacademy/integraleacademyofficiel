@@ -42,6 +42,10 @@
 
 .intro { max-width: 65ch; margin-top: .8rem; color: #dce1e4; font-size: 1.075rem; line-height: 1.5; }
 
+.videoLink { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; padding: .65rem 1rem; border: 1px solid #e6b492; border-radius: 2rem; color: #fffaf3; font-weight: 700; }
+.videoLink:hover, .videoLink:focus-visible { background: #493328; }
+.videoLink span, .videoLink small { color: var(--desp-peach); }
+
 .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.5rem); }
 
 .card {

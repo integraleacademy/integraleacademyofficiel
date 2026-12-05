@@ -19,8 +19,8 @@ const mosMissionSteps: readonly BtsMissionStep[] = [
 ];
 
 // Manual progression keeps the story readable, including with reduced motion.
-export function BtsMission({ code, steps: missionSteps = mosMissionSteps }: {
-  code: string; steps?: readonly BtsMissionStep[];
+export function BtsMission({ code, courseName = `BTS ${code.toUpperCase()}`, steps: missionSteps = mosMissionSteps }: {
+  code: string; courseName?: string; steps?: readonly BtsMissionStep[];
 }) {
   const panelId = `${code}-mission-panel`;
   const [step, setStep] = useState(0);
@@ -38,7 +38,7 @@ export function BtsMission({ code, steps: missionSteps = mosMissionSteps }: {
     tabs.current[next]?.focus();
   }
   return <div id={`mission-bts-${code}`} className={styles.mission}>
-    <div className={styles.missionTabs} role="tablist" aria-label={`Les étapes d’une mission en BTS ${code.toUpperCase()}`}>
+    <div className={styles.missionTabs} role="tablist" aria-label={`Les étapes d’une mission en ${courseName}`}>
       {missionSteps.map((item, index) => <button type="button" key={item.label} role="tab" id={`${code}-mission-tab-${index}`} aria-controls={panelId} aria-selected={step === index} tabIndex={step === index ? 0 : -1} ref={node => { tabs.current[index] = node; }} onKeyDown={event => onKey(event, index)} onClick={() => setStep(index)}><span>0{index + 1}</span>{item.label}<span className={styles.stepCheck} aria-hidden="true">{index < step ? '✓' : ''}</span></button>)}
     </div>
     <div id={panelId} role="tabpanel" aria-labelledby={`${code}-mission-tab-${step}`} tabIndex={0} className={styles.missionPanel}>
