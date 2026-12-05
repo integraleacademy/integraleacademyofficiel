@@ -54,7 +54,7 @@ export const despInitialFaq = [
   {
     q: 'Quel est le niveau du diplôme ?',
     a: 'Le DESP est un titre professionnel de niveau 5, correspondant au niveau de qualification bac +2. Il est enregistré au Répertoire national des certifications professionnelles sous le numéro RNCP40385. Le certificateur indiqué sur la fiche officielle est Scotia Formation.\n\n' +
-      'Le niveau 5 correspond aux compétences évaluées en fin de parcours. Pour savoir si vous pouvez entrer en formation, l’équipe examine séparément votre niveau d’études ou vos responsabilités antérieures. Vous pouvez ainsi préparer le titre après une première expérience d’encadrement selon l’étude de votre candidature.',
+      'Le niveau 5 (Bac +2) correspond aux compétences évaluées en fin de parcours. Pour savoir si vous pouvez entrer en formation, l’équipe examine séparément votre niveau d’études ou vos responsabilités antérieures. Vous pouvez ainsi préparer le titre après une première expérience d’encadrement selon l’étude de votre candidature.',
     links: [
       { href: 'https://www.francecompetences.fr/recherche/rncp/40385/', label: 'Consulter la certification DESP' },
     ],

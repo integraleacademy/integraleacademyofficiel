@@ -101,12 +101,12 @@ export function CertificationProjectPage({ project }: { project: CertificationPr
             <div><p className={styles.kicker}>Intégrale Academy</p><strong>{project.acronym}</strong><p>Projet de titre<br />à finalité professionnelle</p></div>
           </div>
           <dl className={styles.facts}>
-            <div><dt>Niveau demandé</dt><dd>Niveau 7</dd></div>
+            <div><dt>Niveau demandé</dt><dd>Niveau 7 (Bac +5)</dd></div>
             <div><dt>Compétences</dt><dd>4 blocs</dd></div>
             <div><dt>Accès prévu</dt><dd>Sur positionnement</dd></div>
             <div><dt>Durée</dt><dd>Après positionnement</dd></div>
           </dl>
-          <div className={styles.status}><span className={styles.statusLabel}>Demande d’enregistrement au RNCP</span><h2>En cours d’instruction par France compétences</h2><p>Le niveau 7 visé reste soumis à la décision de France compétences.</p></div>
+          <div className={styles.status}><span className={styles.statusLabel}>Demande d’enregistrement au RNCP</span><h2>En cours d’instruction par France compétences</h2><p>Le niveau 7 visé (Bac +5) reste soumis à la décision de France compétences.</p></div>
         </aside>
       </TrainingReferenceHero>
 
@@ -164,7 +164,7 @@ export function CertificationProjectPage({ project }: { project: CertificationPr
       <FaqDirectoryLink embedded id="faq-projet" theme={project.slug === 'cpiaa' ? 'blue' : 'violet'} />
 
       <div id="contact"><TrainingReferenceContact href="/contact#demande" title={`Parlons de votre projet ${project.acronym}`} description="Notre équipe vous renseigne sur les compétences visées, les prérequis et les modalités envisagées. Cet échange permet aussi de faire le point sur votre parcours." additionalActions={<a href={emailHref} className={styles.emailLink}>Nous écrire au sujet de {project.acronym} →</a>} /></div>
-      <div className={styles.legal}><p>Organisme porteur : Intégrale Sécurité Formations · Nom commercial : Intégrale Academy.</p><p>{RNCP_REVIEW_STATUS} Le niveau demandé est le niveau 7.</p></div>
+      <div className={styles.legal}><p>Organisme porteur : Intégrale Sécurité Formations · Nom commercial : Intégrale Academy.</p><p>{RNCP_REVIEW_STATUS} Le niveau demandé est le niveau 7 (Bac +5).</p></div>
       <TrainingReferenceMobileBar href="#contact" label="Nous contacter" />
     </TrainingReferencePage>
   </article>;

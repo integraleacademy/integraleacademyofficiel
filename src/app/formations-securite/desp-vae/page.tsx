@@ -60,7 +60,7 @@ const evaluation = [
 ];
 
 const outcomes = [
-  'Reconnaissance du titre RNCP40385 de niveau 5 par la VAE.',
+  'Reconnaissance du titre RNCP40385 de niveau 5 (Bac +2) par la VAE.',
   'Demande d’agrément dirigeant auprès du CNAPS après obtention du titre.',
   'Valorisation officielle de l’expérience professionnelle.',
 ];
@@ -116,7 +116,7 @@ const proofs = [
   ['Management', ['organigrammes', 'plannings', 'fiches de poste', 'processus de recrutement', 'entretiens', 'évaluations', 'plans de formation', 'procédures disciplinaires']],
 ] as const;
 const juryTopics = ['son projet d’entreprise', 'la réglementation de la sécurité privée', 'les démarches CNAPS', 'ses choix financiers', 'la gestion administrative', 'les ressources humaines', 'la stratégie commerciale', 'les appels d’offres', 'la gestion des clients', 'les situations difficiles rencontrées'];
-const afterValidation = ['Obtention du titre RNCP40385 de niveau 5', 'Demande d’agrément dirigeant auprès du CNAPS', 'Demande d’autorisation d’exercice de l’entreprise', 'Démarrage de l’activité après obtention des autorisations nécessaires'];
+const afterValidation = ['Obtention du titre RNCP40385 de niveau 5 (Bac +2)', 'Demande d’agrément dirigeant auprès du CNAPS', 'Demande d’autorisation d’exercice de l’entreprise', 'Démarrage de l’activité après obtention des autorisations nécessaires'];
 
 async function getSessions(){return (await listSessions()).filter((session:any)=>isPublicUpcomingSession(session)&&session.training?.slug==='desp-vae');}
 
@@ -146,7 +146,7 @@ export default async function DespVaePage(){
         }]} />
         <Note>La VAE n’est ni une équivalence automatique, ni un raccourci fondé uniquement sur le nombre d’années d’expérience. La décision appartient au jury de certification.</Note>
         <details className={layout.chapterNotes}><summary>La VAE DESP en bref</summary>
-          <div className="grid gap-4 md:grid-cols-3"><FeatureCard title="Durée">{despVaeAdmin.duration}<br/><br/>{despVaeAdmin.durationNote}</FeatureCard><FeatureCard title="Public concerné">Profils expérimentés en sécurité, encadrement, gestion, création ou direction d’entreprise.</FeatureCard><FeatureCard title="Prérequis">Expérience justifiée en management, création, gestion d’entreprise ou responsabilités proches du référentiel DESP.</FeatureCard><FeatureCard title="Lieux">Accompagnement VAE possible en visioconférence ; jury selon convocation. L’accompagnement peut être réalisé à distance selon l’organisation convenue. Le lieu, la date et le format du jury dépendent de la convocation du certificateur.</FeatureCard><FeatureCard title="Financement">CPF, entreprise, OPCO, France Travail ou financement personnel selon dossier.</FeatureCard><FeatureCard title="Certification / examen">Titre RNCP Dirigeant d’entreprise de sécurité privée – niveau 5<br/><br/>La certification permet de justifier de l’aptitude professionnelle nécessaire à la demande d’agrément dirigeant. L’agrément est ensuite délivré séparément par le CNAPS après étude du dossier.<br/><br/>{despVaeAdmin.rncp} · {despVaeAdmin.level} · Certificateur : {despVaeAdmin.certifier} · Échéance actuelle : {despVaeAdmin.deadline}<br/>Tarif actuel de l’accompagnement : {despVaeAdmin.price}</FeatureCard></div>
+          <div className="grid gap-4 md:grid-cols-3"><FeatureCard title="Durée">{despVaeAdmin.duration}<br/><br/>{despVaeAdmin.durationNote}</FeatureCard><FeatureCard title="Public concerné">Profils expérimentés en sécurité, encadrement, gestion, création ou direction d’entreprise.</FeatureCard><FeatureCard title="Prérequis">Expérience justifiée en management, création, gestion d’entreprise ou responsabilités proches du référentiel DESP.</FeatureCard><FeatureCard title="Lieux">Accompagnement VAE possible en visioconférence ; jury selon convocation. L’accompagnement peut être réalisé à distance selon l’organisation convenue. Le lieu, la date et le format du jury dépendent de la convocation du certificateur.</FeatureCard><FeatureCard title="Financement">CPF, entreprise, OPCO, France Travail ou financement personnel selon dossier.</FeatureCard><FeatureCard title="Certification / examen">Titre RNCP Dirigeant d’entreprise de sécurité privée – niveau 5 (Bac +2)<br/><br/>La certification permet de justifier de l’aptitude professionnelle nécessaire à la demande d’agrément dirigeant. L’agrément est ensuite délivré séparément par le CNAPS après étude du dossier.<br/><br/>{despVaeAdmin.rncp} · {despVaeAdmin.level} · Certificateur : {despVaeAdmin.certifier} · Échéance actuelle : {despVaeAdmin.deadline}<br/>Tarif actuel de l’accompagnement : {despVaeAdmin.price}</FeatureCard></div>
         </details>
       </TrainingReferenceSection>
     </CourseJourney>
@@ -196,7 +196,7 @@ export default async function DespVaePage(){
             theory={<><p className={experience.kicker}>Modalités d’évaluation</p><h3>Dossier<span>de validation</span></h3><p>Le jury étudie le dossier de validation puis échange avec le candidat afin de vérifier que les compétences présentées correspondent à celles du titre DESP.</p><BulletList items={evaluation.slice(0, 2)} /></>}
             practice={<><Image {...originalArtwork['desp-vae-jury']} width={1536} height={1024} sizes="(max-width: 800px) 92vw, 740px" />
               <div><p className={experience.kicker}>Entretien avec le jury</p><h3>Présenter votre expérience</h3><p>Le jury peut notamment interroger le candidat sur : {juryTopics.join(', ')}.</p></div></>}
-            validation={<><div><p className={experience.kicker}>Validation</p>{evaluation.slice(2).map(item => <p key={item}>{item}</p>)}</div><strong>DESP<small>Titre de niveau 5</small></strong></>} /></div>
+            validation={<><div><p className={experience.kicker}>Validation</p>{evaluation.slice(2).map(item => <p key={item}>{item}</p>)}</div><strong>DESP<small>Titre de niveau 5 (Bac +2)</small></strong></>} /></div>
         </TrainingReferenceSection>
       }
       dates={<>

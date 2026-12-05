@@ -186,7 +186,7 @@ export const ssiap3Config = {
   prerequisites: [
     {
       title: 'Voie diplôme',
-      text: 'Disposer au minimum d’un diplôme de niveau 4, éventuellement obtenu par la validation des acquis de l’expérience.',
+      text: 'Disposer au minimum d’un diplôme de niveau 4 (Bac), éventuellement obtenu par la validation des acquis de l’expérience.',
     },
     {
       title: 'Voie expérience',
@@ -236,7 +236,7 @@ export const ssiap3Config = {
     },
     {
       q: 'Faut-il obligatoirement être SSIAP 2 ?',
-      a: 'Vous pouvez candidater avec un diplôme de niveau 4 au minimum, par exemple un baccalauréat. L’autre voie d’accès repose sur le SSIAP 2 et trois années d’exercice comme chef d’équipe. Certains anciens diplômes ERP 2 ou IGH 2 peuvent également être pris en compte avec l’expérience requise.\n\n' +
+      a: 'Vous pouvez candidater avec un diplôme de niveau 4 (Bac) au minimum. L’autre voie d’accès repose sur le SSIAP 2 et trois années d’exercice comme chef d’équipe. Certains anciens diplômes ERP 2 ou IGH 2 peuvent également être pris en compte avec l’expérience requise.\n\n' +
         'Pour la première voie, préparez une copie du diplôme, y compris s’il a été obtenu par validation des acquis de l’expérience. Pour la seconde, ajoutez une attestation d’employeur ou un contrat faisant apparaître vos fonctions et vos périodes d’activité. Prévoyez aussi votre justificatif de secourisme.',
       links: [
         { href: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000448223', label: 'Lire l’arrêté relatif au SSIAP' },
@@ -244,7 +244,7 @@ export const ssiap3Config = {
     },
     {
       q: 'Quel secourisme faut-il détenir ?',
-      a: 'Pour entrer en SSIAP 3, les justificatifs admis comprennent le certificat de premiers secours citoyen (PSC) datant de moins de deux ans, le SST en cours de validité ou le PSE 1 à jour. Cette condition s’applique aussi bien aux candidats qui entrent avec un diplôme de niveau 4 qu’aux chefs d’équipe expérimentés.\n\n' +
+      a: 'Pour entrer en SSIAP 3, les justificatifs admis comprennent le certificat de premiers secours citoyen (PSC) datant de moins de deux ans, le SST en cours de validité ou le PSE 1 à jour. Cette condition s’applique aussi bien aux candidats qui entrent avec un diplôme de niveau 4 (Bac) qu’aux chefs d’équipe expérimentés.\n\n' +
         'Si votre certificat mentionne une formation initiale ancienne, fournissez aussi l’attestation d’actualisation correspondant à votre qualification. L’école pourra vérifier les dates avant votre entrée en cours, en même temps que les justificatifs de votre voie d’admission.',
     },
     {

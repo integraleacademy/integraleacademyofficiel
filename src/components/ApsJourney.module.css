@@ -180,3 +180,5 @@
   .card { padding: 18px 22px; }
   .practiceCard { aspect-ratio: auto; }
 }
+
+.destination > strong[data-long] { font-size: clamp(2.4rem, 14cqi, 6.1rem); }

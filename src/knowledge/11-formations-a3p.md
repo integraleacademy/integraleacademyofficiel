@@ -7,7 +7,7 @@ updated: 2026-09-05
 
 # Formation A3P – Agent de Protection Physique des Personnes
 
-La formation A3P prépare au métier d’Agent de Protection Physique des Personnes. Elle correspond aux métiers de la protection rapprochée et de garde du corps. Elle délivre le TFP A3P de niveau 4, enregistré sous le numéro RNCP38002 jusqu’au 20 septembre 2028. Certificateur : ADEF / CPNEFP Prévention-Sécurité.
+La formation A3P prépare au métier d’Agent de Protection Physique des Personnes. Elle correspond aux métiers de la protection rapprochée et de garde du corps. Elle délivre le TFP A3P de niveau 4 (Bac), enregistré sous le numéro RNCP38002 jusqu’au 20 septembre 2028. Certificateur : ADEF / CPNEFP Prévention-Sécurité.
 
 Durée officielle : 328 heures hors examen, dont 92 heures et 50 minutes de pratique. Le programme comprend 41 heures de socle de base et 287 heures de spécialité A3P, réparties en 9 UV : SST, juridique, gestion des conflits, stratégique, risques terroristes, professionnel approfondi, techniques professionnelles, gestion des risques et secourisme tactique d’urgence.
 

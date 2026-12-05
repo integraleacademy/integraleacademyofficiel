@@ -35,7 +35,7 @@ const white = '#fffbf3';
 const bodyDark = '#d9e3ea';
 const bodyLight = '#384e5e';
 const oat = '#8b5e22';
-const upper = bts ? 'APRÈS LE BAC' : 'PUGET-SUR-ARGENS';
+const upper = story.series ?? (bts ? 'APRÈS LE BAC' : 'PUGET-SUR-ARGENS');
 const fontDir = process.env.FILM_FONTS;
 if (!fontDir) throw new Error('Set FILM_FONTS to the font directory.');
 for (const n of [550, 700, 800]) GlobalFonts.registerFromPath(path.join(fontDir, `Manrope-${n}.ttf`), `Manrope${n}`);
@@ -141,7 +141,7 @@ function sceneText(ctx, index) {
 const handset = new Path2D('M6.8 2.4c-.4-.8-1.5-1-2.2-.5L2.6 3.4c-.9.7-1.2 1.9-.9 3.2 1.4 7.5 8.2 14.2 15.7 15.7 1.3.3 2.6-.1 3.2-.9l1.5-1.9c.7-.9.2-2-.6-2.4l-3.9-1.9c-.7-.4-1.3-.3-1.8.3l-1.7 1.5c-3-1.3-5.3-3.5-6.7-6.6l1.3-1.6c.5-.6.7-1.3.3-2z');
 function closing(ctx) {
   const x = mobile ? 77 : 76;
-  if (!bts) type(ctx, 'PUGET-SUR-ARGENS', mobile ? 586 : 1180, 111, 23, mobile ? 427 : 347, gold, 'Manrope700', .06);
+  if (!bts && !story.series) type(ctx, 'PUGET-SUR-ARGENS', mobile ? 586 : 1180, 111, 23, mobile ? 427 : 347, gold, 'Manrope700', .06);
   type(ctx, story.invitation[0], x, mobile ? 446 : 410, mobile ? 110 : 104, mobile ? 925 : 681, white);
   type(ctx, story.invitation[1], x, mobile ? 607 : 552, mobile ? 139 : 120, mobile ? 921 : 700, gold, 'Instrument', -.015);
   const cx = mobile ? 82 : 871, labelY = mobile ? 864 : 389;
@@ -220,7 +220,7 @@ async function main() {
   }
   if (!process.env.FILM_AUDIO) throw new Error('Set FILM_AUDIO to the licensed music master.');
   const outfile = path.join(dest, `${format}.mp4`);
-  const ff = spawn('ffmpeg', ['-nostdin', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pixel_format', 'rgba', '-video_size', `${canvas.width}x${canvas.height}`, '-framerate', String(framesPerSecond), '-i', 'pipe:0', '-i', process.env.FILM_AUDIO, '-map', '0:v:0', '-map', '1:a:0', '-t', String(duration), '-filter_threads', '1', '-vf', 'scale=iw:ih:in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-threads', '2', '-g', '60', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '144k', '-ac', '2', '-ar', '48000', '-map_metadata', '-1', '-metadata', `title=${story.label} – ${story.title}`, '-metadata', 'artist=Intégrale Academy', '-metadata', 'comment=Musique : Sports Highlights – Ahjay Stelino. Mixkit Stock Music Free License.', '-movflags', '+faststart', outfile], { stdio: ['pipe', 'ignore', 'inherit'] });
+  const ff = spawn('ffmpeg', ['-nostdin', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pixel_format', 'rgba', '-video_size', `${canvas.width}x${canvas.height}`, '-framerate', String(framesPerSecond), '-i', 'pipe:0', '-i', process.env.FILM_AUDIO, '-map', '0:v:0', '-map', '1:a:0', '-t', String(duration), '-filter_threads', '1', '-vf', 'scale=iw:ih:in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-threads', '2', '-g', '60', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '144k', '-ac', '2', '-ar', '48000', '-map_metadata', '-1', '-metadata', `title=${story.label} – ${story.title}`, '-metadata', 'artist=Intégrale Academy', '-metadata', 'comment=Musique : Epical Drums 05 – Grigoriy Nuzhny. Mixkit Stock Music Free License.', '-movflags', '+faststart', outfile], { stdio: ['pipe', 'ignore', 'inherit'] });
   const finished = once(ff, 'exit');
   for (let i = 0; i < framesPerSecond * duration; i++) {
     const t = i / framesPerSecond;

@@ -7,7 +7,7 @@ export function ApsTrainingSummary({ location }: { location: string }) {
       <dd>
         <strong>TFP APS</strong>
         <span>Titre à finalité professionnelle</span>
-        <small>Niveau 3 · RNCP 36648</small>
+        <small>Niveau 3 (CAP / BEP) · RNCP 36648</small>
       </dd>
     </div>
     <div className={styles.fact}>

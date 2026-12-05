@@ -66,7 +66,7 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
     ? [visuals.missions[0], visuals.missions[1], visuals.pedagogy.illustration, visuals.scenes[1].illustration]
     : [visuals.scenes[3].illustration, visuals.pedagogy.illustration, visuals.missions[1], visuals.missions[2], visuals.scenes[0].illustration, visuals.assessment.illustration, visuals.scenes[1].illustration, visuals.scenes[2].illustration];
   const admissionSteps = [
-    { title: 'Échange avec un conseiller', description: <a href="tel:0422470768">Appeler le 04 22 47 07 68 →</a> },
+    { title: 'Échange avec un conseiller', description: null },
     { title: team ? 'Justificatifs SSIAP 1 et expérience' : 'Vérification de la voie d’accès', description: <a href="#admission">Consulter les prérequis →</a> },
     { title: 'Vérification du secourisme', description: 'Préparez votre attestation en cours de validité.' },
     { title: 'Dossier et financement', description: 'Demandez un devis pour votre dossier.' },

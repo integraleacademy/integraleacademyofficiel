@@ -138,7 +138,7 @@ function BtsComparisonCard({ item }: { item: BtsTrainingHighlight }) {
 
       <div className={styles.certification}>
         <span className={styles.certificationIcon} aria-hidden="true">↗</span>
-        <div><small>Après le BTS</small><strong>{details.careers}</strong><p>Diplôme d’État · niveau 5 · {details.rncp}</p></div>
+        <div><small>Après le BTS</small><strong>{details.careers}</strong><p>Diplôme d’État · niveau 5 (Bac +2) · {details.rncp}</p></div>
       </div>
 
       <div className={styles.cardBottom}>

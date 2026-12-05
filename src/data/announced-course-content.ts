@@ -30,7 +30,7 @@ function unit(number: string, title: string, description: string, items: string[
 }
 
 const eirc: CourseContent = {
-  theme: 'blue', mark: 'EIRC', level: 'Niveau 6 visé', tagline: 'De l’indice numérique à la décision de sécurité',
+  theme: 'blue', mark: 'EIRC', level: 'Niveau 6 visé (Bac +3)', tagline: 'De l’indice numérique à la décision de sécurité',
   missions: [
     ['Vérifier un signalement', 'L’analyste distingue les faits observés, la qualité de leurs sources et les points qui demandent encore une vérification.'],
     ['Éclairer l’équipe de défense', 'Il remet les événements dans l’ordre et explique leur portée aux personnes chargées de protéger l’organisation.'],
@@ -47,12 +47,12 @@ const eirc: CourseContent = {
     unit('03', 'Transmettre le renseignement', 'Adapter une conclusion au destinataire chargé de prendre une décision.', ['Hiérarchiser les éléments significatifs.', 'Expliquer les incertitudes restantes.'], 'Livrable illustratif · note de situation'),
   ],
   admission: [['Votre parcours', 'Présentez vos études et vos expériences en informatique, en veille ou en analyse. L’école précisera les prérequis à l’ouverture.'], ['Votre projet', 'Indiquez le type de poste ou d’équipe cyber que vous souhaitez rejoindre.']],
-  exam: { metric: '6', label: 'Niveau visé', parts: [['Les travaux du métier', 'Une chronologie argumentée et une synthèse de renseignement illustrent les productions travaillées.'], ['Les modalités de validation', 'L’école communiquera les épreuves, leurs durées et les critères d’évaluation à l’ouverture du parcours.']], validation: 'Le niveau 6 est visé, sous réserve de la décision de France compétences.' },
+  exam: { metric: '6', label: 'Niveau visé', parts: [['Les travaux du métier', 'Une chronologie argumentée et une synthèse de renseignement illustrent les productions travaillées.'], ['Les modalités de validation', 'L’école communiquera les épreuves, leurs durées et les critères d’évaluation à l’ouverture du parcours.']], validation: 'Le niveau 6 (Bac +3) est visé, sous réserve de la décision de France compétences.' },
   jobs: [], settings: 'Cellules de veille, équipes de réponse aux incidents et services chargés de la sécurité des systèmes d’information.',
 };
 
 const dms: CourseContent = {
-  theme: 'orange', mark: 'DMS', level: 'Niveau 6 · DESP', venue: 'Puget-sur-Argens', rncp: '40552',
+  theme: 'orange', mark: 'DMS', level: 'Niveau 6 (Bac +3) · DESP', venue: 'Puget-sur-Argens', rncp: '40552',
   tagline: 'Deux diplômes à préparer en un an d’alternance',
   missions: [
     ['Diriger une prestation de sécurité privée', 'Dimensionner l’équipe, calculer le coût des heures et du matériel, puis défendre une offre compatible avec le budget du client.'],
@@ -65,12 +65,12 @@ const dms: CourseContent = {
     example('Étudier le cloisonnement d’une salle', 'L’exploitant souhaite modifier un local. À partir du plan, examinez les sorties, la circulation et l’accès aux équipements.', 'Avis du service incendie', ['Projet', 'Nouvelle cloison'], ['Contrôles', 'Dégagements et équipements'], ['Livrable', 'Avis à l’exploitant']),
   ],
   units: [
-    unit('DESP', 'Directeur d’entreprise de sécurité privée', 'Piloter une entreprise de sécurité, du devis au suivi du contrat.', ['Cadre juridique, création d’agence et responsabilités.', 'Budget, prix de vente, marges et appels d’offres.', 'Suivi des contrats, planification et management.'], 'Titre à finalité professionnelle de niveau 6 · RNCP40552', '245 h'),
+    unit('DESP', 'Directeur d’entreprise de sécurité privée', 'Piloter une entreprise de sécurité, du devis au suivi du contrat.', ['Cadre juridique, création d’agence et responsabilités.', 'Budget, prix de vente, marges et appels d’offres.', 'Suivi des contrats, planification et management.'], 'Titre à finalité professionnelle de niveau 6 (Bac +3) · RNCP40552', '245 h'),
     unit('SSIAP 3', 'Chef de service de sécurité incendie', 'Prévenir les risques incendie et conseiller l’exploitant d’un établissement.', ['Comportement du feu, construction et lecture de plans.', 'Réglementation incendie et analyse des risques.', 'Conseil, management du service et budget.'], 'Diplôme de chef de service de sécurité incendie et d’assistance à personnes', '216 h'),
   ],
   admission: [
     ['Voie niveau 4 · bac ou équivalent', 'Justifier de trois ans d’expérience professionnelle en sécurité privée, en équivalent temps plein.'],
-    ['Voie niveau 5 · bac +2', 'Un BTS MOS ou un autre diplôme ou titre de niveau 5 permet de candidater directement.'],
+    ['Voie niveau 5 · bac +2', 'Un BTS MOS ou un autre diplôme ou titre de niveau 5 (Bac +2) permet de candidater directement.'],
     ['Accès au DESP', 'Présenter une autorisation préalable ou provisoire du CNAPS, ou une carte professionnelle en cours de validité.'],
     ['Secourisme pour le SSIAP 3', 'Présenter un AFPS ou un PSC de moins de deux ans, ou un SST ou un PSE 1 en cours de validité.'],
   ],
@@ -82,7 +82,7 @@ const dms: CourseContent = {
 function master(project: CertificationProject): CourseContent {
   const product = project.slug === 'cpiaa';
   return {
-    theme: product ? 'turquoise' : 'violet', mark: project.acronym, level: 'Niveau 7 visé', venue: MASTER_CAMPUSES, project,
+    theme: product ? 'turquoise' : 'violet', mark: project.acronym, level: 'Niveau 7 visé (Bac +5)', venue: MASTER_CAMPUSES, project,
     tagline: product ? 'Du besoin utilisateur à la feuille de route produit' : 'Du premier essai au suivi d’une application en production',
     missions: product ? [
       ['Comprendre les usages', 'Observer le travail des utilisateurs et déterminer où l’automatisation peut réellement leur faire gagner du temps.'],
@@ -118,7 +118,7 @@ function titleExam(time: string, written: Entry, oral: Entry): CourseContent['ex
 }
 
 const payroll = professionalTitle({
-  theme: 'green', mark: 'PAIE', level: 'Niveau 5', rncp: '37948', tagline: 'Des heures travaillées au bulletin de salaire',
+  theme: 'green', mark: 'PAIE', level: 'Niveau 5 (Bac +2)', rncp: '37948', tagline: 'Des heures travaillées au bulletin de salaire',
   missions: [
     ['Collecter les variables du mois', 'Réunir les relevés d’heures, les absences et les primes avant la clôture.'],
     ['Contrôler la paie', 'Rapprocher les pièces, expliquer les écarts et vérifier les montants à transmettre.'],
@@ -136,7 +136,7 @@ const payroll = professionalTitle({
 });
 
 const hr = professionalTitle({
-  theme: 'violet', mark: 'RH', level: 'Niveau 5', rncp: '41366', tagline: 'Accompagner les salariés tout au long de leur parcours',
+  theme: 'violet', mark: 'RH', level: 'Niveau 5 (Bac +2)', rncp: '41366', tagline: 'Accompagner les salariés tout au long de leur parcours',
   missions: [
     ['Suivre les dossiers du personnel', 'Fiabiliser les informations, les échéances et les éléments transmis au service paie.'],
     ['Accompagner les équipes', 'Préparer l’accueil, suivre les formations et contribuer au recrutement.'],
@@ -154,7 +154,7 @@ const hr = professionalTitle({
 });
 
 const medical = professionalTitle({
-  theme: 'turquoise', mark: 'SAMA', level: 'Niveau 4', rncp: '40800', tagline: 'Accueillir le patient et coordonner son parcours administratif',
+  theme: 'turquoise', mark: 'SAMA', level: 'Niveau 4 (Bac)', rncp: '40800', tagline: 'Accueillir le patient et coordonner son parcours administratif',
   missions: [
     ['Accueillir et orienter', 'Écouter la demande du patient, vérifier son rendez-vous et l’adresser au professionnel concerné.'],
     ['Coordonner les dossiers et les agendas', 'Organiser les rendez-vous, les documents et les transmissions en respectant le secret professionnel.'],
@@ -172,7 +172,7 @@ const medical = professionalTitle({
 });
 
 const reception = professionalTitle({
-  theme: 'orange', mark: 'CAGA', level: 'Niveau 4', rncp: '41239', tagline: 'Le premier contact des visiteurs, le relais de l’équipe',
+  theme: 'orange', mark: 'CAGA', level: 'Niveau 4 (Bac)', rncp: '41239', tagline: 'Le premier contact des visiteurs, le relais de l’équipe',
   missions: [
     ['Orienter une demande', 'Identifier le besoin en face à face ou au téléphone et trouver le bon interlocuteur.'],
     ['Assurer le suivi administratif', 'Tracer les demandes et préparer les documents utiles à leur traitement.'],
@@ -190,7 +190,7 @@ const reception = professionalTitle({
 });
 
 const monitoring = professionalTitle({
-  theme: 'blue', mark: 'OVT', level: 'Niveau 4', rncp: '37879', tagline: 'Observer, vérifier et transmettre depuis le poste de surveillance',
+  theme: 'blue', mark: 'OVT', level: 'Niveau 4 (Bac)', rncp: '37879', tagline: 'Observer, vérifier et transmettre depuis le poste de surveillance',
   missions: [
     ['Observer les images', 'Qualifier une situation visible à l’écran et consigner les faits utiles.'],
     ['Coordonner la réponse à une alerte', 'Appliquer les consignes, informer l’interlocuteur habilité et assurer une traçabilité précise.'],

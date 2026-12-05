@@ -1,3 +1,4 @@
+import type filmStories from './training-film-stories.json';
 import { MASTER_CAMPUSES } from './locations';
 import { RNCP_REVIEW_STATUS } from './certification-status';
 
@@ -6,7 +7,7 @@ export const PROFESSIONAL_TITLE_INTAKE = 'À partir de septembre 2027';
 export type TrainingStatus = 'PROCHAINEMENT' | 'SEPTEMBRE 2027';
 
 export type UpcomingCourse = {
-  anchorId: string;
+  anchorId: Extract<keyof typeof filmStories.films, `bachelor-${string}` | `mastere-${string}` | `tp-${string}`>;
   shortTitle: string;
   title: string;
   tabLabel: string;
@@ -40,7 +41,7 @@ export const upcomingFamilies: UpcomingFamily[] = [
         status: 'SEPTEMBRE 2027',
         topics: ['Évaluer la fiabilité des sources qui signalent une menace.', 'Reconstituer la chronologie d’un incident à partir des traces disponibles.', 'Rédiger une synthèse pour les équipes chargées de protéger l’organisation.'],
         jobs: ['Analyste en renseignement sur les cybermenaces', 'Chargé de veille en cybersécurité', 'Analyste d’investigation numérique'],
-        certificationStatus: `Niveau 6 visé. ${RNCP_REVIEW_STATUS}`,
+        certificationStatus: `Niveau 6 visé (Bac +3). ${RNCP_REVIEW_STATUS}`,
       },
       {
         anchorId: 'bachelor-dms', shortTitle: 'DMS', title: 'Direction et management de la sécurité', tabLabel: 'DMS',
@@ -64,7 +65,7 @@ export const upcomingFamilies: UpcomingFamily[] = [
         status: 'SEPTEMBRE 2027',
         topics: ['Choisir un usage de l’IA à partir des difficultés rencontrées par les utilisateurs.', 'Tester un prototype et arbitrer les fonctionnalités à développer.', 'Mesurer l’adoption du produit et décider des améliorations prioritaires.'],
         jobs: ['Chef de produit en IA', 'Product owner de solutions IA', 'Chef de projet automatisation'],
-        certificationStatus: `Niveau 7 visé. ${RNCP_REVIEW_STATUS}`,
+        certificationStatus: `Niveau 7 visé (Bac +5). ${RNCP_REVIEW_STATUS}`,
       },
       {
         anchorId: 'mastere-ingenierie-ia-generative', shortTitle: 'Expert en ingénierie', title: 'de l’IA générative', tabLabel: 'IA générative',
@@ -74,7 +75,7 @@ export const upcomingFamilies: UpcomingFamily[] = [
         status: 'SEPTEMBRE 2027',
         topics: ['Choisir un modèle et préparer les données adaptées à l’usage visé.', 'Intégrer les composants et tester la fiabilité des résultats.', 'Déployer le système et suivre sa qualité en conditions réelles.'],
         jobs: ['Ingénieur en IA générative', 'Développeur d’applications IA', 'Architecte de solutions IA'],
-        certificationStatus: `Niveau 7 visé. ${RNCP_REVIEW_STATUS}`,
+        certificationStatus: `Niveau 7 visé (Bac +5). ${RNCP_REVIEW_STATUS}`,
       },
     ],
   },

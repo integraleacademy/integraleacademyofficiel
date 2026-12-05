@@ -45,7 +45,7 @@ test('les masters et bachelors en projet sont présentés sans garantie de certi
   const data = read('src/data/upcoming-trainings.ts');
   const status = read('src/data/certification-status.ts');
   assert.match(status, /en cours d’instruction par France compétences/);
-  assert.equal((data.match(/certificationStatus: `Niveau [67] visé\. \$\{RNCP_REVIEW_STATUS\}/g) || []).length, 3);
+  assert.equal((data.match(/certificationStatus: `Niveau (?:6 visé \(Bac \+3\)|7 visé \(Bac \+5\))\. \$\{RNCP_REVIEW_STATUS\}/g) || []).length, 3);
   assert.match(data, /jobs: \['Coordinateur de prestations de sécurité'/);
   const carousel = read('src/components/TrainingCarousel.tsx');
   assert.match(carousel, /certificationStatus/);

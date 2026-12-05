@@ -1,5 +1,6 @@
 'use client';
 
+import { formatVtcExamDate } from '@/data/vtc';
 import { SessionCalendarLink } from './SessionCalendarLink';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { useMemo, useState } from 'react';
@@ -41,6 +42,7 @@ export type TrainingSessionCardItem = {
   remoteStartDate?: string | null;
   remoteEndDate?: string | null;
   examDate?: string | null;
+  vtcDates?: { deadline: string | null; theory: string | null; practical: string | null };
   status?: string | null;
   seatsTotal?: number | string | null;
   seatsLeft?: number | string | null;
@@ -181,7 +183,8 @@ function SessionCard({
 }) {
   const full = isFull(session);
   const comingSoon = session.status === 'COMING_SOON';
-  const actionLabel = comingSoon ? 'Me renseigner sur l’ouverture' : full ? 'Être alerté' : 'Choisir cette session →';
+  const exams = session.vtcDates;
+  const actionLabel = comingSoon ? 'Me renseigner sur l’ouverture' : full ? 'Être alerté' : exams ? 'Choisir cet examen →' : 'Choisir cette session →';
   const sessionTitle = String(session.title || '').trim();
   const capacity = resolveSessionSeatCapacity(session, seatCapacity);
   const seatAvailability = getSessionSeatAvailability(session, capacity);
@@ -200,11 +203,15 @@ function SessionCard({
     })) : [{ label: 'En présentiel', value: inPersonPeriodFallback, icon: 'location' as const, confirmed: false }]
   ) : hybridPeriods;
 
-  if (compact) return <article data-next-session={index === 0 ? "true" : undefined} aria-label={`${index === 0 ? "Prochaine session" : "Session suivante"} : ${mainPeriod.value}`} className="rounded-[1.5rem] border border-academy-line bg-[#FFFDF8] p-6">
+  const headline = exams ? `Examen théorique · ${formatDate(exams.theory)}` : mainPeriod.value;
+  if (compact) return <article data-next-session={index === 0 ? "true" : undefined} aria-label={`${index === 0 ? "Prochaine session" : "Session suivante"} : ${headline}`} className="rounded-[1.5rem] border border-academy-line bg-[#FFFDF8] p-6">
     <div className="flex flex-wrap items-center justify-between gap-3"><p className={`text-[.65rem] font-black uppercase tracking-[.14em] ${sessionTheme.detailIcon}`}>{index === 0 ? 'Prochaine session' : 'Session suivante'}</p><span className={`rounded-full border px-3 py-1.5 text-xs font-bold ${seatAvailability.badgeClassName}`}>{seatAvailability.label}</span></div>
     {showSessionTitle && sessionTitle ? <h3 className="mt-4 text-lg font-bold text-academy-ink">{sessionTitle}</h3> : null}
-    <p className="mt-4 text-xl font-black leading-snug tracking-tight text-academy-ink">{mainPeriod.value}</p>
-    <p className="mt-3 text-sm text-academy-muted">{assessmentLabel} : <strong>{formatDate(session.examDate)}</strong></p>
+    <p className="mt-4 text-xl font-black leading-snug tracking-tight text-academy-ink">{headline}</p>
+    {exams ? <dl className="mt-3 grid gap-2 text-sm text-academy-muted">
+      <div><dt className="inline">Inscription avant le </dt><dd className="inline font-bold">{formatDate(exams.deadline)}{exams.deadline && ' à 12 h'}</dd></div>
+      <div><dt className="inline">Examen pratique · </dt><dd className="inline font-bold">{formatVtcExamDate(exams.practical)}</dd></div>
+    </dl> : <p className="mt-3 text-sm text-academy-muted">{assessmentLabel} : <strong>{formatDate(session.examDate)}</strong></p>}
     <p className="mt-2 text-xs text-academy-muted">{String(session.location || defaultLocation).replace(/\s*\/\s*(?=Côte d[’']Azur)/g, ' · ')}</p>
     {showDeliveryPeriods && <details className="group/periods mt-5 border-t border-academy-line pt-4"><summary className={`flex min-h-10 cursor-pointer list-none items-center justify-between gap-4 text-xs font-bold ${sessionTheme.detailIcon} [&::-webkit-details-marker]:hidden`}><span>{onSite ? 'Calendrier en présentiel' : 'Calendrier à distance & en présentiel'}</span><span className="text-lg transition group-open/periods:rotate-45" aria-hidden="true">+</span></summary><dl className="mt-3 grid gap-4 sm:grid-cols-2">{detailPeriods.map(period => <div key={period.label}><dt className="text-[.65rem] font-bold uppercase tracking-wider text-academy-muted">{period.label}</dt><dd className="mt-1 text-sm font-bold leading-relaxed text-academy-ink">{period.value}</dd></div>)}</dl></details>}
     <div className="mt-5 flex flex-wrap items-center justify-between gap-4">{showSessionPrice && <strong className="text-2xl">{formatTrainingPrice(session, defaultPrice)}</strong>}<SessionCalendarLink session={session} /><ActionLink action={{ href: session.registrationHref, label: actionLabel }} variant={full ? 'light' : theme} /></div>

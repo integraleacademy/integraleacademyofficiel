@@ -1,7 +1,7 @@
 export const despVaeAdmin = {
   rncp: 'RNCP40385',
   rncpDisplay: 'RNCP n°40385',
-  level: 'Niveau 5',
+  level: 'Niveau 5 (Bac +2)',
   certifier: 'Scotia Formation',
   deadline: '28 mars 2027',
   price: '3 850 € TTC',
@@ -38,7 +38,7 @@ export const despVaeAdmin = {
 export const despVaeFaq = [
   {
     q: 'Qu’est-ce que la VAE DESP ?',
-    a: 'La validation des acquis de l’expérience permet d’obtenir le titre « Dirigeant d’entreprise de sécurité privée » en faisant évaluer des compétences déjà acquises. Vous visez le même titre RNCP40385 de niveau 5 que les candidats issus de la formation initiale.\n\n' +
+    a: 'La validation des acquis de l’expérience permet d’obtenir le titre « Dirigeant d’entreprise de sécurité privée » en faisant évaluer des compétences déjà acquises. Vous visez le même titre RNCP40385 de niveau 5 (Bac +2) que les candidats issus de la formation initiale.\n\n' +
       'Le parcours commence par l’étude de vos responsabilités. Après la décision de recevabilité, vous décrivez des situations vécues dans un dossier de validation, puis vous les présentez au jury. Les 245 heures de cours du DESP initial correspondent à une autre voie d’accès au titre.',
   },
   {

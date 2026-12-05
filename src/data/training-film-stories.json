@@ -333,6 +333,339 @@
         "Candidatez",
         "en BTS GPME."
       ]
+    },
+    "bachelor-dms": {
+      "label": "Bachelor DMS",
+      "fullName": "Direction et management de la sécurité",
+      "title": "Diriger une équipe de sécurité",
+      "series": "BACHELOR · ALTERNANCE",
+      "heroImage": "fiches-diplomes/dms/hero.webp",
+      "scenes": [
+        {
+          "lead": "Chiffrez",
+          "accent": "une prestation.",
+          "note": "Reliez les besoins du client aux moyens à engager.",
+          "image": "formations-annoncees/dms-prestation.webp"
+        },
+        {
+          "lead": "Organisez",
+          "accent": "la prévention.",
+          "note": "Étudiez les accès et les dégagements d’un site.",
+          "image": "formations-annoncees/dms-prevention.webp"
+        },
+        {
+          "lead": "Alternez",
+          "accent": "école et terrain.",
+          "note": "En entreprise, suivez le travail des équipes.",
+          "image": "fiches-diplomes/dms/pratique-1.webp"
+        },
+        {
+          "lead": "Préparez",
+          "accent": "deux diplômes.",
+          "note": "Le DESP et le SSIAP 3 en un an d’alternance.",
+          "image": "fiches-diplomes/dms/examen.webp"
+        }
+      ],
+      "invitation": [
+        "Une question",
+        "sur le parcours ?"
+      ]
+    },
+    "bachelor-eirc": {
+      "label": "Bachelor EIRC",
+      "fullName": "Investigation et renseignement sur les cybermenaces",
+      "title": "Enquêter sur un incident numérique",
+      "series": "BACHELOR · CYBERSÉCURITÉ",
+      "heroImage": "fiches-diplomes/eirc/hero.webp",
+      "scenes": [
+        {
+          "lead": "Recoupez",
+          "accent": "les indices.",
+          "note": "Comparez les sources qui signalent une menace.",
+          "image": "fiches-diplomes/eirc/mission-1.webp"
+        },
+        {
+          "lead": "Reconstituez",
+          "accent": "les faits.",
+          "note": "Situez les observations sur une chronologie.",
+          "image": "fiches-diplomes/eirc/mission-2.webp"
+        },
+        {
+          "lead": "Vérifiez",
+          "accent": "vos hypothèses.",
+          "note": "Distinguez les faits confirmés des pistes à étudier.",
+          "image": "fiches-diplomes/eirc/pratique-1.webp"
+        },
+        {
+          "lead": "Éclairez",
+          "accent": "la décision.",
+          "note": "Présentez une synthèse à l’équipe de sécurité.",
+          "image": "fiches-diplomes/eirc/pratique-2.webp"
+        }
+      ],
+      "invitation": [
+        "Une question",
+        "sur le parcours ?"
+      ]
+    },
+    "mastere-chef-de-produit-ia": {
+      "label": "Mastère IA",
+      "fullName": "Chef de produit en IA et automatisation",
+      "title": "Piloter un produit d’intelligence artificielle",
+      "series": "MASTÈRE · PRODUIT IA",
+      "heroImage": "fiches-diplomes/cpiaa/hero.webp",
+      "scenes": [
+        {
+          "lead": "Écoutez",
+          "accent": "les utilisateurs.",
+          "note": "Repérez la tâche qui leur fait perdre du temps.",
+          "image": "fiches-diplomes/cpiaa/mission-1.webp"
+        },
+        {
+          "lead": "Choisissez",
+          "accent": "les priorités.",
+          "note": "Arbitrez ce que l’équipe développe en premier.",
+          "image": "fiches-diplomes/cpiaa/mission-2.webp"
+        },
+        {
+          "lead": "Testez",
+          "accent": "un prototype.",
+          "note": "Observez comment il répond au besoin initial.",
+          "image": "fiches-diplomes/cpiaa/pratique-1.webp"
+        },
+        {
+          "lead": "Décidez",
+          "accent": "de la suite.",
+          "note": "Ajustez la feuille de route à partir des retours.",
+          "image": "fiches-diplomes/cpiaa/pratique-2.webp"
+        }
+      ],
+      "invitation": [
+        "Une question",
+        "sur le parcours ?"
+      ]
+    },
+    "mastere-ingenierie-ia-generative": {
+      "label": "Mastère IA",
+      "fullName": "Ingénierie de l’IA générative",
+      "title": "Concevoir une application d’IA générative",
+      "series": "MASTÈRE · INGÉNIERIE",
+      "heroImage": "fiches-diplomes/eiag/hero.webp",
+      "scenes": [
+        {
+          "lead": "Dessinez",
+          "accent": "l’architecture.",
+          "note": "Reliez les modèles aux données de l’application.",
+          "image": "fiches-diplomes/eiag/mission-1.webp"
+        },
+        {
+          "lead": "Évaluez",
+          "accent": "les réponses.",
+          "note": "Comparez les résultats avec les documents sources.",
+          "image": "fiches-diplomes/eiag/mission-2.webp"
+        },
+        {
+          "lead": "Testez",
+          "accent": "les usages.",
+          "note": "Repérez les erreurs avant la mise en service.",
+          "image": "fiches-diplomes/eiag/pratique-1.webp"
+        },
+        {
+          "lead": "Suivez",
+          "accent": "la qualité.",
+          "note": "Comparez deux versions pour guider les évolutions.",
+          "image": "fiches-diplomes/eiag/pratique-2.webp"
+        }
+      ],
+      "invitation": [
+        "Une question",
+        "sur le parcours ?"
+      ]
+    },
+    "tp-gestionnaire-de-paie": {
+      "label": "Gestionnaire",
+      "fullName": "de paie",
+      "title": "Établir et contrôler un bulletin de paie",
+      "series": "TITRE PROFESSIONNEL",
+      "heroImage": "fiches-tp/gestionnaire-de-paie/hero.webp",
+      "scenes": [
+        {
+          "lead": "Recueillez",
+          "accent": "les variables.",
+          "note": "Vérifiez les heures, les primes et les absences.",
+          "image": "fiches-tp/gestionnaire-de-paie/mission-1.webp"
+        },
+        {
+          "lead": "Établissez",
+          "accent": "le bulletin.",
+          "note": "Rapprochez les montants des pièces de paie.",
+          "image": "fiches-tp/gestionnaire-de-paie/mission-2.webp"
+        },
+        {
+          "lead": "Traitez",
+          "accent": "une absence.",
+          "note": "Reportez les jours concernés sur le relevé du mois.",
+          "image": "fiches-tp/gestionnaire-de-paie/pratique-1.webp"
+        },
+        {
+          "lead": "Expliquez",
+          "accent": "un écart.",
+          "note": "Répondez à la question d’un salarié sur son net.",
+          "image": "fiches-tp/gestionnaire-de-paie/pratique-2.webp"
+        }
+      ],
+      "invitation": [
+        "Une question",
+        "sur le parcours ?"
+      ]
+    },
+    "tp-assistant-ressources-humaines": {
+      "label": "Assistant RH",
+      "fullName": "Ressources humaines",
+      "title": "Accompagner les salariés au quotidien",
+      "series": "TITRE PROFESSIONNEL",
+      "heroImage": "fiches-tp/assistant-ressources-humaines/hero.webp",
+      "scenes": [
+        {
+          "lead": "Préparez",
+          "accent": "l’arrivée.",
+          "note": "Vérifiez les pièces du dossier du nouveau salarié.",
+          "image": "fiches-tp/assistant-ressources-humaines/mission-1.webp"
+        },
+        {
+          "lead": "Écoutez",
+          "accent": "les équipes.",
+          "note": "Recueillez leurs besoins de développement.",
+          "image": "fiches-tp/assistant-ressources-humaines/mission-2.webp"
+        },
+        {
+          "lead": "Accueillez",
+          "accent": "un collègue.",
+          "note": "Organisez son intégration dans le service.",
+          "image": "fiches-tp/assistant-ressources-humaines/pratique-1.webp"
+        },
+        {
+          "lead": "Planifiez",
+          "accent": "une formation.",
+          "note": "Coordonnez les dates avec les responsables.",
+          "image": "fiches-tp/assistant-ressources-humaines/pratique-2.webp"
+        }
+      ],
+      "invitation": [
+        "Une question",
+        "sur le parcours ?"
+      ]
+    },
+    "tp-secretaire-assistant-medico-administratif": {
+      "label": "Secrétaire",
+      "fullName": "assistant médico-administratif",
+      "title": "Accueillir les patients et suivre leur dossier",
+      "series": "TITRE PROFESSIONNEL",
+      "heroImage": "fiches-tp/secretaire-assistant-medico-administratif/hero.webp",
+      "scenes": [
+        {
+          "lead": "Orientez",
+          "accent": "un patient.",
+          "note": "Donnez les informations utiles à son accueil.",
+          "image": "fiches-tp/secretaire-assistant-medico-administratif/mission-1.webp"
+        },
+        {
+          "lead": "Organisez",
+          "accent": "les rendez-vous.",
+          "note": "Coordonnez les créneaux avec le service.",
+          "image": "fiches-tp/secretaire-assistant-medico-administratif/mission-2.webp"
+        },
+        {
+          "lead": "Adaptez",
+          "accent": "le planning.",
+          "note": "Proposez un nouveau créneau au patient.",
+          "image": "fiches-tp/secretaire-assistant-medico-administratif/pratique-1.webp"
+        },
+        {
+          "lead": "Transmettez",
+          "accent": "le dossier.",
+          "note": "Vérifiez les pièces et respectez la confidentialité.",
+          "image": "fiches-tp/secretaire-assistant-medico-administratif/pratique-2.webp"
+        }
+      ],
+      "invitation": [
+        "Une question",
+        "sur le parcours ?"
+      ]
+    },
+    "tp-charge-accueil-gestion-administrative": {
+      "label": "Chargé d’accueil",
+      "fullName": "et de gestion administrative",
+      "title": "Assurer l’accueil et le suivi administratif",
+      "series": "TITRE PROFESSIONNEL",
+      "heroImage": "fiches-tp/charge-accueil-gestion-administrative/hero.webp",
+      "scenes": [
+        {
+          "lead": "Renseignez",
+          "accent": "les visiteurs.",
+          "note": "Identifiez la demande et le bon interlocuteur.",
+          "image": "fiches-tp/charge-accueil-gestion-administrative/mission-1.webp"
+        },
+        {
+          "lead": "Traitez",
+          "accent": "le courrier.",
+          "note": "Enregistrez les documents reçus par le service.",
+          "image": "fiches-tp/charge-accueil-gestion-administrative/mission-2.webp"
+        },
+        {
+          "lead": "Priorisez",
+          "accent": "les demandes.",
+          "note": "Gérez l’accueil au comptoir et au téléphone.",
+          "image": "fiches-tp/charge-accueil-gestion-administrative/pratique-1.webp"
+        },
+        {
+          "lead": "Assurez",
+          "accent": "le suivi.",
+          "note": "Classez les pièces pour les retrouver facilement.",
+          "image": "fiches-tp/charge-accueil-gestion-administrative/pratique-2.webp"
+        }
+      ],
+      "invitation": [
+        "Une question",
+        "sur le parcours ?"
+      ]
+    },
+    "tp-operateur-videoprotection-telesurveillance": {
+      "label": "Opérateur",
+      "fullName": "en vidéoprotection et télésurveillance",
+      "title": "Observer et transmettre depuis un poste de sécurité",
+      "series": "TITRE PROFESSIONNEL",
+      "heroImage": "fiches-tp/operateur-videoprotection-telesurveillance/hero.webp",
+      "scenes": [
+        {
+          "lead": "Observez",
+          "accent": "la situation.",
+          "note": "Repérez les faits utiles sur les images du site.",
+          "image": "fiches-tp/operateur-videoprotection-telesurveillance/mission-1.webp"
+        },
+        {
+          "lead": "Transmettez",
+          "accent": "l’alerte.",
+          "note": "Décrivez la situation à l’interlocuteur prévu.",
+          "image": "fiches-tp/operateur-videoprotection-telesurveillance/mission-2.webp"
+        },
+        {
+          "lead": "Consignez",
+          "accent": "les faits.",
+          "note": "Renseignez la main courante avec précision.",
+          "image": "fiches-tp/operateur-videoprotection-telesurveillance/pratique-1.webp"
+        },
+        {
+          "lead": "Préparez",
+          "accent": "la relève.",
+          "note": "Transmettez les informations à l’équipe suivante.",
+          "image": "fiches-tp/operateur-videoprotection-telesurveillance/pratique-2.webp"
+        }
+      ],
+      "invitation": [
+        "Une question",
+        "sur le parcours ?"
+      ]
     }
   }
 }

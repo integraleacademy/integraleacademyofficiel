@@ -1,5 +1,6 @@
 'use client';
 
+import { isUpcomingCoursePath } from '@/data/upcoming-trainings';
 import { isBtsCoursePath } from '@/lib/bts-paths';
 
 import { TrainingActionLink } from '@/components/TrainingActionLink';
@@ -15,7 +16,7 @@ const STORAGE_KEY = 'integrale-academy-project-popup-dismissed';
 export function ProjectTrainingPopup() {
   const pathname = usePathname();
   const isFinancingPage = pathname?.replace(/\/+$/, '') === '/financements';
-  const hidePopup = isBtsCoursePath(pathname) || isCertificationProjectPath(pathname) || isFinancingPage
+  const hidePopup = isUpcomingCoursePath(pathname) || isBtsCoursePath(pathname) || isCertificationProjectPath(pathname) || isFinancingPage
     || ['/', '/ecole', '/entreprises', '/contact', '/planning'].includes(pathname ?? '');
   const isBts = pathname?.startsWith('/bts');
   const contactName = isBts ? 'Aurélie BAYARD-CHAUSSEZ, Responsable des BTS' : 'Cassandre MENARD, Responsable commerciale';

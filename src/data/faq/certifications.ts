@@ -6,12 +6,12 @@ export const cpiaaFaq = [
   },
   {
     q: 'Quel est le niveau demandé ?',
-    a: 'Intégrale Academy vise le niveau 7 pour la qualification à la sortie du parcours CPIAA. Ce niveau est demandé pour des responsabilités de pilotage d’un produit d’IA, du choix d’un cas d’usage à l’arbitrage de ses évolutions. France compétences se prononce sur le niveau en cas d’enregistrement.\n\n' +
-      'Pour l’entrée dans le parcours, la fiche prévoit une certification de niveau 6 dans l’un des domaines indiqués ou des acquis professionnels équivalents. Si vous avez déjà piloté un projet numérique, vous pouvez présenter une réalisation qui montre comment vous avez identifié le besoin, pris une décision et évalué les résultats.',
+    a: 'Intégrale Academy vise le niveau 7 (Bac +5) pour la qualification à la sortie du parcours CPIAA. Ce niveau est demandé pour des responsabilités de pilotage d’un produit d’IA, du choix d’un cas d’usage à l’arbitrage de ses évolutions. France compétences se prononce sur le niveau en cas d’enregistrement.\n\n' +
+      'Pour l’entrée dans le parcours, la fiche prévoit une certification de niveau 6 (Bac +3) dans l’un des domaines indiqués ou des acquis professionnels équivalents. Si vous avez déjà piloté un projet numérique, vous pouvez présenter une réalisation qui montre comment vous avez identifié le besoin, pris une décision et évalué les résultats.',
   },
   {
     q: 'Quels sont les prérequis ?',
-    a: 'Le projet prévoit un accès avec une certification de niveau 6 en numérique, management, commerce, marketing ou gestion de projet. Une expérience équivalente peut aussi être étudiée si elle démontre des compétences en conduite de projet, en analyse de besoins et en traitement de données.\n\n' +
+    a: 'Le projet prévoit un accès avec une certification de niveau 6 (Bac +3) en numérique, management, commerce, marketing ou gestion de projet. Une expérience équivalente peut aussi être étudiée si elle démontre des compétences en conduite de projet, en analyse de besoins et en traitement de données.\n\n' +
       'L’admission envisagée associe un dossier, un entretien de positionnement et une étude de cas. Pour préparer votre dossier, choisissez un projet où vous pouvez expliquer le besoin utilisateur, interpréter un indicateur et justifier une priorité. La lecture d’une documentation technique en anglais figure aussi parmi les acquis attendus.',
   },
   {
@@ -39,12 +39,12 @@ export const eiagFaq = [
   },
   {
     q: 'Quel est le niveau demandé ?',
-    a: 'Le projet EIAG vise une qualification de niveau 7 à l’issue du parcours. Elle correspond aux responsabilités techniques décrites dans la fiche, comme choisir une architecture, justifier sa fiabilité et organiser son exploitation. Le niveau reconnu dépendra de la décision de France compétences.\n\n' +
-      'Le niveau envisagé pour candidater est le niveau 6 dans un domaine technique pertinent, avec une possibilité d’accès sur réalisations professionnelles équivalentes. Le projet prépare à des fonctions d’ingénierie en intelligence artificielle générative. Le titre protégé d’ingénieur diplômé relève d’un autre diplôme.',
+    a: 'Le projet EIAG vise une qualification de niveau 7 (Bac +5) à l’issue du parcours. Elle correspond aux responsabilités techniques décrites dans la fiche, comme choisir une architecture, justifier sa fiabilité et organiser son exploitation. Le niveau reconnu dépendra de la décision de France compétences.\n\n' +
+      'Le niveau envisagé pour candidater est le niveau 6 (Bac +3) dans un domaine technique pertinent, avec une possibilité d’accès sur réalisations professionnelles équivalentes. Le projet prépare à des fonctions d’ingénierie en intelligence artificielle générative. Le titre protégé d’ingénieur diplômé relève d’un autre diplôme.',
   },
   {
     q: 'Quels sont les prérequis ?',
-    a: 'La fiche prévoit une certification de niveau 6 en informatique, développement logiciel, science des données ou mathématiques appliquées. Des réalisations techniques peuvent également établir des acquis équivalents. Les bases attendues comprennent Python, les API, la manipulation de données, les probabilités, les statistiques et l’apprentissage automatique.\n\n' +
+    a: 'La fiche prévoit une certification de niveau 6 (Bac +3) en informatique, développement logiciel, science des données ou mathématiques appliquées. Des réalisations techniques peuvent également établir des acquis équivalents. Les bases attendues comprennent Python, les API, la manipulation de données, les probabilités, les statistiques et l’apprentissage automatique.\n\n' +
       'L’admission envisagée comprend un dossier, un entretien et une étude de cas technique. Préparez un projet dont vous pouvez expliquer le code, les données utilisées, la gestion des versions et la manière de reproduire les essais. La capacité à lire une documentation technique en anglais fait aussi partie des prérequis annoncés.',
   },
   {

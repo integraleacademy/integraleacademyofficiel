@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { despInitialAdminData } from '@/data/despInitial';
 import { despVaeAdmin } from '@/data/despVae';
 import { originalArtwork } from '@/data/originalArtwork';
+import { CourseFilmSection } from './CourseFilmSection';
+import filmStyles from './CourseFilm.module.css';
 import { PlanningIcon } from './PlanningIcon';
 import { VaeEligibilityModal } from './VaeEligibilityModal';
 import styles from './DespChoiceReferencePage.module.css';
@@ -55,6 +57,7 @@ export function DespChoiceReferencePage() {
             <p className={styles.eyebrow}>Dirigeant d’entreprise de sécurité privée (DESP)</p>
             <h1 id="choix-desp-title">Formation initiale <em>ou VAE&nbsp;?</em></h1>
             <p className={styles.intro}>La formation initiale et la validation des acquis de l’expérience (VAE) visent le même titre. Quel parcours correspond à votre situation&nbsp;?</p>
+            <a className={styles.videoLink} href="#presentation-video"><span aria-hidden="true">▶</span> Comprendre la différence en vidéo <small>1 min 03</small></a>
           </header>
           <div className={styles.choices}>
             {paths.map(({ id, href, title, profile, description, action, illustration }) => (
@@ -75,6 +78,17 @@ export function DespChoiceReferencePage() {
           </div>
         </div>
       </div>
+
+      <CourseFilmSection film="desp" credit="Intégrale Academy · DESP" duration="1 min 03" title="Formation initiale ou VAE, quel parcours choisir ?"
+        description="Découvrez le déroulement de la formation initiale, puis les étapes de la VAE pour faire reconnaître votre expérience de dirigeant."
+        actions={<a href="#desp-comparatif">Comparer les deux parcours ↓</a>}>
+        <div className={filmStyles.stage}>
+          <video className={filmStyles.localVideo} controls playsInline preload="none" aria-labelledby="presentation-video-titre"
+            poster="/videos/desp/initiale-ou-vae.webp" src="/videos/desp/initiale-ou-vae.mp4">
+            <a href="/videos/desp/initiale-ou-vae.mp4">Ouvrir la vidéo de présentation du DESP</a>
+          </video>
+        </div>
+      </CourseFilmSection>
 
       <section id="desp-comparatif" className={styles.comparison} aria-labelledby="desp-comparatif-titre">
         <div className={styles.inner}>
