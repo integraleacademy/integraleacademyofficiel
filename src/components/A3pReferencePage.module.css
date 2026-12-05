@@ -301,3 +301,13 @@
   .accessibility { grid-template-columns:minmax(0,1fr); }
   .accessibility a { justify-self:start; }
 }
+
+/* These three manual illustrations are portrait pages. */
+.course :global(#pratique) [data-visual],
+.course :global(#pratique) [data-visual] > div {
+  aspect-ratio: 4 / 5;
+}
+.course :global(#pratique) [data-visual] img {
+  object-fit: contain;
+  background: #f2f5f6;
+}

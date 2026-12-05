@@ -1,7 +1,8 @@
 'use client';
 
-import { upcomingFamilies, upcomingCourseName, type UpcomingFamily } from '@/data/upcoming-trainings';
-import { ADMISSIONS_URL } from '@/data/admissions';
+import { upcomingFamilies, upcomingCourseName, upcomingCoursePath, type UpcomingFamily } from '@/data/upcoming-trainings';
+import { btsHighlights } from '@/data/bts-highlights';
+import { ADMISSIONS_URL, ADMISSIONS_LINK_LABEL } from '@/data/admissions';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -9,10 +10,9 @@ import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { NextSessionSummary } from './NextSessionSummary';
 import { nextSessionForLocation, sessionMatchesLocation } from '@/lib/session-location-filter';
 import { planningSsiapCourse } from '@/lib/planning-ssiap';
-import { isBtsTraining } from '@/lib/planning-data';
+import { isBtsTraining, publicIntakePeriod } from '@/lib/planning-data';
 import { formatTrainingPrice } from '@/lib/training-price';
 import type { toPublicSession } from '@/lib/public-session-data';
-import planning from '@/app/planning/planning.module.css';
 import { getSessionSeatAvailability } from '@/lib/session-seat-availability';
 import FinancingSimulator from './FinancingSimulator';
 import { VaeEligibilityModal } from './VaeEligibilityModal';
@@ -53,7 +53,7 @@ const formations: AssistantFormation[] = [
   { key: 'a3p', label: 'Agent de protection physique des personnes (A3P)', artwork: '/images/planning-metiers/a3p.webp', infoUrl: '/formations-securite/a3p-apr', rdvUrl: '/contact?formation=a3p&type=rdv', homeTitle: 'Agent de protection', homeSubtitle: 'A3P · APR' },
   { key: 'desp', label: 'Dirigeant d’entreprise de sécurité (DESP)', artwork: '/images/planning-metiers/dirigeant.webp', infoUrl: '/despvaeouinitial', rdvUrl: '/contact?formation=desp&type=rdv', homeTitle: 'Dirigeant d’entreprise', homeSubtitle: 'Initial · VAE' },
   { key: 'vtc', label: vtcCourse.label, artwork: '/images/planning-metiers/vtc.webp', infoUrl: '/vtc', rdvUrl: '/contact?formation=vtc&type=rdv', homeTitle: vtcCourse.label, homeSubtitle: 'Théorie · pratique' },
-  { key: 'bts', label: 'Un BTS en alternance', artwork: '/images/planning-metiers/bts.webp', infoUrl: '/bts', rdvUrl: '/contact?formation=bts&type=rdv', homeTitle: 'Étudiant en BTS', homeSubtitle: 'Alternance · diplôme' },
+  { key: 'bts', label: 'Un BTS en alternance', artwork: '/images/planning-metiers/bts.webp', infoUrl: '/bts', rdvUrl: '/contact?formation=bts&type=rdv', homeTitle: 'BTS en alternance', homeSubtitle: 'Alternance · diplôme' },
   ...upcomingFamilies.map(family => ({ key: family.id, label: family.label, artwork: family.items[0].imageSrc, infoUrl: `/#${family.id}`, rdvUrl: `/contact?formation=${family.id}`, homeTitle: family.label, homeSubtitle: family.level ?? 'Alternance' })),
   { key: 'parcoursalternance', label: 'Parcours sécurité en alternance', artwork: '/images/illustrations-2026/parcours-pratique.webp', infoUrl: '/parcoursalternance', rdvUrl: '/contact?formation=parcoursalternance', homeTitle: 'Sécurité en alternance', homeSubtitle: 'APS, A3P et SSIAP 1' },
 ];
@@ -68,12 +68,13 @@ const contextualFormations: AssistantFormation[] = [
 ];
 const allFormations = [...formations, ...contextualFormations];
 
-function AssistantIcon({name}:{name:'assistant' | 'book' | 'calendar' | 'arrow' | 'close' | 'check'}) {
+function AssistantIcon({name}:{name:'assistant' | 'book' | 'calendar' | 'arrow' | 'close' | 'check' | 'chevron'}) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {name === 'assistant' && <><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 10h8M8 14h5"/></>}
     {name === 'book' && <><path d="M12 5v15M12 5C8 3 5 3 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-3-1-6-1-10 1Z"/></>}
     {name === 'calendar' && <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18m-13 5 3 3 5-5"/></>}
     {name === 'arrow' && <path d="M5 12h14m-6-6 6 6-6 6"/>}
+    {name === 'chevron' && <path d="m6 9 6 6 6-6" />}
     {name === 'close' && <path d="m6 6 12 12M6 18 18 6"/>}
     {name === 'check' && <><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></>}
   </svg>;
@@ -99,7 +100,7 @@ const formationDetails: Record<FormationKey, AssistantFormationDetails> = {
   a3p: { title: 'Formation Agent de protection physique des personnes (A3P)', shortLabel: 'A3P', sessionSlugs: ['a3p', 'a3p-apr', 'apr'], price: '4 250 € TTC', keyPoints: ['Formation en présentiel orientée protection rapprochée', 'Durée : 9 semaines · 328 heures hors examen, dont 92 h 50 de pratique', 'Lieu : Puget-sur-Argens · hébergement collectif possible sur demande', 'Certification : TFP A3P · RNCP n°38002 · CNAPS', 'Évaluations théoriques et mises en situation professionnelles', 'Financements : CPF, France Travail et facilités de paiement selon dossier'] },
   desp: { title: 'Formation Dirigeant d’entreprise de sécurité privée (DESP)', shortLabel: 'DESP', sessionSlugs: ['desp', 'desp-dssp', 'desp-initial'], price: '4 350 € TTC initial · 3 850 € TTC VAE', keyPoints: ['Deux parcours : formation initiale ou validation des acquis de l’expérience (VAE)', 'Durée : initial 7 semaines · 245 heures ; VAE environ 1 mois', 'Lieux : distanciel + Paris ou Puget-sur-Argens selon les sessions', 'Certification : DESP · RNCP n°40385 · agrément dirigeant CNAPS', 'Évaluation : QCU, mises en situation et jury professionnel', 'Financements : CPF, France Travail et facilités de paiement selon dossier'] },
   vtc: { title: 'Formation Chauffeur VTC', shortLabel: vtcCourse.label, sessionSlugs: ['vtc'], price: '1 500 € tout inclus', keyPoints: ['Formation mixte : théorie en e-learning et pratique en présentiel', 'Durée : 105 heures', 'Pratique : Nice, Cannes, Toulon ou Fréjus', 'Certification : RS n°5637 · agrément préfectoral VTC-26-001', 'Le tarif inclut le livre, la pratique, le véhicule et les frais d’examen', 'Financement CPF selon éligibilité avec accompagnement administratif'] },
-  bts: { title: 'BTS en alternance', shortLabel: 'BTS', sessionSlugs: ['bts-mos', 'bts-mco'], price: 'Sans frais pour l’apprenti', keyPoints: ['Parcours : MOS, MCO, NDRC, Commerce international, Professions immobilières et Comptabilité-Gestion', 'Durée habituelle : 2 ans en alternance', 'Modalités : présentiel ou distanciel selon le BTS et le dossier', 'Certification : diplôme national de niveau 5 (Bac +2) délivré par le Ministère de l’Éducation nationale', 'Admission : niveau bac ou titre équivalent et projet d’alternance', 'Financement : prise en charge par l’entreprise et son OPCO selon le contrat'] },
+  bts: { title: 'BTS en alternance', shortLabel: 'BTS', sessionSlugs: ['bts-mos', 'bts-mco'], price: 'Sans frais pour l’apprenti', keyPoints: ['Durée habituelle : 2 ans en alternance', 'Modalités : présentiel ou distanciel selon le BTS et le dossier', 'Certification : diplôme national de niveau 5 (Bac +2) délivré par le Ministère de l’Éducation nationale', 'Admission : niveau bac ou titre équivalent et projet d’alternance', 'Financement : prise en charge par l’entreprise et son OPCO selon le contrat'] },
 };
 
 type OrientationAssistantProps = {
@@ -117,6 +118,8 @@ export function OrientationAssistant({initialFormationKey, initialStep, hideInfo
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inlinePanelRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogId = useId();
   const [isOpen, setIsOpen] = useState(true);
@@ -167,6 +170,12 @@ export function OrientationAssistant({initialFormationKey, initialStep, hideInfo
       focusTarget?.focus({ preventScroll: true });
     };
   }, [isExpanded, isMounted]);
+
+  useEffect(() => {
+    if (!isMounted || !isExpanded) return;
+    if (contentRef.current) contentRef.current.scrollTop = 0;
+    titleRef.current?.focus({ preventScroll: true });
+  }, [isMounted, isExpanded, step, selectedKey]);
 
   function chooseFormation(key: FormationKey){
     setSelectedKey(key);
@@ -220,7 +229,7 @@ export function OrientationAssistant({initialFormationKey, initialStep, hideInfo
           </button>)}
         </div>
         <div className="mt-4 flex flex-col gap-3 text-[10px] font-semibold text-white/50 sm:flex-row sm:items-center sm:justify-between" data-home-dock-footer>
-          <span>Choisissez une formation pour consulter les informations, les dates et les possibilités de rendez-vous téléphonique.</span>
+          <span>Choisissez une formation pour consulter les dates, le programme et les modalités d’inscription.</span>
           <button type="button" aria-haspopup="dialog" aria-expanded={isExpanded && selectedKey === null} aria-controls={dialogId} onClick={(event) => { triggerRef.current = event.currentTarget; setSelectedKey(null); setStep('formations'); setIsExpanded(true); }} className="shrink-0 font-black text-white underline decoration-academy-gold/50 underline-offset-4 transition hover:text-academy-gold">Je ne sais pas encore →</button>
         </div>
       </div>
@@ -228,26 +237,28 @@ export function OrientationAssistant({initialFormationKey, initialStep, hideInfo
   </aside>;
 
   const showResult = step === 'formation-result' && selectedFormation;
-  const assistantTitle = step === 'formations' ? 'Quelle formation vous intéresse ?'
+  const assistantTitle = step === 'formations' ? 'Choisissez votre formation'
     : step === 2 ? 'Que souhaitez-vous faire ?'
     : step === 3 ? 'Préparons votre inscription'
     : step === 4 ? 'Trouvons le bon parcours'
-    : selectedFormation ? formationDetails[selectedFormation.key].shortLabel : 'Votre formation';
+    : selectedFormation?.homeTitle ?? 'Votre formation';
 
   const assistantPanel = <aside ref={isExpanded ? undefined : inlinePanelRef} className={`orientation-assistant ${styles.panel} ${isExpanded ? styles.expanded : styles.embedded}`} aria-label="Assistant d’orientation formation">
       <header className={styles.topline}>
-        <div className={styles.headerArt} aria-hidden="true">
-          <Image src={selectedFormation?.artwork ?? '/images/illustrations-2026/campus-accompagnement.webp'} alt="" fill sizes="(max-width: 600px) 57px, 145px" />
-        </div>
-        <p className={styles.brand}>Votre assistant formation</p>
-        <h2 id={`${dialogId}-title`}>{assistantTitle}</h2>
         {step !== 'formations' && step !== 2
-          ? <button type="button" onClick={goBack} className={styles.back}><span aria-hidden="true">←</span> {initialFormationKey ? 'Retour aux choix' : 'Toutes les formations'}</button>
-          : selectedFormation && <p className={styles.course}>{selectedFormation.label}</p>}
-        <button type="button" onClick={minimizeAssistant} className={styles.close} aria-label={isExpanded || isModalVariant ? 'Fermer l’assistant' : 'Réduire l’assistant'}><AssistantIcon name="close" /></button>
+          ? <button type="button" onClick={goBack} className={styles.back}><AssistantIcon name="arrow" />{initialFormationKey ? 'Retour aux choix' : 'Toutes les formations'}</button>
+          : <p className={styles.brand}><AssistantIcon name="assistant" /> Orientation formation</p>}
+        <div className={styles.headingCopy}>
+          {selectedFormation && <p className={styles.course}>{selectedFormation.homeSubtitle}</p>}
+          <h2 ref={titleRef} tabIndex={-1} id={`${dialogId}-title`}>{assistantTitle}</h2>
+        </div>
+        <div className={styles.headerArt} aria-hidden="true">
+          <Image src={selectedFormation?.artwork ?? '/images/illustrations-2026/campus-accompagnement.webp'} alt="" fill sizes="(max-width: 700px) 100px, 320px" />
+        </div>
       </header>
+      <button type="button" onClick={minimizeAssistant} className={styles.close} aria-label={isExpanded || isModalVariant ? 'Fermer l’assistant' : 'Réduire l’assistant'}><AssistantIcon name="close" /></button>
 
-      <div className={styles.content}>
+      <div ref={contentRef} className={styles.content}>
         {step === 'formations' && <div className={styles.formationList}>
           {formations.map((formation) => <button key={formation.key} type="button" onClick={() => chooseFormation(formation.key)} className={styles.formationOption}>
             <Image className={styles.optionArt} src={formation.artwork} width={76} height={54} sizes="76px" alt="" />
@@ -255,8 +266,6 @@ export function OrientationAssistant({initialFormationKey, initialStep, hideInfo
             <AssistantIcon name="arrow" />
           </button>)}
         </div>}
-
-
 
         {showResult && <FormationAssistantResult formation={selectedFormation} sessions={sessions} hideInfoAction={shouldHideInfoAction} showDatesOnPage={selectedKey === initialFormationKey} onNavigate={resetAssistantState} />}
 
@@ -370,24 +379,39 @@ function FormationAssistantResult({ formation, sessions, hideInfoAction, showDat
     datesLabel = 'Voir les rentrées de septembre 2027';
   }
   const price = key === 'bts' ? details.price : formatTrainingPrice(next, details.price);
+  const family = upcomingFamilies.find(group => group.id === key);
+  const courses = family
+    ? family.items.map(course => ({ href: upcomingCoursePath(family, course), label: upcomingCourseName(family, course) }))
+    : key === 'bts' ? btsHighlights.map(course => ({ href: course.slug, label: `${course.shortTitle} · ${course.title}` })) : [];
+  const sharedIntake = next?.scheduleKind === 'admissions' && candidates.length > 1 && candidates.every(session =>
+    session.scheduleKind === 'admissions' && session.location === next.location && publicIntakePeriod(session) === publicIntakePeriod(next));
+  const enrollment = enrollmentHref(formation);
   return <div className={styles.result}>
     <section aria-label="Prochaine session" className={styles.session}>
-      {next ? <NextSessionSummary session={next} price={price} availability={getSessionSeatAvailability(next, details.capacity ?? 12)} /> :
+      {next ? <NextSessionSummary presentation="assistant" sharedIntake={sharedIntake} session={next} price={price} availability={getSessionSeatAvailability(next, details.capacity ?? 12)} /> :
         <>
-          <div className={planning.sessionHeading}><h3>{key === 'vtc' ? vtcCourse.nextExamLabel : 'Prochaine formation'}</h3></div>
-          <p className={styles.sessionNote} role="status">{sessions === null ? 'Chargement de la prochaine date…' : 'Contactez notre équipe pour connaître la prochaine date.'}</p>
-          <dl className={planning.sessionOffer}><div><dt>Tarif</dt><dd>{details.price}</dd></div></dl>
+          <div className={styles.sessionHeading}><h3>{key === 'vtc' ? vtcCourse.nextExamLabel : 'Prochaine session'}</h3></div>
+          <p className={styles.sessionNote} role="status">{sessions === null ? 'Chargement de la prochaine date…' : 'La prochaine date est à confirmer.'}</p>
+          <dl className={styles.sessionOffer}><div><dt>Tarif</dt><dd>{details.price}</dd></div></dl>
         </>}
-      <TrainingActionLink href={showDatesOnPage ? '#dates-tarifs' : datesHref} onNavigate={onNavigate} className={planning.previewAction}>{datesLabel} <AssistantIcon name="arrow" /></TrainingActionLink>
+      <TrainingActionLink href={showDatesOnPage ? '#dates-tarifs' : datesHref} onNavigate={onNavigate} className={styles.datesLink}>
+        <AssistantIcon name="calendar" />{datesLabel}<AssistantIcon name="arrow" />
+      </TrainingActionLink>
     </section>
-    <details className={styles.keyPoints}>
-      <summary>Les informations sur la formation <span aria-hidden="true">+</span></summary>
+    {courses.length > 0 && <details className={styles.keyPoints} open={courses.length <= 2}>
+      <summary>Les {courses.length} {key === 'bts' ? 'BTS' : formation.label.toLocaleLowerCase('fr')} proposés <AssistantIcon name="chevron" /></summary>
+      <ul className={styles.courseLinks}>{courses.map(course => <li key={course.href}><Link href={course.href} onNavigate={onNavigate}>{course.label}<AssistantIcon name="arrow" /></Link></li>)}</ul>
+    </details>}
+    {!family && <details className={styles.keyPoints}>
+      <summary>L’essentiel de la formation <AssistantIcon name="chevron" /></summary>
       <p>{details.title}</p>
       <ul>{details.keyPoints.map(point => <li key={point}><AssistantIcon name="check" />{point}</li>)}</ul>
-    </details>
+    </details>}
     <div className={styles.actions}>
-      <TrainingActionLink href={enrollmentHref(formation)} onNavigate={onNavigate} className={styles.secondaryAction}>Préparer mon inscription <AssistantIcon name="arrow" /></TrainingActionLink>
-      {!hideInfoAction && <Link href={formation.infoUrl} className={styles.secondaryAction}>Découvrir la formation</Link>}
+      <TrainingActionLink href={enrollment} onNavigate={onNavigate} className={styles.primaryAction}>
+        {enrollment === ADMISSIONS_URL ? ADMISSIONS_LINK_LABEL : 'Préparer mon inscription'}<AssistantIcon name="arrow" />
+      </TrainingActionLink>
+      {!hideInfoAction && <Link href={formation.infoUrl} onNavigate={onNavigate} className={styles.secondaryAction}>{family ? `Découvrir les ${family.label.toLocaleLowerCase('fr')}` : key === 'bts' ? 'Découvrir les BTS' : 'Découvrir la formation'}</Link>}
     </div>
   </div>;
 }

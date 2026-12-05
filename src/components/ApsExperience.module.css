@@ -23,7 +23,7 @@
 .admissionSteps { margin-top:25px; font-size:11px; line-height:2; color:#5a6570; }
 .admissionSteps span { color:var(--experience-accent,#285e99); margin:0 6px; }
 .program { background:#fffdf8; color:#17212b; border:1px solid #d6dfe8; border-radius:25px; padding:clamp(20px,3vw,38px); }
-.programOverview { display:grid; grid-template-columns:minmax(0,1fr) clamp(180px,22vw,260px); gap:32px; align-items:center; padding-bottom:28px; border-bottom:1px solid #d6dfe8; margin-bottom:24px; }
+.programOverview { display:grid; grid-template-columns:minmax(0,1fr); gap:32px; align-items:center; padding-bottom:28px; border-bottom:1px solid #d6dfe8; margin-bottom:24px; }
 .programSummary { display:grid; gap:24px; min-width:0; }
 .programHours { display:flex; align-items:center; gap:20px; }
 .programHours > strong { flex-shrink:0; white-space:nowrap; color:var(--experience-accent,#285e99); font-size:clamp(52px,6vw,80px); letter-spacing:-.07em; line-height:1; }
@@ -47,7 +47,7 @@
 .programTabs > button[aria-selected='true'] { background:var(--experience-tint,#e6eff8); border-bottom-color:transparent; }
 .programTabs > button[aria-selected='true'] > span:last-child { opacity:1; }
 .programDetail { display:grid; overflow:hidden; border-radius:18px; background:#eef3f8; }
-.programImage { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:14px; }
+
 .programPanel { grid-area:1/1; display:flex; flex-direction:column; min-width:0; padding:24px; }
 /* Reserve the tallest panel so selecting a shorter unit never shifts the page.
    Inactive panels remain invisible, aria-hidden and inert. */
@@ -136,7 +136,7 @@
   .exam { grid-template-columns:minmax(0,1fr); }
   .examValidation small { white-space:normal; }
   .admissionLead { padding:25px; }.admissionLead h3 br:first-child { display:none; }.admissionLead h3 br:first-child::after { content:' '; }
-  .programOverview { grid-template-columns:minmax(0,1fr) 160px; }.programHours { flex-wrap:wrap; gap:12px; }.programBody { grid-template-columns:1fr; }.programMenu { padding:0; }
+  .programHours { flex-wrap:wrap; gap:12px; }.programBody { grid-template-columns:1fr; }.programMenu { padding:0; }
   .programTabs { display:flex; gap:8px; overflow-x:auto; overflow-y:hidden; max-height:none; padding:3px 3px 12px; scroll-snap-type:x proximity; }
   .programTabs > button { min-width:240px; width:240px; grid-template-columns:1fr auto; align-content:start; gap:8px; flex-shrink:0; border:1px solid #dce2e8; scroll-snap-align:start; }
   .programTabs strong { grid-column:1/-1; grid-row:2; }.programTabs small { grid-column:2; grid-row:1; }
@@ -147,7 +147,7 @@
 }
 @media(max-width:550px) {
   .requirement h3 { font-size:14px; }.requirement summary { gap:10px; }.requirement > p { padding-left:22px; padding-right:10px; }
-  .program { padding:18px; }.programOverview { grid-template-columns:1fr; gap:20px; }.programSummary { gap:20px; }.programHours { gap:15px; }.programImage { width:100%; justify-self:stretch; }.programOverview dl { gap:10px; }.programOverview dd { font-size:17px; }.programPanel { padding:20px; }.unitHeading { align-items:start; }.unitHeading .kicker { font-size:9px; }
+  .program { padding:18px; }.programOverview { grid-template-columns:1fr; gap:20px; }.programSummary { gap:20px; }.programHours { gap:15px; }.programOverview dl { gap:10px; }.programOverview dd { font-size:17px; }.programPanel { padding:20px; }.unitHeading { align-items:start; }.unitHeading .kicker { font-size:9px; }
   .browserBar { padding:13px; gap:9px; }.browserBar > span:first-child { display:none; }.inPerson { padding:24px; gap:23px; }.inPerson > div { grid-column:1/-1; }.inPerson h3 strong { font-size:40px; }.inPerson a { grid-column:1/-1; }
   .hybridSteps { grid-template-columns:1fr 1fr; gap:18px; }.hybridSteps strong { font-size:11px; }.hybridSteps small { line-height:1.6; }
   .examPractice > div { padding:24px; }.examValidation { padding:24px; gap:14px; }.examValidation > div { flex:1; }.examValidation > strong { margin-left:59px; }.examMoreGrid { grid-template-columns:1fr; }.examSituations { gap:15px; }
@@ -252,7 +252,6 @@
 .program:is([data-program-explorer='aps-uv'],[data-program-explorer='a3p-uv']) .programDetail { display:block; align-self:start; }
 .program:is([data-program-explorer='aps-uv'],[data-program-explorer='a3p-uv']) .programPanel[hidden] { display:none; }
 .program:is([data-program-explorer='aps-uv'],[data-program-explorer='a3p-uv']) .panelNavigation { margin-top:0; }
-.unitArt { display:block; width:100%; height:auto; aspect-ratio:1.95; object-fit:cover; object-position:center 42%; border-radius:12px; margin-bottom:18px; }
 
 /* Animate only the content swap inside the already-existing UV explorer. */
 @keyframes academyProgramDetailIn {
@@ -265,5 +264,3 @@
 .hourDistribution { display:flex; gap:3px; margin:.75rem 0; }
 .hourDistribution button { flex-basis:0; min-width:2rem; min-height:44px; border-radius:.4rem; background:var(--experience-tint); color:var(--experience-accent); font-size:.8rem; font-weight:750; }
 .hourDistribution button[aria-pressed='true'] { background:var(--experience-accent); color:white; }
-
-.programOverview[data-illustrated='false'] { grid-template-columns:1fr; }

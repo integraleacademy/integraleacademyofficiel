@@ -1,4 +1,3 @@
-import { programmeIllustrations } from '@/data/programme-illustrations';
 import { contactInfo } from '@/data/locations';
 import { RNCP_REVIEW_STATUS } from '@/data/certification-status';
 import type { Metadata } from 'next';
@@ -86,7 +85,6 @@ export function CertificationProjectPage({ project }: { project: CertificationPr
   const illustration = { src: `/images/certifications/${project.slug}-hero.webp?v=manuel-aps-2`, alt: copy.heroAlt };
   const coursePath = project.slug === 'cpiaa' ? '/masteres/chef-de-produit-ia' : '/masteres/ingenierie-ia-generative';
   const units = project.blocks.map((block, index) => ({
-    illustration: programmeIllustrations[project.slug === 'cpiaa' ? 'mastere-chef-de-produit-ia' : 'mastere-ingenierie-ia-generative'][index],
     number: block.code,
     title: block.title,
     description: block.summary,
@@ -135,7 +133,7 @@ export function CertificationProjectPage({ project }: { project: CertificationPr
       </Section>
 
       <Section id="competences" eyebrow="Le référentiel du projet" title={<>Quatre blocs pour<br /><em>maîtriser le métier</em></>} intro="Explorez les compétences et les productions prévues pour chaque bloc. Les intitulés reprennent le référentiel du projet de certification." tone="paper">
-        <div className={styles.program}><TrainingProgramExplorer units={units} idPrefix={project.slug} hours="4" unitLabel="blocs" overview="Un parcours de compétences capitalisables" subtitle="Référentiel du projet soumis à France compétences" facts={[["Niveau demandé", "7"], ["Évaluation", "1 épreuve / bloc"], ["Oral", "45 min / bloc"]]} menuTitle="Les blocs de compétences" tabListLabel={`Blocs de compétences ${project.acronym}`} illustration={{ src: `/images/certifications/${project.slug}.webp`, alt: `Logo de la certification en projet ${project.acronym}` }} nextLabel="Bloc suivant" restartLabel="Revenir au premier bloc" /></div>
+        <div className={styles.program}><TrainingProgramExplorer units={units} idPrefix={project.slug} hours="4" unitLabel="blocs" overview="Un parcours de compétences capitalisables" subtitle="Référentiel du projet soumis à France compétences" facts={[["Niveau demandé", "7"], ["Évaluation", "1 épreuve / bloc"], ["Oral", "45 min / bloc"]]} menuTitle="Les blocs de compétences" tabListLabel={`Blocs de compétences ${project.acronym}`} nextLabel="Bloc suivant" restartLabel="Revenir au premier bloc" /></div>
       </Section>
 
       <Section id="evaluation" eyebrow="Les évaluations prévues" title={<>Présenter son travail.<br /><em>Démontrer sa maîtrise</em></>} intro="Quatre épreuves individuelles, une par bloc, à partir d’un contexte professionnel réel ou reconstitué." tone="dark" className={styles.evaluation}>

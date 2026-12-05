@@ -1,9 +1,7 @@
 import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { EnrollmentContact } from './EnrollmentContact';
-import { programmeIllustrations, programmeOverviews } from '@/data/programme-illustrations';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
-import { CallNotification } from '@/components/CallNotification';
 import { TrainingCourseSections, TrainingReferencePage, TrainingReferenceHero, TrainingReferenceSection as Section, TrainingReferenceMissions, TrainingReferenceCampus, TrainingReferenceContact, TrainingReferenceMobileBar } from '@/components/TrainingReferenceLayout';
 import { TrainingCourseTestimonials } from '@/components/TrainingCourseTestimonials';
 
@@ -202,7 +200,6 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
             </div> }))}
             afterPoints={<CTA href={a3pContact('verification-prerequis')} className="mt-6">Vérifier mes prérequis →</CTA>}
           />
-          <CallNotification href="https://calendly.com/integraleacademy/apr" />
         </Section>
       }
       immersion={
@@ -246,13 +243,13 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
         <Section id="programme" label="05 — Programme" title={<>328 heures pour devenir <em>opérationnel</em></>} intro="Les neuf unités de valeur comprennent 41 h de socle de base et 287 h de spécialité A3P. Sur ces 328 heures hors examen, 92 h 50 sont consacrées à la pratique.">
           <TrainingProgramDownload href={a3pConfig.programPdfUrl} course="A3P" theme="green" detailLabel="(PDF) ↗" className="mb-6 w-full sm:w-auto" />
           <TrainingProgramExplorer idPrefix="a3p-uv" hours="328" overview="9 unités de valeur"
-            subtitle="Formation réglementée · 100 % en présentiel · hors examen" illustration={programmeOverviews.a3p}
+            subtitle="Formation réglementée · 100 % en présentiel · hors examen"
             facts={[[ 'Socle de base', '41 h' ], [ 'Spécialité A3P', '287 h' ], [ 'Pratique au total', '92 h 50' ]]}
             menuTitle="Explorez les 9 UV" tabListLabel="Les 9 UV du programme A3P"
             nextLabel="UV suivante" restartLabel="Revenir à la première UV"
-            units={a3pProgram.map((item, index) => ({
+            units={a3pProgram.map(item => ({
               number: item.code, title: item.title, duration: item.duration, delivery: item.practice,
-              description: item.description, items: item.items, illustration: programmeIllustrations.a3p[index],
+              description: item.description, items: item.items,
             }))} />
             <ol className={styles.phases}>
               {programPhases.map(([number, title, body]) => <li key={number}>

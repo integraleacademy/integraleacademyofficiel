@@ -34,7 +34,6 @@
 .program :global([class*='programHours']) > strong > span { margin-left:0; letter-spacing:-.02em; }
 .program :global([class*='programTabs']) > button[aria-selected='true'] { background:rgba(var(--course-rgb),.1); }
 .program :global([class*='programDetail']) { background:rgba(var(--course-rgb),.065); }
-.program :global([class*='programImage']) { aspect-ratio:1; object-fit:contain; width:190px; justify-self:center; background:white; padding:12px; }
 .program :global([class*='panelNavigation']) button { background:var(--course-accent); color:#fff; padding:11px 17px; border-radius:999px; font-size:12px; }
 .program :global([class*='programTabs']) { max-height:none; }
 .evaluation h2 em { color:var(--course-pale); }
@@ -96,7 +95,6 @@
   .missionGrid,.pathways,.careers,.validation { grid-template-columns:minmax(0,1fr); gap:18px; }
   .identity { gap:20px; }.logo { width:110px; height:110px; }.facts > div { padding:14px; }.summary .status { grid-column:auto; }
   .missionCard { padding:24px; }.number { margin-bottom:15px; }.role { font-size:13px; }
-  .program :global([class*='programImage']) { width:160px; }
   .examGrid { grid-template-columns:minmax(0,1fr); }.examCard { padding:24px; }.examCard h3 { margin-top:14px; }
   .oral { grid-template-columns:minmax(0,1fr); padding:25px; gap:24px; }.oral ol { grid-template-columns:minmax(0,1fr); gap:15px; }.oral li { display:flex; gap:20px; align-items:center; padding-left:15px; }.oral li strong { font-size:20px; flex-shrink:0; }.oral li span { margin-top:0; }
   .validation { gap:25px; }.pathways article,.sectors { padding:26px; }.pathways h3 { font-size:25px; }

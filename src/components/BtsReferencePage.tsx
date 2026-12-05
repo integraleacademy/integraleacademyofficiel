@@ -1,11 +1,10 @@
 import { TrainingImmersionSection } from './TrainingImmersionSection';
 import { btsImmersion } from '@/data/bts-immersion';
-import { btsProgrammeIllustrations } from '@/data/programme-illustrations';
 import { ADMISSIONS_URL, SEPTEMBER_INTAKE } from '@/data/admissions';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
 import Image from 'next/image';
 import Link from 'next/link';
-import { EnrollmentContact } from './EnrollmentContact';
+import { AdmissionsLink } from './EnrollmentContact';
 import { AcademicSummary, Apply, Arrow, DirectAdmissionsCard, Disclosure, Heading, List, ParcoursupLogo } from './AcademicCourseLayout';
 import { ApsFacilitiesSections } from '@/components/ApsFacilitiesSections';
 import { TrainingProgramExplorer, type TrainingProgramUnit } from '@/components/TrainingProgramExplorer';
@@ -24,7 +23,7 @@ import { AcademyNotification } from '@/components/AcademyNotification';
 import { TrainingSectionNavigation } from '@/components/TrainingSectionNavigation';
 import { TrainingReferencePage, TrainingReferenceHero } from '@/components/TrainingReferenceLayout';
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
-import { btsHeroArtwork, btsMissionArtwork, btsPracticeArtwork, btsProgramArtwork } from '@/data/btsIllustrations';
+import { btsHeroArtwork, btsMissionArtwork, btsPracticeArtwork } from '@/data/btsIllustrations';
 import { btsMosArtwork } from '@/data/btsMosArtwork';
 import { btsExpandedCourses } from '@/data/btsExpanded';
 import { serializeCourseJsonLd } from '@/lib/seo';
@@ -90,22 +89,21 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
   });
   const professionalUnits: TrainingProgramUnit[] = [];
   const otherUnits: TrainingProgramUnit[] = [];
-  for (const [index, subject] of (specialty?.subjects ?? []).entries()) {
-    const illustration = btsProgrammeIllustrations[code][index];
+  for (const subject of specialty?.subjects ?? []) {
     if (subject.blocks || subject.workshop) {
       professionalUnits.push({
         number: subject.workshop ? 'Atelier' : `Pro. ${professionalUnits.length + 1}`,
-        title: subject.title, description: subject.description, illustration,
+        title: subject.title, description: subject.description,
         items: subject.blocks?.flatMap(block => course.competencyBlocks[block].items),
         delivery: 'Enseignement professionnel · cours, cas pratiques et expérience en entreprise',
       });
     } else {
-      otherUnits.push({ number: `Gén. ${otherUnits.length + 1}`, title: subject.title, illustration, items: [subject.description], delivery: 'Enseignement général · en présentiel ou en live à distance' });
+      otherUnits.push({ number: `Gén. ${otherUnits.length + 1}`, title: subject.title, items: [subject.description], delivery: 'Enseignement général · en présentiel ou en live à distance' });
     }
   }
   const units = specialty ? [...professionalUnits, ...otherUnits] : [
-    ...course.competencyBlocks.map((block, index) => ({ number: `Bloc ${index + 1}`, illustration: btsProgrammeIllustrations.mos[index], title: block.title, items: block.items, delivery: 'Enseignement professionnel · cours, cas pratiques et expérience en entreprise' })),
-    ...generalSubjects.map((subject, index) => ({ number: `Gén. ${index + 1}`, illustration: btsProgrammeIllustrations.mos[course.competencyBlocks.length + index], title: subject.title, items: subject.items, delivery: 'Enseignement général · en présentiel ou en live à distance' })),
+    ...course.competencyBlocks.map((block, index) => ({ number: `Bloc ${index + 1}`, title: block.title, items: block.items, delivery: 'Enseignement professionnel · cours, cas pratiques et expérience en entreprise' })),
+    ...generalSubjects.map((subject, index) => ({ number: `Gén. ${index + 1}`, title: subject.title, items: subject.items, delivery: 'Enseignement général · en présentiel ou en live à distance' })),
   ];
 
   return <main data-academic-course data-bts={code} className={`${identity.page} ${styles.page}`}>
@@ -244,7 +242,6 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
           overview={`Les ${course.competencyBlocks.length} blocs professionnels`} subtitle="Les enseignements généraux et professionnels"
           facts={[['Votre diplôme', 'Bac+2'], ['La durée', '2 ans'], ['Les enseignements', `${course.competencyBlocks.length} blocs + ${specialty ? otherUnits.length : generalSubjects.length} matières`]]}
           menuTitle="Explorez le programme" tabListLabel={`Les enseignements du programme ${shortName}`}
-          illustration={isMos ? btsMosArtwork.equipment : btsProgramArtwork[code]}
           units={units} nextLabel="Enseignement suivant" restartLabel="Revenir au premier enseignement"
         />
         <Disclosure title="Les objectifs de la formation"><List items={course.objective} /></Disclosure>
@@ -296,7 +293,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
           </article>
         </div>
         <div className={styles.admissionIntro}><p className={styles.eyebrow}>Et ensuite ?</p><h3>De votre candidature à votre rentrée</h3></div>
-        <ol className={styles.admissionSteps}>{admissionSteps(Boolean(parcoursup)).map(([title, text], i) => <li key={title}><span className={styles.admissionStepNumber}>0{i + 1}</span><h3>{title}</h3><p>{text}</p>{i === 0 && <EnrollmentContact />}</li>)}</ol>
+        <ol className={styles.admissionSteps}>{admissionSteps(Boolean(parcoursup)).map(([title, text], i) => <li key={title}><span className={styles.admissionStepNumber}>0{i + 1}</span><h3>{title}</h3><p>{text}</p>{i === 0 && <AdmissionsLink />}</li>)}</ol>
         <Disclosure title="Les conditions d’admission et d’alternance">
           <p>Le BTS est accessible après un baccalauréat ou un titre équivalent, sous réserve de l’étude de votre dossier.</p><List items={course.admission} />
           {!isMos && course.specificPanel && <><h4>{course.specificPanel.title}</h4><p>{course.specificPanel.body}</p><List items={course.specificPanel.items} /></>}

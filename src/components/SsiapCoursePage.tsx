@@ -2,7 +2,6 @@ import { TrainingImmersionSection } from '@/components/TrainingImmersionSection'
 import { ssiapArtwork } from '@/data/manualIllustrations';
 import { ssiapCourseVisuals } from '@/data/ssiapCourseVisuals';
 import { TrainingProgramExplorer } from './TrainingProgramExplorer';
-import { programmeIllustrations } from '@/data/programme-illustrations';
 import { SsiapLeadershipPage } from './SsiapLeadershipPage';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
 import type { ReactNode } from 'react';
@@ -276,7 +275,6 @@ export function SsiapCoursePage({ config, sessions = [], datesSection }: {
           nextLabel="Parcours suivant" restartLabel="Revenir au premier parcours"
           units={config.program.map((item, index) => ({ number: String(index + 1).padStart(2, '0'),
             title: item.title, description: item.text, duration: item.duration, delivery: 'Formation continue',
-            illustration: programmeIllustrations['ssiap-maintien'][index],
           }))} />
         <div className="mt-8 rounded-[1.7rem] border border-academy-line bg-[#EFE7D9] p-5">
           <p className="font-black">Référentiel officiel</p>

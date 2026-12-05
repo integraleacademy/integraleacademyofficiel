@@ -291,7 +291,7 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
       <div ref={mount} hidden={display !== 'player'} className={styles.player} />
       {display !== 'player' && (
         <a className={styles.poster} href={watchUrl} target="_blank" rel="noopener noreferrer" onClick={playFromPoster} aria-label={`Lire « ${fullTitle} »`}>
-          <Image src={`/images/course-videos/${film}.webp`} alt="" fill sizes={portrait ? '(max-width: 760px) 62vw, 240px' : '(max-width: 760px) min(92vw, 512px), (max-width: 1150px) 44vw, 512px'} />
+          {!portrait && <Image src={`/images/course-videos/${film}.webp`} alt="" fill sizes="(max-width: 760px) min(92vw, 512px), (max-width: 1150px) 44vw, 512px" />}
           <span className={styles.play}>{playIcon}{display === 'unavailable' ? 'Lire sur YouTube' : 'Lire la vidéo'}</span>
         </a>
       )}
@@ -300,27 +300,17 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
 
   if (portrait) return (
     <section id={anchor} aria-labelledby={`${anchor}-titre`} className={reportage.band} data-film={film}>
-      <div className={reportage.spread}>
-        <div className={reportage.photos}>
-          {playerStage}
-          <div className={reportage.portrait}><Image src="/images/course-videos/neo-veronique.webp" alt="" fill sizes="(max-width: 760px) 38vw, 23vw" /></div>
-          <div className={reportage.terrain}><Image src="/images/course-videos/neo-terrain.webp" alt="" fill sizes="(max-width: 760px) 38vw, 16vw" /></div>
+      <figure className={reportage.feature}>
+        <figcaption className={reportage.caption}>
+          <span>Reportage</span>
+          <strong id={`${anchor}-titre`}>{video.credit}</strong>
+        </figcaption>
+        {playerStage}
+        <div className={reportage.controls}>
+          {soundButton}
+          <a href={watchUrl} target="_blank" rel="noopener noreferrer">Voir sur YouTube <span aria-hidden="true">↗</span></a>
         </div>
-        <div className={reportage.copy}>
-          <p className={reportage.byline}><strong>Reportage</strong><span>{video.credit}</span></p>
-          <h3 id={`${anchor}-titre`} className={reportage.headline}>{title}{titleAccent && <> <em>{titleAccent}</em></>}</h3>
-          {description && <p className={reportage.description}>{description}</p>}
-          <div className={`${styles.actions} ${reportage.actions}`}>
-            {soundButton}
-            {soundHint}
-            <a className={reportage.watch} href={watchUrl} target="_blank" rel="noopener noreferrer">
-              <span className={reportage.play}>{playIcon}</span>
-              Voir sur YouTube <span className={reportage.duration}>{video.duration}</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
+      </figure>
     </section>
   );
 

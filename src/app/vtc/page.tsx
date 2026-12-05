@@ -205,7 +205,7 @@ export default async function VtcPage() {
         intro="Découvrez ce que vous étudierez dans chaque matière, puis les gestes que vous travaillerez avec votre formateur au volant.">
         <div className={styles.programLink}><TrainingReferenceAction newTab href={detailedProgram}>Consulter le programme détaillé ↗</TrainingReferenceAction></div>
         <TrainingProgramExplorer idPrefix="vtc-programme" menuTitle="Les unités du programme" tabListLabel="Programme chauffeur VTC" units={vtcProgram}
-          hours={String(vtcCourse.durationHours)} overview="Parcours complet" subtitle="Théorie et pratique" illustration={vtcArtwork.apprentissage}
+          hours={String(vtcCourse.durationHours)} overview="Parcours complet" subtitle="Théorie et pratique"
           facts={[[ 'Théorie dans la formule', '100 h' ], [ 'Modules en ligne', String(vtcCourse.onlineModules) ], [ 'Pratique sur véhicule', '5 h' ]]}
           nextLabel="Rubrique suivante" restartLabel="Revenir au début du programme" />
       </Section>}
