@@ -15,6 +15,7 @@ export function CourseFilmSection({ film, credit, duration, title, description, 
   return (
     <section id="presentation-video" data-film={film} aria-labelledby="presentation-video-titre" className={styles.section}>
       <div className={styles.layout}>
+        {children}
         <header className={styles.heading}>
           <p className={styles.credit}>{credit}<span>{duration}</span></p>
           <h2 id="presentation-video-titre" className={styles.title}>{title}</h2>
@@ -23,7 +24,6 @@ export function CourseFilmSection({ film, credit, duration, title, description, 
             <div className={styles.actions}>{actions}</div>
           </div>
         </header>
-        {children}
       </div>
     </section>
   );

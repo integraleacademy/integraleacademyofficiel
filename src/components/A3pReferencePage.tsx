@@ -1,3 +1,4 @@
+import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { EnrollmentContact } from './EnrollmentContact';
 import { programmeIllustrations, programmeOverviews } from '@/data/programme-illustrations';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
@@ -309,7 +310,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
               <header className={editorial.intro}><div>
                 <h2><span>Du premier appel à votre entrée en formation.</span><span>Nous vous accompagnons de A à Z</span></h2>
                 <p><strong>Un parcours vérifié avant la rentrée</strong><br />L’admission tient compte des délais de financement et d’instruction CNAPS. Il est recommandé d’engager les démarches dès que votre projet est confirmé.</p>
-              </div><CTA href={registrationFormUrl}>Commencer mon inscription →</CTA></header>
+              </div><CTA href={INFORMATION_REQUEST_URL}>Commencer mon inscription →</CTA></header>
               <ol className={editorial.steps}>{a3pEnrollmentSteps.map(([number, title, body]) => (
                 <li key={number}><span className={editorial.stepNumber}>{number.padStart(2, '0')}</span><div><h3>{title}</h3><p>{body}</p>
                   {number === '1' && <EnrollmentContact />}

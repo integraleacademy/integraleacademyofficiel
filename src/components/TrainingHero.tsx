@@ -116,7 +116,7 @@ export function TrainingHeroSessionCard({
   const action = trainingSessionAction(full, sessionCount, {
     href: registrationHref || trainingRegistrationUrl,
     label: session ? sessionActionLabel : emptyActionLabel,
-  });
+  }, assistantKey === 'vtc' ? 'exam' : 'session');
   return <aside className={`${styles.sessionCard} rounded-[2rem] border border-white/80 bg-[#FFFDF8] p-5 text-academy-ink sm:p-6 lg:p-7`} data-theme={theme} data-layout="summary" aria-label="Dates et inscription">
     <div data-session-overview className={styles.sessionOverview}>
     {!timing && <div className="flex flex-wrap items-center gap-2">
@@ -130,7 +130,7 @@ export function TrainingHeroSessionCard({
     </div>
     <TrainingSessionSummary facts={facts} location={session?.location || defaultLocation} locationNote={locationNote} />
     <div data-session-actions className={styles.sessionActions}>
-    <p className={styles.sessionPrice}><span>{label === 'Votre parcours VAE' ? 'Tarif de l’accompagnement' : 'Tarif de la session'}</span><strong>{formatTrainingPrice(session, defaultPrice)}</strong>{priceNote && <small>{priceNote}</small>}</p>
+    <p className={styles.sessionPrice}><span>{assistantKey === 'vtc' ? 'Tarif de la formation' : label === 'Votre parcours VAE' ? 'Tarif de l’accompagnement' : 'Tarif de la session'}</span><strong>{formatTrainingPrice(session, defaultPrice)}</strong>{priceNote && <small>{priceNote}</small>}</p>
     <TrainingActionLink href={action.href} className={`${styles.action} ${full ? styles.waitingAction : styles.primaryAction} mt-5 w-full`}>{action.label}</TrainingActionLink>
     <p className="mt-3 text-center text-xs font-semibold leading-5 text-academy-muted">Un conseiller vérifie votre dossier avant validation.</p>
     <div className="mt-3"><OrientationAssistant initialFormationKey={assistantKey} hideInfoAction variant="modalTrigger" /></div>

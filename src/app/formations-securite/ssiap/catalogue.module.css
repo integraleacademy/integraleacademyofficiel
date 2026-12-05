@@ -1,0 +1,49 @@
+.breadcrumb { background: #111c28; color: #d3dae0; font-size: .75rem; }
+.breadcrumb > div { width: min(1180px, calc(100% - 48px)); margin: auto; display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; padding: 1.15rem 0 0; }
+.breadcrumb strong { color: white; }
+.breadcrumb a:hover, .contact a:hover, .inlineLink:hover { text-decoration: underline; }
+.levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.5rem); }
+.card { display: flex; flex-direction: column; min-width: 0; border: 1px solid #e0d9ce; border-radius: 22px; overflow: hidden; background: #fffdfa; color: #17212b; }
+.scene, .maintenancePhoto { position: relative; overflow: hidden; background: #e4e6df; }
+.scene { aspect-ratio: 1.9; }
+.scene img, .maintenancePhoto img { object-fit: cover; object-position: center 43%; }
+.body { flex: 1; display: flex; flex-direction: column; padding: clamp(1.15rem, 2.3vw, 1.8rem); }
+.profile { margin: 0; font-size: .69rem; font-weight: 800; text-transform: uppercase; letter-spacing: .13em; color: #9c3336; }
+.body h3 { margin: .55rem 0 .75rem; font-size: clamp(1.9rem, 3.3vw, 2.7rem); font-weight: 800; line-height: 1.03; letter-spacing: -.05em; }
+.body h3 span { display: block; margin-top: .5rem; min-height: 2.5em; font-size: clamp(1.03rem, 1.7vw, 1.3rem); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
+.description, .maintenance p:not(.profile) { margin: 0; font-size: .94rem; line-height: 1.65; }
+.description { flex: 1; color: #475567; }
+.facts { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .75rem; padding-top: 1.05rem; margin: 1.15rem 0; border-top: 1px solid #ded9ce; font-size: .8rem; }
+.facts span { color: #526170; }
+.link, .lightLink { display: inline-flex; gap: .8rem; justify-content: space-between; align-items: center; padding: .8rem 1.1rem; border-radius: 999px; font-size: .87rem; font-weight: 750; line-height: 1.3; }
+.link { background: #922f35; color: white; }
+.link:hover { background: #76262b; }
+.lightLink { color: #172331; background: #fff4e8; }
+.maintenance { scroll-margin-top: 8rem; display: grid; grid-template-columns: minmax(145px, .7fr) minmax(0, 2fr) auto; align-items: center; gap: clamp(1.2rem, 3vw, 2.3rem); padding-right: 1.7rem; margin-top: 1.5rem; border-radius: 20px; overflow: hidden; background: #172534; color: #fff8f1; }
+.maintenancePhoto { align-self: stretch; min-height: 145px; }
+.maintenance > div:nth-child(2) { padding-block: 1.4rem; }
+.maintenance .profile { color: #ffc0b6; }
+.maintenance h3 { margin: .3rem 0 .45rem; font-size: clamp(1.4rem, 2.5vw, 1.95rem); font-weight: 750; line-height: 1.18; letter-spacing: -.04em; }
+.maintenance p:not(.profile) { color: #d6dde4; }
+.programs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; }
+.programs a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #cbc4b9; font-weight: 700; }
+.programs a:hover, .inlineLink { color: #932e34; }
+.inlineLink { font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+.contact { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem 1.7rem; font-size: .9rem; font-weight: 650; }
+@media (max-width: 790px) {
+  .maintenance { grid-template-columns: minmax(110px, .55fr) 1.5fr; row-gap: 0; padding: 0 1.3rem 0 0; }
+  .maintenancePhoto { grid-row: span 2; }
+  .maintenance .lightLink { width: fit-content; margin-bottom: 1.15rem; }
+  .maintenance > div:nth-child(2) { padding-bottom: .65rem; }
+}
+@media (max-width: 690px) {
+  .levels, .programs, .maintenance { grid-template-columns: 1fr; }
+  .breadcrumb > div { width: calc(100% - 32px); }
+  .body h3 span { min-height: 0; }
+  .maintenance { padding: 0 0 1.3rem; }
+  .maintenancePhoto { grid-row: auto; min-height: 0; aspect-ratio: 2.5; }
+  .maintenance > div:nth-child(2) { padding-inline: 1.3rem; }
+  .maintenance .lightLink { margin: .5rem 1.3rem 0; }
+}
+:global(html.dark) .programs a { border-bottom-color: #435260; }
+:global(html.dark) .programs a:hover, :global(html.dark) .inlineLink { color: #ffb4ab; }

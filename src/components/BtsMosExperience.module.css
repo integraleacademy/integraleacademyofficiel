@@ -193,7 +193,7 @@
 .admission { --mos-ink: #f1f6fc; --mos-muted: #bdcbdc; --mos-line: #34485f; --mos-blue: #aecdf9; --mos-surface: #142b43; --mos-soft: #1d354e; color: var(--mos-ink); background: radial-gradient(circle at 12% -6%, #3b82f62e, transparent 31rem), linear-gradient(145deg, #07111d, #10243a); }
 .admissionSteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0 0 35px; padding: 0; list-style: none; }
 .admissionSteps li { position: relative; border-top: 1px solid #5b728c; padding-top: 22px; }
-.admissionSteps li > span { display: block; color: #9fc3f7; font-size: 12px; font-weight: 700; margin-bottom: 20px; }
+.admissionSteps li > .admissionStepNumber { display: block; color: #9fc3f7; font-size: 12px; font-weight: 700; margin-bottom: 20px; }
 .admissionSteps h3 { font-size: 17px; margin: 0 0 12px; }
 .admissionSteps p { color: var(--mos-muted); font-size: 12px; margin: 0; }
 .adviser { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 64px; }
@@ -252,9 +252,12 @@
 .applicationCard > p:not(.eyebrow) { color: var(--mos-muted); }
 .applicationCard > .button { margin-top: auto; }
 .applicationCard > .small { margin-top: 18px; margin-bottom: 0; }
-.parcoursupCard > .parcoursupLogo, .admissionsBrand { margin-top: 22px; }
+.applicationCard > :global(.admissions-signature), .parcoursupCard > .parcoursupLogo, .admissionsBrand { margin-top: 22px; }
 .admissionsBrand { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 15px; font-weight: 750; color: var(--mos-ink); }
 .parcoursupCard h3 { font-size: 22px; }
+.parcoursupStatus { width: 100%; padding: 18px; border: 1px solid #b9cef3; border-radius: 12px; background: #edf3fe; color: #173eab; }
+.parcoursupStatus strong { display: block; font-size: 15px; }
+.parcoursupStatus p { margin: 6px 0 0; color: #465976; font-size: 14px; line-height: 1.65; }
 .parcoursupLinks { display: grid; gap: 10px; width: 100%; }
 .parcoursupLinks a { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 18px; border: 1px solid #b9cef3; border-radius: 12px; color: #173eab; background: #edf3fe; }
 .parcoursupLinks a:hover { background: #dce9ff; }
@@ -493,7 +496,7 @@
   .admissionSteps { grid-template-columns: 1fr; gap: 0; }
   .admissionSteps li { border-top: 0; border-left: 1px solid #5b728c; margin-left: 18px; padding: 0 0 24px 34px; }
   .admissionSteps li:last-child { padding-bottom: 0; border-color: transparent; }
-  .admissionSteps li > span { position: absolute; top: 0; left: -18px; display: grid; place-items: center; width: 36px; height: 36px; background: #203d5f; border: 1px solid #617d9b; border-radius: 50%; font-size: 10px; }
+  .admissionSteps li > .admissionStepNumber { position: absolute; top: 0; left: -18px; display: grid; place-items: center; width: 36px; height: 36px; background: #203d5f; border: 1px solid #617d9b; border-radius: 50%; font-size: 10px; }
   .admissionSteps h3 { padding-top: 6px; margin-bottom: 8px; }
   .adviser { margin-top: 48px; }
   .adviserCard { padding: 22px 18px; }
@@ -625,7 +628,7 @@
 }
 .admissionSteps { gap: 16px; }
 .admissionSteps li { border: 1px solid #ffffff26; border-radius: 24px; padding: 24px; background: #ffffff08; margin: 0; }
-.admissionSteps li > span { position: static; display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 20px; border: 1px solid #93c5fd4d; border-radius: 50%; background: #2563eb; color: #fff; }
+.admissionSteps li > .admissionStepNumber { position: static; display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 20px; border: 1px solid #93c5fd4d; border-radius: 50%; background: #2563eb; color: #fff; }
 .admissionSteps li:last-child { border-color: #ffffff26; padding-bottom: 24px; }
 .admissionSteps p { line-height: 1.8; }
 .admission .sectionHeading { margin-bottom: 24px; }

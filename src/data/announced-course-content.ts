@@ -40,6 +40,7 @@ const eirc: CourseContent = {
   practice: [
     example('Recouper deux sources', 'Deux signalements décrivent le même événement. Quelles informations permettent de les rapprocher ?', 'Fiche de veille', ['Source A', 'Alerte horodatée'], ['Source B', 'Compte rendu interne'], ['Conclusion', 'Faits corroborés']),
     example('Préparer une relève', 'Une autre équipe reprend le dossier. Composez une synthèse qui lui permette de distinguer les faits des hypothèses.', 'Note de situation', ['Chronologie', 'Événements confirmés'], ['Incertitudes', 'Questions en suspens'], ['Destinataire', 'Équipe de défense']),
+    example("Présenter une chronologie", "Deux équipes donnent des horaires différents pour le même incident. Construisez une frise et indiquez les points qui restent à vérifier.", "Chronologie commentée", ["Écart", "Horaires des signalements"], ["Vérification", "Source de chaque heure"], ["Livrable", "Frise annotée"]),
   ],
   units: [
     unit('01', 'Qualifier les sources', 'Apprécier la fiabilité d’une information avant de l’utiliser.', ['Identifier son origine et sa date.', 'Comparer avec une source indépendante.'], 'Livrable illustratif · fiche de veille'),
@@ -63,6 +64,7 @@ const dms: CourseContent = {
   practice: [
     example('Chiffrer une ronde de nuit', 'Le client ajoute une ronde au contrat. Comment calculer les heures supplémentaires et protéger la marge de la prestation ?', 'Révision du devis', ['Demande', 'Une ronde de nuit'], ['Calcul', 'Heures et coût de revient'], ['Livrable', 'Devis ajusté']),
     example('Étudier le cloisonnement d’une salle', 'L’exploitant souhaite modifier un local. À partir du plan, examinez les sorties, la circulation et l’accès aux équipements.', 'Avis du service incendie', ['Projet', 'Nouvelle cloison'], ['Contrôles', 'Dégagements et équipements'], ['Livrable', 'Avis à l’exploitant']),
+    example("Réorganiser une vacation", "Un agent est absent pour la prochaine vacation. Répartissez les postes et préparez les consignes à transmettre au chef d’équipe.", "Feuille de service", ["Donnée", "Effectif disponible"], ["Contrôle", "Couverture des postes"], ["Livrable", "Planning corrigé"]),
   ],
   units: [
     unit('DESP', 'Directeur d’entreprise de sécurité privée', 'Piloter une entreprise de sécurité, du devis au suivi du contrat.', ['Cadre juridique, création d’agence et responsabilités.', 'Budget, prix de vente, marges et appels d’offres.', 'Suivi des contrats, planification et management.'], 'Titre à finalité professionnelle de niveau 6 (Bac +3) · RNCP40552', '245 h'),
@@ -98,9 +100,11 @@ function master(project: CertificationProject): CourseContent {
     practice: product ? [
       example('Tester un prototype avec un utilisateur', 'Un service client veut trier ses demandes. Qu’observer pendant le test pour savoir si le prototype l’aide vraiment ?', 'Protocole de test', ['Tâche', 'Classer une demande'], ['Observation', 'Temps et erreurs'], ['Décision', 'Adapter le prototype']),
       example('Arbitrer une priorité', 'Deux fonctionnalités sont demandées. Comparez leur utilité, leur coût et le risque avant de proposer la prochaine livraison.', 'Feuille de route', ['Bénéfice', 'Besoin utilisateur'], ['Effort', 'Données et équipe'], ['Décision', 'Priorité motivée']),
+      example("Présenter les résultats d’un essai", "Après un premier essai, le temps de traitement diminue mais les reprises augmentent. Présentez les deux indicateurs et proposez la suite à l’équipe.", "Bilan de l’essai", ["Sources", "Mesures et retours"], ["Décision", "Poursuivre ou ajuster"], ["Livrable", "Note à l’équipe produit"]),
     ] : [
       example('Évaluer un assistant documentaire', 'Comparez les réponses d’un assistant aux documents sources et repérez les affirmations insuffisamment étayées.', 'Grille d’évaluation', ['Question', 'Demande métier'], ['Référence', 'Document validé'], ['Analyse', 'Écart constaté']),
       example('Suivre une nouvelle version', 'Un changement de modèle améliore certains résultats. Définissez les contrôles qui éclaireront la mise en service.', 'Fiche de version', ['Avant', 'Jeu de référence'], ['Après', 'Qualité et délai'], ['Suivi', 'Seuil de réexamen']),
+      example("Documenter une limite du modèle", "Une question reste sans réponse dans les documents fournis. Rédigez le message à afficher et ajoutez ce cas à la grille de tests.", "Fiche de test", ["Entrée", "Question sans source"], ["Attendu", "Limite signalée"], ["Livrable", "Test documenté"]),
     ],
     units: project.blocks.map((block, index) => ({ number: block.code, title: block.title, description: block.summary, delivery: project.assessments[index] })),
     admission: [['Prérequis envisagés', project.entryRequirement], ['Positionnement', project.admission], ['Compétences d’entrée', project.entrySkills.join(' ')]],
@@ -128,6 +132,7 @@ const payroll = professionalTitle({
   practice: [
     example('Intégrer une absence', 'Un relevé d’heures et une absence arrivent avant la clôture. Identifiez le justificatif et la période concernés.', 'Variables du mois', ['Pièce', 'Relevé de présence'], ['Événement', 'Absence à justifier'], ['Contrôle', 'Période de paie']),
     example('Expliquer un écart de net', 'Un salarié constate un écart entre deux bulletins. Repérez la ligne et le justificatif qui l’expliquent.', 'Contrôle du bulletin', ['Comparer', 'Deux périodes'], ['Identifier', 'Rubrique modifiée'], ['Répondre', 'Explication au salarié']),
+    example("Préparer la clôture du mois", "Une prime figure dans le tableau de suivi mais son justificatif manque. Identifiez la pièce à demander et consignez le point à vérifier avant la clôture.", "Liste de contrôle", ["Entrée", "Variables du mois"], ["Contrôle", "Prime à justifier"], ["Livrable", "Liste des pièces en attente"]),
   ],
   units: [unit('CCP 1', 'Établir les bulletins', 'Passer des données contractuelles au bulletin contrôlé.', ['Recueillir les variables.', 'Calculer le brut, les cotisations et le net.'], 'Gestion administrative et juridique de la paie'), unit('CCP 2', 'Traiter les événements de la vie professionnelle', 'Mesurer l’effet d’un changement de situation sur la paie.', ['Traiter les absences et les départs.', 'Contrôler les données de synthèse.'], 'Paie et événements du contrat')],
   entry: 'Présentez votre expérience des chiffres, des tableurs ou du suivi administratif et le type de service paie qui vous intéresse.',
@@ -146,6 +151,7 @@ const hr = professionalTitle({
   practice: [
     example('Préparer une arrivée', 'Une salariée rejoint le service lundi. Coordonnez les pièces, les interlocuteurs et le premier rendez-vous.', 'Parcours d’intégration', ['Avant', 'Vérifier les pièces'], ['Jour J', 'Accueil de l’équipe'], ['Suivi', 'Entretien de prise de poste']),
     example('Suivre un besoin de formation', 'Une équipe demande une formation. Organisez le suivi de la demande jusqu’au retour du salarié.', 'Suivi des compétences', ['Demande', 'Besoin du service'], ['Action', 'Inscription et dates'], ['Bilan', 'Retour du salarié']),
+    example("Programmer des entretiens", "Trois candidatures sont retenues. Croisez les disponibilités des candidats et du responsable, puis préparez les convocations.", "Planning de recrutement", ["Entrées", "Disponibilités"], ["Contrôle", "Créneaux validés"], ["Livrable", "Convocations"]),
   ],
   units: [unit('CCP 1', 'Gérer le quotidien RH', 'Sécuriser le suivi administratif des salariés.', ['Tenir les dossiers à jour.', 'Préparer les variables de paie et les indicateurs RH.'], 'Administration du personnel'), unit('CCP 2', 'Contribuer au développement RH', 'Participer au recrutement, à l’intégration et à la formation.', ['Suivre les candidatures.', 'Organiser les actions de développement des compétences.'], 'Développement des ressources humaines')],
   entry: 'Précisez votre intérêt pour l’administration du personnel, la relation avec les salariés ou l’organisation des recrutements.',
@@ -164,6 +170,7 @@ const medical = professionalTitle({
   practice: [
     example('Réorganiser un rendez-vous', 'Une consultation est déplacée. Retrouvez le créneau disponible et transmettez les informations pratiques au patient.', 'Agenda de consultation', ['Demande', 'Déplacement de rendez-vous'], ['Vérification', 'Disponibilité du service'], ['Suivi', 'Confirmation au patient']),
     example('Préparer un dossier patient', 'Le praticien attend un document avant la consultation. Vérifiez son rattachement et le destinataire de la transmission.', 'Suivi du dossier', ['Identité', 'Vérification'], ['Pièce', 'Document attendu'], ['Transmission', 'Canal autorisé']),
+    example("Orienter un patient", "Une patiente arrive pour deux rendez-vous le même jour. Vérifiez son horaire et préparez les indications pour la guider vers le bon service.", "Fiche d’accueil", ["Entrée", "Agenda du jour"], ["Contrôle", "Service et horaire"], ["Livrable", "Orientation du patient"]),
   ],
   units: [unit('CCP 1', 'Accueillir le patient', 'Assurer le premier contact et le secrétariat courant de la structure.', ['Planifier les rendez-vous.', 'Assurer la prise en charge administrative et financière.'], 'Accueil en structure médicale'), unit('CCP 2', 'Assurer le suivi du parcours', 'Assister les professionnels de santé dans la gestion des dossiers.', ['Tenir les documents médicaux à jour.', 'Transmettre les informations aux destinataires autorisés.'], 'Coordination médico-administrative')],
   entry: 'Expliquez votre intérêt pour l’accueil des patients, l’organisation des consultations et le suivi confidentiel des dossiers.',
@@ -182,6 +189,7 @@ const reception = professionalTitle({
   practice: [
     example('Accueillir deux demandes', 'Un visiteur se présente pendant un appel. Comment traiter chaque demande et préserver la confidentialité ?', 'Registre d’accueil', ['Visiteur', 'Rendez-vous à vérifier'], ['Appel', 'Demande à noter'], ['Relais', 'Service compétent']),
     example('Suivre un courrier', 'Un document doit être transmis et traité avant une échéance. Organisez son parcours jusqu’à la réponse.', 'Suivi du courrier', ['Réception', 'Date de remise'], ['Attribution', 'Destinataire'], ['Clôture', 'Réponse consignée']),
+    example("Planifier un rendez-vous collectif", "Un service reçoit trois partenaires le même jour. Croisez les agendas, réservez la salle et envoyez les indications de venue.", "Confirmation de rendez-vous", ["Demande", "Réunion avec trois partenaires"], ["Vérification", "Créneau et salle"], ["Livrable", "Invitation complète"]),
   ],
   units: [unit('CCP 1', 'Assurer l’accueil', 'Prendre en charge les visiteurs et les demandes à distance.', ['Qualifier et orienter une demande.', 'Adapter la communication à la situation.'], 'Accueil multicanal'), unit('CCP 2', 'Gérer les activités administratives', 'Traiter les documents et l’information courante de la structure.', ['Mettre en forme des documents.', 'Classer les dossiers et suivre les demandes.'], 'Gestion administrative')],
   entry: 'Présentez les situations d’accueil, de relation client ou de gestion documentaire que vous souhaitez apprendre à traiter.',
@@ -200,6 +208,7 @@ const monitoring = professionalTitle({
   practice: [
     example('Rédiger une main courante', 'Une situation inhabituelle apparaît à l’écran. Décrivez ce qui est observé et horodatez la transmission.', 'Main courante', ['Heure', 'Observation datée'], ['Faits', 'Description objective'], ['Transmission', 'Interlocuteur informé']),
     example('Passer une consigne', 'Une alerte est toujours en cours à la relève. Préparez les informations indispensables à la continuité du suivi.', 'Fiche de relève', ['État', 'Alerte en cours'], ['Action', 'Vérification consignée'], ['Relève', 'Suivi à poursuivre']),
+    example("Transmettre une anomalie d’image", "Une caméra cesse de transmettre pendant la vacation. Consignez l’heure et le secteur concerné, puis préparez le signalement au service habilité.", "Main courante", ["Constat", "Image indisponible"], ["Données", "Heure et secteur"], ["Livrable", "Signalement technique"]),
   ],
   units: [unit('CCP 1', 'Assurer la vidéoprotection', 'Utiliser les images dans le respect des consignes et du cadre applicable.', ['Identifier les faits utiles.', 'Tracer les événements et les transmissions.'], 'Poste de vidéoprotection'), unit('CCP 2', 'Assurer la télésurveillance', 'Qualifier une alerte et organiser le suivi avec les intervenants habilités.', ['Traiter les signaux d’alarme.', 'Coordonner et consigner le suivi des interventions.'], 'Station de télésurveillance')],
   entry: 'Exposez votre projet en vidéoprotection ou en télésurveillance. L’équipe vous orientera sur les démarches liées à l’activité envisagée.',

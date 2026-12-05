@@ -4,7 +4,7 @@ import { CourseBrochureCard } from '@/components/CourseBrochureCard';
 import Image from 'next/image';
 import Link from 'next/link';
 import { EnrollmentContact } from './EnrollmentContact';
-import { AcademicSummary, Apply, Arrow, Disclosure, Heading, List } from './AcademicCourseLayout';
+import { AcademicSummary, Apply, Arrow, DirectAdmissionsCard, Disclosure, Heading, List, ParcoursupLogo } from './AcademicCourseLayout';
 import { ApsFacilitiesSections } from '@/components/ApsFacilitiesSections';
 import { TrainingProgramExplorer, type TrainingProgramUnit } from '@/components/TrainingProgramExplorer';
 import { BtsStudentReviews } from '@/components/TrainingCourseTestimonials';
@@ -58,10 +58,6 @@ function admissionSteps(hasParcoursup: boolean) {
   ];
 }
 
-function ParcoursupLogo() {
-  // Official asset from the Parcoursup logo kit (parcoursup.gouv.fr).
-  return <Image src="/images/parcoursup-logo.png" alt="Parcoursup" width={1000} height={150} className={styles.parcoursupLogo} />;
-}
 export function BtsReferencePage({ training }: { training: BtsTrainingHighlight }) {
   const code = training.visual;
   const isMos = code === 'mos';
@@ -277,7 +273,8 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
           Vous cherchez encore votre entreprise pour le {shortName} ? <a href={contactHref}><strong>On prépare ensemble vos premières démarches.</strong></a>
         </AcademyNotification>
         <div className={styles.applicationChoices}>
-          <article className={styles.applicationCard}><p className={styles.eyebrow}>{parcoursup ? 'Option 01 · Auprès de l’école' : 'Auprès de l’école'}</p><h3>Votre dossier<br />de pré-inscription en ligne</h3><p>Présentez votre parcours et votre projet directement à Intégrale Academy. Vous pouvez candidater avant d’avoir trouvé votre entreprise.</p><Apply href={ADMISSIONS_URL}>S’inscrire en ligne</Apply><p className={styles.small}>L’équipe admissions vous accompagne pour la suite.</p></article>
+          <DirectAdmissionsCard label={parcoursup ? 'Option 01 · Auprès de l’école' : 'Auprès de l’école'}
+            description="Présentez votre parcours et votre projet directement à Intégrale Academy. Vous pouvez candidater avant d’avoir trouvé votre entreprise." />
           <article id={parcoursup ? 'candidature-parcoursup' : `orientation-${code}`} className={`${styles.applicationCard} ${styles.parcoursupCard}`}>
             <p className={styles.eyebrow}>{parcoursup ? 'Option 02 · Sur Parcoursup' : 'Votre projet d’alternance'}</p>
             {parcoursup ? <ParcoursupLogo /> : <span className={styles.admissionsBrand}><Image src="/images/favicon.png" alt="" width={32} height={32} />Intégrale Academy</span>}
@@ -295,7 +292,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
           </article>
         </div>
         <div className={styles.admissionIntro}><p className={styles.eyebrow}>Et ensuite ?</p><h3>De votre candidature à votre rentrée</h3></div>
-        <ol className={styles.admissionSteps}>{admissionSteps(Boolean(parcoursup)).map(([title, text], i) => <li key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{text}</p>{i === 0 && <EnrollmentContact />}</li>)}</ol>
+        <ol className={styles.admissionSteps}>{admissionSteps(Boolean(parcoursup)).map(([title, text], i) => <li key={title}><span className={styles.admissionStepNumber}>0{i + 1}</span><h3>{title}</h3><p>{text}</p>{i === 0 && <EnrollmentContact />}</li>)}</ol>
         <Disclosure title="Les conditions d’admission et d’alternance">
           <p>Le BTS est accessible après un baccalauréat ou un titre équivalent, sous réserve de l’étude de votre dossier.</p><List items={course.admission} />
           {!isMos && course.specificPanel && <><h4>{course.specificPanel.title}</h4><p>{course.specificPanel.body}</p><List items={course.specificPanel.items} /></>}
