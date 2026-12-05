@@ -1,7 +1,8 @@
 'use client';
 
-import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
+import { hasSessionRegistration, informationRequestHref } from '@/lib/contact-request';
 
+import { ssiapSessionFormula } from '@/lib/ssiap-registration';
 import { formatVtcExamDate } from '@/data/vtc';
 import { SessionCalendarLink } from './SessionCalendarLink';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
@@ -82,10 +83,10 @@ type TrainingSessionCardsProps = {
 
 const actionStyles: Record<TrainingTheme | 'light', string> = {
   light: 'border border-academy-line bg-white text-academy-ink hover:bg-academy-bg focus:ring-stone-300/55',
-  blue: 'bg-gradient-to-r from-blue-700 to-sky-500 text-white hover:brightness-105 focus:ring-blue-300/55',
-  green: 'bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-300/55',
+  blue: 'bg-gradient-to-r from-blue-800 to-sky-700 text-white hover:brightness-105 focus:ring-blue-300/55',
+  green: 'bg-emerald-700 text-white hover:bg-emerald-800 focus:ring-emerald-300/55',
   violet: 'bg-violet-600 text-white hover:bg-violet-700 focus:ring-violet-300/55',
-  orange: 'bg-orange-600 text-white hover:bg-orange-700 focus:ring-orange-300/55',
+  orange: 'bg-orange-700 text-white hover:bg-orange-700 focus:ring-orange-300/55',
   red: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-300/55',
   gold: 'bg-academy-gold text-academy-gold-text hover:brightness-105 focus:ring-academy-gold/25',
 };
@@ -187,7 +188,10 @@ function SessionCard({
   const comingSoon = session.status === 'COMING_SOON';
   const exams = session.vtcDates;
   const actionLabel = comingSoon ? 'Me renseigner sur l’ouverture' : full ? 'Être alerté' : exams ? 'Choisir cet examen →' : 'Choisir cette session →';
-  const actionHref = comingSoon || full ? session.registrationHref : INFORMATION_REQUEST_URL;
+  const course = exams ? 'vtc' : session.training?.slug;
+  const actionHref = comingSoon || full || !session.id || !hasSessionRegistration(course) ? session.registrationHref : informationRequestHref({
+    formation: course, session: String(session.id), formule: ssiapSessionFormula(session.title),
+  });
   const sessionTitle = String(session.title || '').trim();
   const capacity = resolveSessionSeatCapacity(session, seatCapacity);
   const seatAvailability = getSessionSeatAvailability(session, capacity);
@@ -329,7 +333,7 @@ export function TrainingSessionCards({
             type="button"
             aria-pressed={selected}
             onClick={() => setLocationFilter(filter.key)}
-            className={`shrink-0 rounded-full px-4 py-2.5 text-xs font-black transition focus:outline-none focus:ring-4 focus:ring-orange-300/45 ${selected ? 'bg-orange-600 text-white shadow-sm' : 'text-academy-muted hover:text-academy-ink'}`}
+            className={`shrink-0 rounded-full px-4 py-2.5 text-xs font-black transition focus:outline-none focus:ring-4 focus:ring-orange-300/45 ${selected ? 'bg-orange-700 text-white shadow-sm' : 'text-academy-muted hover:text-academy-ink'}`}
           >
             {filter.label}
           </button>;

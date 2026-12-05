@@ -9,6 +9,7 @@ const formationCodes: Record<string, string> = {
   'aps-a3p': 'A3P',
   vtc: 'VTC',
   desp: 'DESP_INIT',
+  'desp-dssp': 'DESP_INIT',
   'desp-initial': 'DESP_INIT',
   desp_init: 'DESP_INIT',
   desp_initial: 'DESP_INIT',
@@ -16,7 +17,14 @@ const formationCodes: Record<string, string> = {
   desp_vae: 'DESP_VAE',
   ssiap: 'SSIAP',
   'ssiap-1': 'SSIAP',
+  'ssiap-2': 'SSIAP2',
+  'ssiap-3': 'SSIAP3',
 };
+
+export function hasSessionRegistration(formation?: string) {
+  const code = formationCodes[(formation || '').toLowerCase()];
+  return Boolean(code && code !== 'DESP_VAE');
+}
 
 const campaignKeys = [
   'gclid', 'wbraid', 'gbraid', 'gad_source', 'gad_campaignid',
@@ -29,11 +37,11 @@ export function informationRequestHref(params: SearchParams = {}): string {
   const target = new URL(INFORMATION_REQUEST_URL);
   const formation = formationCodes[(first(params.formation) || '').toLowerCase()];
   if (formation) target.searchParams.set('formation', formation);
+  const session = first(params.session) || '';
+  if (hasSessionRegistration(first(params.formation)) && /^[\w-]{1,128}$/.test(session)) target.searchParams.set('session', session);
   if (formation === 'SSIAP') {
-    const session = first(params.session) || '';
     const period = first(params.periode) || '';
     const formula = first(params.formule);
-    if (/^[\w-]{1,128}$/.test(session)) target.searchParams.set('session', session);
     if (/^Du \d{2}\/\d{2}\/\d{4} au \d{2}\/\d{2}\/\d{4}$/.test(period)) target.searchParams.set('periode', period);
     if (formula === 'ssiap-1' || formula === 'ssiap-1-sst') target.searchParams.set('formule', formula);
   }

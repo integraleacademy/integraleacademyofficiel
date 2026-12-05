@@ -87,13 +87,14 @@ export function LocalCourseFilm({ film, label, title, duration, assetVersion, tr
         <a href={action.href}>{action.label} <span aria-hidden="true">↓</span></a>
       </>}>
       <div className={`${styles.stage} ${styles.localStage}`}>
-        <ViewportVideo videoRef={ref} controls loop tabIndex={failed ? -1 : 0} poster={asset(file === portrait ? 'portrait.webp' : 'paysage.webp')} preload="none" aria-label={title} aria-describedby={transcriptId}
+        <ViewportVideo defer videoRef={ref} controls loop tabIndex={failed ? -1 : 0} poster={asset(file === portrait ? 'portrait.webp' : 'paysage.webp')} preload="none" aria-label={title} aria-describedby={transcriptId}
           className={styles.localVideo} onError={() => setFailed(true)}
           onVolumeChange={event => setMuted(event.currentTarget.muted || event.currentTarget.volume === 0)}>
           <source media={mobile} src={portrait} type="video/mp4" />
           <source src={wide} type="video/mp4" />
           <a href={wide}>{openLabel}</a>
         </ViewportVideo>
+        <noscript><a className={styles.poster} href={wide}>{openLabel}</a></noscript>
         {failed && (
           <a className={styles.poster} href={file} aria-label={openLabel}>
             <picture>

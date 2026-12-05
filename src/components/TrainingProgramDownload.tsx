@@ -25,7 +25,7 @@ export function TrainingProgramDownload({ href, course, theme, detailLabel, clas
     </svg>
     <span className="min-w-0">
       <span className="block">Consulter le programme de formation</span>
-      <span className="mt-1 block text-xs font-semibold text-white/85">{detailLabel ?? `${course} · PDF · Nouvel onglet`}</span>
+      <span className="mt-1 block text-xs font-semibold text-white">{detailLabel ?? `${course} · PDF · Nouvel onglet`}</span>
     </span>
   </a>;
 }

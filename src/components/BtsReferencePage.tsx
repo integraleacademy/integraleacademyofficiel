@@ -316,7 +316,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
     <div id={`faq-${code}`} className={styles.faq}>
       <FaqDirectoryLink embedded theme="bts" />
     </div>
-    <div data-fixed-actions="course" className={styles.mobileActions}><a href={phone}>Appeler Aurélie BAYARD-CHAUSSEZ, Responsable des BTS</a><Apply href={ADMISSIONS_URL}>Je m’inscris</Apply></div>
+    <div data-fixed-actions="course" className={styles.mobileActions}><a href={phone} aria-label="Appeler Aurélie BAYARD-CHAUSSEZ, Responsable des BTS">Appeler Aurélie</a><Apply href={ADMISSIONS_URL}>Je m’inscris</Apply></div>
     </TrainingReferencePage>
   </main>;
 }

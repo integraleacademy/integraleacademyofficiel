@@ -25,7 +25,7 @@ test('une seule barre mobile est affichée selon le gabarit de page', () => {
   assert.match(mobileCta, /normalizedPath === '\/planning'/);
   assert.match(mobileCta, /'\/vtc'/);
   assert.match(mobileCta, /isBtsCoursePath\(normalizedPath\)/);
-  for (const slug of ['aps', 'ssiap-1', 'sst', 'a3p-apr']) {
+  for (const slug of ['aps', 'ssiap-1', 'sst', 'a3p-apr', 'recyclage-remise-a-niveau-ssiap']) {
     assert.match(mobileCta, new RegExp(`/formations-securite/${slug}`));
   }
   assert.match(mobileCta, /env\(safe-area-inset-bottom\)/);
@@ -65,7 +65,11 @@ test('les éléments flottants ne se recouvrent plus et restent dans le viewport
   assert.doesNotMatch(popup, /calc\(100%-2rem\)/);
   assert.match(popup, /inset-x-3/);
   assert.match(popup, /max-h-\[calc\(100dvh-7rem\)\]/);
-  assert.match(rating, /group relative.*lg:fixed/);
+  assert.match(rating, /group hidden[^"]*lg:fixed lg:flex/);
+  const home = readFileSync('src/app/page.tsx', 'utf8');
+  assert.ok(home.indexOf('<CompactGoogleRating href="#avis-google"') > home.indexOf('<h1 '));
+  assert.ok(home.indexOf('<CompactGoogleRating href="#avis-google"') < home.indexOf('<HomeHeroIllustrations />'));
+  assert.match(rating, /getElementById\('avis-google'\)/);
   assert.doesNotMatch(rating, /group fixed/);
   assert.match(assistant, /lg:bottom-24 lg:right-6/);
 });

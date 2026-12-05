@@ -54,7 +54,7 @@
 
 /* 04 — The title and the professional card are distinct milestones. */
 .futureCard { color: #fff; background: #2b65d9; border-color: #75aaff; }
-.futureCard .brand > span { color: #d4e8ff; }
+.futureCard .brand > span { color: #ffffff; }
 .futureCard .cardLabel { color: #fff; border-color: #d2e6ff99; }
 .futureOrbit { position: absolute; z-index: -1; top: 17%; right: -43%; width: 105%; aspect-ratio: 1; border: 1px solid #badaff88; border-radius: 50%; box-shadow: 0 0 0 32px #bbdfff17, 0 0 0 64px #bbdfff12, 0 0 0 96px #bbdfff0c; }
 .futureHeading { margin: 22px 0 0; font-size: clamp(26px, 4.6cqi, 34px); font-weight: 850; letter-spacing: -.04em; line-height: 1.12; }

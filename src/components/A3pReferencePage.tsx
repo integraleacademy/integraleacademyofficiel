@@ -1,5 +1,4 @@
 import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
-import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { EnrollmentContact } from './EnrollmentContact';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
 import { TrainingCourseSections, TrainingReferencePage, TrainingReferenceHero, TrainingReferenceSection as Section, TrainingReferenceMissions, TrainingReferenceCampus, TrainingReferenceContact, TrainingReferenceMobileBar } from '@/components/TrainingReferenceLayout';
@@ -34,7 +33,7 @@ type CTAStyle = 'dark' | 'green' | 'light' | 'outline';
 function CTA({ href, children, variant = 'green', className = '' }: { href: string; children: React.ReactNode; variant?: CTAStyle; className?: string }) {
   const styles: Record<CTAStyle, string> = {
     dark: 'bg-[#11100D] text-white shadow-soft hover:bg-black',
-    green: 'bg-emerald-600 text-white shadow-[0_16px_34px_rgba(5,150,105,.22)] hover:bg-emerald-700',
+    green: 'bg-emerald-700 text-white shadow-[0_16px_34px_rgba(5,150,105,.22)] hover:bg-emerald-800',
     light: 'border border-academy-line bg-white text-academy-ink hover:border-emerald-400',
     outline: 'border border-white/25 bg-white/[.06] text-white hover:bg-white/12',
   };
@@ -313,7 +312,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
               <header className={editorial.intro}><div>
                 <h2><span>Du premier appel à votre entrée en formation.</span><span>Nous vous accompagnons de A à Z</span></h2>
                 <p><strong>Un parcours vérifié avant la rentrée</strong><br />L’admission tient compte des délais de financement et d’instruction CNAPS. Il est recommandé d’engager les démarches dès que votre projet est confirmé.</p>
-              </div><CTA href={INFORMATION_REQUEST_URL}>Commencer mon inscription →</CTA></header>
+              </div><CTA href={registrationFormUrl}>Commencer mon inscription →</CTA></header>
               <ol className={editorial.steps}>{a3pEnrollmentSteps.map(([number, title, body]) => (
                 <li key={number}><span className={editorial.stepNumber}>{number.padStart(2, '0')}</span><div><h3>{title}</h3><p>{body}</p>
                   {number === '1' && <EnrollmentContact />}

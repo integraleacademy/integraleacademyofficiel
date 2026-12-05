@@ -1,5 +1,5 @@
 import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
-import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
+import { informationRequestHref } from '@/lib/contact-request';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CourseJourney } from './CourseJourney';
@@ -145,7 +145,7 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
         registrationHref={registration} priceAction={{ href: contact('devis'), label: 'Demander un devis →' }} emptyAction={{ href: registration(), label: 'Recevoir les prochaines dates →' }} />}
       enrollment={<TrainingEnrollmentSection number="09" title="Du premier appel à votre entrée en formation." intro={<strong>Cinq étapes, un dossier maîtrisé</strong>}
         steps={admissionSteps}
-        registration={{ href: INFORMATION_REQUEST_URL, label: 'Commencer mon inscription →' }} fundingTitle="Simulez votre reste à charge" fundingNote="Votre conseiller étudie avec vous les aides possibles au regard de votre situation et de la session choisie."
+        registration={{ href: informationRequestHref({ formation: level }), label: 'Commencer mon inscription →' }} fundingTitle="Simulez votre reste à charge" fundingNote="Votre conseiller étudie avec vous les aides possibles au regard de votre situation et de la session choisie."
         funding={{ href: contact(`financement ${label}`), label: 'Étudier mon financement →' }} options={[
           ['CPF', 'Selon éligibilité, vérifiez l’offre disponible avec notre équipe.'], ['France Travail', 'Votre conseiller étudie votre demande de prise en charge.'], ['Employeur ou OPCO', 'Un devis permet à votre employeur d’étudier votre projet.'], ['Financement personnel', 'L’équipe vous précise les modalités de règlement.'],
         ]} />}

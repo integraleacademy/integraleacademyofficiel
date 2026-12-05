@@ -210,7 +210,7 @@ export function SsiapCoursePage({ config, sessions = [], datesSection }: {
                   ['Tarif', 'Sur devis'],
                 ].map(([key, value]) => (
                   <div key={key} className="rounded-2xl border border-[#E8DECE] bg-[#F5EFE4] p-3.5">
-                    <p className="text-[.6rem] font-black uppercase tracking-[.16em] text-[#837968]">{key}</p>
+                    <p className="text-[.6rem] font-black uppercase tracking-[.16em] text-[#655d50]">{key}</p>
                     <p className="mt-1 text-sm font-black sm:text-base">{value}</p>
                   </div>
                 ))}
@@ -255,7 +255,7 @@ export function SsiapCoursePage({ config, sessions = [], datesSection }: {
           ))}
         </div>
         <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-[1.7rem] border border-red-200 bg-red-50 p-5 sm:flex-row sm:items-center">
-          <div><p className="font-black text-red-950">Vous ne savez pas si vos justificatifs sont suffisants ?</p><p className="mt-1 text-sm font-semibold leading-6 text-red-900/70">Envoyez votre dossier : l’équipe vérifie votre situation avant tout engagement.</p></div>
+          <div><p className="font-black text-red-950">Vous ne savez pas si vos justificatifs sont suffisants ?</p><p className="mt-1 text-sm font-semibold leading-6 text-red-900">Envoyez votre dossier : l’équipe vérifie votre situation avant tout engagement.</p></div>
           <CTA href={contactHref(config, 'verification des prérequis')} variant="light">Vérifier mes prérequis</CTA>
         </div>
       </Section>

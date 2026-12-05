@@ -285,7 +285,7 @@ function SessionCard({
     <article data-selected={selected || undefined} className={styles.sessionCard + ' ' + themeClass + ' group relative overflow-hidden rounded-[1.6rem] border bg-white p-4 shadow-[0_18px_55px_rgba(54,40,20,.08)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_70px_rgba(54,40,20,.14)] dark:bg-white/5 sm:p-5 ' + (isNext ? 'planning-accent-border' : 'border-academy-line/70 dark:border-white/10')}>
       <span aria-hidden="true" className="planning-accent-indicator absolute inset-y-0 left-0 w-1" />
       {isNext ? (
-        <span className="absolute left-4 top-0 rounded-b-xl bg-[#101a29] px-3 py-1 text-[9px] font-black uppercase tracking-[.14em] text-white sm:left-5">
+        <span className="absolute left-4 top-0 rounded-b-xl bg-[#101a29] px-3 py-1 text-[11px] font-black uppercase tracking-[.14em] text-white sm:left-5">
           {isVtcExam ? vtcCourse.nextExamLabel : 'Prochaine session'}
         </span>
       ) : null}
@@ -294,7 +294,7 @@ function SessionCard({
         <div className="flex items-center gap-3 lg:block">
           <div className="planning-neutral-action grid h-[4.6rem] w-[4.6rem] shrink-0 place-items-center rounded-2xl text-center">
             <span>
-              {isVtcExam && <span className="mb-1 block text-[9px] font-bold">{session.endDate ? 'Semaine du' : 'Inscription'}</span>}
+              {isVtcExam && <span className="mb-1 block text-[11px] font-bold">{session.endDate ? 'Semaine du' : 'Inscription'}</span>}
               <span className="block text-2xl font-black leading-none">{date.day}</span>
               <span className="mt-1 block text-[10px] font-black uppercase tracking-[.12em] text-white/58">{date.month}</span>
             </span>
@@ -320,7 +320,7 @@ function SessionCard({
                 ['Examen théorique', formatVtcExamDate(session.vtcDates.theory)],
                 ['Examen pratique', formatVtcExamDate(session.vtcDates.practical)],
               ].map(([label, value]) => <div key={label} className="rounded-2xl border border-academy-line/60 bg-academy-bg/55 px-3 py-3 dark:border-white/10 dark:bg-white/5">
-                <dt className="text-[9px] font-black uppercase tracking-[.1em] text-academy-muted">{label}</dt>
+                <dt className="text-[11px] font-black uppercase tracking-[.1em] text-academy-muted">{label}</dt>
                 <dd className="mt-1 text-sm font-black text-academy-ink dark:text-white">{value}</dd>
               </div>)}
             </dl>
@@ -332,7 +332,7 @@ function SessionCard({
                 <Icon name={period.icon} className="h-4 w-4" />
               </span>
               <span className="min-w-0">
-                {period.label ? <span className="block text-[9px] font-black uppercase tracking-[.14em] text-academy-muted/70">{period.label}</span> : null}
+                {period.label ? <span className="block text-[11px] font-black uppercase tracking-[.14em] text-academy-muted">{period.label}</span> : null}
                 <span className={`${period.label ? 'mt-1 ' : ''}block text-[13px] font-black leading-5 text-academy-ink dark:text-white sm:text-sm`}>{period.value}</span>
               </span>
             </div>)}
@@ -351,11 +351,11 @@ function SessionCard({
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
           <div className="rounded-2xl border border-academy-line/60 bg-academy-bg/65 px-3 py-2.5 dark:border-white/10 dark:bg-black/15">
-            <span className="block text-[9px] font-black uppercase tracking-[.14em] text-academy-muted/70">Tarif</span>
+            <span className="block text-[11px] font-black uppercase tracking-[.14em] text-academy-muted">Tarif</span>
             <span className="mt-1 block text-base font-black text-academy-ink dark:text-white">{displayPrice(session)}</span>
           </div>
           <div className="rounded-2xl border border-academy-line/60 bg-academy-bg/65 px-3 py-2.5 dark:border-white/10 dark:bg-black/15">
-            <span className="block text-[9px] font-black uppercase tracking-[.14em] text-academy-muted/70">Durée</span>
+            <span className="block text-[11px] font-black uppercase tracking-[.14em] text-academy-muted">Durée</span>
             <span className="mt-1 flex items-center gap-1.5 text-base font-black text-academy-ink dark:text-white">
               <Icon name="clock" className="planning-accent-text h-4 w-4" />
               {displayDuration(session)}
@@ -443,7 +443,7 @@ function MissingDates({
                 <span className="planning-accent-icon grid h-9 w-9 place-items-center rounded-full text-[10px] font-black">
                   0{index + 1}
                 </span>
-                <span className="planning-accent-text text-[9px] font-black uppercase tracking-[.14em]">{option.label}</span>
+                <span className="planning-accent-text text-[11px] font-black uppercase tracking-[.14em]">{option.label}</span>
               </div>
               <h3 className="mt-6 text-xl font-black text-academy-ink dark:text-white">{option.title}</h3>
               <p className="mt-3 min-h-[3.5rem] text-sm font-semibold leading-6 text-academy-muted">{option.description}</p>
@@ -632,7 +632,7 @@ export function PlanningClient({ initialSessions, initialLocation = 'all', reque
             }}><option value="all">Toutes les formations</option>{formationFilters.map(formation => <option key={formation.key} value={formation.key}>{formation.key === 'ssiap' ? 'Sécurité incendie — Choisir un parcours' : formation.label}</option>)}{ssiapPlanningGroups.map(group => <optgroup key={group.key} label={`Sécurité incendie · ${group.label}`}>{ssiapPlanningCourses.filter(course => course.group === group.key).map(course => <option key={course.key} value={course.key}>{course.label}</option>)}</optgroup>)}</select></label>}
           {!isChoosingDetails ? <>
             <div className={styles.centreFilters} aria-label="Filtrer les sessions par centre">
-              <span className="hidden px-3 text-[9px] font-black uppercase tracking-[.12em] text-academy-muted sm:inline">Centre</span>
+              <span className="hidden px-3 text-[11px] font-black uppercase tracking-[.12em] text-academy-muted sm:inline">Centre</span>
               {availableLocations.map((filter) => {
                 const selected = locationFilter === filter.key;
                 return (

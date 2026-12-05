@@ -1,5 +1,5 @@
 import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
-import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
+import { informationRequestHref } from '@/lib/contact-request';
 import { despArtwork } from '@/data/manualIllustrations';
 import Image from 'next/image';
 import { TrainingAdmission, TrainingExamExperience } from '@/components/ApsExperienceSections';
@@ -211,7 +211,7 @@ export default async function DespInitialPage(){
       enrollment={<>
         <TrainingEnrollmentSection number="08" title="Étapes d’inscription" steps={despEnrollmentSteps}
           intro="Préparez votre entrée en DESP initial avec un conseiller."
-          registration={{href: INFORMATION_REQUEST_URL, label: 'Commencer mon inscription'}}
+          registration={{href: informationRequestHref({ formation: 'desp-initial' }), label: 'Commencer mon inscription'}}
           optionsHeading="Financements possibles" fundingTitle="Simulez votre reste à charge" fundingNote={<><p>Estimez le montant restant après vos aides et votre CPF.</p><p>Chaque solution est étudiée selon votre situation, l’offre active et les règles du financeur. Aucun financement n’est automatique.</p></>} options={despFinancingCards}
           funding={{href: contactHref + '&objet=financement', label: 'Étudier le financement de mon DESP'}} />
         <AccessibilitySection />

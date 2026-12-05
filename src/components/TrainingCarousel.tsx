@@ -1,5 +1,6 @@
 "use client";
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import type { TrainingStatus } from '@/data/upcoming-trainings';
@@ -125,7 +126,8 @@ export function TrainingCarousel({ items, label, tabListLabel, previousLabel, ne
           }
           const heading = <><strong>{item.shortTitle}</strong>{' '}<em>{item.title}</em></>;
           const artwork = (
-            <img src={item.imageSrc} alt={item.imageAlt} width={1200} height={800}
+            index === activeIndex && <Image src={item.imageSrc} alt={item.imageAlt} width={1200} height={800}
+              sizes="(max-width: 700px) 90vw, (max-width: 1023px) 55vw, 600px"
               loading="lazy" decoding="async" draggable={false} />
           );
 

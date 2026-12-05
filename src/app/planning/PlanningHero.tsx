@@ -157,7 +157,7 @@ export function PlanningHero({ formations, initialFormation, initialSsiapCourse 
           </span>
           <h1 className={`mt-6 font-black tracking-[-.045em] ${styles.heroTitle}`}>
             Consultez les dates,<br />{' '}
-            <em className="text-[#b9820a]">trouvez votre formation</em>
+            <em className="text-[#926400]">trouvez votre formation</em>
           </h1>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href="/planning#choisir-formation" onClick={restartSelection} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#111b2a] px-6 py-4 text-sm font-black text-white transition hover:-translate-y-0.5">
@@ -167,7 +167,7 @@ export function PlanningHero({ formations, initialFormation, initialSsiapCourse 
             <form action="/planning#sessions" method="get" onSubmit={event => { event.preventDefault(); onChoose('all', null, null); }}>
               <button type="submit" name="dates" value="toutes" className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#cfc3ae] bg-white/70 px-6 py-4 text-sm font-black text-[#141820] transition hover:-translate-y-0.5 hover:border-academy-gold">
                 Voir toutes les dates
-                <Icon name="calendar" className="h-4 w-4 text-[#b9820a]" />
+                <Icon name="calendar" className="h-4 w-4 text-[#926400]" />
               </button>
             </form>
           </div>
