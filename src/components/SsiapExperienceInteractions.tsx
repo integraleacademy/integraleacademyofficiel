@@ -4,8 +4,7 @@ import Image from 'next/image';
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { TrainingProgramExplorer } from './TrainingProgramExplorer';
 import { ManualArtwork } from './ManualArtwork';
-import { ssiapArtwork, type ManualIllustration } from '@/data/manualIllustrations';
-import { ssiapEditorialArtwork } from '@/data/siteIllustrations';
+import { ssiapArtwork } from '@/data/manualIllustrations';
 import styles from './SsiapExperience.module.css';
 
 export function SsiapJourneyDisclosure({ labels, children }: { labels: string[]; children: ReactNode[] }) {
@@ -55,19 +54,16 @@ export function SsiapMissionShowcase({ missions }: { missions: string[][] }) {
   </div>;
 }
 
-const agentProgramScenes = [ssiapEditorialArtwork.fire, ssiapEditorialArtwork.building, ssiapEditorialArtwork.systems, ssiapEditorialArtwork.reporting, ssiapEditorialArtwork.exercise];
-
-export function SsiapProgramExplorer({ parts, course = 'ssiap-1', label = 'SSIAP 1', hours = '67', menuTitle = 'Les cinq parties', progression = 'Des fondamentaux aux situations de terrain.', scenes = agentProgramScenes }: {
-  parts: string[][]; course?: string; label?: string; hours?: string; menuTitle?: string; progression?: string; scenes?: readonly ManualIllustration[];
+export function SsiapProgramExplorer({ parts, label = 'SSIAP 1', hours = '67', menuTitle = 'Les cinq parties', progression = 'Des fondamentaux aux situations de terrain.' }: {
+  parts: string[][]; label?: string; hours?: string; menuTitle?: string; progression?: string;
 }) {
   return <TrainingProgramExplorer
     idPrefix="program" menuTitle={menuTitle} tabListLabel={`${menuTitle} du programme ${label}`}
     nextLabel="Partie suivante" restartLabel="Revenir au début" hourDistribution
     hours={hours} overview={`${parts.length} parties complémentaires`} subtitle="Hors examen et déplacements"
     facts={[['Progression', progression], ['Format', '100 % présentiel']]}
-    illustration={course === 'ssiap-2' ? ssiapEditorialArtwork.reporting : course === 'ssiap-3' ? ssiapEditorialArtwork.building : ssiapArtwork.alerte}
-    units={parts.map(([number, title, duration, description], index) => ({
-      number, title, duration, description, delivery: `Partie ${number} / ${String(parts.length).padStart(2, '0')}`, illustration: scenes[index],
+    units={parts.map(([number, title, duration, description]) => ({
+      number, title, duration, description, delivery: `Partie ${number} / ${String(parts.length).padStart(2, '0')}`,
     }))}
   />;
 }

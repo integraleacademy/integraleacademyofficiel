@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Fragment } from 'react';
+import { AdmissionsLink } from '@/components/EnrollmentContact';
 import {
   adviserPhone,
   alternanceFaq,
@@ -501,6 +502,7 @@ export default function ParcoursSecuriteAlternance() {
               <div>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
+                {index === 0 && <AdmissionsLink />}
               </div>
             </li>
           ))}

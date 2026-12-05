@@ -15,7 +15,7 @@ export function CampusSection({ showDirections = false }: { showDirections?: boo
       <div className={styles.container}>
         <div className={styles.heading}>
           <h2 id="home-campus-title">{showDirections ? 'Préparer votre venue' : 'Nos centres de formation'}</h2>
-          <Link href="/ecole">Découvrir notre école <span aria-hidden="true">↗︎</span></Link>
+          {showDirections && <Link href="/ecole">Découvrir notre école <span aria-hidden="true">↗︎</span></Link>}
         </div>
         <div className={styles.grid}>
           {locations.map(({ id, shortName, planningKey, address, detail, tags }) => {
@@ -31,8 +31,8 @@ export function CampusSection({ showDirections = false }: { showDirections?: boo
                   <CampusFormationTags tags={tags} />
                   <p>{address}</p>
                   {showDirections && <p>{detail}</p>}
-                  <Link href={showDirections ? galleryHref : `/centres${galleryHref}`} className={styles.photos} aria-label={`Voir les ${photoCount} photos du centre de ${schoolVisitCampuses[id]}`}>
-                    Voir les {photoCount} photos du centre <span aria-hidden="true">{showDirections ? '↓' : '→'}</span>
+                  <Link href={showDirections ? galleryHref : '/ecole'} className={styles.photos} aria-label={showDirections ? `Voir les ${photoCount} photos du centre de ${schoolVisitCampuses[id]}` : undefined}>
+                    {showDirections ? `Voir les ${photoCount} photos du centre` : 'Découvrir notre école'} <span aria-hidden="true">{showDirections ? '↓' : '→'}</span>
                   </Link>
                   <div className={styles.actions}>
                     <Link href={`/planning?lieu=${planningKey}#sessions`} aria-label={showDirections ? `Voir les sessions · ${shortName}` : undefined}>{showDirections ? 'Voir les sessions' : sessionsLabel} <span aria-hidden="true">→</span></Link>

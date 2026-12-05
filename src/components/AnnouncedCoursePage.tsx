@@ -1,6 +1,5 @@
 import { BachelorReferencePage } from './BachelorReferencePage';
 import { TrainingPresentationFilm } from './TrainingPresentationFilm';
-import { programmeIllustrations } from '@/data/programme-illustrations';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ADMISSIONS_URL, SEPTEMBER_INTAKE } from '@/data/admissions';
@@ -78,7 +77,6 @@ function References({ family, course, detail }: { family: UpcomingFamily; course
 
 export async function AnnouncedCoursePage({ family, course }: { family: UpcomingFamily; course: UpcomingCourse }) {
   const detail = announcedCourseContent[course.anchorId];
-  const unitArt = programmeIllustrations[course.anchorId as keyof typeof programmeIllustrations];
   const name = upcomingCourseName(family, course);
   const venue = detail.venue ?? 'Lieu à préciser';
   const project = detail.project;
@@ -136,7 +134,7 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
       campus={<Campus detail={detail} />}
       brochure={null}
       program={<Section id="programme" eyebrow="04 — Compétences & programme" title="Ce que vous apprendrez" intro={project?.objective ?? 'Explorez chaque partie du programme et ses applications professionnelles.'} tone="paper">
-        <TrainingProgramExplorer idPrefix={course.anchorId} units={detail.units.map((unit, index) => ({ ...unit, illustration: unitArt[index] }))} illustration={{ src: course.imageSrc, alt: course.imageAlt }} menuTitle="Explorer le programme" tabListLabel={`Programme · ${detail.mark}`} nextLabel="Partie suivante" restartLabel="Revenir au début"
+        <TrainingProgramExplorer idPrefix={course.anchorId} units={detail.units} menuTitle="Explorer le programme" tabListLabel={`Programme · ${detail.mark}`} nextLabel="Partie suivante" restartLabel="Revenir au début"
           hours={String(detail.units.length)} unitLabel="" overview={project || detail.rncp ? 'blocs de compétences' : 'axes de formation'} subtitle={name}
           facts={[['Qualification', detail.level], ['Lieu', venue]]} />
       </Section>}
@@ -161,7 +159,7 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
         sessions={[]} defaultPrice={price} summaryPrice={price} registrationHref={() => registrationHref} priceAction={fundingAction}
         priceDescription="Le tarif sera communiqué avant toute inscription."
         calendar={<div className={styles.calendar}><p className={styles.kicker}>Prochaine rentrée</p><h3>{SEPTEMBER_INTAKE}</h3><p>Le jour de rentrée, le détail des cours et les dates d’examen seront précisés par l’école.</p></div>} />}
-      enrollment={<TrainingEnrollmentSection number="07" phoneOnly showFundingSimulator={false} textOnlyOptions title="Préparer votre entrée en formation."
+      enrollment={<TrainingEnrollmentSection number="07" showFundingSimulator={false} textOnlyOptions title="Préparer votre entrée en formation."
         intro={tp ? 'Sur le portail des admissions, sélectionnez votre titre professionnel pour préparer votre candidature à la rentrée de septembre 2027.' : 'Choisissez votre formation sur le portail des admissions et déposez votre dossier pour la rentrée de septembre 2027.'}
         steps={tp ? ['Choisir le titre professionnel', 'Préparer sa candidature', 'Suivre son dossier avec l’école'] : ['Choisir sa formation', 'Déposer sa candidature en ligne', 'Suivre son dossier avec l’école']}
         registration={{ href: registrationHref, label: registrationLabel }} fundingTitle="Étudier le financement de votre parcours"

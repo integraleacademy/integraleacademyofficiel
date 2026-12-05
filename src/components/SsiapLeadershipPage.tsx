@@ -63,9 +63,6 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
   const path = `/formations-securite/${level}`;
   const contact = (subject: string) => `/contact?formation=${level}&objet=${encodeURIComponent(subject)}#choix-ssiap`;
   const registration = (session?: TrainingDatesPricingSession) => session ? ssiapRegistrationHref(session, undefined, level) : contact('prochaines dates');
-  const programArt = team
-    ? [visuals.missions[0], visuals.missions[1], visuals.pedagogy.illustration, visuals.scenes[1].illustration]
-    : [visuals.scenes[3].illustration, visuals.pedagogy.illustration, visuals.missions[1], visuals.missions[2], visuals.scenes[0].illustration, visuals.assessment.illustration, visuals.scenes[1].illustration, visuals.scenes[2].illustration];
   const admissionSteps = [
     { title: 'Échange avec un conseiller', description: null },
     { title: team ? 'Justificatifs SSIAP 1 et expérience' : 'Vérification de la voie d’accès', description: <a href="#admission">Consulter les prérequis →</a> },
@@ -129,8 +126,8 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
       </>}
       program={<Section id="programme" label="04 — Programme" title={<>{duration} pour maîtriser <em>votre fonction</em></>} intro={durationDetail}>
         <TrainingProgramDownload href={`/documents/programme-${level}.pdf`} course={label} theme="red" className="mb-6 w-full sm:w-auto" />
-        <SsiapProgramExplorer course={level} label={label} hours={duration.split(' ')[0]} menuTitle={team ? 'Les quatre parties' : 'Les huit parties'}
-          progression={team ? 'De l’encadrement à la coordination en situation de crise.' : 'De l’analyse des bâtiments à la direction du service.'} scenes={programArt}
+        <SsiapProgramExplorer label={label} hours={duration.split(' ')[0]} menuTitle={team ? 'Les quatre parties' : 'Les huit parties'}
+          progression={team ? 'De l’encadrement à la coordination en situation de crise.' : 'De l’analyse des bâtiments à la direction du service.'}
           parts={program.map((item, i) => [String(i + 1).padStart(2, '0'), item.title, item.duration, item.text])} />
         <a className={`${styles.textLink} mt-5`} href={ssiapOfficialReference} target="_blank" rel="noopener noreferrer">Consulter le texte sur Légifrance ↗</a>
       </Section>}

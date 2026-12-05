@@ -1,13 +1,11 @@
 'use client';
 
-import Image from 'next/image';
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import type { ManualIllustration } from '@/data/manualIllustrations';
 import styles from './ApsExperience.module.css';
 
 export type TrainingProgramUnit = {
   number: string; title: string; duration?: string; delivery: string;
-  description?: string; items?: readonly string[]; illustration?: ManualIllustration;
+  description?: string; items?: readonly string[];
 };
 
 type ProgramTabsProps = {
@@ -26,16 +24,14 @@ type ProgramSummaryProps = {
   overview: string;
   subtitle: string;
   facts: ReadonlyArray<readonly [string, string]>;
-  illustration?: ManualIllustration;
 };
 
-function ProgramOverview({ hours, unitLabel = 'h', overview, subtitle, facts, illustration }: ProgramSummaryProps) {
-  return <div className={styles.programOverview} data-illustrated={Boolean(illustration)}>
+function ProgramOverview({ hours, unitLabel = 'h', overview, subtitle, facts }: ProgramSummaryProps) {
+  return <div className={styles.programOverview}>
       <div className={styles.programSummary}>
         <div className={styles.programHours}><strong>{hours}<span>{unitLabel}</span></strong><p>{overview}<br /><span>{subtitle}</span></p></div>
         <dl>{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       </div>
-      {illustration && <Image className={styles.programImage} src={illustration.src} alt={illustration.alt} width={1536} height={1024} sizes="(max-width: 550px) 90vw, 260px" />}
     </div>;
 }
 
@@ -82,8 +78,7 @@ export function TrainingProgramExplorer(props: ProgramTabsProps & (ProgramSummar
         </div>
       </div>
       <div className={styles.programDetail}>
-        {units.map(({ number, title, duration, delivery, description, items, illustration: unitArt }, index) => <article key={number} id={`${idPrefix}-panel-${index}`} role="tabpanel" aria-labelledby={`${idPrefix}-tab-${index}`} hidden={active !== index} aria-hidden={active !== index} inert={active !== index} tabIndex={0} className={styles.programPanel}>
-          {unitArt && active === index && <Image className={styles.unitArt} src={unitArt.src} alt={unitArt.alt} width={750} height={430} sizes="(max-width: 720px) 90vw, 540px" />}
+        {units.map(({ number, title, duration, delivery, description, items }, index) => <article key={number} id={`${idPrefix}-panel-${index}`} role="tabpanel" aria-labelledby={`${idPrefix}-tab-${index}`} hidden={active !== index} aria-hidden={active !== index} inert={active !== index} tabIndex={0} className={styles.programPanel}>
           <div className={styles.unitHeading}><p className={styles.kicker}>{number}{nextLabel && ' · Ce que vous allez apprendre'}</p>{duration && <span>{duration}</span>}</div>
           <h3>{title}</h3>{description && <p>{description}</p>}
           {items && <ul className={styles.programTopics}>{items.map(item => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul>}

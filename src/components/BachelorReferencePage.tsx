@@ -7,14 +7,13 @@ import type { AnnouncedCourseArt } from '@/data/announced-course-art';
 import type { CourseContent } from '@/data/announced-course-content';
 import { dmsExams, dmsPeriods } from '@/data/dms-periods';
 import { contactInfo } from '@/data/locations';
-import { programmeIllustrations } from '@/data/programme-illustrations';
 import type { UpcomingCourse } from '@/data/upcoming-trainings';
 import { formatSessionPeriod } from '@/lib/public-sessions';
 import { AcademicSummary, Apply, Arrow, DirectAdmissionsCard, Disclosure, Heading, List, ParcoursupLogo } from './AcademicCourseLayout';
 import { AnnouncedCourseJourney } from './AnnouncedCourseJourney';
 import { BtsMission } from './BtsExperience';
 import { CourseBrochureCard } from './CourseBrochureCard';
-import { EnrollmentContact } from './EnrollmentContact';
+import { AdmissionsLink } from './EnrollmentContact';
 import { FaqDirectoryLink } from './FaqDirectoryLink';
 import { TeamPortrait } from './TeamPortrait';
 import { TrainingPresentationFilm } from './TrainingPresentationFilm';
@@ -55,7 +54,6 @@ export function BachelorReferencePage({ course, detail, images, jobs, campus, re
     const { src: image, alt } = images.missions[index];
     return { label, title, text, result, items, image, alt, caption: alt };
   });
-  const art = programmeIllustrations[dms ? 'bachelor-dms' : 'bachelor-eirc'];
   return <div data-academic-course className={`${identity.page} ${styles.page}`}><TrainingReferencePage theme="blue">
     <TrainingReferenceHero className={styles.mosHero} id={course.anchorId} badge={`Bachelor · ${detail.level}`} heading={name} accent={course.title}
       title="Votre prochain chapitre commence ici" tagline={detail.tagline} illustration={images.hero} caption={detail.missions[0][0]}
@@ -92,9 +90,9 @@ export function BachelorReferencePage({ course, detail, images, jobs, campus, re
       <Heading label="04 / Le programme complet" title={<>Le programme<br /><span>du {name}</span></>} text={dms ? 'Les heures de cours sont indiquées hors examens et déplacements. Le maître d’apprentissage assure le relais en entreprise.' : detail.tagline} />
       <div className={styles.programLinks}><a className={styles.textLink} href="#reperes-officiels">Consulter les références <Arrow /></a><a href="#examen" className={styles.textLink}>Découvrir les épreuves <Arrow /></a></div>
       <TrainingProgramExplorer idPrefix={course.anchorId} menuTitle="Explorez le programme" tabListLabel={`Les enseignements du ${name}`}
-        units={detail.units.map((unit, index) => ({ ...unit, illustration: art[index] }))} hours={dms ? '461' : String(detail.units.length)} unitLabel={dms ? ' h' : ''}
+        units={detail.units} hours={dms ? '461' : String(detail.units.length)} unitLabel={dms ? ' h' : ''}
         overview={dms ? 'heures de cours' : 'axes de formation'} subtitle={course.title} facts={dms ? [['DESP', '245 heures'], ['SSIAP 3', '216 heures']] : [['Qualification', detail.level], ['Lieu', venue]]}
-        illustration={{ src: course.imageSrc, alt: course.imageAlt }} nextLabel="Enseignement suivant" restartLabel="Revenir au premier enseignement" />
+        nextLabel="Enseignement suivant" restartLabel="Revenir au premier enseignement" />
     </div></section>
     <section id="examen" className={`${styles.section} ${styles.examSection}`}><div className={styles.container}>
       <Heading label="Le diplôme & les épreuves" title={dms ? <>Deux examens,<br /><span>deux diplômes</span></> : <>Les modalités<br /><span>de validation</span></>} text={detail.exam.validation} />
@@ -117,7 +115,7 @@ export function BachelorReferencePage({ course, detail, images, jobs, campus, re
         </article> : <article className={`${styles.applicationCard} ${styles.parcoursupCard}`}><p className={styles.eyebrow}>Votre projet</p><h3>Vérifiez les conditions d’entrée</h3>{detail.admission.map(([title, text]) => <Disclosure key={title} title={title}><p>{text}</p></Disclosure>)}</article>}
       </div>
       <div className={styles.admissionIntro}><p className={styles.eyebrow}>Et ensuite ?</p><h3>De votre candidature à votre rentrée</h3></div>
-      <ol className={styles.admissionSteps}>{admissionSteps.map(([title, text], index) => <li key={title}><span className={styles.admissionStepNumber}>0{index + 1}</span><h3>{title}</h3><p>{text}</p>{index === 0 && <EnrollmentContact phoneOnly />}</li>)}</ol>
+      <ol className={styles.admissionSteps}>{admissionSteps.map(([title, text], index) => <li key={title}><span className={styles.admissionStepNumber}>0{index + 1}</span><h3>{title}</h3><p>{text}</p>{index === 0 && <AdmissionsLink />}</li>)}</ol>
       {dms && <Disclosure title="Les conditions d’admission et d’alternance">{detail.admission.map(([label, text]) => <div key={label}><h4>{label}</h4><p>{text}</p></div>)}</Disclosure>}
       {dms && <Disclosure title="Comment se détermine ma rémunération en apprentissage ?"><List items={['La rémunération minimale varie selon votre âge.', 'Un précédent contrat d’apprentissage peut entrer dans le calcul.', 'La convention collective peut prévoir un montant plus élevé.']} /></Disclosure>}
       <div id="contact-formation" className={styles.adviser}><div className={styles.adviserCopy}><p className={styles.eyebrow}>Votre contact à l’école</p><h2>Vos questions ont<br /><span>un visage</span></h2><p>{dms ? 'Aurélie BAYARD-CHAUSSEZ vous accompagne pour vérifier les prérequis, échanger avec un employeur et préparer votre contrat d’apprentissage.' : 'Notre équipe répond à vos questions sur le parcours, la rentrée et la candidature.'} Nous pouvons aussi étudier les aménagements liés au handicap.</p><Apply href={ADMISSIONS_URL}>Déposer ma candidature</Apply></div>

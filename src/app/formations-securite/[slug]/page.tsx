@@ -2,7 +2,6 @@ import { TrainingImmersionSection } from '@/components/TrainingImmersionSection'
 import { btsLearningArtwork } from '@/data/btsIllustrations';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { TrainingProgramExplorer } from '@/components/TrainingProgramExplorer';
-import { programmeIllustrations, programmeOverviews } from '@/data/programme-illustrations';
 import { EnrollmentContact } from '@/components/EnrollmentContact';
 import { CourseTeamBanner } from '@/components/CourseTeamBanner';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
@@ -75,11 +74,11 @@ function SecurityTrainingPage({f,sessions,slug}:{f:typeof formations[number];ses
       <CourseBrochureCard course={slug} />
       <ApsSection eyebrow="Programme" title="Programme de la formation">{slug === 'cpsp' ?
         <div id="programme"><TrainingProgramExplorer idPrefix="cpsp-programme" hours={String(f.program.length)} unitLabel="" overview="thèmes de formation"
-          subtitle="Chef de poste en sécurité privée" illustration={programmeOverviews.cpsp}
+          subtitle="Chef de poste en sécurité privée"
           facts={[[ 'Formation', 'CPSP' ]]} menuTitle="Explorer le programme" tabListLabel="Programme du chef de poste"
           nextLabel="Thème suivant" restartLabel="Revenir au premier thème"
           units={f.program.map((title, index) => ({ number: String(index + 1).padStart(2, '0'), title,
-            delivery: 'Chef de poste en sécurité privée', illustration: programmeIllustrations.cpsp[index] }))} /></div>
+            delivery: 'Chef de poste en sécurité privée' }))} /></div>
         : <div className="space-y-3">{f.program.map((item,index)=><details key={item} open={index===0} className="group rounded-2xl border border-academy-line bg-academy-elevated p-5 shadow-soft"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-black"><span>{item.split(':')[0]}</span><span className="grid h-8 w-8 place-items-center rounded-full bg-academy-gold text-academy-gold-text transition group-open:rotate-45">+</span></summary><p className="mt-4 leading-7 text-academy-muted">{item}</p></details>)}</div>}</ApsSection><ApsSection eyebrow="Certification" title="Examen final"><div className="grid gap-4 md:grid-cols-3">{trainingExamTitles(f).map((step,i)=><div key={step} className="reveal rounded-2xl border border-academy-line bg-academy-surface p-5 shadow-soft"><span className="grid h-10 w-10 place-items-center rounded-full bg-academy-ink font-black text-academy-gold">{i+1}</span><h3 className="mt-4 text-xl font-black">{step}</h3><p className="mt-2 text-sm leading-6 text-academy-muted">{f.evaluation[i]}</p></div>)}</div></ApsSection><TrainingDatesPricingSection sessions={sessions} defaultPrice={f.price || 'Tarif sur devis'} defaultLocation={f.locations} priceDescription={`${f.duration} · ${f.certification}`} registrationHref={(session)=>genericSessionHref(contactSlug,session)} priceAction={{href:`/contact?formation=${contactSlug}&objet=financement`,label:'Étudier mon financement →'}} emptyAction={{href:`/contact?formation=${contactSlug}&objet=alerte-planning`,label:'Recevoir les prochaines dates →'}}/><ApsEnrollmentShowcaseGeneric f={f} slug={slug}/><ConversionStrip/><ApsSection eyebrow="Débouchés" title="Après la formation"><div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{f.outcomes.map(item=><div key={item} className="rounded-2xl border border-academy-line bg-academy-elevated p-5 font-bold text-academy-muted shadow-soft">{item}</div>)}</div></ApsSection>
       <CourseTeamBanner />
       <ApsSection eyebrow="Bienvenue chez Intégrale Academy" title="Pourquoi suivre cette formation chez nous ?"><div className="grid gap-3 md:grid-cols-2">{f.why.map(item=><div key={item} className="rounded-2xl bg-academy-surface p-4 ring-1 ring-academy-line"><p className="font-semibold leading-7 text-academy-muted">✓ {item}</p></div>)}</div></ApsSection><FaqDirectoryLink embedded theme={slug.startsWith('ssiap') ? 'red' : slug.includes('desp') ? 'orange' : slug.includes('a3p') || slug.includes('sst') ? 'green' : slug.includes('aps') ? 'blue' : 'gold'} /></main>}
