@@ -204,8 +204,9 @@ function SessionCard({
   ) : hybridPeriods;
 
   const headline = exams ? `Examen théorique · ${formatDate(exams.theory)}` : mainPeriod.value;
-  if (compact) return <article data-next-session={index === 0 ? "true" : undefined} aria-label={`${index === 0 ? "Prochaine session" : "Session suivante"} : ${headline}`} className="rounded-[1.5rem] border border-academy-line bg-[#FFFDF8] p-6">
-    <div className="flex flex-wrap items-center justify-between gap-3"><p className={`text-[.65rem] font-black uppercase tracking-[.14em] ${sessionTheme.detailIcon}`}>{index === 0 ? 'Prochaine session' : 'Session suivante'}</p><span className={`rounded-full border px-3 py-1.5 text-xs font-bold ${seatAvailability.badgeClassName}`}>{seatAvailability.label}</span></div>
+  const cardLabel = exams ? (index === 0 ? 'Prochain examen' : 'Examen suivant') : (index === 0 ? 'Prochaine session' : 'Session suivante');
+  if (compact) return <article data-next-session={index === 0 ? "true" : undefined} aria-label={`${cardLabel} : ${headline}`} className="rounded-[1.5rem] border border-academy-line bg-[#FFFDF8] p-6">
+    <div className="flex flex-wrap items-center justify-between gap-3"><p className={`text-[.65rem] font-black uppercase tracking-[.14em] ${sessionTheme.detailIcon}`}>{cardLabel}</p>{(!exams || (seatAvailability.count !== null && !seatAvailability.estimated)) && <span className={`rounded-full border px-3 py-1.5 text-xs font-bold ${seatAvailability.badgeClassName}`}>{seatAvailability.label}</span>}</div>
     {showSessionTitle && sessionTitle ? <h3 className="mt-4 text-lg font-bold text-academy-ink">{sessionTitle}</h3> : null}
     <p className="mt-4 text-xl font-black leading-snug tracking-tight text-academy-ink">{headline}</p>
     {exams ? <dl className="mt-3 grid gap-2 text-sm text-academy-muted">
@@ -292,6 +293,7 @@ export function TrainingSessionCards({
   const additionalSessions = filteredSessions.slice(normalizedInitialLimit);
   const selectedLocationLabel = sessionLocationFilters.find((filter) => filter.key === locationFilter)?.label ?? 'Tous';
 
+  const examDates = sessions.length > 0 && sessions.every(session => session.vtcDates);
   const cardProps = {
     compact, assessmentLabel,
     theme,
@@ -341,8 +343,8 @@ export function TrainingSessionCards({
           aria-controls={additionalSessionsId}
           className={`mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-black outline-none transition focus-visible:ring-4 [&::-webkit-details-marker]:hidden ${underlineDisclosure ? 'underline decoration-2 underline-offset-4' : 'no-underline'} ${sessionTheme.disclosure}`}
         >
-          <span className="group-open/session-list:hidden">Voir les prochaines sessions</span>
-          <span className="hidden group-open/session-list:inline">Masquer les prochaines sessions</span>
+          <span className="group-open/session-list:hidden">{examDates ? 'Voir les prochains examens' : 'Voir les prochaines sessions'}</span>
+          <span className="hidden group-open/session-list:inline">{examDates ? 'Masquer les prochains examens' : 'Masquer les prochaines sessions'}</span>
           <span aria-hidden="true" className={`grid h-7 w-7 place-items-center rounded-full border text-base no-underline transition group-open/session-list:rotate-180 ${sessionTheme.disclosureIcon}`}>↓</span>
         </summary>
         <div id={additionalSessionsId} data-additional-sessions className="mt-4 grid gap-4 lg:grid-cols-2">

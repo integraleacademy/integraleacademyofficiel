@@ -45,7 +45,6 @@ export function AcademyFilm({ compact = false }: { compact?: boolean }) {
 
   return <section className={`${styles.filmSection} ${compact ? styles.filmCompact : ''}`} aria-labelledby={titleId}>
     <div className={styles.container}>
-      <div className={styles.filmHeading}><div><p className={styles.eyebrow}>Bienvenue chez Intégrale Academy</p><h2 id={titleId}>Votre avenir <em>prend forme</em></h2></div><span className={styles.filmDuration}>Le film de l’école <span>30 secondes</span></span></div>
       <div className={styles.cinema}>
         <video ref={videoRef} src={filmUrl} poster={posterUrl} muted loop playsInline preload="none" aria-label="Présentation animée d’Intégrale Academy" aria-describedby={`${titleId}-transcript`} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} onTimeUpdate={() => { const v = videoRef.current; if (v && Number.isFinite(v.duration) && v.duration > 0) setProgress(v.currentTime / v.duration * 100); }} />
         {!playing && !failed && <button type="button" className={styles.bigPlay} onClick={togglePlayback} aria-label="Lire le film de présentation"><span aria-hidden="true">▶︎</span></button>}
@@ -56,7 +55,10 @@ export function AcademyFilm({ compact = false }: { compact?: boolean }) {
           <span className={styles.filmTime} aria-hidden="true">0:{String(Math.floor(progress * .3)).padStart(2, '0')} / 0:30</span>
         </div>
       </div>
+      <div className={styles.filmCopy}>
+      <div className={styles.filmHeading}><div><p className={styles.eyebrow}>Bienvenue chez Intégrale Academy</p><h2 id={titleId}>Votre avenir <em>prend forme</em></h2></div><span className={styles.filmDuration}>Le film de l’école <span>30 secondes</span></span></div>
       <div className={styles.filmFoot}><span>Sécurité privée <i /> VTC <i /> BTS <i /> Bachelors <i /> Mastères <i /> Titres professionnels</span><details><summary>Lire la présentation</summary><p id={`${titleId}-transcript`}>Intégrale Academy. Votre prochain métier. Et si on en parlait ? Quelle formation ? Quel financement ? Quel parcours ? Tout commence par un échange. Une question. Une équipe à votre écoute. « J’ai un projet de formation. » « Construisons-le ensemble. » Votre projet : vos envies donnent la direction. Reconversion, évolution, premier emploi. Votre formation : un parcours qui vous correspond. APS, A3P, SSIAP, DESP, VTC, BTS. Votre financement : des solutions selon votre situation. Étudier les possibilités, préparer votre dossier. Écouter, orienter, accompagner. Une équipe à vos côtés pour donner forme à votre avenir. Bienvenue chez vous, à Puget-sur-Argens. On en parle ? 04 22 47 07 68. Un premier échange gratuit et sans engagement.</p></details></div>
+      </div>
     </div>
   </section>;
 }

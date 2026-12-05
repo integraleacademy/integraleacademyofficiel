@@ -1,3 +1,6 @@
+import Image from 'next/image';
+import { ADMISSIONS_URL } from '@/data/admissions';
+import { AdmissionsBrand } from './AdmissionsBrand';
 import type { ReactNode } from 'react';
 import styles from './BtsMosExperience.module.css';
 
@@ -26,4 +29,19 @@ export function AcademicSummary({ name, lead, caption, facts, children }: {
     {facts.map(([label, value, note]) => <div key={label} className={styles.summaryFact}><span>{label}</span><strong>{value}</strong><small>{note}</small></div>)}
     <div className={styles.summaryFooter}>{children}</div>
   </aside>;
+}
+
+export function ParcoursupLogo() {
+  return <Image src="/images/parcoursup-logo.png" alt="Parcoursup" width={1000} height={150} className={styles.parcoursupLogo} />;
+}
+
+export function DirectAdmissionsCard({ label, description, note = 'L’équipe admissions vous accompagne pour la suite.' }: {
+  label: string; description: string; note?: string;
+}) {
+  return <article className={styles.applicationCard}>
+    <p className={styles.eyebrow}>{label}</p>
+    <AdmissionsBrand />
+    <h3>Votre dossier<br />de pré-inscription en ligne</h3>
+    <p>{description}</p><Apply href={ADMISSIONS_URL}>S’inscrire en ligne</Apply><p className={styles.small}>{note}</p>
+  </article>;
 }

@@ -55,3 +55,11 @@
 
 /* Shared responsive scale: readable at 100%, with natural content height. */
 .container { width: var(--site-content-width); min-width: 0; }
+
+.filmSection .container { display: grid; align-items: center; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: clamp(24px,5vw,70px); }
+.filmCopy { min-width: 0; }
+.filmCopy .filmHeading { display: block; }
+.filmCopy .filmDuration { align-items: flex-start; margin-top: 16px; }
+.filmCopy .filmFoot { display: grid; justify-content: start; text-align: left; }
+.filmCopy .filmFoot details { text-align: left; }
+@media (max-width:760px) { .filmSection .container { grid-template-columns: minmax(0,1fr); } }

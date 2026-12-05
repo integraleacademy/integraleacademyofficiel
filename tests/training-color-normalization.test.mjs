@@ -56,7 +56,8 @@ test('SSIAP utilise le rouge sur le catalogue et tous les parcours', () => {
 
   for (const path of paths) {
     const source = read(path);
-    assert.match(source, /red-/, `accent rouge absent : ${path}`);
+    if (path.endsWith('/ssiap/page.tsx')) assert.match(source, /<TrainingReferencePage theme="red">/);
+    else assert.match(source, /red-/, `accent rouge absent : ${path}`);
     assert.doesNotMatch(source, /academy-gold|orange-|variant="gold"/, `ancienne couleur présente : ${path}`);
   }
 });

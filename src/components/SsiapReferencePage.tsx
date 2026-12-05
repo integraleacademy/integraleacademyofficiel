@@ -1,3 +1,4 @@
+import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { EnrollmentContact } from './EnrollmentContact';
 import { SsiapInitialNavigation, SsiapInitialSections, SsiapInitialContact, SsiapSkills } from './SsiapInitialSections';
 import { SsiapCourseFilm } from './SsiapCourseFilm';
@@ -208,7 +209,7 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
       <section id="inscription-financement" className={editorial.enrollment}><div id="inscription" className={editorial.wrap}>
         <p className={editorial.kicker}>09 — Inscription &amp; financement</p>
         <header className={editorial.intro}><div><h2><span>Du premier appel à votre entrée en formation.</span><span>Nous vous accompagnons de A à Z</span></h2>
-          <p><strong>Cinq étapes, un dossier maîtrisé</strong></p></div><CTA href="#dates-tarifs">Commencer mon inscription →</CTA></header>
+          <p><strong>Cinq étapes, un dossier maîtrisé</strong></p></div><CTA href={INFORMATION_REQUEST_URL}>Commencer mon inscription →</CTA></header>
         <ol className={editorial.steps}>{enrollment.map((item, index) => <li key={item}><span className={editorial.stepNumber}>{String(index + 1).padStart(2, '0')}</span><div><h3>{item}</h3>
           {index === 0 && <EnrollmentContact />}
           {index === 1 && <a href="#admission">Consulter les prérequis →</a>}

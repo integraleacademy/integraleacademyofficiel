@@ -1,3 +1,4 @@
+import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -125,7 +126,6 @@ export default async function VtcPage() {
       return +new Date(first) - +new Date(second);
     });
   const dates = sessions.map(session => ({ ...session.vtcDates!, sessionId: session.id }));
-  const projectHref = vtcRegistrationHref(sessions[0]?.id);
   const next = dates[0];
   const theoryDate = formatSessionNumericDate(next?.theory);
   const deadline = formatSessionNumericDate(next?.deadline);
@@ -138,11 +138,11 @@ export default async function VtcPage() {
       tagline="100 h de théorie en ligne et 5 h au volant avec votre formateur" illustration={vtcArtwork.accueil}
       description={<><p>Révisez à votre rythme, puis entraînez-vous sur un véhicule à double commande. <strong>{vtcCourse.priceLabel}, frais d’examen et prêt du véhicule le jour de l’épreuve inclus.</strong></p>
         {theoryDate && <p className={styles.mobileExamDates}><strong>{examHeadline}</strong><span>{deadlineDetails}</span></p>}</>}
-      primaryAction={{ href: projectHref, label: sessions.length ? 'Commencer mon inscription VTC' : 'Demander les prochaines dates' }}
+      primaryAction={{ href: INFORMATION_REQUEST_URL, label: sessions.length ? 'Commencer mon inscription VTC' : 'Demander les prochaines dates' }}
       secondaryAction={appointmentAction}
       highlights={['Centre agréé', 'Qualiopi', 'CPF selon éligibilité']}>
       <TrainingHeroSessionCard theme="violet" assistantKey="vtc" label="Calendrier VTC" session={sessions[0]} sessionCount={sessions.length}
-        defaultPrice={vtcCourse.priceLabel} defaultLocation={vtcCourse.location} registrationHref={sessions[0] && getSessionSeatAvailability(sessions[0]).tone !== 'full' ? '#dates-tarifs' : projectHref} sessionActionLabel={sessions.length > 1 ? "Choisir une autre date" : "Voir le détail de la session"}
+        defaultPrice={vtcCourse.priceLabel} defaultLocation={vtcCourse.location} registrationHref={sessions[0] && getSessionSeatAvailability(sessions[0]).tone !== 'full' ? '#dates-tarifs' : INFORMATION_REQUEST_URL} sessionActionLabel={sessions.length > 1 ? "Choisir une autre date" : "Voir le détail de l’examen"}
         emptyTitle="Prochain examen théorique à confirmer" emptyDescription="Contactez l’équipe pour connaître la prochaine date d’examen et la limite d’inscription."
         timing={next && { title: examHeadline, description: deadlineDetails }}
         priceNote="Financement possible" locationNote="Nice, Cannes, Toulon ou Fréjus"
@@ -152,8 +152,8 @@ export default async function VtcPage() {
           { label: 'Tout inclus', value: 'Frais d’examen inclus', details: ['Véhicule fourni à l’examen'] },
         ]} />
     </TrainingReferenceHero>
-    <TrainingSectionNavigation mark="VTC" title="Chauffeur VTC" items={navigationItems} registrationHref={projectHref} theme="violet" />
-    <LocalCourseFilm film="vtc" label="VTC" title="Devenir chauffeur VTC" duration="30 s" assetVersion={2} transcriptId="vtc-film-transcript">
+    <TrainingSectionNavigation mark="VTC" title="Chauffeur VTC" items={navigationItems} registrationHref={INFORMATION_REQUEST_URL} theme="violet" />
+    <LocalCourseFilm film="vtc" label="VTC" title="Devenir chauffeur VTC" duration="30 s" assetVersion={2} action={{ href: '#dates-tarifs', label: 'Voir les prochains examens' }} transcriptId="vtc-film-transcript">
       Devenez chauffeur VTC avec Intégrale Academy, centre de formation agréé à Puget-sur-Argens.
       La formule à 1 500 € tout inclus comprend la formation théorique en ligne, la formation pratique avec un formateur,
       les frais d’examen et le prêt du véhicule le jour de l’examen pratique. Vous pouvez mobiliser votre CPF selon vos droits disponibles.
@@ -242,7 +242,7 @@ export default async function VtcPage() {
         </TrainingExamExperience>
       </Section>}
 
-      dates={<TrainingDatesPricingSection id="dates-tarifs" eyebrow="07 — Dates & tarifs" title="Choisissez votre prochaine session"
+      dates={<TrainingDatesPricingSection id="dates-tarifs" eyebrow="07 — Dates & tarifs" title="Choisissez votre prochain examen"
         intro={<>{vtcCourse.examNotice} La théorie en ligne démarre dès votre inscription. <a className={styles.textLink} href={cmaCalendar}>Calendrier officiel CMA PACA 2027 (PDF)</a></>}
         compact theme="violet" sessions={sessions} initialSessionLimit={2} showSessionTitle={false} showSessionPrice={false} underlineDisclosure={false}
         registrationHref={session => vtcRegistrationHref(session.id)} emptyTitle="Prochain examen à confirmer" emptyDescription="Contactez l’équipe pour connaître la prochaine date d’examen et la limite d’inscription." emptyAction={appointmentAction}
@@ -264,7 +264,7 @@ export default async function VtcPage() {
             { title: 'Finalisez votre inscription', description: 'Avec l’équipe, validez votre dossier et les modalités de règlement avec votre conseillère.' },
             { title: 'Commencez la théorie', description: 'Recevez vos identifiants par e-mail, ouvrez votre première séquence et organisez votre préparation pratique avec l’équipe.' },
           ]}
-          registration={{ href: projectHref, label: 'Commencer mon inscription →' }} fundingTitle="Préparez votre financement"
+          registration={{ href: INFORMATION_REQUEST_URL, label: 'Commencer mon inscription →' }} fundingTitle="Préparez votre financement"
           fundingNote={<><p>Vous souhaitez utiliser votre CPF ?</p><p>Vérifiez vos droits disponibles et préparez votre connexion FranceConnect+ pour valider le dossier.</p>
             <a href="#inscription">Accéder à l’inscription CPF en autonomie →</a><br /><Link href="/financements?formation=vtc">Comprendre les financements →</Link></>}
           funding={{ href: fundingHref, label: 'Étudier mon financement' }}
@@ -302,6 +302,6 @@ export default async function VtcPage() {
       title="Rendez-vous téléphonique avec votre conseillère"
       description="Cassandre MENARD, Responsable commerciale, vérifie votre éligibilité, vous explique le calendrier et vous aide à choisir le financement adapté."
       href={vtcAppointmentHref} appointmentLabel="Prendre rendez-vous avec Cassandre MENARD" />
-    <TrainingReferenceMobileBar href={projectHref} label={sessions.length ? 'M’inscrire' : 'Demander les dates'} contactAction={appointmentAction} />
+    <TrainingReferenceMobileBar href={INFORMATION_REQUEST_URL} label={sessions.length ? 'M’inscrire' : 'Demander les dates'} contactAction={appointmentAction} />
   </TrainingReferencePage>;
 }

@@ -291,6 +291,11 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
   if (portrait) return (
     <section id={anchor} aria-labelledby={`${anchor}-titre`} className={reportage.band} data-film={film}>
       <div className={reportage.spread}>
+        <div className={reportage.photos}>
+          {playerStage}
+          <div className={reportage.portrait}><Image src="/images/course-videos/neo-veronique.webp" alt="" fill sizes="(max-width: 760px) 38vw, 23vw" /></div>
+          <div className={reportage.terrain}><Image src="/images/course-videos/neo-terrain.webp" alt="" fill sizes="(max-width: 760px) 38vw, 16vw" /></div>
+        </div>
         <div className={reportage.copy}>
           <p className={reportage.byline}><strong>Reportage</strong><span>{video.credit}</span></p>
           <h3 id={`${anchor}-titre`} className={reportage.headline}>{title}{titleAccent && <> <em>{titleAccent}</em></>}</h3>
@@ -304,11 +309,7 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
             </a>
           </div>
         </div>
-        <div className={reportage.photos}>
-          <div className={reportage.portrait}><Image src="/images/course-videos/neo-veronique.webp" alt="" fill sizes="(max-width: 760px) 38vw, 23vw" /></div>
-          {playerStage}
-          <div className={reportage.terrain}><Image src="/images/course-videos/neo-terrain.webp" alt="" fill sizes="(max-width: 760px) 38vw, 16vw" /></div>
-        </div>
+
       </div>
     </section>
   );

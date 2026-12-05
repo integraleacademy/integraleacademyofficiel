@@ -1,3 +1,4 @@
+import { AdmissionsBrand } from './AdmissionsBrand';
 import { BachelorReferencePage } from './BachelorReferencePage';
 import { TrainingPresentationFilm } from './TrainingPresentationFilm';
 import { programmeIllustrations } from '@/data/programme-illustrations';
@@ -8,14 +9,13 @@ import { contactInfo, MASTER_CAMPUSES, PARIS_ADDRESS, PARIS_LANDMARK, PUGET_ADDR
 import { upcomingCourseName, type UpcomingCourse, type UpcomingFamily } from '@/data/upcoming-trainings';
 import { announcedCourseContent, type CourseContent } from '@/data/announced-course-content';
 import { announcedCourseArt } from '@/data/announced-course-art';
-import type { ManualIllustration } from '@/data/manualIllustrations';
 import { AnnouncedCourseJourney } from './AnnouncedCourseJourney';
 import { listPublicGoogleReviews } from '@/lib/google-reviews-data';
 import { TrainingReferencePage, TrainingReferenceHero, TrainingCourseSections, TrainingReferenceAction, TrainingReferenceCampus, TrainingReferenceContact, TrainingReferenceMobileBar } from './TrainingReferenceLayout';
 import { TrainingEditorialSection as Section } from './TrainingEditorialSection';
 import { TrainingSectionNavigation, type TrainingSectionNavigationItem } from './TrainingSectionNavigation';
 import { TrainingMissionCards } from './TrainingMissionCards';
-import { TrainingPracticeCards, TrainingPracticeArtwork } from './TrainingPracticeCards';
+import { AnnouncedCoursePractice } from './AnnouncedCoursePractice';
 import { TrainingAdmission, TrainingExamExperience, TrainingOfficialReferences } from './ApsExperienceSections';
 import { TrainingProgramExplorer } from './TrainingProgramExplorer';
 import { TrainingSessionSummary } from './TrainingSessionSummary';
@@ -54,17 +54,6 @@ function Campus({ detail }: { detail: CourseContent }) {
   return <TrainingReferenceCampus editorialId="ecole" title={detail.venue ? 'Votre école à Puget-sur-Argens' : 'Découvrez l’école et son équipe'}
     description={detail.venue ? 'Les cours ont lieu au 54 chemin du Carreou, 83480 Puget-sur-Argens, sur la Côte d’Azur.' : 'Ces photos présentent le centre de Puget-sur-Argens. Le lieu de formation du Bachelor EIRC sera précisé à son ouverture.'}
     groupLabel={detail.venue ? 'Campus' : 'Notre école'} groupSize="Puget-sur-Argens" />;
-}
-
-function JobExamples({ detail, illustrations }: { detail: CourseContent; illustrations: readonly ManualIllustration[] }) {
-  return <TrainingPracticeCards items={detail.practice.map((item, index) => ({
-    icon: index === 0 ? '↗' : '✓', title: item.title, text: item.text,
-    visuals: [{ kind: 'atelier', illustration: <TrainingPracticeArtwork illustration={illustrations[index]} /> }],
-    afterVisuals: <details className={styles.caseSheet}>
-      <summary className={styles.sheetHead}>{item.document}<span aria-hidden="true">＋</span></summary>
-      <dl>{item.rows.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
-    </details>,
-  }))} />;
 }
 
 function References({ family, course, detail }: { family: UpcomingFamily; course: UpcomingCourse; detail: CourseContent }) {
@@ -139,12 +128,12 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
     <TrainingCourseSections
       admission={<Section id="admission" eyebrow="02 — Admission" title={<>Votre dossier est-il prêt <em>pour cette formation ?</em></>} tone="stone">
         <TrainingAdmission course={course.anchorId} action={registrationHref} actionLabel={registrationLabel}
-          lead={<><h3>Votre parcours,<br /><em>votre candidature</em></h3><p>{tp ? 'Retrouvez ce titre professionnel sur le portail des admissions d’Intégrale Academy pour préparer votre candidature en alternance.' : project ? 'Voici les conditions envisagées dans le projet publié par l’école.' : 'Votre formation et votre expérience sont le point de départ de l’échange avec l’équipe.'}</p></>}
+          lead={<><AdmissionsBrand /><h3>Votre parcours,<br /><em>votre candidature</em></h3><p>{tp ? 'Retrouvez ce titre professionnel sur le portail des admissions d’Intégrale Academy pour préparer votre candidature en alternance.' : project ? 'Voici les conditions envisagées dans le projet publié par l’école.' : 'Votre formation et votre expérience sont le point de départ de l’échange avec l’équipe.'}</p></>}
           points={detail.admission.map(([title, content]) => ({ title, content: <p>{content}</p> }))}
           note="Un besoin lié au handicap ? Échangez avec l’équipe sur les aménagements possibles."
           steps={tp ? 'Choix du titre → Dossier sur le portail des admissions → Suivi de la candidature' : 'Choisir la formation → Déposer son dossier en ligne → Échanger avec l’école'} />
       </Section>}
-      immersion={<Section id="pratique" eyebrow="03 — Immersion & pédagogie" title={<>Le métier <em>en situation</em></>} intro="Deux exemples de décisions à prendre et de documents à préparer dans la pratique du métier." tone="dark"><JobExamples detail={detail} illustrations={images.practice} /></Section>}
+      immersion={<AnnouncedCoursePractice course={course} detail={detail} images={images} />}
       campus={<Campus detail={detail} />}
       brochure={null}
       program={<Section id="programme" eyebrow="04 — Compétences & programme" title="Ce que vous apprendrez" intro={project?.objective ?? 'Explorez chaque partie du programme et ses applications professionnelles.'} tone="paper">
