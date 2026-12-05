@@ -541,9 +541,9 @@
 .section { border-bottom: 1px solid var(--mos-line); }
 /* MOS has a long diploma name: give it its own scale instead of repeating the
    display-title size across every line. Keep natural height for text zoom. */
-.page[data-bts] .mosHero h1 { margin-top: 14px; font-size: clamp(54px, 5.5vw, 96px); line-height: 1; }
+.page[data-academic-course] .mosHero h1 { margin-top: 14px; font-size: clamp(54px, 5.5vw, 96px); line-height: 1; }
 .mosHero h1 > br { display: none; }
-.page[data-bts] .mosHero h1 em { display: block; margin-top: 12px; font-size: clamp(30px, 3vw, 44px); line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+.page[data-academic-course] .mosHero h1 em { display: block; margin-top: 12px; font-size: clamp(30px, 3vw, 44px); line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
 .page .mosHero :global([class*='heroTagline']) { margin: 18px 0 8px; font-size: 19px; }
 .page .mosHero :global([class*='heroDescription']) { max-width: 610px; line-height: 1.6; }
 .mosHero :global([class*='actions']) { gap: 6px 10px; margin-top: 18px; align-items: center; }
@@ -557,8 +557,8 @@
 .mosHero :global([class*='heroHighlights']) { margin-top: 12px; }
 @media (min-width: 1024px) {
   .page .mosHero { display: flex; align-items: center; padding-block: 24px; }
-  .page[data-bts] .mosHero h1 { font-size: clamp(64px, 10svh, 100px); }
-  .page[data-bts] .mosHero h1 em { max-width: 25ch; font-size: clamp(32px, 4.6svh, 44px); }
+  .page[data-academic-course] .mosHero h1 { font-size: clamp(64px, 10svh, 100px); }
+  .page[data-academic-course] .mosHero h1 em { max-width: 25ch; font-size: clamp(32px, 4.6svh, 44px); }
   .mosHero :global([class*='heroGrid']) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 3vw, 48px); }
   .mosHero :global([class*='heroArtwork']) { width: min(100%, calc((100svh - var(--site-header-height) - var(--site-section-nav-height, 69px) - 260px) * 1.5)); min-width: 300px; }
   .mosHero :global([class*='heroBooking']) { margin-top: 20px; }
@@ -570,8 +570,8 @@
 }
 @media (min-width: 1024px) and (max-height: 850px), (min-width: 1024px) and (max-width: 1180px) {
   .page .mosHero { padding-block: 10px; }
-  .page[data-bts] .mosHero h1 { margin-top: 10px; font-size: clamp(64px, 10svh, 84px); }
-  .page[data-bts] .mosHero h1 em { margin-top: 10px; font-size: clamp(32px, 4.6svh, 39px); }
+  .page[data-academic-course] .mosHero h1 { margin-top: 10px; font-size: clamp(64px, 10svh, 84px); }
+  .page[data-academic-course] .mosHero h1 em { margin-top: 10px; font-size: clamp(32px, 4.6svh, 39px); }
   .page .mosHero :global([class*='heroTagline']) { margin-top: 14px; font-size: 18px; }
   .page .mosHero :global([class*='heroDescription']) { font-size: 15px; line-height: 1.5; }
   .mosHero :global([class*='actions']) { margin-top: 12px; }
@@ -581,13 +581,13 @@
   .mosHero .summaryFact > strong { font-size: 15px; }
 }
 @media (min-width: 1024px) and (max-height: 760px) {
-  .page[data-bts] .mosHero h1 { font-size: 64px; }
-  .page[data-bts] .mosHero h1 em { max-width: none; font-size: 31px; }
+  .page[data-academic-course] .mosHero h1 { font-size: 64px; }
+  .page[data-academic-course] .mosHero h1 em { max-width: none; font-size: 31px; }
 }
 @media (min-width: 1024px) and (max-width: 1180px) {
   .page .mosHero { padding-block: 8px; }
-  .page[data-bts] .mosHero h1 { font-size: 58px; }
-  .page[data-bts] .mosHero h1 em { max-width: none; font-size: 31px; }
+  .page[data-academic-course] .mosHero h1 { font-size: 58px; }
+  .page[data-academic-course] .mosHero h1 em { max-width: none; font-size: 31px; }
   .mosHero :global([class*='heroGrid']) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
   .page .mosHero .studySummary { padding-block: 8px; }
   .mosHero .summaryFooter { padding-top: 6px; }

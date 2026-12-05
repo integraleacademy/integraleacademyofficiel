@@ -50,7 +50,7 @@ export function BachelorReferencePage({ course, detail, images, jobs, campus, re
     return { label, title, text, result, items, image, alt, caption: alt };
   });
   const art = programmeIllustrations[dms ? 'bachelor-dms' : 'bachelor-eirc'];
-  return <div className={`${identity.page} ${styles.page}`}><TrainingReferencePage theme="blue">
+  return <div data-academic-course className={`${identity.page} ${styles.page}`}><TrainingReferencePage theme="blue">
     <TrainingReferenceHero className={styles.mosHero} id={course.anchorId} badge={`Bachelor · ${detail.level}`} heading={name} accent={course.title}
       title="Votre prochain chapitre commence ici" tagline={detail.tagline} illustration={images.hero} caption={detail.missions[0][0]}
       description={<><p>{course.description}</p>{course.certificationStatus && <p>{course.certificationStatus}</p>}</>}
@@ -115,6 +115,6 @@ export function BachelorReferencePage({ course, detail, images, jobs, campus, re
       </div>
     </div></section>
     {reviews}<div id="questions-frequentes" className={styles.faq}><FaqDirectoryLink embedded theme="bts" /></div>
-    <div data-fixed-actions="course" className={styles.mobileActions}><a href={contactInfo.phoneHref}>Appeler le {contactInfo.phone}</a><Apply href={ADMISSIONS_URL}>Je m’inscris</Apply></div>
+    <div data-fixed-actions="course" className={styles.mobileActions}><a href={contactInfo.phoneHref} aria-label={`Appeler le ${contactInfo.phone}`}>{contactInfo.phone}</a><Apply href={ADMISSIONS_URL}>Je m’inscris</Apply></div>
   </TrainingReferencePage></div>;
 }

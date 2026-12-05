@@ -110,7 +110,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
     ...generalSubjects.map((subject, index) => ({ number: `Gén. ${index + 1}`, illustration: btsProgrammeIllustrations.mos[course.competencyBlocks.length + index], title: subject.title, items: subject.items, delivery: 'Enseignement général · en présentiel ou en live à distance' })),
   ];
 
-  return <main data-bts={code} className={`${identity.page} ${styles.page}`}>
+  return <main data-academic-course data-bts={code} className={`${identity.page} ${styles.page}`}>
     <TrainingReferencePage theme="blue">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeCourseJsonLd({
       '@context': 'https://schema.org', '@graph': [
