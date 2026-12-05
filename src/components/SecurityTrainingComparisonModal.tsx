@@ -249,14 +249,6 @@ export function SecurityTrainingComparisonModal({ items, className = '' }: { ite
                 {items.map((item) => <ComparisonCard key={item.slug} item={item} />)}
               </div>
             </div>
-
-            <footer className={styles.dialogFooter}>
-              <span className={styles.footerMark} aria-hidden="true">?</span>
-              <p><strong>Vous hésitez encore&nbsp;?</strong> Notre assistant vous oriente selon votre projet, votre expérience et vos contraintes.</p>
-              <Link href="#assistant-orientation" onClick={() => setOpen(false)} className={styles.orientationLink}>
-                Être orienté en 2 minutes <span aria-hidden="true">→</span>
-              </Link>
-            </footer>
           </section>
         </div>,
         document.body,

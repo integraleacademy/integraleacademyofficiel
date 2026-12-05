@@ -300,17 +300,24 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
 
   if (portrait) return (
     <section id={anchor} aria-labelledby={`${anchor}-titre`} className={reportage.band} data-film={film}>
-      <figure className={reportage.feature}>
-        <figcaption className={reportage.caption}>
-          <span>Reportage</span>
-          <strong id={`${anchor}-titre`}>{video.credit}</strong>
-        </figcaption>
+      <div className={reportage.spread}>
+        <header className={reportage.copy}>
+          <p className={reportage.byline}>
+            <strong>Reportage</strong>
+            <span>{video.credit}</span>
+            <span className={reportage.duration}>{video.duration}</span>
+          </p>
+          <h3 id={`${anchor}-titre`} className={reportage.headline}>{title}{titleAccent && <> <em>{titleAccent}</em></>}</h3>
+          {description && <p className={reportage.description}>{description}</p>}
+        </header>
         {playerStage}
         <div className={reportage.controls}>
           {soundButton}
-          <a href={watchUrl} target="_blank" rel="noopener noreferrer">Voir sur YouTube <span aria-hidden="true">↗</span></a>
+          <a className={reportage.watch} href={watchUrl} target="_blank" rel="noopener noreferrer">
+            Voir sur YouTube <span aria-hidden="true">↗︎</span>
+          </a>
         </div>
-      </figure>
+      </div>
     </section>
   );
 

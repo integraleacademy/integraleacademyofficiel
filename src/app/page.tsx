@@ -1,6 +1,5 @@
 import { createPageMetadata } from '@/lib/seo';
 import Link from 'next/link';
-import { OrientationAssistant } from '@/components/OrientationAssistant';
 import { HomeHeroIllustrations } from '@/components/HomeHeroIllustrations';
 import { AcademyJourney } from '@/components/AcademyExperience';
 import { BtsTrainingGrid } from '@/components/BtsTrainingGrid';
@@ -69,10 +68,6 @@ export default async function Home() {
             </div>
             <HomeHeroIllustrations />
           </div>
-
-          <div id="assistant-orientation" data-home-assistant className={heroStyles.assistantDock}>
-            <OrientationAssistant variant="homeDock" />
-          </div>
         </div>
       </section>
 
@@ -85,7 +80,6 @@ export default async function Home() {
             </div>
             <SecurityTrainingGrid items={securityHighlights} />
             <div className={carouselStyles.footer}>
-              <p className={carouselStyles.formats}>Un projet à préciser ? <Link href="#assistant-orientation">Être orienté <span aria-hidden="true">→</span></Link></p>
               <div className={carouselStyles.actions}>
                 <Link href="/parcoursalternance" className={carouselStyles.secondary}>Parcours sécurité en alternance <span aria-hidden="true">→</span></Link>
                 <SecurityTrainingComparisonModal items={securityHighlights} className={carouselStyles.secondary} />

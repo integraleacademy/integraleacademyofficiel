@@ -107,7 +107,7 @@ type OrientationAssistantProps = {
   initialFormationKey?: FormationKey;
   initialStep?: Step;
   hideInfoAction?: boolean;
-  variant?: 'default' | 'homeDock' | 'modalTrigger';
+  variant?: 'default' | 'modalTrigger';
   triggerLabel?: string;
   triggerDescription?: string;
   triggerAppearance?: 'card' | 'button';
@@ -125,7 +125,7 @@ export function OrientationAssistant({initialFormationKey, initialStep, hideInfo
   const [isOpen, setIsOpen] = useState(true);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
-  const isModalVariant = variant === 'modalTrigger' || variant === 'homeDock';
+  const isModalVariant = variant === 'modalTrigger';
   const sessionsActive = !isModalVariant || isExpanded;
   const [step, setStep] = useState<Step>(initialStep ?? (initialFormationKey ? 2 : 'formations'));
   const [sessions, setSessions] = useState<AssistantSession[] | null>(null);
@@ -211,30 +211,6 @@ export function OrientationAssistant({initialFormationKey, initialStep, hideInfo
   if(!isOpen){
     return isMounted && typeof document !== 'undefined' ? createPortal(minimizedButton, document.body) : minimizedButton;
   }
-
-  const homeDockPanel = <aside className="relative overflow-hidden rounded-[1.8rem] border border-white/10 bg-[#081626] p-5 text-white shadow-[0_32px_90px_rgba(8,22,38,.22)] sm:p-6 lg:p-7" aria-label="Assistant d’orientation formation">
-    <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full border border-academy-gold/15 shadow-[0_0_0_52px_rgba(242,187,49,.025),0_0_0_104px_rgba(242,187,49,.018)]" aria-hidden="true" />
-    <div className="relative grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start" data-home-dock-layout>
-      <div data-home-dock-intro>
-        <p className="text-[10px] font-black uppercase tracking-[.2em] text-academy-gold">Assistant d’orientation</p>
-        <h2 className="mt-3 text-3xl font-black leading-[.95] tracking-[-.045em] sm:text-4xl">Quelle formation vous intéresse&nbsp;?</h2>
-        <p className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-white/60" data-home-dock-status><span className="status-dot" aria-hidden="true" /> Disponible maintenant</p>
-      </div>
-      <div>
-        <div className="grid grid-cols-2 gap-2.5 xl:grid-cols-5" data-home-formation-options>
-          {formations.map((formation,index) => <button key={formation.key} type="button" aria-haspopup="dialog" aria-expanded={isExpanded && selectedKey === formation.key} aria-controls={dialogId} onClick={(event) => { triggerRef.current = event.currentTarget; chooseFormation(formation.key); }} className="group flex min-h-24 flex-col rounded-[1.25rem] border border-white/10 bg-white/[.055] p-3 text-left transition last:col-span-2 hover:-translate-y-1 hover:border-academy-gold/50 hover:bg-white/[.09] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-academy-gold sm:min-h-28 sm:p-4 xl:last:col-span-1">
-            <span className="text-[10px] font-black text-academy-gold">{String(index + 1).padStart(2,'0')}</span>
-            <span className="mt-auto text-sm font-black leading-5 text-white">{formation.homeTitle}</span>
-            <span className="mt-1 flex w-full items-center justify-between gap-2 text-[10px] font-bold text-white/55"><span>{formation.homeSubtitle}</span><span className="text-academy-gold transition group-hover:translate-x-1" aria-hidden="true">→</span></span>
-          </button>)}
-        </div>
-        <div className="mt-4 flex flex-col gap-3 text-[10px] font-semibold text-white/50 sm:flex-row sm:items-center sm:justify-between" data-home-dock-footer>
-          <span>Choisissez une formation pour consulter les dates, le programme et les modalités d’inscription.</span>
-          <button type="button" aria-haspopup="dialog" aria-expanded={isExpanded && selectedKey === null} aria-controls={dialogId} onClick={(event) => { triggerRef.current = event.currentTarget; setSelectedKey(null); setStep('formations'); setIsExpanded(true); }} className="shrink-0 font-black text-white underline decoration-academy-gold/50 underline-offset-4 transition hover:text-academy-gold">Je ne sais pas encore →</button>
-        </div>
-      </div>
-    </div>
-  </aside>;
 
   const showResult = step === 'formation-result' && selectedFormation;
   const assistantTitle = step === 'formations' ? 'Choisissez votre formation'
@@ -332,13 +308,13 @@ export function OrientationAssistant({initialFormationKey, initialStep, hideInfo
     }[triggerTheme];
     const triggerDescription = customTriggerDescription ?? (!initialFormationKey ? 'Formation, financement et inscription : trouvons votre parcours.' : initialFormationKey === 'aps' ? 'Les réponses à vos questions sur l’APS.' : initialFormationKey === 'a3p' ? 'Les réponses à vos questions sur l’A3P.' : `Les réponses à vos questions sur le ${formationDetails[initialFormationKey].shortLabel}.`);
     return <>
-      {variant === 'homeDock' ? homeDockPanel : <button ref={triggerRef} type="button" aria-haspopup="dialog" aria-expanded={isExpanded} aria-controls={dialogId} onClick={() => setIsExpanded(true)} className={triggerClassName ?? `flex w-full items-center gap-3 rounded-[1.35rem] border border-academy-line bg-white p-4 text-left text-academy-ink shadow-soft transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${triggerStyles.border}`}>
+      <button ref={triggerRef} type="button" aria-haspopup="dialog" aria-expanded={isExpanded} aria-controls={dialogId} onClick={() => setIsExpanded(true)} className={triggerClassName ?? `flex w-full items-center gap-3 rounded-[1.35rem] border border-academy-line bg-white p-4 text-left text-academy-ink shadow-soft transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${triggerStyles.border}`}>
         {triggerAppearance === 'button' ? <>{triggerLabel}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></> : <>
         <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-xl font-black ${triggerStyles.icon}`} aria-hidden="true">✦</span>
         <span className="min-w-0 flex-1"><strong className="block text-sm font-black">{triggerLabel}</strong><small className="mt-1 block text-xs font-semibold text-academy-muted">{triggerDescription}</small></span>
         <svg className={`h-5 w-5 shrink-0 ${triggerStyles.arrow}`} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </>}
-      </button>}
+      </button>
       {assistantDialog}
     </>;
   }
