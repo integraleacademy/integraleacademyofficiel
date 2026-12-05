@@ -1,3 +1,4 @@
+import { informationRequestHref } from '@/lib/contact-request';
 import { EnrollmentContact } from './EnrollmentContact';
 import { TrainingPracticeCards } from './TrainingPracticeCards';
 import { TrainingFundingOptions } from './TrainingFundingOptions';
@@ -34,7 +35,7 @@ import styles from './ApsReferencePage.module.css';
 
 const apsCpfUrl = 'https://www.moncompteformation.gouv.fr/espace-prive/html/#/formation/recherche/84089988400026_CQPAPS2022/84089988400026_CQPAPS2022?contexteFormation=ACTIVITE_PROFESSIONNELLE';
 const identityNumeriqueUrl = 'https://lidentitenumerique.laposte.fr/';
-const apsRegistrationFormUrl = 'https://assistance-alw9.onrender.com/demande-informations-formations';
+const apsRegistrationFormUrl = informationRequestHref({ formation: 'aps' });
 const apsContact = (subject = 'inscription') => `/contact?formation=aps&objet=${encodeURIComponent(subject)}`;
 
 const missions = [
@@ -152,8 +153,8 @@ function formatDate(value?: string | null, compact = false) {
   return formatMonthDayYearParis.format(new Date(value)).replace(/^0/, compact ? '' : '0');
 }
 
-function sessionHref() {
-  return apsRegistrationFormUrl;
+function sessionHref(session?: { id?: string | number | null }) {
+  return session?.id ? informationRequestHref({ formation: 'aps', session: String(session.id) }) : apsRegistrationFormUrl;
 }
 
 function isSessionFull(session: any) {
@@ -215,7 +216,7 @@ function HeroSession({ sessions }: { sessions: any[] }) {
   const full = isSessionFull(session);
   const seatAvailability = session ? getSessionSeatAvailability(session, 12) : null;
   const action = trainingSessionAction(full, sessions.length, session
-    ? { href: sessionHref(), label: 'Réserver ma place →' }
+    ? { href: full ? apsRegistrationFormUrl : sessionHref(session), label: 'Réserver ma place →' }
     : { href: '/contact?formation=aps', label: 'Me renseigner sur les prochaines dates' });
   return <aside data-aps-session aria-label="Prochaine session APS" className={`${styles.sessionCard} rounded-[2rem] border border-white/80 bg-[#FFFDF8] p-5 text-academy-ink sm:p-6 lg:p-7`}>
     <div data-session-grid className="grid gap-5">

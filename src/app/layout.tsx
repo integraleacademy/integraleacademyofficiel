@@ -26,4 +26,4 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="fr" style={{ colorScheme: 'light' }}><body className="bg-academy-bg text-academy-ink"><OrganizationSeo/><Header/><main>{children}<FaqDirectoryLink /></main><PageSeo/><GlobalContactCTA/><GoogleRatingBadge/><Footer/><GlobalMobileCTA/></body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="fr" style={{ colorScheme: 'light' }}><body className="bg-academy-bg text-academy-ink"><OrganizationSeo/><Header/><GoogleRatingBadge/><main>{children}<FaqDirectoryLink /></main><PageSeo/><GlobalContactCTA/><Footer/><GlobalMobileCTA/></body></html>}

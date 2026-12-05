@@ -82,7 +82,9 @@
 
 @media (max-width: 1000px) {
   .slide { gap: 32px; min-height: 410px; }
-  .tabs { gap: 8px; }
+  .navigation, .tabs { flex-wrap: wrap; }
+  .tabs { min-width: 0; gap: 8px; }
+  .controls { margin-inline-start: auto; }
   .tabPrefix { display: none; }
 }
 

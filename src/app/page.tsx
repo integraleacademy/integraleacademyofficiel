@@ -1,3 +1,4 @@
+import { CompactGoogleRating } from '@/components/GoogleRatingBadge';
 import { createPageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { HomeHeroIllustrations } from '@/components/HomeHeroIllustrations';
@@ -53,6 +54,7 @@ export default async function Home() {
               </nav>
               <h1 id="home-hero-title" data-home-hero-item>Votre futur métier mérite une formation <em>à la hauteur</em></h1>
               <p data-home-hero-item>Formez-vous aux métiers de la sécurité ou du VTC, ou préparez un BTS, un bachelor, un mastère ou un titre professionnel avec notre équipe.</p>
+              <CompactGoogleRating href="#avis-google" />
               <div className={heroStyles.heroActions} data-home-hero-item>
                 <Link href="/formations-securite" className={heroStyles.primaryButton}>Sécurité</Link>
                 <Link href="/vtc" className={heroStyles.secondaryButton}>Chauffeur VTC</Link>

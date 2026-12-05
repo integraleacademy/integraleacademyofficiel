@@ -1,13 +1,37 @@
 'use client';
 
-import { useEffect, useRef, type ComponentPropsWithoutRef, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type RefObject } from 'react';
 
-type Props = ComponentPropsWithoutRef<'video'> & { videoRef?: RefObject<HTMLVideoElement | null> };
+type Props = ComponentPropsWithoutRef<'video'> & { videoRef?: RefObject<HTMLVideoElement | null>; defer?: boolean };
 
 /** Start a visible film muted. Leaving the page pauses it without losing a viewer's manual pause. */
-export function ViewportVideo({ videoRef, ...props }: Props) {
+export function ViewportVideo({ videoRef, defer = false, poster, children, ...props }: Props) {
   const localRef = useRef<HTMLVideoElement>(null);
   const ref = videoRef ?? localRef;
+  const [approaching, setApproaching] = useState(false);
+  const attachMedia = !defer || approaching;
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!defer || !element) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setApproaching(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setApproaching(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '220px 0px' });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [defer, ref]);
+
+  useEffect(() => {
+    if (defer && approaching) ref.current?.load();
+  }, [defer, approaching, ref]);
+
 
   useEffect(() => {
     const video = ref.current;
@@ -83,5 +107,5 @@ export function ViewportVideo({ videoRef, ...props }: Props) {
     };
   }, [ref]);
 
-  return <video {...props} ref={ref} autoPlay muted playsInline />;
+  return <video {...props} poster={attachMedia ? poster : undefined} ref={ref} autoPlay muted playsInline>{attachMedia ? children : null}</video>;
 }

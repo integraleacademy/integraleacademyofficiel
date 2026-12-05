@@ -1,12 +1,5 @@
 import Image, { type ImageProps } from 'next/image';
-import aurelie from '../../public/images/team/aurelie.png';
-import cassandre from '../../public/images/team/cassandre.png';
-import clement from '../../public/images/team/clement.png';
-import elsa from '../../public/images/team/elsa.png';
-import yannice from '../../public/images/team/yannice.png';
-
-const portraits = { aurelie, cassandre, clement, elsa, yannice };
-export type TeamMemberId = keyof typeof portraits;
+export type TeamMemberId = 'aurelie' | 'cassandre' | 'clement' | 'elsa' | 'yannice';
 
 type TeamPortraitProps = Omit<ImageProps, 'src' | 'width' | 'height' | 'fill' | 'alt'> & {
   person: TeamMemberId;
@@ -18,7 +11,7 @@ type TeamPortraitProps = Omit<ImageProps, 'src' | 'width' | 'height' | 'fill' | 
 export function TeamPortrait({ person, size, alt = '', sizes, style, ...props }: TeamPortraitProps) {
   return <Image
     {...props}
-    src={portraits[person]}
+    src={`/images/team/${person}.png`}
     alt={alt}
     width={size}
     height={size}

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { getVtcPlanningSessions } from '@/lib/planning-data';
 import { loadPlanningSessions } from '@/lib/planning-sessions';
 import { listSessions } from '@/lib/training-data';
 import { computedSeats, isPublicUpcomingSession } from '@/lib/public-sessions';
@@ -12,11 +13,13 @@ export async function GET(request: Request) {
     return NextResponse.json({ sessions: await loadPlanningSessions({ includeBts: true }) });
   }
 
-  const sessions = (await listSessions())
+  const all = await listSessions();
+  const sessions = all
     .filter(isPublicUpcomingSession)
     .sort((a: any, b: any) => +new Date(a.startDate) - +new Date(b.startDate))
     .map(session => ({ ...toPublicSession(session), seatsTotal: resolveSessionSeatCapacity(session), seatsLeft: computedSeats(session) }));
 
-  return NextResponse.json({ sessions: JSON.parse(JSON.stringify(sessions)) });
+  const vtcExams = getVtcPlanningSessions(new Date(), all.filter(row => row.training?.slug === 'vtc')).map(toPublicSession);
+  return NextResponse.json({ sessions, vtcExams });
 }
 

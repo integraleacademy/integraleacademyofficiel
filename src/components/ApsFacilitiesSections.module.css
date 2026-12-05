@@ -27,8 +27,8 @@
 .regulationNote summary span { font-size:20px; }
 .regulationNote p { padding-bottom:15px; }
 .regulationNote a { text-decoration:underline; text-underline-offset:4px; color:#285e99; }
-.school .eyebrow,.school h2 em { color:#8c6217; }
-.schoolLink { display:inline-flex; gap:25px; margin-top:20px; padding-bottom:6px; border-bottom:1px solid #8c6217; font-size:13px; font-weight:750; color:#765214; }
+.school .eyebrow,.school h2 em { color:#795310; }
+.schoolLink { display:inline-flex; gap:25px; margin-top:20px; padding-bottom:6px; border-bottom:1px solid #795310; font-size:13px; font-weight:750; color:#765214; }
 .gallery { display:grid; gap:15px; grid-template-columns:1fr; min-width:0; }
 .photo { position:relative; min-height:420px; overflow:hidden; border-radius:18px; background:#ddd6cc; }
 .photo img { object-fit:cover; }

@@ -15,6 +15,7 @@ const dedicatedCoursePages = new Set([
   '/formations-securite/ssiap-1',
   '/formations-securite/ssiap-2',
   '/formations-securite/ssiap-3',
+  '/formations-securite/recyclage-remise-a-niveau-ssiap',
   '/formations-securite/sst',
   '/formations-securite/a3p-apr',
   '/formations-securite/desp-initial',

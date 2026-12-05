@@ -16,18 +16,15 @@ test('les deux routes utilisent la galerie de dossiers adaptée', () => {
   assert.match(btsPage, /btsPresentationDossiers/);
 });
 
-test('les onze dossiers historiques et leurs liens Canva sont conservés', () => {
-  for (const designId of [
-    'DAFN-OO-BnI', 'DAGMZpzJHmI', 'DAFxQeOg9Kk', 'DAG6oNDacEY', 'DAFhLhaNPtg', 'DAG6pSdmnLE',
-    'DAFUjJ2ck_Y', 'DAFybcvNoTQ', 'DAFUiO79cvQ', 'DAFybfJcfhc', 'DAGVNpUITsI',
-  ]) {
-    assert.match(data, new RegExp(designId));
-  }
-
-  assert.equal((data.match(/href: 'https:\/\/www\.canva\.com\/design\//g) ?? []).length, 11);
-  const covers = [...data.matchAll(/image: '(\/images\/dossiers\/[^']+)'/g)].map((match) => match[1]);
-  assert.equal(covers.length, 11);
-  for (const cover of covers) assert.ok(existsSync(`public${cover}`), `Couverture manquante : ${cover}`);
+test('les six dossiers professionnels ouvrent les PDF 2027 et les BTS gardent leurs dossiers', () => {
+  const [professional, bts] = data.split('export const btsPresentationDossiers');
+  const files = [...professional.matchAll(/href: '(\/documents\/[^'#]+\.pdf)(?:#[^']+)?'/g)].map(match => match[1]);
+  assert.equal(files.length, 6);
+  assert.equal(new Set(files).size, 5);
+  for (const file of files) assert.equal(readFileSync(`public${file}`, {encoding: 'latin1'}).slice(0,5), '%PDF-');
+  assert.match(professional, /brochure-desp-2027\.pdf#page=20/);
+  for (const id of ['DAFUjJ2ck_Y', 'DAFybcvNoTQ', 'DAFUiO79cvQ', 'DAFybfJcfhc', 'DAGVNpUITsI']) assert.ok(bts.includes(id));
+  for (const match of data.matchAll(/image: '(\/images\/[^']+)'/g)) assert.ok(existsSync(`public${match[1]}`));
 });
 
 test('la galerie est accessible, responsive et ouvre les documents dans un nouvel onglet', () => {

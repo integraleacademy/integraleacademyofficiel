@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   images: { ...imageWidths, loader: 'custom', loaderFile: './src/lib/static-image-loader.ts' },
   async redirects() {
     return [
+      { source: '/34poissonniere', destination: 'https://www.integraleconnect.com/34poissonniere', permanent: true },
       { source: '/dossiersbts', has: renderHost, destination: INFORMATION_REQUEST_URL, permanent: false },
       ...urlRedirects.map(redirect => ({ ...redirect, permanent: true })),
     ];
