@@ -161,8 +161,7 @@
 }
 
 .closeButton:focus-visible,
-.courseButton:focus-visible,
-.orientationLink:focus-visible {
+.courseButton:focus-visible {
   outline: 3px solid #efba32;
   outline-offset: 3px;
 }
@@ -567,57 +566,6 @@
   transform: translateY(-.1rem);
 }
 
-.dialogFooter {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: .75rem;
-  border-top: 1px solid rgba(255, 255, 255, .08);
-  padding: .75rem clamp(1rem, 2vw, 1.6rem);
-  background: #111c2a;
-  color: #fff;
-}
-
-.footerMark {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border-radius: .65rem;
-  background: #efba32;
-  color: #111821;
-  font-size: .78rem;
-  font-weight: 950;
-}
-
-.dialogFooter p {
-  margin: 0;
-  color: rgba(255, 255, 255, .58);
-  font-size: .62rem;
-  font-weight: 650;
-}
-
-.dialogFooter p strong {
-  color: #fff;
-  font-weight: 900;
-}
-
-.orientationLink {
-  display: inline-flex;
-  min-height: 2.35rem;
-  align-items: center;
-  gap: .7rem;
-  border-radius: 999px;
-  padding: .55rem .85rem;
-  background: #efba32;
-  color: #111821;
-  font-size: .58rem;
-  font-weight: 950;
-  white-space: nowrap;
-}
-
 :global(.dark) .dialog {
   border-color: rgba(255, 255, 255, .13);
   background: radial-gradient(circle at 12% -12%, rgba(242, 187, 49, .13), transparent 28rem), #141b23;
@@ -704,11 +652,6 @@
     padding-top: .65rem;
     padding-bottom: .65rem;
   }
-
-  .dialogFooter {
-    padding-top: .5rem;
-    padding-bottom: .5rem;
-  }
 }
 
 @media (max-width: 760px) {
@@ -758,7 +701,7 @@
   }
 
   .scrollRegion {
-    padding: .8rem 1rem 1rem;
+    padding: .8rem 1rem calc(1rem + env(safe-area-inset-bottom));
     scroll-snap-type: x mandatory;
   }
 
@@ -778,22 +721,6 @@
   .courseCard {
     min-height: 36.5rem;
     scroll-snap-align: center;
-  }
-
-  .dialogFooter {
-    grid-template-columns: auto minmax(0, 1fr);
-    padding-bottom: calc(.7rem + env(safe-area-inset-bottom));
-  }
-
-  .dialogFooter p {
-    font-size: .58rem;
-    line-height: 1.35;
-  }
-
-  .orientationLink {
-    grid-column: 1 / -1;
-    width: 100%;
-    justify-content: space-between;
   }
 }
 

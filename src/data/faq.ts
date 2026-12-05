@@ -118,10 +118,10 @@ export const globalFaq = [
   },
   {
     q: 'Je ne sais pas quelle formation choisir : pouvez-vous m’aider ?',
-    a: 'Oui. L’assistant formation de l’accueil permet d’explorer les métiers et de comparer leurs prochaines sessions. Si deux parcours vous intéressent, partez de ce que vous aimeriez faire au quotidien. Accueillir et surveiller un site, accompagner un client en déplacement ou coordonner une équipe correspondent par exemple à des formations différentes.\n\n' +
+    a: 'Oui. Sur l’accueil, vous pouvez comparer les formations de sécurité ou les sept BTS. Si deux parcours vous intéressent, partez de ce que vous aimeriez faire au quotidien. Accueillir et surveiller un site, accompagner un client en déplacement ou coordonner une équipe correspondent par exemple à des formations différentes.\n\n' +
       'Pour un avis sur votre situation, préparez votre objectif, votre expérience, la région où vous pouvez suivre les cours et vos disponibilités. Le premier échange est gratuit et sans engagement. Le standard au 04 22 47 07 68 vous oriente vers Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, ou Cassandre MENARD, Responsable commerciale, selon votre projet.',
     links: [
-      { href: '/#assistant-orientation', label: 'Utiliser l’assistant d’orientation' },
+      { href: '/#formations', label: 'Découvrir les formations' },
       { href: '/contact', label: 'Parler de mon projet avec un conseiller' },
     ],
   },

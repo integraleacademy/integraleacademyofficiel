@@ -43,19 +43,6 @@ export function HomePageAnimations() {
         });
       }
 
-      const assistant = root.querySelector<HTMLElement>('[data-home-assistant]');
-      if (assistant) {
-        gsap.from(assistant, {
-          opacity: 0,
-          y: 32,
-          scale: 0.985,
-          duration: 0.9,
-          delay: 0.28,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        });
-      }
-
       const ambient = root.querySelector<HTMLElement>('[data-home-ambient]');
       if (ambient) {
         gsap.to(ambient, {
