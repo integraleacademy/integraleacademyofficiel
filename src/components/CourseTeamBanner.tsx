@@ -13,7 +13,7 @@ const team: ReadonlyArray<{ person: TeamMemberId; name: string; role: string }> 
 export function CourseTeamBanner() {
   return (
     <section className={styles.band} aria-labelledby="course-team-title">
-      <div className={styles.inner}>
+      <div className={styles.inner} data-course-content>
         <div className={styles.intro}>
           <h2 id="course-team-title">Une équipe <em>à vos côtés</em></h2>
           <Link href="/ecole#equipe">

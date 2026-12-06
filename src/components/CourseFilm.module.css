@@ -34,6 +34,7 @@
 .section a:focus-visible { outline: 3px solid #f5c967; outline-offset: 3px; }
 .stage { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; background: #101619; overflow: hidden; }
 .layout > .stage { justify-self: start; max-width: 32rem; border-radius: .65rem; box-shadow: 0 0 0 1px #ffffff26, 0 8px 22px #080f142b; }
+.section[data-film='aps'] .layout > .stage { max-width: none; min-height: 0; }
 .player, .player iframe, .poster { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
 .player iframe { display: block; }
 .poster { display: grid; place-items: center; color: white; text-decoration: none; }

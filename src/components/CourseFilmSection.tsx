@@ -14,7 +14,7 @@ type Props = {
 export function CourseFilmSection({ film, credit, duration, title, description, actions, children }: Props) {
   return (
     <section id="presentation-video" data-film={film} aria-labelledby="presentation-video-titre" className={styles.section}>
-      <div className={styles.layout}>
+      <div className={styles.layout} data-course-content>
         {children}
         <header className={styles.heading}>
           <p className={styles.credit}>{credit}<span>{duration}</span></p>

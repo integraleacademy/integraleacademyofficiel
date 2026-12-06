@@ -187,7 +187,7 @@ export function TrainingReferenceContact({ description, title, href, headingEnd 
 
   if (schoolStyle) return (
     <section className={editorial.schoolContact} aria-labelledby="course-contact-title">
-      <div className={editorial.schoolInner}>
+      <div className={editorial.schoolInner} data-course-content>
         <div className={editorial.schoolIntro}>
           <header>{heading}</header>
           <div>{intro}</div>
