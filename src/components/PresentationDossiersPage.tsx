@@ -33,7 +33,7 @@ export function PresentationDossiersPage({ variant, dossiers }: Props) {
           <h1 id="collection-title">{hero.title} <em>{hero.emphasis}</em></h1>
           <div className={styles.actions}>
             <a className={styles.primary} href="#dossiers">Voir les brochures <PlanningIcon name="arrow" className={styles.down} /></a>
-            {!isBts && <Link className={styles.secondary} href="/dossiersbts">Brochures BTS <PlanningIcon name="arrow" /></Link>}
+            {!isBts && <Link className={styles.secondary} href="/bts#formations-bts">Recevoir une brochure BTS <PlanningIcon name="arrow" /></Link>}
           </div>
         </div>
         <div className={styles.heroArt}>
