@@ -5,6 +5,7 @@ import { isCertificationProjectPath } from '@/lib/certification-project-paths';
 
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import styles from './GoogleRatingBadge.module.css';
 
 function GoogleIcon(){
   return <svg viewBox="0 0 48 48" className="h-6 w-6" aria-hidden="true">
@@ -41,7 +42,8 @@ export function GoogleRatingBadge(){
     return () => observer.disconnect();
   }, [pathname]);
 
-  if (pathname?.replace(/\/+$/, '') === '/despvaeouinitial' || isCertificationProjectPath(pathname)) {
+  const path = pathname?.replace(/\/+$/, '');
+  if (path === '/despvaeouinitial' || isCertificationProjectPath(pathname)) {
     return null;
   }
 
@@ -52,13 +54,13 @@ export function GoogleRatingBadge(){
     href={reviewsHref}
     aria-label="Voir les avis Google Intégrale Academy, note 4,8 sur 5"
     data-footer-visible={footerIsVisible}
-    className="group hidden w-fit lg:fixed lg:flex lg:z-[60] lg:my-0 lg:data-[footer-visible=true]:hidden items-center gap-2 rounded-2xl border border-[#E8EAED] bg-white/95 px-2.5 py-2.5 text-[#202124] shadow-[0_18px_55px_rgba(15,23,42,.18)] ring-1 ring-black/[.04] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-[#F2BB31]/60 hover:shadow-[0_22px_65px_rgba(15,23,42,.24)] lg:bottom-[calc(var(--site-section-nav-height,0px)+1.5rem)] lg:left-auto lg:right-6 lg:px-3"
+    className={`group hidden w-fit lg:fixed lg:flex lg:z-[60] lg:my-0 lg:data-[footer-visible=true]:hidden items-center gap-2 rounded-2xl border border-[#E8EAED] bg-white/95 px-2.5 py-2.5 text-[#202124] shadow-[0_18px_55px_rgba(15,23,42,.18)] ring-1 ring-black/[.04] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-[#F2BB31]/60 hover:shadow-[0_22px_65px_rgba(15,23,42,.24)] lg:bottom-[calc(var(--site-section-nav-height,0px)+1.5rem)] lg:left-auto lg:right-6 lg:px-3 ${path === '/formations-securite/aps' ? styles.inCourseMargin : ''}`}
   >
     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white shadow-[0_8px_24px_rgba(15,23,42,.10)] ring-1 ring-[#E8EAED]" aria-hidden="true"><GoogleIcon/></span>
     <span className="min-w-0 text-left">
-      <span className="block text-[8px] font-black uppercase tracking-[.15em] text-[#5F6368]">Avis Google</span>
+      <span className={`${styles.detail} block text-[8px] font-black uppercase tracking-[.15em] text-[#5F6368]`}>Avis Google</span>
       <span className="mt-0.5 flex items-baseline gap-1"><strong className="text-[1.2rem] font-black leading-none tracking-[-.04em]">4,8</strong><span className="text-[9px] font-bold text-[#5F6368]">/ 5</span></span>
-      <span className="mt-1 block whitespace-nowrap text-[10px] leading-none tracking-[.06em] text-[#F4B400]" aria-hidden="true">★★★★★</span>
+      <span className={`${styles.detail} mt-1 block whitespace-nowrap text-[10px] leading-none tracking-[.06em] text-[#F4B400]`} aria-hidden="true">★★★★★</span>
     </span>
   </a>
   </>;
