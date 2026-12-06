@@ -47,6 +47,7 @@ export function ViewportVideo({ videoRef, defer = false, onAutoplayBlockedChange
     let expectedMute = element.muted || element.volume === 0;
     let pending = false;
     let attempt = 0;
+    let measurementFrame = 0;
     let stoppedByViewport = false;
     let disposed = false;
 
@@ -157,31 +158,39 @@ export function ViewportVideo({ videoRef, defer = false, onAutoplayBlockedChange
       stoppedByViewport = true;
       element.pause();
     }
-    function setVisible(next: boolean) {
-      const entering = !visible && next;
-      visible = next;
-      if (entering) yieldedToOtherFilm = false;
-      sync(entering);
-    }
     function measure() {
       const rect = element.getBoundingClientRect();
-      setVisible(rect.height > 0 && rect.width > 0 && rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth);
+      const inView = rect.height > 0 && rect.width > 0 && rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
+      const entering = inView && !visible;
+      visible = inView;
+      if (entering) {
+        yieldedToOtherFilm = false;
+        if (defer) setApproaching(true);
+      }
+      sync(entering);
     }
 
-    const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
-      setVisible(entry.isIntersecting);
-    }, { threshold: 0 });
+    function scheduleMeasurement() {
+      if (measurementFrame) return;
+      measurementFrame = window.requestAnimationFrame(() => {
+        measurementFrame = 0;
+        measure();
+      });
+    }
+
+    const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(measure, { threshold: 0 });
     observer?.observe(element);
     document.addEventListener('course-film-playing', pauseForOtherFilm);
-    if (!observer) window.addEventListener('scroll', measure, { passive: true });
+    document.addEventListener('scroll', scheduleMeasurement, { passive: true, capture: true });
+    window.addEventListener('resize', scheduleMeasurement);
     element.addEventListener('playing', onPlaying);
     element.addEventListener('error', clearBlocked);
     element.addEventListener('pause', onPause);
     element.addEventListener('play', onPlay);
     element.addEventListener('loadstart', syncPlayback);
-    element.addEventListener('canplay', syncPlayback);
+    element.addEventListener('canplay', measure);
     element.addEventListener('volumechange', onVolumeChange);
-    document.addEventListener('visibilitychange', syncPlayback);
+    document.addEventListener('visibilitychange', measure);
     window.addEventListener('pageshow', measure);
     measure();
     return () => {
@@ -190,19 +199,21 @@ export function ViewportVideo({ videoRef, defer = false, onAutoplayBlockedChange
       startWithSound.current = null;
       observer?.disconnect();
       document.removeEventListener('course-film-playing', pauseForOtherFilm);
-      window.removeEventListener('scroll', measure);
+      document.removeEventListener('scroll', scheduleMeasurement, true);
+      window.removeEventListener('resize', scheduleMeasurement);
+      window.cancelAnimationFrame(measurementFrame);
       window.removeEventListener('pageshow', measure);
-      document.removeEventListener('visibilitychange', syncPlayback);
+      document.removeEventListener('visibilitychange', measure);
       element.removeEventListener('loadstart', syncPlayback);
       element.removeEventListener('volumechange', onVolumeChange);
-      element.removeEventListener('canplay', syncPlayback);
+      element.removeEventListener('canplay', measure);
       element.removeEventListener('playing', onPlaying);
       element.removeEventListener('error', clearBlocked);
       element.removeEventListener('pause', onPause);
       element.removeEventListener('play', onPlay);
       element.pause();
     };
-  }, [ref, onAutoplayBlockedChange]);
+  }, [ref, defer, onAutoplayBlockedChange]);
 
   return <>
     <video {...props} poster={!defer || approaching ? poster : undefined} ref={ref} autoPlay muted playsInline>{children}</video>
