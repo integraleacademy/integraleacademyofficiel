@@ -51,13 +51,19 @@ test('la galerie est accessible, responsive et ouvre les documents dans un nouve
   assert.match(component, /<BtsQuestionsPanel/);
   assert.match(component, /<AdviserContactPanel audience="professional">/);
   assert.doesNotMatch(component, /Brochures pro|Consultez les brochures de nos BTS|Retrouvez les programmes, les prérequis et les financements/);
-  assert.match(component, /!isBts && <Link[^>]+href="\/dossiersbts"/);
+  assert.match(component, /!isBts && <Link[^>]+href="\/bts#formations-bts"/);
 });
 
 test('les boutons brochure ouvrent le formulaire CRM et les dossiers sont retirés du pied de page', () => {
   assert.doesNotMatch(footer, /\['Dossiers formations','\/dossiersfc'\]/);
   assert.doesNotMatch(footer, /\['Dossiers BTS','\/dossiersbts'\]/);
   const brochureCard = readFileSync('src/components/CourseBrochureCard.tsx', 'utf8');
+  const catalogue = readFileSync('src/app/bts/page.tsx', 'utf8');
+  assert.match(catalogue, /<BtsBrochureButton code=\{bts\.visual\}/);
+  assert.match(brochureCard, /<BtsBrochureButton code=\{btsCode\}/);
+  for (const entry of [component, catalogue, brochureCard]) {
+    assert.doesNotMatch(entry, /href="(?:\/dossiersbts|\/documents\/(?:doubles-pages\/)?bts\/)/);
+  }
   const contact = readFileSync('src/lib/contact-request.ts', 'utf8');
   assert.ok(contact.includes("INFORMATION_REQUEST_URL = 'https://assistance-alw9.onrender.com/demande-informations-formations'"));
   assert.match(brochureCard, /<a href=\{INFORMATION_REQUEST_URL\}/);

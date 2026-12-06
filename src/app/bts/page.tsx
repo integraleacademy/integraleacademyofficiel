@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { BtsQuestionsPanel } from '@/components/AdviserContactPanel';
+import { BtsBrochureButton } from '@/components/BtsBrochureButton';
 import adviser from '@/components/BtsMosExperience.module.css';
 import { BtsTrainingComparisonModal } from '@/components/BtsTrainingComparisonModal';
 import { CatalogueHero } from '@/components/CatalogueHero';
@@ -32,10 +33,7 @@ export default function BtsPage() {
       <div className={`page-container ${styles.directory}`}>
         <header className={styles.catalogueHeading}>
           <h2 id="catalogue-bts-title">Quel BTS <em>vous correspond&nbsp;?</em></h2>
-          <div className={styles.directoryActions}>
-            <BtsTrainingComparisonModal items={btsHighlights} className={styles.compare} />
-            <Link href="/dossiersbts" className={styles.brochures}><PlanningIcon name="book" />Consulter les brochures</Link>
-          </div>
+          <BtsTrainingComparisonModal items={btsHighlights} className={styles.compare} />
         </header>
         <nav className={styles.directoryLinks} aria-label="Accès aux BTS par domaine">
           {btsHighlights.map((bts) => (
@@ -70,6 +68,9 @@ export default function BtsPage() {
                   <Link href={bts.slug} className={styles.discover} data-academy-action="training">
                     Découvrir le {bts.shortTitle} <PlanningIcon name="arrow" />
                   </Link>
+                  <BtsBrochureButton code={bts.visual} title={bts.title} className={styles.requestBrochure}>
+                    <PlanningIcon name="book" />Recevoir la brochure<span className="sr-only"> du {bts.shortTitle}</span>
+                  </BtsBrochureButton>
                   <Link href="#formations-bts" className={styles.back}>Tous les BTS <span aria-hidden="true">↑</span></Link>
                 </div>
               </div>
