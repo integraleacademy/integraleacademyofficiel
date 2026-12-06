@@ -26,7 +26,8 @@ function installTestPlayer({ policy, initialVolume }) {
       this.attempts.push(this.muted);
       // YouTube can accept the gesture before it has received the first media frame.
       if (policy === 'blocked' && interacted && this.state === -1) return;
-      if (policy === 'allowed' || interacted || (policy === 'muted-only' && this.muted)) this.setState(1);
+      if (policy === 'forced-mute' && !interacted) this.muted = true;
+      if (policy === 'allowed' || policy === 'forced-mute' || interacted || (policy === 'muted-only' && this.muted)) this.setState(1);
       else setTimeout(() => this.events.onAutoplayBlocked({ target: this }), 0);
     }
     setState(state) { this.state = state; this.events.onStateChange({ target: this, data: state }); }
@@ -58,6 +59,8 @@ try {
     ['/formations-securite/a3p-apr', 390, '/a3p/presentation.mp4', false],
     ['/dirigeant', 390, '/desp/initiale-ou-vae.mp4', false],
     ['/vaedirigeant', 1440, '/desp/initiale-ou-vae.mp4', true],
+    ['/despvaeouinitial', 390, '/desp/initiale-ou-vae.mp4', false],
+    ['/vtc', 390, '/vtc/preparer-un-itineraire.mp4', false],
   ];
   for (const [path, width, file, activateBeforeScroll] of nativeCases) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
@@ -75,24 +78,40 @@ try {
       });
     }
     await page.goto(base + path, { waitUntil: 'domcontentloaded' });
-    const section = page.locator('#presentation-video');
+    const selector = path === '/vtc' ? '#extrait-vtc' : '#presentation-video';
+    const section = page.locator(selector);
     const video = section.locator('video');
     if (path === '/bts/mos') assert.equal(await video.locator('source').count(), 2);
     if (activateBeforeScroll) await page.locator('h1').click();
-    await page.waitForFunction(() => {
-      const element = document.querySelector('#presentation-video video');
+    if (!activateBeforeScroll) {
+      await page.waitForFunction(selector => {
+        const section = document.querySelector(selector);
+        section?.querySelector('video')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+        return section?.querySelector('[data-film-control="play"]');
+      }, selector, { polling: 200 });
+      assert.deepEqual(await video.evaluate(v => [v.paused, v.muted, v.currentTime]), [true, false, 0]);
+      const start = section.getByRole('button', { name: 'Lire avec le son' });
+      if (path === '/bts/mos' || path === '/vtc') await start.click();
+      else await section.getByRole('heading').first().click();
+    }
+    await page.waitForFunction(selector => {
+      const element = document.querySelector(selector)?.querySelector('video');
       element?.scrollIntoView({ block: 'center', behavior: 'instant' });
-      return element?.currentTime > .2;
-    }, null, { polling: 200 });
+      return element?.currentTime > .2 && !element.muted && element.volume > 0;
+    }, selector, { polling: 200 });
     assert.ok(await video.evaluate((v, suffix) => v.controls && new URL(v.currentSrc).pathname.endsWith(suffix), file));
-    assert.equal(await video.evaluate(v => v.muted), !activateBeforeScroll);
-    if (!activateBeforeScroll) await section.getByRole('heading').click();
     const disable = section.getByRole('button', { name: 'Couper le son' });
-    await disable.click();
-    await section.getByRole('heading').click();
-    assert.equal(await video.evaluate(v => v.muted), true);
-    await section.getByRole('button', { name: 'Activer le son' }).click();
-    assert.ok(await video.evaluate(v => !v.paused && !v.muted && v.volume > 0));
+    if (await disable.count()) {
+      await disable.click();
+      await section.getByRole('heading').first().click();
+      assert.equal(await video.evaluate(v => v.muted), true);
+      await section.getByRole('button', { name: 'Activer le son' }).click();
+      assert.ok(await video.evaluate(v => !v.paused && !v.muted && v.volume > 0));
+    }
+    await video.evaluate(v => v.pause());
+    await page.waitForFunction(selector => !document.querySelector(selector).querySelector('video').autoplay, selector);
+    await section.getByRole('heading').first().click();
+    assert.ok(await video.evaluate(v => v.paused));
     await page.close();
     console.log(`${path} · ${width}px · ${file} OK`);
   }
@@ -102,6 +121,7 @@ try {
     ['/formations-securite/aps', 'aps', 'blocked', 63, 390],
     ['/dirigeant', 'desp', 'muted-only', 42, 390],
     ['/vaedirigeant', 'desp', 'allowed', 59, 1440],
+    ['/formations-securite/a3p-apr', 'neo', 'forced-mute', 50, 390],
   ];
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   for (const [path, film, policy, initialVolume, width] of scenarios) {
@@ -118,7 +138,9 @@ try {
     await frame.waitFor();
     assert.equal(new URL(await frame.getAttribute('src')).searchParams.get('mute'), '0');
     assert.equal(new URL(await frame.getAttribute('src')).searchParams.get('autoplay'), '1');
-    const attempts = policy === 'allowed' ? [false] : [false, true];
+    const attempts = [false];
+    const start = section.getByRole('button', { name: 'Lire avec le son' });
+    if (policy !== 'allowed') await start.waitFor();
     await page.waitForFunction(([key, count]) => window.filmPlayers[key]?.attempts.length >= count, [film, attempts.length]);
     const readPlayer = () => page.evaluate(key => {
       const p = window.filmPlayers[key];
@@ -126,13 +148,17 @@ try {
     }, film);
     const initial = await readPlayer();
     assert.deepEqual(initial.attempts, attempts);
-    assert.equal(initial.state === 1, policy !== 'blocked');
+    assert.equal(initial.state === 1, policy === 'allowed');
     assert.equal(initial.volume, initialVolume || 70);
 
     const enable = section.getByRole('button', { name: 'Activer le son' });
     const disable = section.getByRole('button', { name: 'Couper le son' });
-    if (policy === 'allowed') await disable.click();
-    await enable.press('Enter');
+    if (policy === 'allowed') {
+      await disable.click();
+      await enable.press('Enter');
+    } else {
+      await start.press('Enter');
+    }
     await disable.waitFor();
     if (policy === 'blocked') {
       const loading = await readPlayer();

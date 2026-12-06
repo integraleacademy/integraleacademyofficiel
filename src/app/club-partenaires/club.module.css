@@ -5,7 +5,42 @@
   --club-gold: #f3cd75;
   color: var(--club-ink);
 }
-.page section[id] { scroll-margin-top: calc(var(--site-header-height) + 1.25rem); }
+.hero {
+  display: grid;
+  align-items: center;
+  padding-block: clamp(2.5rem, 5vw, 6rem);
+  background: #192f40;
+  color: #fffaf0;
+}
+.heroGrid, .advisorGrid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: center;
+}
+.kicker { margin: 0 0 1.4rem; color: #cee3df; font-size: .79rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 720; }
+.hero h1 { margin: 0; font-size: clamp(3.2rem, 6.8vw, 7.6rem); font-weight: 800; line-height: .96; letter-spacing: -.055em; }
+.hero h1 em { display: block; color: var(--club-gold); font-family: Georgia, serif; font-weight: 400; }
+.heroLead { max-width: 32ch; margin: 1.7rem 0 .65rem; font-size: clamp(1.25rem, 1.9vw, 1.85rem); font-weight: 680; line-height: 1.24; text-wrap: balance; }
+.heroText { max-width: 48ch; margin: 0; color: #d7e3e7; font-size: 1.04rem; line-height: 1.6; }
+.heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.35rem; margin-top: 1.65rem; }
+.joinButton, .heroLink { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; font-size: .99rem; font-weight: 720; }
+.joinButton { gap: .7rem; border-radius: 2rem; padding: .65rem 1.35rem; background: var(--club-gold); color: #192f40; }
+.joinButton:hover { background: #ffde95; }
+.heroLink { color: #fffaf0; text-decoration: underline; text-underline-offset: .28rem; }
+.heroArt { overflow: hidden; border-radius: 1.2rem 1.2rem clamp(3rem, 8vw, 8rem) 1.2rem; }
+.heroArt img { display: block; width: 100%; height: auto; aspect-ratio: 1.18; object-fit: cover; object-position: 50% 45%; }
+.intro { max-width: 65ch; margin: 1rem 0 0; color: var(--club-muted); font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.65; }
+.members, .advisor { padding-block: var(--site-section-space); background: white; }
+.logoGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; margin: clamp(1.5rem, 3vw, 3rem) 0 0; padding: 0; list-style: none; }
+.logoLink { display: grid; align-content: space-between; justify-items: center; height: 100%; padding: 1.1rem .7rem .75rem; border: 1px solid #d5dcdb; border-radius: .8rem; color: var(--club-ink); text-align: center; }
+.logoLink:hover { border-color: #708884; background: #fafbf9; }
+.logoBox { display: flex; justify-content: center; align-items: center; width: 100%; height: clamp(5.5rem, 8vw, 8rem); padding: .45rem; }
+.logoBox img { display: block; width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); }
+.logoBox img[src*="argos-securite-privee"] { max-width: 145px; }
+.memberName { display: block; padding-top: .8rem; font-size: .88rem; font-weight: 650; line-height: 1.35; }
+.memberName span { color: #526562; }
+
 .heading {
   margin: 0;
   font-size: var(--site-heading-size);
@@ -51,6 +86,15 @@
   color: var(--club-muted);
   line-height: 1.65;
 }
+.opportunity .example { margin-top: 1rem; border-inline-start: 2px solid #c5b88f; padding-inline-start: .85rem; font-size: .92rem; color: #40565a; }
+.agenda, .steps { display: grid; gap: .85rem; margin: 1.35rem 0; padding: 0; list-style: none; }
+.agenda li, .steps li { display: grid; gap: .18rem; }
+.agenda strong, .steps strong { font-weight: 740; }
+.agenda span { color: #e2e9ed; line-height: 1.5; }
+.steps { list-style: decimal; padding-inline-start: 1.55rem; margin-top: 1.6rem; }
+.steps li { display: list-item; padding-inline-start: .25rem; }
+.steps li::marker { color: #806020; font-weight: 750; }
+.steps span { display: block; color: var(--club-muted); line-height: 1.55; }
 .meetings { background: var(--club-ink); color: #fffaf0; }
 .meetingGrid, .joinGrid {
   display: grid;
@@ -87,10 +131,16 @@
 .joinGrid { align-items: start; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
 .joinCopy .heading em { display: block; color: #84621f; }
 .joinCopy > p { max-width: 52ch; margin-top: 1.2rem; }
-.contact { display: grid; justify-items: start; margin-top: 1.7rem; font-style: normal; }
-.contact span { color: var(--club-muted); font-size: .9rem; }
-.contact a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; overflow-wrap: anywhere; }
-.contact a:first-of-type { font-size: 1.25rem; }
+.advisorGrid { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); }
+.contactCard { padding: clamp(1.15rem, 2.4vw, 2.25rem); border: 1px solid #c7d7d2; border-radius: 1.4rem; background: #edf4ef; }
+.identity { display: flex; align-items: center; gap: 1rem; }
+.identity img { flex: none; width: clamp(3.3rem, 6vw, 5rem); height: auto; }
+.identity h3 { margin: 0; font-size: clamp(1.1rem, 1.7vw, 1.55rem); line-height: 1.2; }
+.identity p { margin: .25rem 0 0; color: var(--club-muted); }
+.contact { display: grid; margin-top: 1.1rem; font-style: normal; }
+.contact a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem .8rem; min-height: 2.85rem; padding-block: .45rem; border-top: 1px solid #cddad5; }
+.contact a span { color: var(--club-muted); font-size: .9rem; }
+.contact strong { overflow-wrap: anywhere; font-weight: 710; }
 .formCard { min-width: 0; padding: clamp(1.2rem, 3vw, 2.6rem); border: 1px solid #dedacc; border-radius: 1.5rem; background: var(--club-paper); }
 .formTitle { margin: 0 0 1.4rem; }
 .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -134,8 +184,19 @@
 .receipt h3 { margin: .7rem 0 .4rem; }
 .error { margin: 0; color: #923926; }
 .page :is(a, button, input, select):focus-visible { outline: 3px solid #946b17; outline-offset: 3px; }
-.meetings a:focus-visible { outline-color: var(--club-gold); }
+.hero a:focus-visible, .meetings a:focus-visible { outline-color: var(--club-gold); }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .logoGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
+  .heroGrid, .advisorGrid { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
+  .heroArt img { aspect-ratio: 1.6; }
+  .hero { padding-block: 2.2rem; }
+  .heroLead { margin-top: 1.25rem; }
+  .heroActions { margin-top: 1.1rem; }
+  .logoGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opportunity .example { grid-column: 2; margin-top: .7rem; }
+
   .meetingGrid, .joinGrid, .opportunityGrid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .meetingCopy { grid-row: 1; }
   .opportunityGrid { gap: 1rem; }
