@@ -40,7 +40,10 @@ export function CampusExplorer() {
       const p = from + (target - from) * t;
       progress.current = p;
       const pos = path!.getPointAtLength(p * length);
-      mark!.setAttribute('transform', `translate(${pos.x} ${pos.y}) scale(${target === 0 ? -.21 : .21} .21) translate(-50 -80)`);
+      const lift = Math.sin(Math.PI * t);
+      const size = .24 + .13 * lift;
+      const facing = target === 0 ? -1 : 1;
+      mark!.setAttribute('transform', `translate(${pos.x} ${pos.y}) rotate(${facing * 12 * lift}) scale(${facing * size} ${size}) translate(-50 -80)`);
       mark!.setAttribute('opacity', '1');
       ink!.style.strokeDasharray = `${Math.abs(p - from)} 1`;
       ink!.style.strokeDashoffset = String(-Math.min(from, p));
