@@ -126,9 +126,9 @@ export function FaqDirectory({ initialFormation, initialQuery, questions }: Prop
           <form action="/faq#reponses" method="get" role="search" aria-label="Rechercher dans la FAQ" className={styles.searchBox}
             onSubmit={event => { event.preventDefault(); update(formation, query, false, true); }}>
             {formation && <input type="hidden" name="formation" value={formation} />}
-            <label htmlFor="faq-search" className="sr-only">{selected ? 'Rechercher dans la rubrique ' + selected.label : 'Rechercher parmi les ' + catalogueSize + ' réponses'}</label>
+            <label htmlFor="faq-search" className="sr-only">Rechercher dans toute la FAQ</label>
             <PlanningIcon name="search" className={styles.searchIcon} />
-            <input id="faq-search" type="search" name="q" value={query} autoComplete="off" placeholder="Écrivez votre question…" onChange={event => update(formation, event.target.value, !query, false)} />
+            <input id="faq-search" type="search" name="q" value={query} autoComplete="off" placeholder={selected ? 'Rechercher dans toute la FAQ…' : 'Écrivez votre question…'} onChange={event => update(formation, event.target.value, !query, false)} />
             <button type="submit" className={styles.searchButton}><span>Rechercher</span><PlanningIcon name="arrow" /></button>
           </form>
           {searching && <a className={styles.jumpSearch} href="#reponses"
@@ -159,7 +159,7 @@ export function FaqDirectory({ initialFormation, initialQuery, questions }: Prop
           update(findFaqTopic(String(choice ?? '')), query, true, true);
         }}>
           {query && <input type="hidden" name="q" value={query} />}
-          <label htmlFor="faq-formation">Filtrer par rubrique</label>
+          <label htmlFor="faq-formation">{searching ? 'Rubrique à afficher en premier' : 'Filtrer par rubrique'}</label>
           <div><select id="faq-formation" name="formation" key={formation ?? 'all'} defaultValue={formation ?? ''}>
             <option value="">Toutes les rubriques</option>
             {[...new Set(faqTopics.map(topic => topic.family))].map(family => <optgroup key={family} label={family}>
@@ -174,8 +174,11 @@ export function FaqDirectory({ initialFormation, initialQuery, questions }: Prop
         <div className={styles.resultsHead}>
           <div><h2 id="faq-results-title">{heading}</h2>
             <p className={styles.summaryText} aria-live="polite" aria-atomic="true">{filtered ?
-              countLabel + (searching ? ' pour « ' + query.trim() + ' »' + (selected ? ' · ' + selected.label : '') : '') :
-              'Une première sélection parmi nos ' + catalogueSize + ' réponses.'}</p>
+              countLabel + (searching ? ' pour « ' + query.trim() + ' » dans toute la FAQ.' : '') :
+              'Une première sélection parmi nos ' + catalogueSize + ' réponses.'}
+              {searching && selected && total > 0 && groups[0].topic.id !== formation &&
+                <span>Les réponses ci-dessous proviennent d’autres rubriques que « {selected.label} ».</span>}
+            </p>
           </div>
           {filtered && <a className={styles.reset} href="/faq#reponses" onClick={event => browse(event)}>Tout effacer <span aria-hidden="true">×</span></a>}
         </div>
@@ -183,13 +186,12 @@ export function FaqDirectory({ initialFormation, initialQuery, questions }: Prop
         {!filtered && <FAQ theme="gold" items={featured} />}
         {filtered && !total && <div className={styles.empty}>
           <span className={styles.emptyIcon}><PlanningIcon name="search" /></span>
-          <p>Essayez un mot plus court, comme « devis », « logement » ou « examen ».</p>
-          {selected && <a href={faqHref(undefined, query) + '#reponses'} onClick={event => browse(event, undefined, query)}>Chercher dans toute la FAQ <span aria-hidden="true">→</span></a>}
+          <p>Essayez le nom de votre formation ou un autre mot-clé.</p>
           <a href="/contact#demande">Poser ma question à l’équipe <span aria-hidden="true">↗︎</span></a>
         </div>}
-        {groups.map(({ topic, items }) => <div key={topic.id} className={styles.matchGroup}>
-          {!selected && <h3>{topic.label}</h3>}
-          <FAQ theme="gold" items={items} />
+        {groups.map(({ topic, items }, groupIndex) => <div key={topic.id} className={styles.matchGroup}>
+          {searching && <h3>{topic.label}</h3>}
+          <FAQ theme="gold" items={items} openFirst={searching && groupIndex === 0} />
         </div>)}
         {!filtered && <a className={styles.textLink} href="#par-formation">Chercher dans ma formation <span aria-hidden="true">↓</span></a>}
       </section>

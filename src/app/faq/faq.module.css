@@ -40,7 +40,8 @@
 .searchButton, .topicFilter button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 12px; min-height: 46px; padding: 10px 18px; border: 0; border-radius: 10px; background: #243848; color: #fff; font: inherit; font-weight: 650; font-size: 15px; cursor: pointer; }
 .searchButton:hover, .topicFilter button:hover { background: #375465; }
 .searchButton svg { width: 18px; height: 18px; }
-.jumpSearch { display: none; }
+.jumpSearch { display: inline-flex; gap: 7px; align-items: center; min-height: 40px; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--bronze); text-decoration: underline; text-underline-offset: 3px; }
+.summaryText > span { display: block; margin-top: 4px; }
 .shortcuts { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 9px; }
 .shortcuts a { display: inline-flex; min-height: 40px; align-items: center; gap: 4px; padding: 0 4px; color: #5e5140; font-size: 13px; font-weight: 650; text-decoration: underline; text-decoration-color: #bfb195; text-underline-offset: 4px; }
 .shortcuts a + a { margin-left: 5px; }
@@ -140,7 +141,6 @@
   .art { width: min(100%, 520px); padding: 0 8px 8px 0; }
   .artFrame { aspect-ratio: 2.6; border-radius: 15px 38px 15px 38px; }
   .artFrame img { object-position: 50% 34%; }
-  .jumpSearch { display: inline-flex; gap: 7px; align-items: center; min-height: 40px; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--bronze); text-decoration: underline; text-underline-offset: 3px; }
   .art::before { border-radius: 15px 38px 15px 38px; inset: 6px 0 0 8px; transform: rotate(.6deg); }
   .artLink { right: 0; min-height: 40px; gap: 7px; font-size: 13px; padding: 4px 12px 4px 5px; }
   .onlineIcon { width: 28px; height: 28px; }

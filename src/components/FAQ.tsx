@@ -16,12 +16,12 @@ export const premiumFaqThemes: Record<FAQTheme, { shell:string; glow:string; bad
 };
 
 
-export function FAQ({ items, theme = 'gold' }: { items: readonly CatalogueQuestion[]; theme?: FAQTheme }) {
+export function FAQ({ items, theme = 'gold', openFirst = false }: { items: readonly CatalogueQuestion[]; theme?: FAQTheme; openFirst?: boolean }) {
   const listId = useId();
   return <div className={layout.list} data-faq-list data-faq-theme={theme}>
     {items.map((item, index) => {
       const questionId = listId + '-question-' + String(index + 1).padStart(2, '0');
-      return <details key={item.q} className={layout.item} data-faq-item>
+      return <details key={item.q} className={layout.item} data-faq-item open={openFirst && index === 0}>
         <summary id={questionId} className={layout.summary}>
           <span>{item.q}</span>
           <span className={layout.toggle} aria-hidden="true" />

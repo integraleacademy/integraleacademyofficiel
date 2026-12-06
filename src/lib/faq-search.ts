@@ -10,14 +10,18 @@ function normalize(value: string) {
     .replace(/ssiap\s*([123])/g, 'ssiap $1').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
-const stopWords = new Set(('a ai au aux avec c ca ce cette ces combien comment d dans de des dois du elle en ' +
+const stopWords = new Set(('a ai au aux avec c ca ce cette ces cherche chercher combien comment d dans de des dois du elle en ' +
   'encore est et etre faire faut il ils j je la le les leur l ma me mes mon n ne on ou par pas peut peux pour ' +
-  'puis qu quand que quel quelle quelles quels qui s sa se si son suis sur t un une vais voulez vous y').split(' '));
+  'pendant puis qu quand que quel quelle quelles quels qui s sa se si son suis sur t trouver un une vais voudrais voulez vous y').split(' '));
 
 const synonyms = [
   ['prix', 'tarif', 'tarifs', 'cout', 'coute', 'couter', 'couteux', 'montant'],
   ['financement', 'financements', 'financer', 'finance', 'financable', 'financee'],
-  ['hebergement', 'heberger', 'heberge', 'logement', 'loger', 'dormir', 'dortoir'],
+  ['hebergement', 'hebergements', 'heberger', 'heberge', 'hebergee', 'logement', 'logements', 'loger', 'loge', 'logee', 'dormir', 'dortoir', 'dortoirs', 'internat', 'internats', 'appartement', 'appartements', 'studio', 'studios'],
+  ['chambre', 'chambres'],
+  ['residence', 'residences'],
+  ['aide', 'aides'],
+  ['loyer', 'loyers'],
   ['parking', 'stationner', 'stationnement', 'garer'],
   ['salaire', 'remuneration', 'paye', 'payee', 'toucher'],
   ['candidature', 'candidatures', 'candidater', 'postuler', 'candidate'],
@@ -40,9 +44,10 @@ function indexText(value: string) {
 }
 
 export function createFaqIndex(catalogue: Catalogue) {
+  const btsSpecialties = faqTopics.filter(topic => topic.id.startsWith('bts-')).map(topic => topic.id.slice(4)).join(' ');
   return faqTopics.map(topic => ({
     topic,
-    context: indexText([topic.id, topic.label, topic.family].join(' ')),
+    context: indexText([topic.id, topic.label, topic.family, topic.id === 'bts' ? btsSpecialties : ''].join(' ')),
     entries: catalogue[topic.id].map(item => ({
       item,
       title: indexText(item.q),
@@ -56,13 +61,17 @@ function includesTerm(tokens: string[], term: string) {
 }
 
 export function searchFaqIndex(index: ReturnType<typeof createFaqIndex>, selected: FaqTopic | undefined, query: string) {
+  if (!query.trim()) {
+    return index.filter(group => !selected || group.topic.id === selected)
+      .map(({ topic, entries }) => ({ topic, items: entries.map(entry => entry.item) }));
+  }
   const tokens = words(query);
   const meaningful = tokens.filter(word => !stopWords.has(word));
   const terms = [...new Set((meaningful.length ? meaningful : tokens).map(token => aliases.get(token) ?? token))];
-  const topics = index.filter(group => !selected || group.topic.id === selected);
-  if (!terms.length) return topics.map(({ topic, entries }) => ({ topic, items: entries.map(entry => entry.item) }));
+  if (!terms.length) return [];
+  const selectedFamily = index.find(group => group.topic.id === selected)?.topic.family;
 
-  const groups = topics.map(({ topic, context, entries }) => {
+  const groups = index.map(({ topic, context, entries }) => {
     const matches = entries.map(({ item, title, answer }) => {
       let score = 0;
       for (const term of terms) {
@@ -74,7 +83,11 @@ export function searchFaqIndex(index: ReturnType<typeof createFaqIndex>, selecte
       return { item, score };
     }).filter(match => match.score > 0).sort((a, b) => b.score - a.score);
     return { topic, matches };
-  }).filter(group => group.matches.length).sort((a, b) => b.matches[0].score - a.matches[0].score);
+  }).filter(group => group.matches.length).sort((a, b) =>
+    Number(b.topic.id === selected) - Number(a.topic.id === selected) ||
+    b.matches[0].score - a.matches[0].score ||
+    Number(b.topic.family === selectedFamily) - Number(a.topic.family === selectedFamily)
+  );
 
   const seen = new Set<string>();
   return groups.map(({ topic, matches }) => ({
