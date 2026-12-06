@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
 const base = process.env.UI_TEST_BASE_URL || 'http://127.0.0.1:3000';
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH,
+  args: ['--autoplay-policy=document-user-activation-required'],
+});
 
 function installTestPlayer({ policy, initialVolume }) {
   let interacted = false;
@@ -48,21 +51,39 @@ async function showPlayer(section) {
 }
 
 try {
-  // The browser may start a native film before the application scripts arrive.
-  const nativeContext = await browser.newContext();
-  await nativeContext.route('**/_next/static/chunks/**', route => route.abort());
-  try {
-    const page = await nativeContext.newPage();
-    await page.goto(base + '/formations-securite/ssiap-3', { waitUntil: 'domcontentloaded' });
+  for (const [width, format, activateBeforeScroll] of [[1440, 'paysage', true], [390, 'portrait', false]]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    if (!activateBeforeScroll) {
+      // Headless Chromium can allow sound even on a fresh visit. Exercise the
+      // policy refusal while letting the real MP4 decode and play in the browser.
+      await page.addInitScript(() => {
+        const nativePlay = HTMLMediaElement.prototype.play;
+        let activated = false;
+        document.addEventListener('click', event => { if (event.isTrusted) activated = true; }, true);
+        HTMLMediaElement.prototype.play = function () {
+          if (!activated && !this.muted) return Promise.reject(new DOMException('Gesture required', 'NotAllowedError'));
+          return nativePlay.call(this);
+        };
+      });
+    }
+    await page.goto(base + '/bts/mos', { waitUntil: 'domcontentloaded' });
     const section = page.locator('#presentation-video');
     const video = section.locator('video');
+    assert.equal(await video.locator('source').count(), 2);
+    if (activateBeforeScroll) await page.locator('h1').click();
     await video.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('#presentation-video video')?.currentTime > .2);
-    assert.ok(await video.evaluate(v => v.controls && v.muted && new URL(v.poster).pathname.endsWith('/paysage.webp')));
-    assert.equal(await section.locator('a[aria-label^="Lire"]').count(), 0);
-    assert.ok(await section.getByRole('button', { name: 'Activer le son' }).isVisible());
-  } finally {
-    await nativeContext.close();
+    assert.ok(await video.evaluate((v, orientation) => v.controls && new URL(v.currentSrc).pathname.endsWith('/' + orientation + '.mp4'), format));
+    assert.equal(await video.evaluate(v => v.muted), !activateBeforeScroll);
+    if (!activateBeforeScroll) await section.getByRole('heading').click();
+    const disable = section.getByRole('button', { name: 'Couper le son' });
+    await disable.click();
+    await section.getByRole('heading').click();
+    assert.equal(await video.evaluate(v => v.muted), true);
+    await section.getByRole('button', { name: 'Activer le son' }).click();
+    assert.ok(await video.evaluate(v => !v.paused && !v.muted && v.volume > 0));
+    await page.close();
+    console.log(`/bts/mos · ${width}px · ${format} OK`);
   }
   const scenarios = [
     ['/formations-securite/aps', 'aps', 'allowed', 37, 1440],
@@ -82,9 +103,9 @@ try {
     await showPlayer(section);
     const frame = section.locator('iframe');
     await frame.waitFor();
-    assert.equal(new URL(await frame.getAttribute('src')).searchParams.get('mute'), '1');
+    assert.equal(new URL(await frame.getAttribute('src')).searchParams.get('mute'), '0');
     assert.equal(new URL(await frame.getAttribute('src')).searchParams.get('autoplay'), '1');
-    const attempts = policy === 'blocked' ? [true, true] : [true];
+    const attempts = policy === 'allowed' ? [false] : [false, true];
     await page.waitForFunction(([key, count]) => window.filmPlayers[key]?.attempts.length >= count, [film, attempts.length]);
     const readPlayer = () => page.evaluate(key => {
       const p = window.filmPlayers[key];
@@ -93,10 +114,11 @@ try {
     const initial = await readPlayer();
     assert.deepEqual(initial.attempts, attempts);
     assert.equal(initial.state === 1, policy !== 'blocked');
-    assert.equal(initial.volume, initialVolume);
+    assert.equal(initial.volume, initialVolume || 70);
 
     const enable = section.getByRole('button', { name: 'Activer le son' });
     const disable = section.getByRole('button', { name: 'Couper le son' });
+    if (policy === 'allowed') await disable.click();
     await enable.press('Enter');
     await disable.waitFor();
     if (policy === 'blocked') {

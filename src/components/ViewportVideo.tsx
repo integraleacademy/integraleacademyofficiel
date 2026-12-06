@@ -4,12 +4,11 @@ import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type RefObj
 
 type Props = ComponentPropsWithoutRef<'video'> & { videoRef?: RefObject<HTMLVideoElement | null>; defer?: boolean };
 
-/** Start a visible film muted. Leaving the page pauses it without losing a viewer's manual pause. */
+/** Play visible films with sound when allowed and respect the viewer's pause and mute controls. */
 export function ViewportVideo({ videoRef, defer = false, poster, children, ...props }: Props) {
   const localRef = useRef<HTMLVideoElement>(null);
   const ref = videoRef ?? localRef;
   const [approaching, setApproaching] = useState(false);
-  const attachMedia = !defer || approaching;
 
   useEffect(() => {
     const element = ref.current;
@@ -29,38 +28,55 @@ export function ViewportVideo({ videoRef, defer = false, poster, children, ...pr
   }, [defer, ref]);
 
   useEffect(() => {
-    if (defer && approaching) ref.current?.load();
-  }, [defer, approaching, ref]);
-
-
-  useEffect(() => {
     const video = ref.current;
     if (!video) return;
     const element = video;
     let visible = false;
     let manualPause = false;
-    let pending = false;
+    let waitingForSound = false;
     let stoppedByViewport = false;
     let disposed = false;
 
+    function shouldPlay() {
+      return !disposed && visible && !document.hidden && !manualPause && !element.ended;
+    }
+
+    async function play() {
+      try {
+        await element.play();
+      } catch (error) {
+        if (!(error instanceof DOMException) || error.name !== 'NotAllowedError' || !shouldPlay() || element.muted) return;
+        // A fresh visit can require a gesture for audio while allowing silent playback.
+        waitingForSound = true;
+        element.muted = true;
+        await element.play().catch(() => { /* Keep the native play control available. */ });
+      }
+    }
+
     function sync() {
       if (disposed) return;
+      element.autoplay = shouldPlay();
       if (!visible || document.hidden) {
-        element.autoplay = false;
         if (!element.paused) {
           stoppedByViewport = true;
           element.pause();
         }
         return;
       }
-      if (manualPause || element.ended || pending) return;
-      element.autoplay = true;
-      if (element.paused) {
-        pending = true;
-        void element.play().catch(() => {
-          // A restrictive browser can still be started using the native controls.
-        }).finally(() => { pending = false; });
-      }
+      if (shouldPlay() && element.paused) void play();
+    }
+
+    function retrySound(event: Event) {
+      if (!waitingForSound || manualPause || document.hidden || !event.isTrusted) return;
+      if (event.target instanceof Element && event.target.closest('video, [data-film-control]')) return;
+      if (event instanceof KeyboardEvent && (event.repeat || !['Enter', ' '].includes(event.key))) return;
+      waitingForSound = false;
+      element.muted = false;
+      if (shouldPlay()) void play();
+    }
+
+    function onVolumeChange() {
+      if (!element.muted || element.volume === 0) waitingForSound = false;
     }
 
     function onPause() {
@@ -80,8 +96,6 @@ export function ViewportVideo({ videoRef, defer = false, poster, children, ...pr
       sync();
     }
 
-    element.defaultMuted = true;
-    element.muted = true;
     const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       sync();
@@ -90,7 +104,11 @@ export function ViewportVideo({ videoRef, defer = false, poster, children, ...pr
     if (!observer) window.addEventListener('scroll', measure, { passive: true });
     element.addEventListener('pause', onPause);
     element.addEventListener('play', onPlay);
+    element.addEventListener('loadstart', sync);
     element.addEventListener('canplay', sync);
+    element.addEventListener('volumechange', onVolumeChange);
+    document.addEventListener('click', retrySound);
+    document.addEventListener('keydown', retrySound);
     document.addEventListener('visibilitychange', sync);
     window.addEventListener('pageshow', measure);
     measure();
@@ -100,6 +118,10 @@ export function ViewportVideo({ videoRef, defer = false, poster, children, ...pr
       window.removeEventListener('scroll', measure);
       window.removeEventListener('pageshow', measure);
       document.removeEventListener('visibilitychange', sync);
+      document.removeEventListener('click', retrySound);
+      document.removeEventListener('keydown', retrySound);
+      element.removeEventListener('loadstart', sync);
+      element.removeEventListener('volumechange', onVolumeChange);
       element.removeEventListener('canplay', sync);
       element.removeEventListener('pause', onPause);
       element.removeEventListener('play', onPlay);
@@ -107,5 +129,7 @@ export function ViewportVideo({ videoRef, defer = false, poster, children, ...pr
     };
   }, [ref]);
 
-  return <video {...props} poster={attachMedia ? poster : undefined} ref={ref} autoPlay muted playsInline>{attachMedia ? children : null}</video>;
+  // Keep the sources in the initial markup. With preload="none", play() starts
+  // the request on visibility without racing a second render or a later load().
+  return <video {...props} poster={!defer || approaching ? poster : undefined} ref={ref} playsInline>{children}</video>;
 }

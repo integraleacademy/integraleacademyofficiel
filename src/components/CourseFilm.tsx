@@ -29,7 +29,7 @@ function enableSound(player: YouTubePlayer) {
   player.unMute();
 }
 
-export function CourseFilm({ film, title, titleAccent, description, followPageSound = false }: Props) {
+export function CourseFilm({ film, title, titleAccent, description, followPageSound = true }: Props) {
   const video = videos[film];
   const portrait = film === 'neo';
   const fullTitle = titleAccent ? `${title} ${titleAccent}` : title;
@@ -47,7 +47,7 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
     const host = mount.current;
     const screen = stage.current;
     const page = screen.closest('[data-course-design]') ?? screen;
-    const preference = (followPageSound && pageSound.get(page)) || { muted: true };
+    const preference = (followPageSound && pageSound.get(page)) || { muted: false };
     if (followPageSound) pageSound.set(page, preference);
     let waitingForSound = false;
     let wasAudible = false;
@@ -202,11 +202,12 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
 
     function retrySound(event: Event) {
       if (!event.isTrusted || !waitingForSound || preference.muted || !ready || !player || disposed || failed) return;
-      if (document.hidden || visibleRatio <= 0 || (activePlayer && activePlayer !== player)) return;
+      if (document.hidden) return;
       if (event.target instanceof Element && event.target.closest('[data-film-control]')) return;
       if (event instanceof KeyboardEvent && (event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.key === 'Escape')) return;
       // Browsers can require a fresh, trusted gesture in order to upgrade muted autoplay.
       waitingForSound = false;
+      if (visibleRatio <= 0 || (activePlayer && activePlayer !== player)) return;
       triedMutedPlayback = false;
       needsPlayGesture = false;
       resume = true;

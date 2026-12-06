@@ -27,7 +27,7 @@ export function LocalCourseFilm({ film, label, title, duration, assetVersion, tr
   const openLabel = `Ouvrir le film ${label} (MP4)`;
   const ref = useRef<HTMLVideoElement>(null);
   const [file, setFile] = useState(wide);
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -80,7 +80,7 @@ export function LocalCourseFilm({ film, label, title, duration, assetVersion, tr
     <CourseFilmSection film={film} title={title} credit={`Intégrale Academy · ${label}`} duration={duration}
       actions={<>
         {!failed && (
-          <button type="button" className={styles.soundButton} aria-pressed={!muted} onClick={toggleSound}>
+          <button type="button" data-film-control="sound" className={styles.soundButton} aria-pressed={!muted} onClick={toggleSound}>
             {muted ? 'Activer le son' : 'Couper le son'}
           </button>
         )}
