@@ -192,7 +192,7 @@ export const seoPages: Record<string, SeoPage> = {
   },
   '/faq': {
     title: 'Questions fréquentes sur nos formations',
-    description: 'Consultez les questions fréquentes d’Intégrale Academy et filtrez les réponses par formation, de l’admission au financement et à l’examen.',
+    description: 'Trouvez une réponse sur les candidatures en BTS, l’alternance, le CPF, le CNAPS, les examens ou la vie au centre. Recherchez par question ou par formation.',
     label: 'Questions fréquentes', parent: '/',
   },
   '/dossiersfc': {

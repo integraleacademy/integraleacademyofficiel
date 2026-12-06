@@ -16,7 +16,7 @@ export const cpiaaFaq = [
   },
   {
     q: 'Combien de temps durera la formation ?',
-    a: 'Le volume total d’heures et les dates du parcours CPIAA restent à définir. Le positionnement prévu servira à examiner les acquis en gestion de projet, en produit numérique et en exploitation des données. L’école communiquera les modalités et le calendrier avant tout engagement.\n\n' +
+    a: 'La rentrée du mastère est annoncée pour septembre 2027, à Paris et à Puget-sur-Argens. Le volume total d’heures et le calendrier détaillé restent à préciser. Le positionnement prévu servira à examiner les acquis en gestion de projet, en produit numérique et en exploitation des données. L’école communiquera les modalités et le calendrier avant tout engagement.\n\n' +
       'Si vous devez concilier le parcours avec un emploi, indiquez vos contraintes et votre objectif lors du premier échange. Vous pourrez ensuite comparer le calendrier proposé à vos disponibilités et au temps à consacrer aux dossiers de stratégie, de conception, de déploiement et de suivi du produit.',
   },
   {
@@ -26,7 +26,7 @@ export const cpiaaFaq = [
   },
   {
     q: 'Peut-on déjà s’inscrire ou utiliser son CPF ?',
-    a: 'Vous pouvez dès maintenant demander des informations sur le projet CPIAA et faire le point sur votre profil. L’école n’annonce actuellement ni session ouverte à l’inscription, ni tarif, ni offre CPF pour ce parcours.\n\n' +
+    a: 'Vous pouvez dès maintenant demander des informations sur le projet CPIAA et faire le point sur votre profil. Le mastère est annoncé en alternance. Sa fiche permet de demander les modalités de candidature. Aucune offre CPF n’est annoncée pour ce projet.\n\n' +
       'Dans votre demande, indiquez le produit ou le projet numérique sur lequel vous avez travaillé, les responsabilités que vous souhaitez prendre et votre disponibilité. L’équipe pourra vous renseigner sur les prérequis prévus. Le calendrier, le statut de la certification et les financements effectivement disponibles seront à vérifier avant toute inscription.',
   },
 ];
@@ -49,7 +49,7 @@ export const eiagFaq = [
   },
   {
     q: 'Combien de temps durera la formation ?',
-    a: 'L’école n’a pas encore fixé de volume horaire global ni de dates pour le parcours EIAG. Le positionnement prévu examinera vos acquis en développement, en données et en apprentissage automatique. L’organisation définitive sera communiquée avant toute contractualisation.\n\n' +
+    a: 'La rentrée du mastère est annoncée pour septembre 2027, à Paris et à Puget-sur-Argens. Le volume horaire et les dates détaillées restent à préciser. Le positionnement prévu examinera vos acquis en développement, en données et en apprentissage automatique. L’organisation définitive sera communiquée avant toute contractualisation.\n\n' +
       'Pour estimer la place que le parcours pourrait prendre dans votre agenda, signalez votre disponibilité pour les travaux techniques individuels. Le projet prévoit notamment de réaliser un système, d’en présenter une démonstration, d’en évaluer la fiabilité et d’expliquer comment il serait maintenu après son déploiement.',
   },
   {
@@ -59,7 +59,7 @@ export const eiagFaq = [
   },
   {
     q: 'Peut-on déjà s’inscrire ou utiliser son CPF ?',
-    a: 'Vous pouvez prendre contact avec l’école au sujet du projet EIAG et de l’adéquation de votre profil. À ce stade, aucune session ouverte à l’inscription, aucun tarif et aucune possibilité de mobiliser le CPF pour cette offre ne sont annoncés.\n\n' +
+    a: 'Vous pouvez prendre contact avec l’école au sujet du projet EIAG et de l’adéquation de votre profil. Le mastère est annoncé en alternance. Vous pouvez demander les modalités de candidature depuis sa fiche. Aucune offre CPF n’est annoncée pour ce projet.\n\n' +
       'Pour obtenir une réponse adaptée, indiquez votre formation, les outils que vous utilisez et un projet que vous avez développé ou évalué. L’équipe pourra vous préciser les acquis attendus pour le positionnement. Vous pourrez examiner le calendrier et les options de financement lorsque l’offre sera publiée.',
   },
 ];
