@@ -58,8 +58,8 @@
     max(1.35rem, env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
   pointer-events: none;
 }
-.masthead, .foot { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
-.brand { position: relative; width: clamp(8.7rem, 14vw, 13rem); margin-left: -.3rem; }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
+.brand { position: relative; width: clamp(10.5rem, 17.5vw, 16.25rem); margin-left: -.3rem; }
 .logo { display: block; width: 100%; height: auto; }
 .landingCover { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
 .dialog button { pointer-events: auto; cursor: pointer; touch-action: manipulation; }
@@ -152,14 +152,14 @@
 }
 .discover:hover { transform: translateY(-2px); box-shadow: 0 .8rem 2.8rem #06091477, 0 0 2.8rem #ffc97944; }
 .dialog button:focus-visible { outline: 2px solid #fff5d5; outline-offset: 5px; }
-.foot { justify-content: center; border-top: 1px solid #d5bc932e; padding-top: .8rem; }
+.foot { text-align: left; border-top: 1px solid #d5bc932e; padding-top: .8rem; }
 .foot p { margin: 0; color: #eadfcf; font: italic 400 clamp(1.05rem, 1.45vw, 1.5rem)/1.25 'Launch Instrument Serif', Georgia, serif; }
 .replay { display: inline-flex; min-height: 44px; align-items: center; gap: .4rem; margin-top: .35rem; padding: 0; color: rgb(var(--accent-strong)); font-size: .875rem; font-weight: 700; }
 .replay:hover { text-decoration: underline; text-underline-offset: .2em; }
 .replay span { font-size: 1.3em; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .dialog[open] .landingCover { display: block; animation: dock 1.86s linear both; }
+  .dialog[open] .landingCover { display: block; animation: dock var(--bird-dock) linear var(--bird-landing) both; }
   .dialog[open] .welcome {
     -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 52%);
     mask-image: linear-gradient(90deg, #000 45%, transparent 52%);
@@ -167,7 +167,7 @@
     mask-size: 230% 100%;
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
-    animation: writeWord .96s cubic-bezier(.36,.08,.28,.96) .82s both;
+    animation: writeWord var(--bird-glide) cubic-bezier(.36,.08,.28,.96) var(--bird-takeoff) both;
   }
   .dialog[open] .writingLight {
     position: absolute;
@@ -177,13 +177,13 @@
     border-radius: 50%;
     background: #fffce5;
     box-shadow: 0 0 5px 1px #fff2bd, 0 0 16px 5px #f6bc6899;
-    animation: pen .96s cubic-bezier(.36,.08,.28,.96) .82s both;
+    animation: pen var(--bird-glide) cubic-bezier(.36,.08,.28,.96) var(--bird-takeoff) both;
   }
   .writingLight::after {
     position: absolute; inset: 40% -150%; content: '';
     background: linear-gradient(90deg, transparent, #ffedb9, transparent); transform: rotate(-15deg);
   }
-  .dialog[open] .subtitle { animation: appear .5s ease .9s both; }
+  .dialog[open] .subtitle { animation: appear .55s ease calc(var(--bird-takeoff) + 80ms) both; }
   .dialog[data-leaving] .frame { animation: withdraw .18s ease-out both; }
   .dialog[data-leaving] .flight { display: none; }
   .dialog[data-leaving] .sky::before, .dialog[data-leaving] .skyArt, .dialog[data-leaving] .fireworks {
@@ -192,7 +192,7 @@
   }
   .dialog[data-leaving] .goldRibbon { transform-origin: 0 60%; animation: goldCurtain .5s cubic-bezier(.48,.02,.70,.97) both; }
   .dialog[data-leaving] .blueRibbon { transform-origin: 100% 60%; animation: blueCurtain .5s cubic-bezier(.48,.02,.70,.97) both; }
-  @keyframes dock { 0%, 91% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes dock { from { opacity: 1; } to { opacity: 0; } }
   @keyframes writeWord {
     from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
     to { -webkit-mask-position: 0 0; mask-position: 0 0; }
@@ -213,23 +213,23 @@
 }
 @media (max-width: 600px) {
   .frame { --edge: 1.3rem; padding-top: max(1.05rem, env(safe-area-inset-top)); }
-  .brand { width: 8.7rem; }
+  .brand { width: clamp(10rem, 43.5vw, 11rem); }
   .skip { gap: .45rem; font-size: .8rem; }
   .cross { width: 2rem; height: 2rem; }
   .welcome { font-size: clamp(5rem, 23vw, 8.3rem); }
   .subtitle { font-size: clamp(1.04rem, 4.7vw, 1.47rem); }
-  .foot { padding-top: .85rem; text-align: center; }
+  .foot { padding-top: .85rem; }
 }
 @media (max-height: 510px) {
   .frame { padding-block: max(.55rem, env(safe-area-inset-top)) max(.55rem, env(safe-area-inset-bottom)); }
-  .brand { width: 7.8rem; }
+  .brand { width: 9.5rem; }
   .message { padding-block: .4rem; }
   .ornament { display: none; }
   .welcome { font-size: clamp(4.5rem, 21vh, 7rem); }
   .subtitle { font-size: 1.05rem; }
   .discover { min-height: 2.9rem; margin-top: .85rem; }
   .discover span { width: 2rem; height: 2rem; }
-  .foot { flex-direction: row; padding-top: .25rem; }
+  .foot { padding-top: .25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fireworks, .flight { display: none; }
