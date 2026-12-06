@@ -1,3 +1,4 @@
+import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { alternanceSessions, poeiSessions } from '@/data/employer-intakes';
 import { TrainingProgramExplorer } from '@/components/TrainingProgramExplorer';
 import { CatalogueHero } from '@/components/CatalogueHero';
@@ -285,7 +286,7 @@ export default function EntreprisesPage() {
 
     <section id="contact-entreprises" className={styles.contactsSection} aria-labelledby="contacts-title">
       <div className={styles.container}>
-        <div className={styles.sectionHeading}><span className={styles.sectionEyebrow}>Parlons de votre projet</span><h2 id="contacts-title">Vos prochains recrutements<br /><em>commencent ici</em></h2><p>Besoins ponctuels ou massifs, événementiel, sites sensibles, sécurité incendie ou protection rapprochée : construisons ensemble la solution adaptée à votre entreprise.</p></div>
+        <div className={styles.sectionHeading}><TrainingActionLink href={INFORMATION_REQUEST_URL} className={styles.sectionEyebrow}>Parlons de votre projet ↗</TrainingActionLink><h2 id="contacts-title">Vos prochains recrutements<br /><em>commencent ici</em></h2><p>Besoins ponctuels ou massifs, événementiel, sites sensibles, sécurité incendie ou protection rapprochée : construisons ensemble la solution adaptée à votre entreprise.</p></div>
         <div className={styles.contactsGrid}>{contacts.map((contact) => <article key={contact.email} className={styles.contactCard}>
           <div className={styles.contactPerson}><div className={styles.contactAvatar} aria-hidden="true"><TeamPortrait person={contact.portrait} size={61} className={styles.contactPortrait} /></div><div><h3>{contact.name}</h3><span>{contact.role}</span></div></div>
           <address className={styles.contactDetails}>

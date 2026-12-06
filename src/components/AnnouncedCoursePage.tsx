@@ -2,23 +2,24 @@ import { BachelorReferencePage } from './BachelorReferencePage';
 import { TrainingPresentationFilm } from './TrainingPresentationFilm';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ADMISSIONS_URL, SEPTEMBER_INTAKE } from '@/data/admissions';
+import { SEPTEMBER_INTAKE } from '@/data/admissions';
 import { contactInfo, MASTER_CAMPUSES, PARIS_ADDRESS, PARIS_LANDMARK, PUGET_ADDRESS } from '@/data/locations';
 import { upcomingCourseName, type UpcomingCourse, type UpcomingFamily } from '@/data/upcoming-trainings';
 import { announcedCourseContent, type CourseContent } from '@/data/announced-course-content';
 import { announcedCourseArt } from '@/data/announced-course-art';
 import { AnnouncedCourseJourney } from './AnnouncedCourseJourney';
 import { listPublicGoogleReviews } from '@/lib/google-reviews-data';
-import { TrainingReferencePage, TrainingReferenceHero, TrainingCourseSections, TrainingReferenceAction, TrainingReferenceCampus, TrainingReferenceContact, TrainingReferenceMobileBar } from './TrainingReferenceLayout';
+import { TrainingReferencePage, TrainingReferenceHero, TrainingCourseSections, TrainingReferenceCampus, TrainingReferenceContact, TrainingReferenceMobileBar } from './TrainingReferenceLayout';
 import { TrainingEditorialSection as Section } from './TrainingEditorialSection';
 import { TrainingSectionNavigation, type TrainingSectionNavigationItem } from './TrainingSectionNavigation';
 import { TrainingMissionCards } from './TrainingMissionCards';
 import { AnnouncedCoursePractice } from './AnnouncedCoursePractice';
-import { TrainingAdmission, TrainingExamExperience, TrainingOfficialReferences } from './ApsExperienceSections';
+import { TrainingExamExperience, TrainingOfficialReferences } from './ApsExperienceSections';
 import { TrainingProgramExplorer } from './TrainingProgramExplorer';
-import { TrainingSessionSummary } from './TrainingSessionSummary';
-import { TrainingDatesPricingSection } from './TrainingDatesPricingSection';
-import { TrainingEnrollmentSection } from './TrainingEnrollmentSection';
+import { AcademicSummary, ApprenticeshipFundingCard, Heading } from './AcademicCourseLayout';
+import { AnnouncedCourseAdmissions } from './AnnouncedCourseAdmissions';
+import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
+import academic from './BtsMosExperience.module.css';
 import { CourseTeamBanner } from './CourseTeamBanner';
 import { GoogleReviewsSection } from './GoogleReviewsSection';
 import { FaqDirectoryLink } from './FaqDirectoryLink';
@@ -30,8 +31,8 @@ const chapters: readonly TrainingSectionNavigationItem[] = [
   { label: 'Immersion', href: '#pratique' },
   { label: 'Programme', href: '#programme' },
   { label: 'Examen', href: '#examen' },
-  { label: 'Dates & tarifs', href: '#dates-tarifs' },
-  { label: 'Inscriptions', href: '#inscription-financement' },
+  { label: 'La rentrée', href: '#dates-tarifs' },
+  { label: 'Candidature', href: '#admission' },
   { label: 'Débouchés', href: '#debouches' },
   { label: 'FAQ', href: '#questions-frequentes' },
 ];
@@ -80,42 +81,31 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
   const name = upcomingCourseName(family, course);
   const venue = detail.venue ?? 'Lieu à préciser';
   const project = detail.project;
-  const fundingAction = { href: contactInfo.phoneHref, label: `Appeler le ${contactInfo.phone}` };
-  const price = 'Tarif à venir';
   const jobNames = [...new Set([...(course.jobs ?? []), ...detail.jobs].map(job => job.replace(/\.$/, '')))];
   const tp = family.id === 'titres-professionnels';
-  const registrationHref = ADMISSIONS_URL;
-  const registrationLabel = 'Déposer ma candidature';
   const images = announcedCourseArt[course.anchorId];
-  const dateText = SEPTEMBER_INTAKE;
   const reviews = await listPublicGoogleReviews();
-  const themes = { blue: 'blue', green: 'green', violet: 'violet', orange: 'orange', turquoise: 'blue' } as const;
   const references = <References family={family} course={course} detail={detail} />;
   if (family.id === 'bachelors') return <BachelorReferencePage course={course} detail={detail} images={images} jobs={jobNames}
     campus={<Campus detail={detail} />} references={references} reviews={<GoogleReviewsSection reviews={reviews} copy={academicReviews} />} />;
   const shortName = tp ? ({ PAIE: 'Gestionnaire de paie', RH: 'Assistant RH', SAMA: 'Secrétariat médical', CAGA: 'Accueil administratif', OVT: 'Vidéoprotection' } as Record<string, string>)[detail.mark] || name : `Mastère ${course.tabLabel}`;
   return <TrainingReferencePage theme={detail.theme} className={styles.course}>
-    <TrainingReferenceHero id={course.anchorId} badge={`${family.singular} · ${detail.level}`} extendedCopy={name.length > 44}
+    <div className={academic.page}><TrainingReferenceHero id={course.anchorId} badge={`${family.singular} · ${detail.level}`} extendedCopy={name.length > 44}
       heading={course.shortTitle} accent={course.title}
       title={family.singular} tagline={detail.tagline} description={<><p>{course.description}</p>
         {course.certificationStatus && <p className={styles.instruction}>{course.certificationStatus}</p>}</>}
       illustration={images.hero} caption={detail.missions[0][0]}
-      primaryAction={{ href: registrationHref, label: registrationLabel }}
-      secondaryAction={fundingAction}>
-      <aside className={styles.summary} aria-label="Informations pratiques">
-        <div className={styles.intake}><p className={styles.kicker}>Prochaine rentrée</p><h2>{dateText}</h2>
-</div>
-        <TrainingSessionSummary location={venue} locationNote={detail.venue === MASTER_CAMPUSES ? 'Au choix · Paris 2e ou Côte d’Azur' : detail.venue ? 'Côte d’Azur' : undefined}
-          facts={[{ label: 'Qualification', value: detail.level, details: detail.rncp ? [`RNCP${detail.rncp}`] : [] },
-            { label: 'Parcours', value: tp ? 'En alternance' : family.singular },
-            { label: 'Programme', value: `${detail.units.length} ${project || detail.rncp ? 'blocs' : 'axes'}` }]} />
-        <div className={styles.summaryAction}><p>Candidature en ligne</p>
-          <TrainingReferenceAction href={registrationHref}>{registrationLabel} →</TrainingReferenceAction></div>
-      </aside>
-    </TrainingReferenceHero>
+      primaryAction={{ href: '#admission', label: 'Candidature en alternance' }}
+      secondaryAction={{ href: contactInfo.phoneHref, label: `Appeler le ${contactInfo.phone}` }}>
+      <AcademicSummary name={name} lead="0 €" caption={<>de frais de scolarité<br />pour l’apprenti</>}
+        facts={[['La rentrée', SEPTEMBER_INTAKE, 'en alternance'], ['Le lieu', venue, tp ? 'En présentiel sur la Côte d’Azur' : 'Deux campus au choix'],
+          ['Le programme', `${detail.units.length} blocs`, detail.rncp ? `RNCP${detail.rncp}` : detail.level]]}>
+        <p>Dans le cadre d’un contrat d’apprentissage.</p><a href="#dates-tarifs">Voir les modalités de la rentrée ↓</a>
+      </AcademicSummary>
+    </TrainingReferenceHero></div>
 
     <TrainingSectionNavigation mark={detail.mark} title={shortName}
-      items={chapters} theme={detail.theme} registrationHref={registrationHref} registrationLabel="Candidater" />
+      items={chapters} theme={detail.theme} registrationHref="#admission" registrationLabel="Candidater" />
     <TrainingPresentationFilm film={course.anchorId} />
     <AnnouncedCourseJourney course={course} detail={detail} images={images}>
       <Section id="metier" eyebrow="01 — Le métier" title="Les missions au quotidien">
@@ -123,13 +113,7 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
       </Section>
     </AnnouncedCourseJourney>
     <TrainingCourseSections
-      admission={<Section id="admission" eyebrow="02 — Admission" title={<>Votre dossier est-il prêt <em>pour cette formation ?</em></>} tone="stone">
-        <TrainingAdmission course={course.anchorId} action={registrationHref} actionLabel={registrationLabel}
-          lead={<><h3>Votre parcours,<br /><em>votre candidature</em></h3><p>{tp ? 'Retrouvez ce titre professionnel sur le portail des admissions d’Intégrale Academy pour préparer votre candidature en alternance.' : project ? 'Voici les conditions envisagées dans le projet publié par l’école.' : 'Votre formation et votre expérience sont le point de départ de l’échange avec l’équipe.'}</p></>}
-          points={detail.admission.map(([title, content]) => ({ title, content: <p>{content}</p> }))}
-          note="Un besoin lié au handicap ? Échangez avec l’équipe sur les aménagements possibles."
-          steps={tp ? 'Choix du titre → Dossier sur le portail des admissions → Suivi de la candidature' : 'Choisir la formation → Déposer son dossier en ligne → Échanger avec l’école'} />
-      </Section>}
+      admission={null}
       immersion={<AnnouncedCoursePractice course={course} detail={detail} images={images} />}
       campus={<Campus detail={detail} />}
       brochure={null}
@@ -155,17 +139,18 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
             </div></>}
           validation={<div><p>{detail.exam.validation}</p></div>} />
       </Section>}
-      dates={<TrainingDatesPricingSection compact showFundingSimulator={false} theme={themes[detail.theme]} eyebrow="06 — Dates & tarifs" title="La prochaine session" intro={tp ? 'Ces titres professionnels sont proposés en alternance, en présentiel à Puget-sur-Argens.' : 'La rentrée est prévue en septembre 2027.'}
-        sessions={[]} defaultPrice={price} summaryPrice={price} registrationHref={() => registrationHref} priceAction={fundingAction}
-        priceDescription="Le tarif sera communiqué avant toute inscription."
-        calendar={<div className={styles.calendar}><p className={styles.kicker}>Prochaine rentrée</p><h3>{SEPTEMBER_INTAKE}</h3><p>Le jour de rentrée, le détail des cours et les dates d’examen seront précisés par l’école.</p></div>} />}
-      enrollment={<TrainingEnrollmentSection number="07" showFundingSimulator={false} textOnlyOptions title="Préparer votre entrée en formation."
-        intro={tp ? 'Sur le portail des admissions, sélectionnez votre titre professionnel pour préparer votre candidature à la rentrée de septembre 2027.' : 'Choisissez votre formation sur le portail des admissions et déposez votre dossier pour la rentrée de septembre 2027.'}
-        steps={tp ? ['Choisir le titre professionnel', 'Préparer sa candidature', 'Suivre son dossier avec l’école'] : ['Choisir sa formation', 'Déposer sa candidature en ligne', 'Suivre son dossier avec l’école']}
-        registration={{ href: registrationHref, label: registrationLabel }} fundingTitle="Étudier le financement de votre parcours"
-        fundingNote="Les possibilités de prise en charge seront précisées avec le calendrier et le tarif."
-        funding={fundingAction} optionsHeading="Les points à examiner avec l’école"
-        options={[['Votre situation', 'Salarié, demandeur d’emploi ou en poursuite d’études.'], ['Votre dossier', 'Identifier les justificatifs et les délais utiles.']]} />}
+      dates={<section id="dates-tarifs" className={`${academic.page} ${academic.section} ${academic.tinted}`}>
+        <div className={academic.container}>
+          <Heading label="Votre rentrée" title={<>Septembre 2027<br /><span>En alternance</span></>}
+            text={tp ? 'Les cours ont lieu en présentiel à Puget-sur-Argens. Entre les cours, vous travaillez chez votre employeur.' : 'Vous suivez les cours sur le campus de votre choix, à Paris ou à Puget-sur-Argens, et vous mettez vos compétences en pratique en entreprise.'} />
+          <div className={academic.fundingGrid}>
+            <article className={academic.alternanceBenefits}><p className={academic.eyebrow}>École et entreprise</p>
+              <h3>Votre calendrier d’alternance</h3><p>L’école vous communiquera le jour de la rentrée, les périodes de cours et les dates d’examen.</p></article>
+            <ApprenticeshipFundingCard />
+          </div>
+        </div>
+      </section>}
+      enrollment={<AnnouncedCourseAdmissions course={course} detail={detail} name={name} />}
       outcomes={<Section id="debouches" eyebrow="08 — Débouchés & emploi" title="Quels métiers après la formation ?" tone="paper">
         <div className={styles.outcomes}><article><h3>Exemples de métiers visés</h3><ul>{jobNames.map(job => <li key={job}>{job}</li>)}</ul></article><article><h3>Les environnements de travail</h3><p>{detail.settings}</p>
           {project && <Link href={`/certifications/${project.slug}`}>Explorer le projet de certification {project.acronym} ↗</Link>}
@@ -174,8 +159,8 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
       references={references} />
     <GoogleReviewsSection reviews={reviews} copy={academicReviews} />
     <FaqDirectoryLink embedded id="questions-frequentes" theme={detail.theme === 'violet' ? 'violet' : 'blue'} />
-    <div id="contact-formation"><TrainingReferenceContact schoolStyle href={registrationHref} appointmentLabel={registrationLabel}
+    <div id="contact-formation"><TrainingReferenceContact schoolStyle href={INFORMATION_REQUEST_URL} appointmentLabel="Parlons de votre projet"
       description={<p>Appelez l’équipe au {contactInfo.phone} pour échanger sur les conditions d’entrée et les prochaines étapes du parcours {name}.</p>} /></div>
-    <TrainingReferenceMobileBar href={registrationHref} label="Candidater" phoneHref={contactInfo.phoneHref} phoneLabel={`Appeler le ${contactInfo.phone}`} />
+    <TrainingReferenceMobileBar href="#admission" label="Candidater" phoneHref={contactInfo.phoneHref} phoneLabel="Appeler l’école" />
   </TrainingReferencePage>;
 }

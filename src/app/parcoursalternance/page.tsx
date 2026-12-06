@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { Fragment } from 'react';
 import { AdmissionsLink } from '@/components/EnrollmentContact';
 import {
@@ -370,9 +371,7 @@ export default function ParcoursSecuriteAlternance() {
               Intégrale Academy dispose déjà d’<a href="/entreprises#alternance">entreprises partenaires</a> dans la
               sécurité. Nous pouvons te mettre en relation selon ton profil et leurs besoins de recrutement.
             </p>
-            <a className="button button-light" href="#contact">
-              Je prépare mon projet avec Aurélie BAYARD-CHAUSSEZ ↗
-            </a>
+            <TrainingActionLink className="button button-light">Parlons de votre projet ↗</TrainingActionLink>
           </div>
           <div className="partner-support">
             {partnerSupport.map((item, index) => (

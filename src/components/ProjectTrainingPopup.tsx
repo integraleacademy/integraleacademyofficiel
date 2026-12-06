@@ -1,13 +1,13 @@
 'use client';
 
 import { isUpcomingCoursePath } from '@/data/upcoming-trainings';
+import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { isBtsCoursePath } from '@/lib/bts-paths';
 
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { isCertificationProjectPath } from '@/lib/certification-project-paths';
 
 import { TeamPortrait } from '@/components/TeamPortrait';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
@@ -73,7 +73,7 @@ export function ProjectTrainingPopup() {
               {isBts ? 'Aurélie BAYARD-CHAUSSEZ · Responsable des BTS' : 'Cassandre MENARD · Responsable commerciale'}
             </p>
             <h2 id="project-popup-title" className="mt-2 text-2xl font-black tracking-tight text-academy-ink">
-              {isBts ? 'Parlons de votre projet BTS' : 'Parlez-nous de votre projet de formation'}
+              <TrainingActionLink onClick={closePopup}>{isBts ? 'Parlons de votre projet BTS' : 'Parlez-nous de votre projet de formation'}</TrainingActionLink>
             </h2>
           </div>
         </div>
@@ -86,26 +86,25 @@ export function ProjectTrainingPopup() {
 
         {isBts && (
           <p className="mt-3 text-xs font-bold leading-5 text-stone-500">
-            Ligne directe : 04 87 83 06 15 · Portable : 07 69 39 04 57<br />
+            Ligne directe : <a href="tel:+33487830615">04 87 83 06 15</a> · Portable : <a href="tel:+33769390457">07 69 39 04 57</a><br />
             aurelie@integraleacademy.com
           </p>
         )}
 
         <div className="mt-5 grid gap-3">
           <TrainingActionLink
-            href={isBts ? 'tel:+33487830615' : 'https://assistance-alw9.onrender.com/demande-informations-formations'}
             onClick={closePopup}
             className="inline-flex items-center justify-center rounded-full bg-academy-gold px-5 py-3 text-sm font-black text-academy-gold-text shadow-gold transition hover:-translate-y-0.5 hover:brightness-95"
           >
-            {isBts ? `Appeler ${contactName}` : 'Réserver un rendez-vous téléphonique'} <span className="ml-3" aria-hidden="true">→</span>
+            Demander un rendez-vous téléphonique <span className="ml-3" aria-hidden="true">→</span>
           </TrainingActionLink>
-          <Link
-            href={isBts ? 'mailto:aurelie@integraleacademy.com?subject=Question%20sur%20un%20BTS' : '/contact'}
+          <TrainingActionLink
+            href={isBts ? 'mailto:aurelie@integraleacademy.com?subject=Question%20sur%20un%20BTS' : INFORMATION_REQUEST_URL}
             onClick={closePopup}
             className="inline-flex items-center justify-center rounded-full bg-academy-ink px-5 py-3 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-black"
           >
             {isBts ? `Écrire à ${contactName}` : 'Écrire à l’équipe'}
-          </Link>
+          </TrainingActionLink>
         </div>
 
         <button

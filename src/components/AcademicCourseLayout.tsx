@@ -34,12 +34,30 @@ export function ParcoursupLogo() {
   return <Image src="/images/parcoursup-logo.png" alt="Parcoursup" width={1000} height={150} className={styles.parcoursupLogo} />;
 }
 
-export function DirectAdmissionsCard({ label, description, note = 'L’équipe admissions vous accompagne pour la suite.', applicationUrl }: {
-  label: string; description: string; note?: string; applicationUrl?: string;
+export function DirectAdmissionsCard({ label, description, note = 'L’équipe admissions vous accompagne pour la suite.', title = <>Votre dossier<br />de candidature en ligne</>, applicationUrl = ADMISSIONS_URL, action = 'Candidater' }: {
+  label: string; description: string; note?: string; title?: ReactNode; applicationUrl?: string; action?: string;
 }) {
   return <article className={styles.applicationCard}>
     <p className={styles.eyebrow}>{label}</p>
-    <h3>Votre dossier<br />de {applicationUrl ? 'candidature' : 'pré-inscription'} en ligne</h3>
-    <p>{description}</p><Apply href={applicationUrl ?? ADMISSIONS_URL}>{applicationUrl ? 'Candidater' : 'S’inscrire en ligne'}</Apply><p className={styles.small}>{note}</p>
+    <h3>{title}</h3>
+    <p>{description}</p><Apply href={applicationUrl}>{action}</Apply>{note && <p className={styles.small}>{note}</p>}
   </article>;
+}
+
+export function AcademicAdmissionSteps({ steps, firstAction }: { steps: readonly (readonly string[])[]; firstAction?: ReactNode }) {
+  return <>
+    <div className={styles.admissionIntro}><p className={styles.eyebrow}>Et ensuite ?</p><h3>De votre candidature à votre rentrée</h3></div>
+    <ol className={styles.admissionSteps}>{steps.map(([title, text], index) => <li key={title}>
+      <span className={styles.admissionStepNumber}>0{index + 1}</span><h3>{title}</h3><p>{text}</p>{index === 0 && firstAction}
+    </li>)}</ol>
+  </>;
+}
+
+export function ApprenticeshipFundingCard({ children, note }: { children?: ReactNode; note?: ReactNode }) {
+  return <div className={styles.fundingCard}>
+    <p className={styles.eyebrow}>Côté budget</p>
+    <p className={styles.fundingAmount}>0 €</p><h3>de frais de scolarité pour l’apprenti</h3>
+    <p>En contrat d’apprentissage, vos frais de formation sont pris en charge. Vous êtes rémunéré pendant les cours et les périodes en entreprise.</p>
+    {children}{note && <p className={styles.small}>{note}</p>}
+  </div>;
 }

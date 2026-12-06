@@ -1,5 +1,7 @@
 'use client';
 
+import { TrainingActionLink } from '@/components/TrainingActionLink';
+import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import Image from 'next/image';
 import { PageSectionNavigation } from '@/components/PageSectionNavigation';
 import Link from 'next/link';
@@ -28,7 +30,7 @@ export function SchoolNavigation() {
 const approaches = [
   { label: 'Apprendre', title: 'Comprendre avant d’agir', text: 'Des professionnels du terrain rendent les notions concrètes, avec des exemples reliés au métier que vous préparez.', image: 'aps-pc-pedagogique.webp', alt: 'Illustration d’un apprentissage au poste de sécurité pédagogique', example: 'En sécurité privée', detail: 'Découvrir le rôle du poste de sécurité et apprendre à repérer les informations utiles à une mission.', href: '/formations-securite/aps', link: 'Découvrir le parcours APS' },
   { label: 'Pratiquer', title: 'Essayer. S’entraîner. Progresser.', text: 'Les mises en situation permettent de relier les connaissances aux gestes et aux décisions du métier.', image: 'sst-pedagogie.webp', alt: 'Illustration d’un atelier de premiers secours encadré par des formateurs', example: 'Pendant un atelier de secours', detail: 'Observer un geste, le reproduire, puis recevoir les retours du formateur pour améliorer sa pratique.', href: '/formations-securite/ssiap', link: 'Découvrir la sécurité incendie' },
-  { label: 'Être accompagné', title: 'Une équipe à chaque étape.', text: 'Du premier échange au suivi de votre formation, vous savez vers qui vous tourner pour avancer.', image: 'aps-arrivee.webp', alt: 'Illustration de l’accueil et de l’accompagnement d’apprenants à leur arrivée', example: 'Dès votre projet', detail: 'Faire le point sur la formation, les prérequis et les possibilités de financement, puis préparer votre entrée avec l’équipe.', href: '/contact#demande', link: 'Parler de mon projet' },
+  { label: 'Être accompagné', title: 'Une équipe à chaque étape.', text: 'Du premier échange au suivi de votre formation, vous savez vers qui vous tourner pour avancer.', image: 'aps-arrivee.webp', alt: 'Illustration de l’accueil et de l’accompagnement d’apprenants à leur arrivée', example: 'Dès votre projet', detail: 'Faire le point sur la formation, les prérequis et les possibilités de financement, puis préparer votre entrée avec l’équipe.', href: INFORMATION_REQUEST_URL, link: 'Parler de mon projet' },
 ];
 
 export function SchoolPedagogy() {
@@ -43,7 +45,7 @@ export function SchoolPedagogy() {
     <div id="school-approach-detail" className={styles.approachDetail} role="region" aria-labelledby={`school-approach-${selected}`}>
       <figure key={approach.image} className={styles.scene}>
         <Image src={`/images/formation-scenes-manuel/${approach.image}`} alt={approach.alt} width={1536} height={1024} sizes="(max-width: 800px) 100vw, 50vw" />
-        <figcaption><span className={school.eyebrow}>{approach.example}</span><h3>{approach.title}</h3><p>{approach.detail}</p><Link href={approach.href} className={school.textLink}>{approach.link}<Arrow diagonal /></Link></figcaption>
+        <figcaption><span className={school.eyebrow}>{approach.example}</span><h3>{approach.title}</h3><p>{approach.detail}</p><TrainingActionLink href={approach.href} className={school.textLink}>{approach.link}<Arrow diagonal /></TrainingActionLink></figcaption>
       </figure>
       <p className={styles.stepStatus} aria-live="polite">0{selected + 1} / 03 · {approach.label}</p>
     </div>

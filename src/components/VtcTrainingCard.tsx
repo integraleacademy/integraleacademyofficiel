@@ -1,3 +1,4 @@
+import { TrainingActionLink } from '@/components/TrainingActionLink';
 import Link from 'next/link';
 import { vtcArtwork } from '@/data/manualIllustrations';
 import styles from './TrainingCarousel.module.css';
@@ -59,7 +60,7 @@ export function VtcTrainingCard({ description, duration, price, href }: VtcTrain
       </div>
       <div className={styles.navigation}>
         <p className={styles.formats}><strong>100 h en ligne</strong> · <strong>5 h au volant</strong> · Examen inclus</p>
-        <Link href="/contact?formation=vtc" className={styles.secondary}>Parlons de votre projet <ArrowIcon /></Link>
+        <TrainingActionLink className={styles.secondary}>Parlons de votre projet <ArrowIcon /></TrainingActionLink>
       </div>
       <div className={styles.footer}>
         <p className={styles.formats}>Certification RS n°5637 · Agrément préfectoral VTC-26-001</p>

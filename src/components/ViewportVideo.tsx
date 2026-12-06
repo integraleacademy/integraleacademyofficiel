@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type RefObject } from 'react';
 import { PlayWithSound } from './PlayWithSound';
-import { courseFilmSound } from '@/lib/course-film-sound';
+import { courseFilmSound, playVisibleFilm } from '@/lib/course-film-sound';
 
 type Props = ComponentPropsWithoutRef<'video'> & {
   videoRef?: RefObject<HTMLVideoElement | null>;
@@ -11,7 +11,7 @@ type Props = ComponentPropsWithoutRef<'video'> & {
   onAutoplayBlockedChange?: (blocked: boolean) => void;
 };
 
-/** Play visible films with sound when allowed and respect the viewer's pause and mute controls. */
+/** Start visible films silently until the viewer chooses sound. */
 export function ViewportVideo({ videoRef, defer = false, followPageSound = false, onAutoplayBlockedChange, poster, children, ...props }: Props) {
   const localRef = useRef<HTMLVideoElement>(null);
   const ref = videoRef ?? localRef;
@@ -42,7 +42,7 @@ export function ViewportVideo({ videoRef, defer = false, followPageSound = false
     const element = video;
     const preference = followPageSound ? courseFilmSound(element) : undefined;
     const page = followPageSound ? element.closest('[data-course-design]') : null;
-    if (preference?.muted) element.muted = true;
+    element.muted = preference?.muted ?? true;
     let visible = false;
     let manualPause = false;
     let waitingForSound = false;
@@ -65,7 +65,7 @@ export function ViewportVideo({ videoRef, defer = false, followPageSound = false
       if (pending) return;
       pending = true;
       try {
-        await element.play();
+        await playVisibleFilm(element, shouldPlay);
       } catch (error) {
         if (error instanceof DOMException && error.name === 'NotAllowedError' && shouldPlay()) {
           element.autoplay = false;
@@ -78,8 +78,8 @@ export function ViewportVideo({ videoRef, defer = false, followPageSound = false
 
     function sync() {
       if (disposed) return;
+      element.autoplay = shouldPlay() && !waitingForSound;
       if (!visible || document.hidden) {
-        element.autoplay = false;
         if (!element.paused) {
           stoppedByViewport = true;
           element.pause();
@@ -97,14 +97,6 @@ export function ViewportVideo({ videoRef, defer = false, followPageSound = false
       manualPause = false;
       void play();
     };
-
-    function retrySound(event: Event) {
-      if (!waitingForSound || manualPause || document.hidden || !event.isTrusted) return;
-      if (event.target instanceof Element && event.target.closest('video, [data-film-control]')) return;
-      if (event instanceof KeyboardEvent && (event.repeat || !['Enter', ' '].includes(event.key))) return;
-      if (!visible) setWaiting(false);
-      else if (shouldPlay()) void play();
-    }
 
     function onVolumeChange() {
       if (preference) preference.muted = element.muted || element.volume === 0;
@@ -154,8 +146,6 @@ export function ViewportVideo({ videoRef, defer = false, followPageSound = false
     element.addEventListener('loadstart', sync);
     element.addEventListener('canplay', sync);
     element.addEventListener('volumechange', onVolumeChange);
-    document.addEventListener('click', retrySound);
-    document.addEventListener('keydown', retrySound);
     document.addEventListener('visibilitychange', sync);
     window.addEventListener('pageshow', measure);
     measure();
@@ -167,8 +157,6 @@ export function ViewportVideo({ videoRef, defer = false, followPageSound = false
       window.removeEventListener('scroll', measure);
       window.removeEventListener('pageshow', measure);
       document.removeEventListener('visibilitychange', sync);
-      document.removeEventListener('click', retrySound);
-      document.removeEventListener('keydown', retrySound);
       element.removeEventListener('loadstart', sync);
       element.removeEventListener('volumechange', onVolumeChange);
       element.removeEventListener('canplay', sync);
@@ -180,10 +168,8 @@ export function ViewportVideo({ videoRef, defer = false, followPageSound = false
     };
   }, [ref, followPageSound, onAutoplayBlockedChange]);
 
-  // Keep the sources in the initial markup. With preload="none", play() starts
-  // the request on visibility without racing a second render or a later load().
   return <>
-    <video {...props} poster={!defer || approaching ? poster : undefined} ref={ref} playsInline>{children}</video>
+    <video {...props} poster={!defer || approaching ? poster : undefined} ref={ref} autoPlay muted playsInline>{children}</video>
     {blocked && <PlayWithSound onClick={() => startWithSound.current?.()} />}
   </>;
 }

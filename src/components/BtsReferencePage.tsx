@@ -5,7 +5,7 @@ import { CourseBrochureCard } from '@/components/CourseBrochureCard';
 import Image from 'next/image';
 import Link from 'next/link';
 import { AdmissionsLink } from './EnrollmentContact';
-import { AcademicSummary, Apply, Arrow, DirectAdmissionsCard, Disclosure, Heading, List, ParcoursupLogo } from './AcademicCourseLayout';
+import { AcademicAdmissionSteps, AcademicSummary, ApprenticeshipFundingCard, Apply, Arrow, DirectAdmissionsCard, Disclosure, Heading, List, ParcoursupLogo } from './AcademicCourseLayout';
 import { ApsFacilitiesSections } from '@/components/ApsFacilitiesSections';
 import { TrainingProgramExplorer, type TrainingProgramUnit } from '@/components/TrainingProgramExplorer';
 import { BtsStudentReviews } from '@/components/TrainingCourseTestimonials';
@@ -181,7 +181,9 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
         />
         <div className={styles.fundingGrid}>
           <div className={styles.alternanceBenefits}><p className={styles.eyebrow}>Un diplôme, une expérience, un salaire</p><h3>Vous apprenez un métier.<br />Vous prenez votre place</h3><List items={['Un BTS reconnu par l’État, de niveau Bac+2.', 'Une expérience professionnelle construite pendant deux ans.', 'Une rémunération dans le cadre de votre contrat d’apprentissage.']} /><p>Vous alternez les cours avec des missions concrètes au sein de votre entreprise d’accueil.</p></div>
-          <div className={styles.fundingCard}><p className={styles.eyebrow}>Côté budget</p><p className={styles.fundingAmount}>0 €<sup>*</sup></p><h3>de frais de scolarité pour l’apprenti</h3><p>La formation BTS est prise en charge dans le cadre du contrat d’apprentissage et de l’accord de l’entreprise avec son OPCO.</p><a href={isMos ? contactHref : subjectLink(`Question sur le financement du ${mailCourse}`)} className={styles.textLink}>Poser ma question à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS <Arrow /></a><p className={styles.small}>* Sous réserve de la conclusion et de la prise en charge du contrat.{isMos && ' La formation APS préalable, si nécessaire, est distincte du BTS : tarif spécial futurs étudiants BTS MOS de 950 €, à la charge de l’apprenti.'}</p></div>
+          <ApprenticeshipFundingCard note={<>Sous réserve de la conclusion et de la prise en charge du contrat.{isMos && ' La formation APS préalable, si nécessaire, est distincte du BTS : tarif spécial futurs étudiants BTS MOS de 950 €, à la charge de l’apprenti.'}</>}>
+            <a href={isMos ? contactHref : subjectLink(`Question sur le financement du ${mailCourse}`)} className={styles.textLink}>Poser ma question à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS <Arrow /></a>
+          </ApprenticeshipFundingCard>
         </div>
         <div className={styles.practicalGrid}>
           <div><p className={styles.eyebrow}>Votre recherche d’entreprise</p><h3>Une offre d’alternance vous intéresse ?</h3><p>Envoyez la description du poste à Aurélie, responsable des BTS. Elle pourra vous dire si les missions proposées correspondent à votre formation.</p><a className={styles.textLink} href="#admission">Voir les étapes de candidature <Arrow /></a></div>
@@ -302,8 +304,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
             <p className={styles.small}>{parcoursup ? 'Selon le calendrier Parcoursup. Pour une candidature en cours d’année, utilisez le dossier en ligne ou contactez Aurélie BAYARD-CHAUSSEZ, Responsable des BTS.' : 'Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, vous accompagne pour choisir votre format et préparer la recherche d’une entreprise.'}</p>
           </article>
         </div>
-        <div className={styles.admissionIntro}><p className={styles.eyebrow}>Et ensuite ?</p><h3>De votre candidature à votre rentrée</h3></div>
-        <ol className={styles.admissionSteps}>{admissionSteps(Boolean(parcoursup)).map(([title, text], i) => <li key={title}><span className={styles.admissionStepNumber}>0{i + 1}</span><h3>{title}</h3><p>{text}</p>{i === 0 && <AdmissionsLink href={applicationUrl}>Candidater</AdmissionsLink>}</li>)}</ol>
+        <AcademicAdmissionSteps steps={admissionSteps(Boolean(parcoursup))} firstAction={<AdmissionsLink href={applicationUrl}>Candidater</AdmissionsLink>} />
         <Disclosure title="Les conditions d’admission et d’alternance">
           <p>Le BTS est accessible après un baccalauréat ou un titre équivalent, sous réserve de l’étude de votre dossier.</p><List items={course.admission} />
           {!isMos && course.specificPanel && <><h4>{course.specificPanel.title}</h4><p>{course.specificPanel.body}</p><List items={course.specificPanel.items} /></>}
