@@ -1,5 +1,6 @@
 'use client';
 
+import { rememberFilmMute } from '@/lib/course-film-sound';
 import { ViewportVideo } from './ViewportVideo';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { homeEditorialArtwork } from '@/data/siteIllustrations';
@@ -27,15 +28,24 @@ export function AcademyFilm({ compact = false }: { compact?: boolean }) {
     else { video.pause(); }
   };
 
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const enable = video.muted || video.volume === 0;
+    rememberFilmMute(!enable);
+    if (enable && video.volume === 0) video.volume = 1;
+    video.muted = !enable;
+  };
+
   return <section className={`${styles.filmSection} ${compact ? styles.filmCompact : ''}`} aria-labelledby={titleId}>
     <div className={styles.container}>
       <div className={styles.cinema}>
-        <ViewportVideo onAutoplayBlockedChange={setBlocked} videoRef={videoRef} src={filmUrl} poster={posterUrl} loop preload="none" aria-label="Présentation animée d’Intégrale Academy" aria-describedby={`${titleId}-transcript`} onVolumeChange={event => setMuted(event.currentTarget.muted)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} onTimeUpdate={() => { const v = videoRef.current; if (v && Number.isFinite(v.duration) && v.duration > 0) setProgress(v.currentTime / v.duration * 100); }} />
-        {!playing && !failed && !blocked && <button type="button" className={styles.bigPlay} onClick={togglePlayback} aria-label="Lire le film de présentation"><span aria-hidden="true">▶︎</span></button>}
+        <ViewportVideo onAutoplayBlockedChange={setBlocked} videoRef={videoRef} src={filmUrl} poster={posterUrl} loop preload="none" aria-label="Présentation animée d’Intégrale Academy" aria-describedby={`${titleId}-transcript`} onVolumeChange={event => setMuted(event.currentTarget.muted || event.currentTarget.volume === 0)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} onTimeUpdate={() => { const v = videoRef.current; if (v && Number.isFinite(v.duration) && v.duration > 0) setProgress(v.currentTime / v.duration * 100); }} />
+        {!playing && !failed && !blocked && <button type="button" className={styles.bigPlay} data-film-control="playback" onClick={togglePlayback} aria-label="Lire le film de présentation"><span aria-hidden="true">▶︎</span></button>}
         {failed && <div className={styles.filmFallback}><p>Découvrez notre école et nos formations.</p><Link href="/ecole">Visiter l’école <span aria-hidden="true">↗︎</span></Link></div>}
         <div className={styles.filmControls} data-film-control="playback">
           <button type="button" onClick={togglePlayback} aria-label={playing ? 'Mettre le film en pause' : 'Lire le film'} disabled={failed}>{playing ? 'Ⅱ' : '▶︎'}</button>
-          <button type="button" aria-pressed={!muted} disabled={failed} onClick={() => { if (videoRef.current) videoRef.current.muted = !videoRef.current.muted; }}>{muted ? 'Activer le son' : 'Couper le son'}</button>
+          <button type="button" aria-pressed={!muted} disabled={failed} onClick={toggleSound}>{muted ? 'Activer le son' : 'Couper le son'}</button>
           <input type="range" min="0" max="100" step=".1" value={progress} aria-label="Avancement du film" aria-valuetext={`${Math.round(progress * .3)} secondes sur 30`} onChange={e => { const v = videoRef.current; if (v && Number.isFinite(v.duration)) { v.currentTime = Number(e.target.value) / 100 * v.duration; setProgress(Number(e.target.value)); } }} />
           <span className={styles.filmTime} aria-hidden="true">0:{String(Math.floor(progress * .3)).padStart(2, '0')} / 0:30</span>
         </div>

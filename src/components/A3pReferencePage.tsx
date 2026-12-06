@@ -145,13 +145,13 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
     />
 
 
-    <CourseFilm film="a3p" followPageSound title="Se former à la protection rapprochée"
+    <CourseFilm film="a3p" title="Se former à la protection rapprochée"
       description="Découvrez la formation A3P d’Intégrale Academy à Puget-sur-Argens, sur la Côte d’Azur." />
 
     <CourseJourney course="a3p">
       <Section id="metier" label="01 — Le métier" title={<>Des exemples de missions <em>auprès du client</em></>} intro="La mission de l’agent de protection rapprochée est d’assurer la sécurité physique de son client. Dans chacune de ses interventions, il fait preuve de discrétion et respecte la vie privée de la personne qu’il accompagne."
         fullWidthFooter={
-          <CourseFilm film="neo" followPageSound title="C’est quoi, le métier" titleAccent="de garde du corps ?"
+          <CourseFilm film="neo" title="C’est quoi, le métier" titleAccent="de garde du corps ?"
             description="Après vingt ans en protection rapprochée, Véronique forme les futurs gardes du corps chez Intégrale Academy. Au micro de Néo, elle raconte son métier." />
         }>
         <TrainingReferenceMissions items={[

@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { loadYouTubePlayer, type YouTubePlayer } from '@/lib/youtube-player';
-import { courseFilmSound } from '@/lib/course-film-sound';
+import { onFilmActivation, prefersMutedFilms, rememberFilmMute } from '@/lib/course-film-sound';
 import { CourseFilmSection } from './CourseFilmSection';
 import { LocalCourseFilm } from './LocalCourseFilm';
 import { PlayWithSound } from './PlayWithSound';
@@ -17,7 +17,7 @@ const videos = {
   neo: { id: 'sGZbgi0unGY', duration: '1 min 14', credit: 'Néo · Sacrés Français' },
 } as const;
 
-type Props = { film: keyof typeof videos; title: string; titleAccent?: string; description?: string; followPageSound?: boolean };
+type Props = { film: keyof typeof videos; title: string; titleAccent?: string; description?: string };
 let activePlayer: YouTubePlayer | null = null;
 
 function claimPlayer(player: YouTubePlayer) {
@@ -31,19 +31,19 @@ function enableSound(player: YouTubePlayer) {
 }
 
 export function CourseFilm(props: Props) {
-  const { film, title, description, followPageSound = true } = props;
+  const { film, title, description } = props;
   const [unavailable, setUnavailable] = useState<Props['film'] | null>(null);
   if (film === 'neo' || unavailable === film) return <YouTubeCourseFilm {...props} />;
 
   const video = film === 'desp' ? '/videos/desp/initiale-ou-vae.mp4?v=2' : `/videos/${film}/presentation.mp4?v=1`;
   return <LocalCourseFilm film={film} label={film.toUpperCase()} title={title} duration={videos[film].duration}
-    description={description} assetVersion={1} followPageSound={followPageSound}
+    description={description} assetVersion={1}
     singleSource={{ video, poster: `/images/course-videos/${film}.webp` }}
     action={{ href: video, label: 'Ouvrir le film en grand', newTab: true }}
     onMediaError={() => setUnavailable(film)} />;
 }
 
-function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSound = true }: Props) {
+function YouTubeCourseFilm({ film, title, titleAccent, description }: Props) {
   const video = videos[film];
   const portrait = film === 'neo';
   const fullTitle = titleAccent ? `${title} ${titleAccent}` : title;
@@ -61,10 +61,10 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
     if (!mount.current || !stage.current) return;
     const host = mount.current;
     const screen = stage.current;
-    const page = screen.closest('[data-course-design]') ?? screen;
-    const preference = followPageSound ? courseFilmSound(page) : { muted: true };
     let waitingForSound = false;
-    let retriedMuted = false;
+    let mutedByPolicy = false;
+    let lastMuted: boolean | undefined;
+    let requestedMute: boolean | undefined;
     let frame: HTMLIFrameElement | undefined;
     let player: YouTubePlayer | undefined;
     let ready = false;
@@ -90,17 +90,27 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
       if ([1, 3].includes(target.getPlayerState())) target.pauseVideo();
     }
 
+    function setPlayerMute(target: YouTubePlayer, muted: boolean) {
+      requestedMute = muted;
+      if (muted) target.mute();
+      else enableSound(target);
+    }
+
     function updateSoundControl() {
       if (!player || !ready || disposed || failed) return;
-      const audible = !player.isMuted() && player.getVolume() > 0;
+      const muted = player.isMuted() || player.getVolume() === 0;
       if (player.getPlayerState() === 1) {
-        // The iframe can start muted even when an earlier film had sound.
-        preference.muted = !audible;
+        if (requestedMute === undefined && lastMuted !== undefined && lastMuted !== muted) {
+          // YouTube exposes its native volume controls through polling only.
+          rememberFilmMute(muted);
+          mutedByPolicy = false;
+        }
+        if (requestedMute === muted) requestedMute = undefined;
+        lastMuted = muted;
         waitingForSound = false;
-        retriedMuted = false;
         setBlocked(false);
       }
-      if (!waitingForSound) setSound(!needsPlayGesture && audible ? 'on' : 'off');
+      if (!waitingForSound) setSound(!needsPlayGesture && !muted ? 'on' : 'off');
     }
 
     function stopWatchingVolume() {
@@ -119,7 +129,7 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
       if (disposed || failed) return;
       if (document.hidden || (visibleRatio === 0 && !manual)) {
         stopWatchingVolume();
-        if (followPageSound && frame && !ready) {
+        if (frame && !ready) {
           frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), 'https://www.youtube-nocookie.com');
         }
         if (ready && player && (playRequested || [1, 3].includes(player.getPlayerState()))) {
@@ -139,7 +149,7 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
         frame = document.createElement('iframe');
         const url = new URL(`https://www.youtube-nocookie.com/embed/${video.id}`);
         url.search = new URLSearchParams({
-          autoplay: '1', mute: '1',
+          autoplay: '1', mute: prefersMutedFilms() ? '1' : '0',
           enablejsapi: '1', origin: window.location.origin, playsinline: '1', controls: '1', rel: '0', hl: 'fr',
         }).toString();
         frame.title = fullTitle;
@@ -156,8 +166,7 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
               if (disposed) return;
               player = target;
               ready = true;
-              if (preference.muted) target.mute();
-              else enableSound(target);
+              setPlayerMute(target, prefersMutedFilms() || mutedByPolicy);
               sync();
             },
             onStateChange: ({ target, data }) => {
@@ -173,7 +182,7 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
                   return;
                 }
                 claimPlayer(target);
-                if (followPageSound) screen.dispatchEvent(new Event('course-film-playing', { bubbles: true }));
+                screen.dispatchEvent(new Event('course-film-playing', { bubbles: true }));
                 manual = false;
                 pausedOffscreen = false;
                 resume = true;
@@ -184,10 +193,9 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
             },
             onAutoplayBlocked: ({ target }) => {
               if (disposed || failed || document.hidden || (visibleRatio === 0 && !manual)) return;
-              if (!retriedMuted) {
-                retriedMuted = true;
-                preference.muted = true;
-                target.mute();
+              if (!mutedByPolicy && !prefersMutedFilms()) {
+                mutedByPolicy = true;
+                setPlayerMute(target, true);
                 requestPlayback(target);
                 return;
               }
@@ -207,33 +215,41 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
           // The native iframe still provides its own play, sound and fullscreen controls.
         });
       } else if (ready && player && !playRequested && ![1, 3].includes(player.getPlayerState())) {
-        if (followPageSound) {
-          if (preference.muted) player.mute();
-          else if (pausedOffscreen && !waitingForSound) enableSound(player);
-        }
+        setPlayerMute(player, prefersMutedFilms() || mutedByPolicy);
         requestPlayback(player);
       }
     }
 
     changeSound.current = enable => {
       if (!player || !ready || failed) return;
-      preference.muted = !enable;
+      rememberFilmMute(!enable);
       waitingForSound = false;
       setBlocked(false);
-      retriedMuted = false;
+      mutedByPolicy = false;
       if (enable) {
         manual = visibleRatio === 0 && player.getPlayerState() !== 1;
         resume = true;
         needsPlayGesture = false;
-        enableSound(player);
+        setPlayerMute(player, false);
         setSound('on');
         requestPlayback(player);
       } else {
-        player.mute();
+        setPlayerMute(player, true);
         setSound('off');
       }
     };
     startManually.current = () => { manual = true; resume = true; sync(); };
+    const stopListeningForActivation = onFilmActivation(() => {
+      if (prefersMutedFilms() || !ready || !player || failed) return;
+      if (!mutedByPolicy && !waitingForSound && !(requestedMute === false && player.isMuted())) return;
+      mutedByPolicy = false;
+      waitingForSound = false;
+      setBlocked(false);
+      if (visibleRatio > 0 && resume) {
+        setPlayerMute(player, false);
+        requestPlayback(player);
+      }
+    });
     const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
       visibleRatio = entry.isIntersecting ? Math.max(entry.intersectionRatio, Number.EPSILON) : 0;
       sync();
@@ -254,7 +270,7 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
       measure();
     }
     document.addEventListener('visibilitychange', sync);
-    if (followPageSound) page.addEventListener('course-film-playing', pauseForOtherFilm);
+    document.addEventListener('course-film-playing', pauseForOtherFilm);
     return () => {
       disposed = true;
       startManually.current = null;
@@ -262,13 +278,14 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
       stopWatchingVolume();
       observer?.disconnect();
       window.removeEventListener('scroll', measure);
-      page.removeEventListener('course-film-playing', pauseForOtherFilm);
+      document.removeEventListener('course-film-playing', pauseForOtherFilm);
+      stopListeningForActivation();
       document.removeEventListener('visibilitychange', sync);
       if (activePlayer === player) activePlayer = null;
       player?.destroy();
       host.replaceChildren();
     };
-  }, [video.id, fullTitle, followPageSound]);
+  }, [video.id, fullTitle]);
 
   function playFromPoster(event: MouseEvent<HTMLAnchorElement>) {
     if (display === 'unavailable' || !startManually.current || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

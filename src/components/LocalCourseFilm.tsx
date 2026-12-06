@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { rememberFilmMute } from '@/lib/course-film-sound';
 import { ViewportVideo } from './ViewportVideo';
 import { CourseFilmSection } from './CourseFilmSection';
 import styles from './CourseFilm.module.css';
@@ -18,13 +19,12 @@ type Props = {
   description?: string;
   singleSource?: { video: string; poster: string };
   onMediaError?: () => void;
-  followPageSound?: boolean;
   children?: ReactNode;
 };
 
 const sessionAction: NonNullable<Props['action']> = { href: '#dates-tarifs', label: 'Voir les prochaines sessions' };
 
-export function LocalCourseFilm({ film, label, title, duration, assetVersion, transcriptId, action = sessionAction, description, singleSource, onMediaError, followPageSound, children }: Props) {
+export function LocalCourseFilm({ film, label, title, duration, assetVersion, transcriptId, action = sessionAction, description, singleSource, onMediaError, children }: Props) {
   const asset = (filename: string) => `/videos/${film}/${filename}?v=${assetVersion}`;
   const wide = singleSource?.video ?? asset('paysage.mp4');
   const portrait = singleSource?.video ?? asset('portrait.mp4');
@@ -82,6 +82,7 @@ export function LocalCourseFilm({ film, label, title, duration, assetVersion, tr
     if (!video) return;
     const enable = video.muted || video.volume === 0;
     if (enable && video.volume === 0) video.volume = 1;
+    rememberFilmMute(!enable);
     video.muted = !enable;
     if (enable && video.paused && video.played.length === 0) {
       void video.play().catch(() => { /* The native play control remains available. */ });
@@ -99,7 +100,7 @@ export function LocalCourseFilm({ film, label, title, duration, assetVersion, tr
         <a href={action.href} target={action.newTab ? '_blank' : undefined} rel={action.newTab ? 'noopener noreferrer' : undefined}>{action.label} <span aria-hidden="true">{action.newTab ? '↗' : '↓'}</span></a>
       </>}>
       <div className={singleSource ? styles.stage : `${styles.stage} ${styles.localStage}`}>
-        <ViewportVideo defer onAutoplayBlockedChange={setBlocked} videoRef={ref} src={singleSource?.video} followPageSound={followPageSound} controls loop={!singleSource} tabIndex={failed ? -1 : 0} poster={file === portrait ? portraitPoster : widePoster} preload="none" aria-label={title} aria-describedby={transcriptId}
+        <ViewportVideo defer onAutoplayBlockedChange={setBlocked} videoRef={ref} src={singleSource?.video} controls loop={!singleSource} tabIndex={failed ? -1 : 0} poster={file === portrait ? portraitPoster : widePoster} preload="none" aria-label={title} aria-describedby={transcriptId}
           className={styles.localVideo} onError={() => { setFailed(true); onMediaError?.(); }}
           onVolumeChange={event => setMuted(event.currentTarget.muted || event.currentTarget.volume === 0)}>
           {!singleSource && <source media={mobile} src={portrait} type="video/mp4" />}
