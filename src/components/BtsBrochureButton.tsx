@@ -12,12 +12,10 @@ type Props = {
   title: string;
   className: string;
   children: ReactNode;
-  gallery?: boolean;
 };
 
-export function BtsBrochureButton({ code, title, className, children, gallery = false }: Props) {
+export function BtsBrochureButton({ code, title, className, children }: Props) {
   const name = `BTS ${code.toUpperCase()}`;
-  const storageKey = `brochure-bts-2027-${code}`;
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const pending = useRef(false);
@@ -25,15 +23,6 @@ export function BtsBrochureButton({ code, title, className, children, gallery = 
   const [open, setOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
-  const [ticket, setTicket] = useState('');
-
-  useEffect(() => {
-    if (!gallery) return;
-    try {
-      const stored = sessionStorage.getItem(storageKey);
-      if (stored && /^[a-f0-9]{32}$/.test(stored)) setTicket(stored);
-    } catch { /* The e-mail link also works with browser storage disabled. */ }
-  }, [gallery, storageKey]);
 
   useEffect(() => {
     if (!open) return;
@@ -65,7 +54,6 @@ export function BtsBrochureButton({ code, title, className, children, gallery = 
       if (!response.ok || !/^[a-f0-9]{32}$/.test(result.token || '')) {
         throw new Error(result.error || 'Votre demande n’a pas pu être confirmée. Réessayez dans un instant.');
       }
-      try { sessionStorage.setItem(storageKey, result.token); } catch { /* Optional gallery shortcut. */ }
       window.location.assign(`/bts/brochure/merci?bts=${code}`);
     } catch (reason) {
       setError(reason instanceof Error && reason.name === 'Error' ? reason.message :
@@ -75,13 +63,9 @@ export function BtsBrochureButton({ code, title, className, children, gallery = 
     }
   }
 
-  if (gallery && ticket) {
-    return <a className={className} href={`${admissions}/brochures/bts/${ticket}`} aria-label={`Télécharger la brochure ${name} en PDF`}>Télécharger le PDF <span aria-hidden="true">↓</span></a>;
-  }
-
   return <>
     <button className={className} ref={trigger} type="button" aria-haspopup="dialog"
-      aria-label={gallery ? `Recevoir la brochure ${name}` : undefined} data-academy-action="brochure"
+      data-academy-action="brochure"
       onClick={() => { setError(''); setOpen(true); }}>{children}</button>
     {open && createPortal(<dialog className={styles.dialog} ref={dialog} aria-labelledby={heading}
       onCancel={event => { if (pending.current) event.preventDefault(); else setOpen(false); }}

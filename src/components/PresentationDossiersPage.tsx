@@ -15,7 +15,7 @@ export function PresentationDossiersPage({ variant, dossiers }: Props) {
   const hero = isBts ? {
     edition: 'Brochures · Rentrée 2027',
     title: 'Les BTS', emphasis: 'en alternance',
-    description: 'Comparez les programmes, le rythme d’alternance et les débouchés. Recevez gratuitement votre brochure par e-mail.',
+    description: 'Consultez les brochures de nos BTS pour comparer les programmes, le rythme d’alternance et les débouchés de chaque formation.',
     image: '/images/formation-scenes-manuel/bts-campus-mixte.webp',
     otherLabel: 'Brochures pro', otherHref: '/dossiersfc',
   } : {

@@ -1,6 +1,5 @@
 import { btsHighlights } from './bts-highlights';
 import type { BtsCode } from './btsRhythms';
-import { btsBrochureCover } from './course-brochures';
 
 export type PresentationDossier = {
   id: string;
@@ -8,7 +7,7 @@ export type PresentationDossier = {
   title: string;
   description: string;
   image: string;
-  href: string;
+  href: `/documents/${string}.pdf` | `/documents/${string}.pdf#page=${number}`;
   btsCode?: Lowercase<BtsCode>;
 };
 
@@ -60,5 +59,6 @@ export const professionalPresentationDossiers = [
 export const btsPresentationDossiers: PresentationDossier[] = btsHighlights.map(course => ({
   id: course.visual, btsCode: course.visual, label: course.shortTitle,
   title: course.title, description: course.description,
-  image: btsBrochureCover(course.visual), href: course.slug,
+  image: `/images/dossiers/bts-${course.visual}-2027.webp`,
+  href: `/documents/bts/bts-${course.visual}-2027.pdf`,
 }));
