@@ -51,7 +51,15 @@ async function showPlayer(section) {
 }
 
 try {
-  for (const [width, format, activateBeforeScroll] of [[1440, 'paysage', true], [390, 'portrait', false]]) {
+  const nativeCases = [
+    ['/bts/mos', 1440, '/bts-mos/paysage.mp4', true],
+    ['/bts/mos', 390, '/bts-mos/portrait.mp4', false],
+    ['/formations-securite/aps', 1440, '/aps/presentation.mp4', true],
+    ['/formations-securite/a3p-apr', 390, '/a3p/presentation.mp4', false],
+    ['/dirigeant', 390, '/desp/initiale-ou-vae.mp4', false],
+    ['/vaedirigeant', 1440, '/desp/initiale-ou-vae.mp4', true],
+  ];
+  for (const [path, width, file, activateBeforeScroll] of nativeCases) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     if (!activateBeforeScroll) {
       // Headless Chromium can allow sound even on a fresh visit. Exercise the
@@ -66,14 +74,17 @@ try {
         };
       });
     }
-    await page.goto(base + '/bts/mos', { waitUntil: 'domcontentloaded' });
+    await page.goto(base + path, { waitUntil: 'domcontentloaded' });
     const section = page.locator('#presentation-video');
     const video = section.locator('video');
-    assert.equal(await video.locator('source').count(), 2);
+    if (path === '/bts/mos') assert.equal(await video.locator('source').count(), 2);
     if (activateBeforeScroll) await page.locator('h1').click();
-    await video.scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => document.querySelector('#presentation-video video')?.currentTime > .2);
-    assert.ok(await video.evaluate((v, orientation) => v.controls && new URL(v.currentSrc).pathname.endsWith('/' + orientation + '.mp4'), format));
+    await page.waitForFunction(() => {
+      const element = document.querySelector('#presentation-video video');
+      element?.scrollIntoView({ block: 'center', behavior: 'instant' });
+      return element?.currentTime > .2;
+    }, null, { polling: 200 });
+    assert.ok(await video.evaluate((v, suffix) => v.controls && new URL(v.currentSrc).pathname.endsWith(suffix), file));
     assert.equal(await video.evaluate(v => v.muted), !activateBeforeScroll);
     if (!activateBeforeScroll) await section.getByRole('heading').click();
     const disable = section.getByRole('button', { name: 'Couper le son' });
@@ -83,7 +94,7 @@ try {
     await section.getByRole('button', { name: 'Activer le son' }).click();
     assert.ok(await video.evaluate(v => !v.paused && !v.muted && v.volume > 0));
     await page.close();
-    console.log(`/bts/mos · ${width}px · ${format} OK`);
+    console.log(`${path} · ${width}px · ${file} OK`);
   }
   const scenarios = [
     ['/formations-securite/aps', 'aps', 'allowed', 37, 1440],
@@ -97,6 +108,8 @@ try {
     const page = await context.newPage();
     await page.setViewportSize({ width, height: 900 });
     await page.addInitScript(installTestPlayer, { policy, initialVolume });
+    // The original YouTube film takes over if a school-hosted MP4 cannot load.
+    await page.route('**/videos/**/*.mp4*', route => route.abort());
     await page.route('https://www.youtube-nocookie.com/embed/**', route => route.fulfill({ contentType: 'text/html', body: '<title>Test</title>' }));
     await page.goto(base + path, { waitUntil: 'domcontentloaded' });
     const section = page.locator(`[data-film="${film}"]`);

@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import styles from './AcademyExperience.module.css';
 
-const filmUrl = '/videos/contact-integrale-academy-v2.mp4';
+const filmUrl = '/videos/contact-integrale-academy-v2.mp4?v=2';
 const posterUrl = '/videos/contact-integrale-academy-v2-poster.webp';
 const appointmentUrl = 'https://assistance-alw9.onrender.com/demande-informations-formations';
 
