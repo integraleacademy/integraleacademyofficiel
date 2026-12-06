@@ -120,12 +120,10 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
       heading={shortName} accent={isMos ? "Management opérationnel de la sécurité" : training.title}
       title="Votre prochain chapitre commence ici"
       tagline={isMos ? 'Apprenez à prendre les commandes' : journey.opening.heading.join(' ')}
-      description={<><p>{isMos ? 'Organiser les missions, encadrer une équipe, accompagner un client. Construisez votre avenir dans la sécurité avec l’expérience de l’alternance.' : course.summary}</p><p>Déposez votre dossier sur le portail des admissions.{parcoursup && ' Vous pouvez aussi formuler un vœu sur Parcoursup.'}</p></>}
+      description={<p>{isMos ? 'Organiser les missions, encadrer une équipe, accompagner un client. Construisez votre avenir dans la sécurité avec l’expérience de l’alternance.' : course.summary}</p>}
       illustration={btsHeroArtwork[code]} caption={isMos ? 'Du terrain au management' : training.category}
       primaryAction={{ href: ADMISSIONS_URL, label: 'S’inscrire en ligne', newTab: true }}
       secondaryAction={parcoursup ? { href: '#candidature-parcoursup', label: <span className={styles.heroParcoursup}><span>Formuler un vœu sur</span><ParcoursupLogo /><Arrow /></span> } : { href: '#programme', label: <span className={styles.heroParcoursup}>Découvrir le programme <Arrow /></span> }}
-      additionalAction={<a href={contactHref} className={styles.heroAdviser}>Une question ? Parler à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS <Arrow /></a>}
-      highlights={['Après le bac', isGpme ? '2 ans en alternance' : '1 350 heures de formation', 'Puget-sur-Argens ou à distance']}
     >
       <AcademicSummary name={shortName} lead={<>0 €<sup>*</sup></>} caption={<>de frais de scolarité<br />pour l’apprenti</>}
         facts={[[ 'La durée', '2 ans', 'de formation' ], [ 'Le rythme', 'Alternance', 'école + entreprise' ], [ 'Votre format', 'Présentiel ou 100 % en ligne', 'à distance, en visioconférence' ]]}>
