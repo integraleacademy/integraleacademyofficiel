@@ -71,7 +71,7 @@ export function BachelorReferencePage({ course, detail, images, jobs, campus, re
     <HigherStudyProgram course={course} detail={detail} name={name} />
     <section id="dates-tarifs" className={`${styles.section} ${styles.tinted}`}><div className={styles.container}>
       <Heading label="02 / Votre rentrée" title={<>Septembre 2027<br /><span>{dms ? 'Une année en alternance' : 'Votre rentrée en alternance'}</span></>}
-        text={dms ? 'Du 1er septembre 2027 au 31 août 2028, les périodes de cours de deux semaines alternent avec le travail chez votre employeur.' : 'Le jour de rentrée, le lieu, le détail des cours et les dates d’examen seront précisés par l’école.'} />
+        text={dms ? 'Le Bachelor DMS se déroule du 1er septembre 2027 au 31 août 2028. Les cours ont lieu par périodes de deux semaines au centre de formation. En juillet et août 2028, vous êtes en entreprise.' : 'Le jour de rentrée, le lieu, le détail des cours et les dates d’examen seront précisés par l’école.'} />
       <div className={styles.fundingGrid}><HigherStudyAlternance course={course} detail={detail} name={name} />
         <ApprenticeshipFundingCard /></div>
       {dms && <Disclosure title="Voir les périodes de cours et les semaines en entreprise"><ul>{dmsPeriods.map(period => <li key={period.start}><strong>{formatSessionPeriod(period.start, period.end)}</strong> · {period.course ? `${period.course} · ${period.hours} h · ${period.topic}` : 'En entreprise'}</li>)}</ul></Disclosure>}
