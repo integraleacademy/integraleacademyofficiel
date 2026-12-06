@@ -38,7 +38,7 @@ export function GlobalMobileCTA() {
   const isContact = pathname.replace(/\/+$/, '') === '/contact';
   const InformationLink = isContact ? 'a' : Link;
 
-  if (isUpcomingCoursePath(pathname) || isCertificationProjectPath(pathname) || hasDedicatedMobileCta(pathname)) {
+  if (pathname === '/club-partenaires' || isUpcomingCoursePath(pathname) || isCertificationProjectPath(pathname) || hasDedicatedMobileCta(pathname)) {
     return null;
   }
 

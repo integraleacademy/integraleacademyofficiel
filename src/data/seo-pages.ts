@@ -180,6 +180,11 @@ export const seoPages: Record<string, SeoPage> = {
     description: 'Recrutez et formez vos équipes avec Intégrale Academy : alternance, BTS MOS et parcours adaptés aux besoins des entreprises de sécurité privée.',
     label: 'Solutions entreprises',
   },
+  '/club-partenaires': {
+    title: 'Le Club Partenaires',
+    description: 'Rencontrez les entreprises du territoire et les étudiants d’Intégrale Academy à Puget-sur-Argens. Découvrez les petits déjeuners du Club et proposez votre première action.',
+    label: 'Club Partenaires', noindex: true,
+  },
   '/contact': {
     title: 'Contact et admission en formation',
     description: 'Contactez Intégrale Academy pour choisir votre formation, connaître les dates, préparer votre admission ou étudier votre financement avec notre équipe.',
