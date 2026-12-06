@@ -1,0 +1,16 @@
+/* The full badge fits beside the APS content above this width. */
+@media (min-width: 1024px) and (max-width: 1664px) {
+  a.inCourseMargin {
+    right: .45rem;
+    width: 3rem;
+    min-height: 3rem;
+    flex-direction: column;
+    gap: .1rem;
+    padding: .3rem .1rem;
+    border-radius: .8rem;
+  }
+
+  .inCourseMargin > span:first-child { width: 1.5rem; height: 1.5rem; box-shadow: none; }
+  .inCourseMargin strong { font-size: .95rem; }
+  .inCourseMargin .detail { display: none; }
+}
