@@ -24,6 +24,8 @@
   line-height: 1.04;
   text-wrap: balance;
 }
+/* Closing the welcome dialog moves focus here so reading can resume at the heading. */
+.heroCopy h1[tabindex='-1']:focus { outline: none; }
 .heroCopy h1 em { position: relative; z-index: 1; display: block; width: fit-content; margin-top: .13em; color: rgb(var(--accent-strong)); font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; letter-spacing: -.045em; transform-origin: left center; animation: homeHeightZoom 1.6s .72s both; }
 @keyframes homeHeightZoom {
   0%, 16% { transform: scale(1); animation-timing-function: cubic-bezier(.12, .8, .2, 1); }
