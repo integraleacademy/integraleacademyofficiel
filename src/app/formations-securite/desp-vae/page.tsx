@@ -225,7 +225,13 @@ export default async function DespVaePage(){
         <section className="page-container py-8"><h2 className="text-2xl font-black">Ce qui est inclus dans les {despVaeAdmin.price}</h2>{includedEntries.length>0 ? <div className="mt-5 grid gap-3">{includedEntries.map(([key,value])=><FeatureCard key={key} title={key}>{String(value)}</FeatureCard>)}</div> : <Note>Un devis détaillé précisant les prestations incluses est remis avant tout engagement.</Note>}</section>
       </>}
       enrollment={<>
-        <TrainingEnrollmentSection number="08" title="Votre inscription en VAE" steps={['Diagnostic du parcours', 'Étude du financement et devis', 'Dossier de faisabilité', 'Décision de recevabilité', 'Accompagnement individuel']}
+        <TrainingEnrollmentSection number="08" title="Votre inscription en VAE" steps={[
+          { title: 'Diagnostic du parcours', description: 'Vous échangez sur vos expériences en lien avec les activités du dirigeant.' },
+          { title: 'Étude du financement et devis', description: 'L’équipe vous remet un devis détaillé pour étudier la prise en charge de votre accompagnement.' },
+          { title: 'Dossier de faisabilité', description: 'Vous décrivez votre parcours et les activités exercées en lien avec le titre DESP.' },
+          { title: 'Décision de recevabilité', description: 'Vous recevez la décision qui détermine la suite de votre démarche.' },
+          { title: 'Accompagnement individuel', description: 'Vous préparez votre dossier de validation, vos preuves et votre présentation devant le jury.' },
+        ]}
           intro={despVaeAdmin.durationNote} registration={{href:'/contact?formation=desp-vae', label:'Recevoir un devis VAE'}}
           optionsHeading="Financements" fundingTitle="Simulez votre reste à charge" fundingNote={<><p>Estimez le montant restant après vos aides et votre CPF.</p><p>Le financement porte sur les prestations prévues au devis. Il ne signifie pas que la recevabilité ou la réussite devant le jury est garantie.</p></>}
           options={despVaeAdmin.financing.map((text, index) => [fundingLabels[index], text])}

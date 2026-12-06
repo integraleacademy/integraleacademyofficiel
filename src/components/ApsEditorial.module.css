@@ -1,17 +1,14 @@
 .enrollment { background:#f6f4ee; color:#192f41; padding:clamp(3.25rem,6vw,6rem) 0; scroll-margin-top:5rem; }
 .wrap { width:var(--site-content-width); margin-inline:auto; }
 .kicker { color:#64502e; font-size:.72rem; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
-.intro { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:1.5rem 3rem; margin-top:.75rem; }
+.intro { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:1.5rem 3rem; margin:.75rem 0 clamp(2rem,4vw,3.5rem); }
 .intro h2,.funding h3,.options h3 { font-size:clamp(1.8rem,3.5vw,3.35rem); font-weight:700; letter-spacing:-.047em; line-height:1.07; text-wrap:balance; }
 .intro h2 span { display:block; }
 .intro h2 span:last-child { color:#315b71; font-family:Georgia,serif; font-weight:400; font-style:italic; }
 .intro p { max-width:78ch; margin-top:1rem; color:#435666; line-height:1.7; }
-.steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:1.35rem; margin:clamp(2rem,4vw,3.5rem) 0; padding:0; list-style:none; }
-.steps li { display:flex; flex-direction:column; align-items:start; gap:.8rem; border-top:2px solid #c2c9c7; padding-top:.85rem; min-width:0; }
-.stepNumber { font-family:Georgia,serif; font-size:1.55rem; line-height:1; color:#526a78; }
-.steps h3,.option h4 { font-size:1.05rem; font-weight:750; line-height:1.28; }
-.steps p,.option p { color:#435667; margin-top:.45rem; font-size:.92rem; line-height:1.55; }
-.steps a,.identity a { display:inline-block; margin-top:.55rem; font-size:.86rem; font-weight:700; text-decoration:underline; text-underline-offset:.2em; }
+.option h4 { font-size:1.05rem; font-weight:750; line-height:1.28; }
+.option p { color:#435667; margin-top:.45rem; font-size:.92rem; line-height:1.55; }
+.identity a { display:inline-block; margin-top:.55rem; font-size:.86rem; font-weight:700; text-decoration:underline; text-underline-offset:.2em; }
 .funding { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.1fr) minmax(0,.88fr); align-items:center; gap:clamp(1rem,2.5vw,2.2rem); border-radius:1.5rem; background:#193547; color:#fffaf0; padding:clamp(1.3rem,3.5vw,2.6rem); }
 .funding .kicker { color:#f0cb83; margin-bottom:.55rem; }
 .funding h3,.options h3 { font-size:clamp(1.75rem,2.6vw,2.65rem); }
@@ -64,8 +61,6 @@
   .schoolIntro { grid-template-columns: 1fr; gap: 1.25rem; }
 }
 @media(max-width:640px) {
-  .steps { grid-template-columns:1fr; gap:.75rem; }
-  .steps li { display:grid; grid-template-columns:2rem minmax(0,1fr); gap:.7rem; }
   .funding,.fundingActions,.optionGrid { grid-template-columns:1fr; }
   .fundingActions { grid-column:auto; }
   .identity { border-inline:0; border-top:1px solid #ffffff38; padding:1rem 0 0; }

@@ -1,5 +1,6 @@
 import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
 import { EnrollmentContact } from './EnrollmentContact';
+import { AdmissionTimeline } from './AdmissionTimeline';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
 import { TrainingCourseSections, TrainingReferencePage, TrainingReferenceHero, TrainingReferenceSection as Section, TrainingReferenceMissions, TrainingReferenceCampus, TrainingReferenceContact, TrainingReferenceMobileBar } from '@/components/TrainingReferenceLayout';
 import { TrainingCourseTestimonials } from '@/components/TrainingCourseTestimonials';
@@ -307,12 +308,10 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
                 <h2><span>Du premier appel à votre entrée en formation.</span><span>Nous vous accompagnons de A à Z</span></h2>
                 <p><strong>Un parcours vérifié avant la rentrée</strong><br />L’admission tient compte des délais de financement et d’instruction CNAPS. Il est recommandé d’engager les démarches dès que votre projet est confirmé.</p>
               </div><CTA href={registrationFormUrl}>Commencer mon inscription →</CTA></header>
-              <ol className={editorial.steps}>{a3pEnrollmentSteps.map(([number, title, body]) => (
-                <li key={number}><span className={editorial.stepNumber}>{number.padStart(2, '0')}</span><div><h3>{title}</h3><p>{body}</p>
-                  {number === '1' && <EnrollmentContact />}
-                  {number === '3' && <a href={a3pContact('financement-a3p')}>Étudier mon financement →</a>}
-                </div></li>
-              ))}</ol>
+              <AdmissionTimeline firstAction={<EnrollmentContact />} steps={a3pEnrollmentSteps.map(([number, title, description]) => ({
+                title, description,
+                action: number === '3' && <a href={a3pContact('financement-a3p')}>Étudier mon financement</a>,
+              }))} />
               <article className={editorial.funding}>
                 <div className={editorial.fundingTitle}><p className={editorial.kicker}>Votre financement</p><h3>Préparez votre financement</h3><p className="mt-3 text-sm text-white/80">Simulez votre reste à charge. Estimez le montant restant après vos aides et votre CPF.</p></div>
                 <div className={editorial.identity}><p>Vous envisagez d’utiliser votre CPF ?</p><p>Pour valider votre inscription sur Mon Compte Formation, préparez votre accès FranceConnect+.</p>

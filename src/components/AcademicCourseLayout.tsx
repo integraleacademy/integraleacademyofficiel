@@ -1,8 +1,9 @@
 import Image from 'next/image';
 import { ADMISSIONS_URL } from '@/data/admissions';
+import type { ManualIllustration } from '@/data/manualIllustrations';
 import type { ReactNode } from 'react';
 import styles from './BtsMosExperience.module.css';
-import timeline from './AdmissionTimeline.module.css';
+import { AdmissionTimeline } from './AdmissionTimeline';
 
 export function Arrow() {
   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -48,30 +49,10 @@ export function DirectAdmissionsCard({ label, description, note = 'L’équipe a
 export function AcademicAdmissionSteps({ steps, firstAction, timelineArtwork }: {
   steps: readonly (readonly string[])[];
   firstAction?: ReactNode;
-  timelineArtwork?: { src: string; alt: string };
+  timelineArtwork?: ManualIllustration;
 }) {
-  const StepHeading = timelineArtwork ? 'h4' : 'h3';
-  const endOfTitle = 'à votre rentrée';
-  const intro = <>
-    <p className={timelineArtwork ? timeline.eyebrow : styles.eyebrow}>Et ensuite ?</p>
-    <h3 id={timelineArtwork ? 'titre-etapes-candidature' : undefined}>De votre candidature {timelineArtwork ? <span>{endOfTitle}</span> : endOfTitle}</h3>
-  </>;
-  const list = <ol className={timelineArtwork ? timeline.steps : styles.admissionSteps} role={timelineArtwork ? 'list' : undefined}>
-    {steps.map(([title, text], index) => <li key={title}>
-      <span className={timelineArtwork ? timeline.number : styles.admissionStepNumber} aria-hidden={timelineArtwork ? true : undefined}>0{index + 1}</span>
-      <StepHeading>{title}</StepHeading><p>{text}</p>{index === 0 && firstAction}
-    </li>)}
-  </ol>;
-  if (!timelineArtwork) return <><div className={styles.admissionIntro}>{intro}</div>{list}</>;
-  return <section id="etapes-candidature" aria-labelledby="titre-etapes-candidature" className={timeline.journey}>
-    <header className={timeline.cover}>
-      <div className={timeline.coverText}>{intro}</div>
-      <div className={timeline.art}>
-        <Image src={timelineArtwork.src} alt={timelineArtwork.alt} fill sizes="(max-width: 599px) 31vw, (max-width: 1099px) 38vw, 29vw" />
-      </div>
-    </header>
-    {list}
-  </section>;
+  return <AdmissionTimeline id="etapes-candidature" title="De votre candidature" accent="à votre rentrée"
+    steps={steps.map(([title, description]) => ({ title, description }))} firstAction={firstAction} artwork={timelineArtwork} />;
 }
 
 export function ApprenticeshipFundingCard({ children, note }: { children?: ReactNode; note?: ReactNode }) {
