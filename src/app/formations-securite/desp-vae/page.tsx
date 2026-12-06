@@ -134,7 +134,7 @@ export default async function DespVaePage(){
     />
 
 
-    <CourseFilm film="desp" followPageSound title="Le métier visé par la VAE"
+    <CourseFilm film="desp" title="Le métier visé par la VAE"
       description="Cette présentation du DESP donne un aperçu des responsabilités du dirigeant. Lesquelles exercez-vous déjà dans votre entreprise ?" />
 
     <CourseJourney course="desp-vae">

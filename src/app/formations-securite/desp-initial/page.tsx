@@ -126,7 +126,7 @@ export default async function DespInitialPage(){
     />
 
 
-    <CourseFilm film="desp" followPageSound title="Préparer son projet d’entreprise"
+    <CourseFilm film="desp" title="Préparer son projet d’entreprise"
       description="Créer sa société de sécurité privée, la gérer et encadrer son équipe. Découvrez ce que vous préparez en formation DESP." />
 
     <CourseJourney course="desp-initial">

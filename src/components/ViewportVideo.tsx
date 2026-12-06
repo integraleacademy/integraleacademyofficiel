@@ -2,17 +2,16 @@
 
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type RefObject } from 'react';
 import { PlayWithSound } from './PlayWithSound';
-import { courseFilmSound, playVisibleFilm } from '@/lib/course-film-sound';
+import { onFilmActivation, playVisibleFilm, prefersMutedFilms, rememberFilmMute } from '@/lib/course-film-sound';
 
 type Props = ComponentPropsWithoutRef<'video'> & {
   videoRef?: RefObject<HTMLVideoElement | null>;
   defer?: boolean;
-  followPageSound?: boolean;
   onAutoplayBlockedChange?: (blocked: boolean) => void;
 };
 
-/** Start visible films silently until the viewer chooses sound. */
-export function ViewportVideo({ videoRef, defer = false, followPageSound = false, onAutoplayBlockedChange, poster, children, ...props }: Props) {
+/** Start each visible film with sound when permitted, preserving manual pauses and mutes. */
+export function ViewportVideo({ videoRef, defer = false, onAutoplayBlockedChange, poster, children, ...props }: Props) {
   const localRef = useRef<HTMLVideoElement>(null);
   const ref = videoRef ?? localRef;
   const [approaching, setApproaching] = useState(false);
@@ -40,66 +39,92 @@ export function ViewportVideo({ videoRef, defer = false, followPageSound = false
     const video = ref.current;
     if (!video) return;
     const element = video;
-    const preference = followPageSound ? courseFilmSound(element) : undefined;
-    const page = followPageSound ? element.closest('[data-course-design]') : null;
-    element.muted = preference?.muted ?? true;
     let visible = false;
     let manualPause = false;
-    let waitingForSound = false;
+    let yieldedToOtherFilm = false;
+    let waitingForInput = false;
+    let mutedByPolicy = false;
+    let expectedMute = element.muted || element.volume === 0;
     let pending = false;
+    let attempt = 0;
     let stoppedByViewport = false;
     let disposed = false;
 
     function shouldPlay() {
-      return !disposed && visible && !document.hidden && !manualPause && !element.ended;
+      return !disposed && visible && !document.hidden && !manualPause && !yieldedToOtherFilm && !element.ended;
     }
 
     function setWaiting(value: boolean) {
-      waitingForSound = value;
+      waitingForInput = value;
       setBlocked(value);
       onAutoplayBlockedChange?.(value);
     }
     setWaiting(false);
 
-    async function play() {
-      if (pending) return;
+    function setAutomaticMute(muted: boolean) {
+      expectedMute = muted || element.volume === 0;
+      if (element.muted !== muted) element.muted = muted;
+    }
+
+    async function play(fromGesture = false) {
+      if (!shouldPlay() || (pending && !fromGesture)) return;
+      const currentAttempt = ++attempt;
       pending = true;
+      setAutomaticMute(prefersMutedFilms() || mutedByPolicy);
       try {
-        await playVisibleFilm(element, shouldPlay);
+        await playVisibleFilm(element, () => currentAttempt === attempt && shouldPlay(), () => {
+          mutedByPolicy = true;
+          setAutomaticMute(true);
+        });
       } catch (error) {
-        if (error instanceof DOMException && error.name === 'NotAllowedError' && shouldPlay()) {
+        if (currentAttempt === attempt && shouldPlay() && error instanceof DOMException && error.name === 'NotAllowedError') {
           element.autoplay = false;
           setWaiting(true);
         }
       } finally {
-        pending = false;
+        if (currentAttempt === attempt) pending = false;
       }
     }
 
-    function sync() {
+    function sync(entering = false) {
       if (disposed) return;
-      element.autoplay = shouldPlay() && !waitingForSound;
+      element.autoplay = shouldPlay() && !waitingForInput;
       if (!visible || document.hidden) {
         if (!element.paused) {
           stoppedByViewport = true;
           element.pause();
         }
-      } else if (shouldPlay() && element.paused && !waitingForSound) {
+      } else if (shouldPlay() && !waitingForInput && (element.paused || entering)) {
         void play();
       }
     }
 
+    function syncPlayback() { sync(); }
+
     startWithSound.current = () => {
       if (document.hidden || disposed) return;
-      if (preference) preference.muted = false;
+      rememberFilmMute(false);
       if (element.volume === 0) element.volume = 1;
-      element.muted = false;
+      mutedByPolicy = false;
       manualPause = false;
-      void play();
+      yieldedToOtherFilm = false;
+      setWaiting(false);
+      void play(true);
     };
 
+    const stopListeningForActivation = onFilmActivation(() => {
+      if ((!mutedByPolicy && !waitingForInput) || prefersMutedFilms()) return;
+      mutedByPolicy = false;
+      setWaiting(false);
+      if (shouldPlay()) void play(true);
+    });
+
     function onVolumeChange() {
-      if (preference) preference.muted = element.muted || element.volume === 0;
+      const muted = element.muted || element.volume === 0;
+      if (expectedMute === muted) return;
+      expectedMute = muted;
+      mutedByPolicy = false;
+      rememberFilmMute(muted);
     }
 
     function clearBlocked() { setWaiting(false); }
@@ -109,64 +134,75 @@ export function ViewportVideo({ videoRef, defer = false, followPageSound = false
       element.autoplay = shouldPlay();
     }
     function onPause() {
-      if (!stoppedByViewport && visible && !document.hidden && !element.ended && element.readyState > 0) {
+      const automatic = stoppedByViewport;
+      stoppedByViewport = false;
+      if (pending || !element.paused || !shouldPlay() || element.error || element.readyState === 0) return;
+      // A late pause from the initial muted autoplay can arrive after the film has entered view.
+      if (automatic || navigator.userActivation?.hasBeenActive === false) {
+        sync();
+      } else {
         manualPause = true;
         element.autoplay = false;
       }
-      stoppedByViewport = false;
     }
     function onPlay() {
       manualPause = false;
+      yieldedToOtherFilm = false;
       if (!visible || document.hidden) sync();
-      else if (page) element.dispatchEvent(new Event('course-film-playing', { bubbles: true }));
+      else element.dispatchEvent(new Event('course-film-playing', { bubbles: true }));
     }
     function pauseForOtherFilm(event: Event) {
       if (event.target === element || element.paused) return;
+      yieldedToOtherFilm = true;
       stoppedByViewport = true;
       element.pause();
     }
+    function setVisible(next: boolean) {
+      const entering = !visible && next;
+      visible = next;
+      if (entering) yieldedToOtherFilm = false;
+      sync(entering);
+    }
     function measure() {
       const rect = element.getBoundingClientRect();
-      visible = rect.height > 0 && rect.width > 0 && rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
-      sync();
+      setVisible(rect.height > 0 && rect.width > 0 && rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth);
     }
 
     const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
-      if (!visible && entry.isIntersecting && preference) element.muted = preference.muted;
-      visible = entry.isIntersecting;
-      sync();
+      setVisible(entry.isIntersecting);
     }, { threshold: 0 });
     observer?.observe(element);
-    page?.addEventListener('course-film-playing', pauseForOtherFilm);
+    document.addEventListener('course-film-playing', pauseForOtherFilm);
     if (!observer) window.addEventListener('scroll', measure, { passive: true });
     element.addEventListener('playing', onPlaying);
     element.addEventListener('error', clearBlocked);
     element.addEventListener('pause', onPause);
     element.addEventListener('play', onPlay);
-    element.addEventListener('loadstart', sync);
-    element.addEventListener('canplay', sync);
+    element.addEventListener('loadstart', syncPlayback);
+    element.addEventListener('canplay', syncPlayback);
     element.addEventListener('volumechange', onVolumeChange);
-    document.addEventListener('visibilitychange', sync);
+    document.addEventListener('visibilitychange', syncPlayback);
     window.addEventListener('pageshow', measure);
     measure();
     return () => {
       disposed = true;
+      stopListeningForActivation();
       startWithSound.current = null;
       observer?.disconnect();
-      page?.removeEventListener('course-film-playing', pauseForOtherFilm);
+      document.removeEventListener('course-film-playing', pauseForOtherFilm);
       window.removeEventListener('scroll', measure);
       window.removeEventListener('pageshow', measure);
-      document.removeEventListener('visibilitychange', sync);
-      element.removeEventListener('loadstart', sync);
+      document.removeEventListener('visibilitychange', syncPlayback);
+      element.removeEventListener('loadstart', syncPlayback);
       element.removeEventListener('volumechange', onVolumeChange);
-      element.removeEventListener('canplay', sync);
+      element.removeEventListener('canplay', syncPlayback);
       element.removeEventListener('playing', onPlaying);
       element.removeEventListener('error', clearBlocked);
       element.removeEventListener('pause', onPause);
       element.removeEventListener('play', onPlay);
       element.pause();
     };
-  }, [ref, followPageSound, onAutoplayBlockedChange]);
+  }, [ref, onAutoplayBlockedChange]);
 
   return <>
     <video {...props} poster={!defer || approaching ? poster : undefined} ref={ref} autoPlay muted playsInline>{children}</video>
