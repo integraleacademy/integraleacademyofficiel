@@ -19,7 +19,7 @@ test('les deux routes utilisent la galerie de dossiers adaptée', () => {
   assert.match(btsPage, /btsPresentationDossiers/);
 });
 
-test('les six dossiers professionnels ouvrent les PDF 2027 et la galerie propose les brochures des sept BTS', () => {
+test('les six parcours professionnels et les sept BTS ouvrent les PDF publics 2027', () => {
   const [professional, bts] = data.split('export const btsPresentationDossiers');
   const files = [...professional.matchAll(/href: '(\/documents\/[^'#]+\.pdf)(?:#[^']+)?'/g)].map(match => match[1]);
   assert.equal(files.length, 6);
@@ -28,9 +28,12 @@ test('les six dossiers professionnels ouvrent les PDF 2027 et la galerie propose
   assert.match(professional, /brochure-desp-2027\.pdf#page=20/);
   assert.match(bts, /btsHighlights.map/);
   for (const code of ['mos','mco','ndrc','ci','pi','cg','gpme']) {
-    assert.ok(existsSync(`public/images/brochures-bts/${code}.webp`));
+    assert.ok(existsSync(`public/images/dossiers/bts-${code}-2027.webp`));
+    assert.equal(readFileSync(`public/documents/bts/bts-${code}-2027.pdf`).subarray(0, 5).toString(), '%PDF-');
   }
-  assert.match(gallery, /<BtsBrochureButton gallery/);
+  assert.ok(bts.includes('href: `/documents/bts/bts-${course.visual}-2027.pdf`'));
+  assert.doesNotMatch(gallery, /BtsBrochureButton|Recevoir la brochure|sessionStorage/);
+  assert.doesNotMatch(component, /recevez|par e-mail/i);
   for (const match of data.matchAll(/image: '(\/images\/[^']+)'/g)) assert.ok(existsSync(`public${match[1]}`));
 });
 
@@ -39,8 +42,8 @@ test('la galerie est accessible, responsive et ouvre les documents dans un nouve
   assert.match(styles, /@media \(max-width: 960px\)[\s\S]*?\.grid\s*\{ grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(gallery, /target="_blank"/);
   assert.match(gallery, /rel="noopener noreferrer"/);
-  assert.match(gallery, /Consulter le dossier de présentation/);
-  assert.match(gallery, /Consulter la fiche/);
+  assert.match(gallery, /<a id=\{id\} data-dossier-card[\s\S]*?href=\{href\} target="_blank"/);
+  assert.match(gallery, /Consulter la brochure/);
   assert.match(gallery, /loading="lazy"/);
   assert.match(component, /https:\/\/admissions\.integraleconnect\.com\//);
 });
