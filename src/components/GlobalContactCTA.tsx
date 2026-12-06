@@ -94,7 +94,7 @@ export function GlobalContactCTA() {
   if (pathname === '/') return <HomeContactCTA />;
 
   return (
-    <section className="px-4 py-10 sm:py-12 md:py-16" aria-labelledby="global-contact-cta-title">
+    <section className="px-4 py-10 sm:py-12 md:py-16" aria-labelledby="global-contact-cta-title" data-course-motto={pathname?.startsWith('/formations-securite/') || undefined}>
       <div className="page-container">
         <div ref={shellRef} onMouseMove={updateSpotlight} className={`${styles.shell} ${isVisible ? styles.shellVisible : ''}`}>
           <div className={styles.inner}>
