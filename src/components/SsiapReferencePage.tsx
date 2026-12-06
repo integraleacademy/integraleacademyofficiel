@@ -61,10 +61,10 @@ const prerequisites = [
 const enrollment = [
   { title: 'Échange avec un conseiller' },
   { title: 'Vérification du secourisme', description: 'Préparez votre justificatif de secourisme pour que l’équipe puisse vérifier sa validité.',
-    action: <a href="#admission">Consulter les prérequis →</a> },
+    action: <a href="#admission">Consulter les prérequis</a> },
   { title: 'Test de rédaction', description: 'Vous retranscrivez une anomalie sur une main courante.' },
   { title: 'Dossier médical et financement', description: 'Faites compléter le certificat médical et étudiez votre financement avec votre conseiller.',
-    action: <a href="/documents/certificat-medical-ssiap.pdf" target="_blank" rel="noopener noreferrer">Télécharger le certificat médical (PDF) ↗</a> },
+    action: <a href="/documents/certificat-medical-ssiap.pdf" target="_blank" rel="noopener noreferrer">Télécharger le certificat médical (PDF)</a> },
   { title: 'Confirmation de l’inscription', description: 'L’équipe vous confirme votre inscription à la session choisie.' },
 ];
 

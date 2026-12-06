@@ -9,7 +9,7 @@ export const globalFaq = [
   },
   {
     q: 'Quelle formation choisir pour devenir agent de sécurité privée ?',
-    a: 'Pour travailler en surveillance ou en gardiennage, le titre d’agent de prévention et de sécurité (TFP APS) prépare aux missions d’agent. À Puget-sur-Argens, la formation dure 175 heures, avec une partie à distance et une partie au centre. Après la réussite, vous demandez au CNAPS la carte professionnelle correspondant à cette activité.',
+    a: 'Pour travailler en surveillance ou en gardiennage, le titre d’agent de prévention et de sécurité (TFP APS) prépare aux missions d’agent. À Puget-sur-Argens, la formation dure 175 heures, avec une partie à distance et une partie au centre de formation. Après la réussite, vous demandez au CNAPS la carte professionnelle correspondant à cette activité.',
     links: [{ href: '/formations-securite/aps', label: 'Voir la formation APS' }],
   },
   {
@@ -54,7 +54,7 @@ export const globalFaq = [
   },
   {
     q: 'Où trouver les prochaines dates et les places disponibles ?',
-    a: 'Ouvrez le planning, choisissez votre formation et filtrez par lieu. Le détail de chaque session distingue les dates à distance, les journées au centre et l’examen lorsque sa date est connue. Si une session vous intéresse, ouvrez-la pour entamer votre démarche et faire confirmer votre place.',
+    a: 'Ouvrez le planning, choisissez votre formation et filtrez par lieu. Le détail de chaque session distingue les dates à distance, les journées au centre de formation et l’examen lorsque sa date est connue. Si une session vous intéresse, ouvrez-la pour entamer votre démarche et faire confirmer votre place.',
     links: [{ href: '/planning', label: 'Ouvrir le planning des formations' }], featured: true,
   },
   {

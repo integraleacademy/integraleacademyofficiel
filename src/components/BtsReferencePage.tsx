@@ -4,12 +4,11 @@ import { btsApplicationUrl, SEPTEMBER_INTAKE } from '@/data/admissions';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
 import Image from 'next/image';
 import Link from 'next/link';
-import { AdmissionsLink } from './EnrollmentContact';
-import { AcademicAdmissionSteps, AcademicSummary, ApprenticeshipFundingCard, Apply, Arrow, Disclosure, Heading, List, ParcoursupLogo } from './AcademicCourseLayout';
+import { AcademicSummary, ApprenticeshipFundingCard, Apply, Arrow, Disclosure, Heading, List, ParcoursupLogo } from './AcademicCourseLayout';
 import { ApsFacilitiesSections } from '@/components/ApsFacilitiesSections';
 import { TrainingProgramExplorer, type TrainingProgramUnit } from '@/components/TrainingProgramExplorer';
 import { BtsStudentReviews } from '@/components/TrainingCourseTestimonials';
-import { BtsAdmissionChoices } from './BtsAdmissionChoices';
+import { AcademicAdmissionsSection } from './AcademicAdmissionsSection';
 import { BtsIllustratedBenefits } from '@/components/BtsIllustratedBenefits';
 import { BtsPreparationPanel } from '@/components/BtsPreparationPanel';
 import { BtsMission, BtsCalendar } from '@/components/BtsExperience';
@@ -282,20 +281,15 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
       <BtsIllustratedBenefits courseName={shortName} artwork={btsMosArtwork} />
     </section>
 
-    <section id="admission" aria-labelledby="titre-candidature-bts" className={`${styles.section} ${styles.admission}`}>
-      <div className={styles.container}>
-        <BtsAdmissionChoices code={code} shortName={shortName} applicationUrl={applicationUrl} parcoursup={parcoursup} phone={phone} email={email} />
-        <AcademicAdmissionSteps steps={admissionSteps(Boolean(parcoursup))}
-          firstAction={<AdmissionsLink href={applicationUrl}>Candidater</AdmissionsLink>} />
-        <Disclosure title="Les conditions d’admission et d’alternance">
+    <AcademicAdmissionsSection code={code} shortName={shortName} applicationUrl={applicationUrl} parcoursup={parcoursup} phone={phone} email={email}
+      steps={admissionSteps(Boolean(parcoursup))}
+      conditions={<>
           <p>Le BTS est accessible après un baccalauréat ou un titre équivalent, sous réserve de l’étude de votre dossier.</p><List items={course.admission} />
           {!isMos && course.specificPanel && <><h4>{course.specificPanel.title}</h4><p>{course.specificPanel.body}</p><List items={course.specificPanel.items} /></>}
           <a className={styles.textLink} href={`#${preparationId}`}>{isMos ? 'Comprendre les démarches de carte professionnelle' : 'Préparer mes démarches en entreprise'} <Arrow /></a>
-        </Disclosure>
-        <BtsPreparationPanel id={preparationId} course={course} isMos={isMos} schoolDays={rhythm.schoolDays} contactHref={contactHref} />
-        <BtsQuestionsPanel id={`contact-${code}`} emailHref={email} />
-      </div>
-    </section>
+      </>}
+      preparation={<BtsPreparationPanel id={preparationId} course={course} isMos={isMos} schoolDays={rhythm.schoolDays} contactHref={contactHref} />}
+      contact={<BtsQuestionsPanel id={`contact-${code}`} emailHref={email} />} />
 
     <BtsStudentReviews />
 

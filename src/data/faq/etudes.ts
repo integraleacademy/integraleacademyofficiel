@@ -70,7 +70,7 @@ export const titleQuestions = [
   },
   {
     q: 'Comment candidater à un titre professionnel sans avoir encore d’employeur ?',
-    a: 'Sur la fiche du métier, cliquez sur « Candidater à ce titre ». Le formulaire s’ouvre avec votre formation déjà sélectionnée. Vous pouvez envoyer votre dossier pendant votre recherche d’entreprise. Dès qu’un employeur vous propose des missions, communiquez-les au CFA.',
+    a: 'Sur la fiche du métier, cliquez sur « Candidater ». Le formulaire s’ouvre avec votre formation déjà sélectionnée. Vous pouvez envoyer votre dossier pendant votre recherche d’entreprise. Dès qu’un employeur vous propose des missions, communiquez-les au CFA.',
     links: [titres],
   },
   {
@@ -144,7 +144,7 @@ export function professionalTitleQuestions(anchorId: keyof typeof titleAdvice) {
     },
     {
       q: 'Où auront lieu les cours et quel sera mon rythme d’alternance ?',
-      a: 'Les cours se déroulent à Puget-sur-Argens à partir de septembre 2027. La durée du parcours, le nombre d’heures au centre et le calendrier école/entreprise de cette promotion restent à confirmer. Vous pouvez demander le calendrier au service admissions.',
+      a: 'Les cours se déroulent à Puget-sur-Argens à partir de septembre 2027. La durée du parcours, le nombre d’heures au centre de formation et le calendrier école/entreprise de cette promotion restent à confirmer. Vous pouvez demander le calendrier au service admissions.',
       links: [{ href: path + '#dates-tarifs', label: 'Voir les modalités de la rentrée' }],
     },
     {

@@ -345,7 +345,7 @@ export function ApsReferencePage({ sessions }: { sessions: any[] }) {
             </header>
             <AdmissionTimeline firstAction={<EnrollmentContact />} steps={enrollmentSteps.map(([number, title, description]) => ({
               title, description,
-              action: number === '03' && <a href={identityNumeriqueUrl} target="_blank" rel="noopener noreferrer">Créer mon Identité Numérique →</a>,
+              action: number === '03' && <a href={identityNumeriqueUrl} target="_blank" rel="noopener noreferrer">Créer mon Identité Numérique</a>,
             }))} />
             <article className={editorial.funding}>
               <div className={editorial.fundingTitle}><p className={editorial.kicker}>Votre financement</p>

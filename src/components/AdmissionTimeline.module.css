@@ -127,7 +127,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  max-width: 100%;
   min-height: 40px;
+  overflow-wrap: anywhere;
   margin: 0;
   padding: 4px 14px;
   border-radius: 8px;
@@ -136,7 +138,7 @@
   font-size: .9rem;
   font-weight: 700;
 }
-.steps li:first-child .actions > a::after { content: ''; width: 7px; height: 7px; flex: none; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.actions > a::after { content: ''; width: 7px; height: 7px; flex: none; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
 .actions > a:hover { background: #d1e5ef; }
 .journey a:focus-visible { outline: 3px solid #285d78; outline-offset: 3px; }
 

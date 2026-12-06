@@ -310,7 +310,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
               </div><CTA href={registrationFormUrl}>Commencer mon inscription →</CTA></header>
               <AdmissionTimeline firstAction={<EnrollmentContact />} steps={a3pEnrollmentSteps.map(([number, title, description]) => ({
                 title, description,
-                action: number === '3' && <a href={a3pContact('financement-a3p')}>Étudier mon financement →</a>,
+                action: number === '3' && <a href={a3pContact('financement-a3p')}>Étudier mon financement</a>,
               }))} />
               <article className={editorial.funding}>
                 <div className={editorial.fundingTitle}><p className={editorial.kicker}>Votre financement</p><h3>Préparez votre financement</h3><p className="mt-3 text-sm text-white/80">Simulez votre reste à charge. Estimez le montant restant après vos aides et votre CPF.</p></div>

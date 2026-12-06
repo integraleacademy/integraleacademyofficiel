@@ -263,7 +263,7 @@ export default async function VtcPage() {
             { title: 'Planifiez votre premier échange', description: 'Choisissez avec Cassandre la date d’examen qui convient à votre projet.' },
             { title: 'Préparez votre projet', description: 'Avec votre conseillère, vérifiez votre permis, les pièces du dossier et la date limite d’inscription à l’examen.' },
             { title: 'Choisissez votre financement', description: 'Étudiez vos droits CPF, une demande auprès de France Travail ou un règlement personnel.',
-              action: <a href={identityUrl} target="_blank" rel="noopener noreferrer">Préparer mon Identité Numérique →</a> },
+              action: <a href={identityUrl} target="_blank" rel="noopener noreferrer">Préparer mon Identité Numérique</a> },
             { title: 'Finalisez votre inscription', description: 'Avec l’équipe, validez votre dossier et les modalités de règlement avec votre conseillère.' },
             { title: 'Commencez la théorie', description: 'Recevez vos identifiants par e-mail, ouvrez votre première séquence et organisez votre préparation pratique avec l’équipe.' },
           ]}
