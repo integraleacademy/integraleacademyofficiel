@@ -80,7 +80,7 @@ test('les boutons brochure ouvrent le formulaire CRM et les dossiers sont retir√
     assert.doesNotMatch(entry, /href="(?:\/dossiersbts|\/documents\/(?:doubles-pages\/)?bts\/)/);
   }
   const contact = readFileSync('src/lib/contact-request.ts', 'utf8');
-  assert.ok(contact.includes("INFORMATION_REQUEST_URL = 'https://assistance-alw9.onrender.com/demande-informations-formations'"));
+  assert.ok(contact.includes("INFORMATION_REQUEST_URL = '/demande-informations-formations'"));
   assert.match(brochureCard, /<a href=\{INFORMATION_REQUEST_URL\}/);
   for (const route of ['/dossiersbts', '/dossiersfc']) assert.ok(contactCta.includes(`'${route}'`));
 });

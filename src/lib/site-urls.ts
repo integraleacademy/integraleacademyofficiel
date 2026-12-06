@@ -1,3 +1,4 @@
+import { CRM_INFORMATION_REQUEST_URL, INFORMATION_REQUEST_URL } from './contact-request';
 import redirects from '@/data/url-redirects.json';
 
 export const SITE_ORIGIN = 'https://www.integraleacademy.com';
@@ -14,6 +15,9 @@ export function canonicalSiteHref(href: string): string {
   if (!href || href.startsWith('#')) return href;
   try {
     const source = new URL(href, SITE_ORIGIN);
+    if (source.origin + source.pathname.replace(/\/+$/, '') === CRM_INFORMATION_REQUEST_URL) {
+      return INFORMATION_REQUEST_URL + source.search + source.hash;
+    }
     if (!ownedHosts.has(source.hostname)) return href;
     const pathname = source.pathname.replace(/\/+$/, '') || '/';
     const destination = destinations.get(pathname) || destinations.get(decodeURIComponent(pathname));
