@@ -13,8 +13,9 @@ test('le BTS MOS et les titres utilisent la même rubrique de candidature', () =
   assert.match(titles, /<AcademicAdmissionsSection audience="title"/);
   assert.match(titles, /professionalTitleApplicationUrl\(name\)/);
   assert.match(coursePage, /professionalTitleApplicationUrl\(name\)/);
-  assert.match(coursePage, /<AcademicAdmissionMobileActions [^>]+applicationUrl=\{applicationUrl\}/);
-  assert.match(section, /<Apply href=\{applicationUrl\}>Je candidate<\/Apply>/);
+  assert.match(coursePage, /<AcademicAdmissionMobileActions [^>]+applicationUrl=\{action.href\}/);
+  assert.match(section, /actionLabel = 'Je candidate'/);
+  assert.match(section, /<Apply href=\{applicationUrl\}>\{actionLabel\}<\/Apply>/);
   assert.match(section, /<BtsAdmissionChoices [\s\S]*<AcademicAdmissionSteps [\s\S]*<Disclosure [\s\S]*\{preparation\}[\s\S]*\{contact\}/);
 });
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { ADMISSIONS_URL } from '@/data/admissions';
+import { dmsApplicationUrl } from '@/data/admissions';
 import { upcomingFamilies } from '@/data/upcoming-trainings';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { contactInfo } from '@/data/locations';
@@ -64,7 +64,7 @@ function Avatar({ bts, large = false }: { bts: boolean; large?: boolean }) {
 export function ContactExperience({ initialInterest = 'undecided', actions, hours, securityChoice }: {
   securityChoice?: ReactNode;
   initialInterest?: ContactInterest;
-  actions: Record<ContactInterest, { href: string; label: string }>;
+  actions: Record<ContactInterest, { href: string; label: string; courseName?: string }>;
   hours: string;
 }) {
   const [interest, setInterest] = useState<ContactInterest>(initialInterest);
@@ -73,7 +73,7 @@ export function ContactExperience({ initialInterest = 'undecided', actions, hour
   const stepRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const selected = interests.find(item => item.id === interest) ?? interests[interests.length - 1];
   const isBts = !['security', 'vtc', 'undecided'].includes(interest);
-  const adviser = isBts ? advisers.bts : advisers.security;
+  const adviser = isBts && interest !== 'bts' ? { ...advisers.bts, role: 'Service admissions' } : isBts ? advisers.bts : advisers.security;
   const visibleAdvisers = interest === 'undecided' ? [advisers.security, advisers.bts] : [adviser];
   const schoolEmailHref = 'mailto:ecole@integraleacademy.com?subject=Mon%20projet%20de%20formation';
   const action = actions[interest];
@@ -169,12 +169,12 @@ export function ContactExperience({ initialInterest = 'undecided', actions, hour
           </div>
           <div className={styles.adviserActions} key={interest}>
             <span className={styles.projectBadge}><Icon name={selected.icon} />{selected.label}</span>
-            <h3>{selected.next}</h3>
+            <h3>{action.courseName ?? selected.next}</h3>
             <p>{selected.description}</p>
             <ProjectActionLink href={action.href} className={`${school.button} ${styles.primaryAction}`}>
               {action.label}<Icon name="arrow" />
             </ProjectActionLink>
-            {interest === 'bachelors' && action.href !== ADMISSIONS_URL && <Link href={ADMISSIONS_URL} className={school.textLink}>Admissions Bachelor DMS <Icon name="arrow" /></Link>}
+            {interest === 'bachelors' && !action.courseName && <Link href={dmsApplicationUrl} className={school.textLink}>Admissions Bachelor DMS <Icon name="arrow" /></Link>}
             <div className={styles.directContact}>
               <a href={contactInfo.phoneHref} aria-label={`Appeler le standard au ${contactInfo.phone}`}>
                 <Icon name="phone" /><span><small>Standard Intégrale Academy</small>{contactInfo.phone}</span><Icon name="diagonal" />
