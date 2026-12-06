@@ -1,9 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import Image from 'next/image';
+import Link from 'next/link';
+import { Apply } from '@/components/AcademicCourseLayout';
+import { AurelieContactPanel } from '@/components/AurelieContactPanel';
+import adviser from '@/components/BtsMosExperience.module.css';
 import { PageSectionNavigation, type PageChapter } from '@/components/PageSectionNavigation';
 import navigation from '@/components/PageSectionNavigation.module.css';
 import { PlanningIcon, type PlanningIconName } from '@/components/PlanningIcon';
-import { TeamPortrait } from '@/components/TeamPortrait';
 import { getPrisma } from '@/lib/db';
 import { createPageMetadata } from '@/lib/seo';
 import { MembershipForm } from './MembershipForm';
@@ -15,13 +18,13 @@ export const metadata = createPageMetadata('/club-partenaires');
 export const dynamic = 'force-dynamic';
 
 const chapters: PageChapter[] = [
-  ['membres', 'Les membres'], ['participer', 'Participer'], ['rencontres', 'Les rencontres'],
-  ['rejoindre', 'L’adhésion'], ['contact-aurelie', 'Votre contact'],
+  ['participer', 'Le club'], ['rencontres', 'Les événements'], ['rejoindre', 'L’adhésion'],
+  ['membres', 'Les partenaires'], ['contact-aurelie', 'Votre contact'],
 ];
 
-const members = [
+const featuredPartners = [
   { name: 'Private Security Guards', url: 'https://www.privatesecurity.fr/', logo: 'private-security-guards', width: 332, height: 200 },
-  { name: 'Argos Sécurité Privée', url: 'https://www.argos-securite-privee.com/', logo: 'argos-securite-privee', width: 141, height: 65 },
+  { name: 'Argos Sécurité Privée', url: 'https://www.argos-securite-privee.com/', logo: 'argos-securite-privee', width: 347, height: 160 },
   { name: 'Azzera Protect', url: 'https://azzeraprotect.fr/', logo: 'azzera-protect', width: 226, height: 200 },
   { name: 'PSI · Protection Sécurité Intervention', url: 'https://www.protection-securite-incendie-var.fr/', logo: 'psi', width: 550, height: 82 },
   { name: 'Groupe Protector', url: 'https://www.groupe-protector.fr/', logo: 'groupe-protector', width: 520, height: 124 },
@@ -29,23 +32,36 @@ const members = [
 
 const opportunities: { title: string; text: string; example: string; icon: PlanningIconName }[] = [
   {
-    title: 'Recruter un alternant',
-    text: 'Décrivez à Aurélie le poste, le lieu de travail, les horaires et les missions du futur apprenti. L’équipe identifie les formations concernées, relaie votre offre et facilite la rencontre avec les candidats intéressés.',
-    example: 'Une agence de sécurité peut présenter ses missions d’encadrement à une promotion de BTS MOS et rencontrer les étudiants qui se projettent dans ce poste.',
+    title: 'Rencontrer de futurs collaborateurs',
+    text: 'Vous indiquez les missions, le lieu de travail, les horaires et le profil recherché. L’école repère les promotions concernées, relaie votre offre et peut organiser un échange avec les étudiants intéressés. Vous menez ensuite vos entretiens et choisissez à qui donner suite.',
+    example: 'Une agence qui cherche un alternant en BTS MOS peut présenter un planning d’équipe aux candidats et leur demander comment ils expliqueraient une nouvelle consigne aux agents.',
     icon: 'briefcase',
   },
   {
-    title: 'Ouvrir les portes de votre entreprise',
-    text: 'Un tuteur, une salle de réunion et un exemple de votre quotidien suffisent pour imaginer une visite. Vous convenez avec l’école du nombre d’étudiants, de la durée et des espaces accessibles.',
-    example: 'Montrez comment votre équipe prépare une prise de poste, accueille un nouveau client ou organise une journée de travail.',
+    title: 'Faire découvrir votre entreprise de l’intérieur',
+    text: 'Vous ouvrez les portes d’un service, d’un site ou d’un point de vente. Avec l’équipe pédagogique, vous choisissez ce que la classe pourra observer et qui répondra à ses questions. La taille du groupe, les horaires, les règles d’accès et de confidentialité sont convenus en amont.',
+    example: 'Une agence immobilière peut faire suivre le parcours d’un bien, du premier rendez-vous avec le propriétaire jusqu’à la préparation d’une visite.',
     icon: 'location',
   },
   {
-    title: 'Transmettre votre métier',
-    text: 'Venez en classe avec une situation que vous avez réellement rencontrée. Les étudiants peuvent vous poser leurs questions, travailler sur le cas ou s’entraîner à un entretien de recrutement.',
-    example: 'Apportez une offre d’emploi et jouez le rôle du recruteur. Chaque étudiant repart avec un conseil précis pour son prochain entretien.',
+    title: 'Transmettre un savoir-faire en classe',
+    text: 'Un collaborateur ou un tuteur apporte une situation vécue et choisit avec le formateur une question à faire résoudre aux étudiants. Le professionnel explique ses choix, écoute leurs propositions et leur donne un retour sur leur façon de faire.',
+    example: 'Un responsable de magasin peut apporter une réclamation anonymisée. Les étudiants préparent une réponse au client, puis la comparent avec celle qu’il donnerait sur le terrain.',
     icon: 'book',
   },
+  {
+    title: 'Échanger entre employeurs et tuteurs',
+    text: 'Les membres peuvent proposer une question à d’autres professionnels du territoire. Accueillir un premier apprenti, lui confier des missions progressives ou préparer un point avec son tuteur sont autant de sujets à traiter ensemble.',
+    example: 'Un tuteur qui prépare sa première semaine d’accueil peut venir avec son planning et repartir avec des idées de collègues qui ont déjà accompagné un apprenti.',
+    icon: 'people',
+  },
+];
+
+const gatherings = [
+  { title: 'Petits déjeuners du club', detail: 'Le rendez-vous trimestriel permet de faire connaissance à l’école ou chez un membre, de présenter un besoin de recrutement et de prendre un premier contact autour d’un café.' },
+  { title: 'Afterworks et tables rondes', detail: 'En fin de journée, des dirigeants, des recruteurs et des tuteurs peuvent confronter leurs pratiques autour d’un sujet choisi ensemble, comme la fidélisation d’un alternant ou l’évolution d’un métier.' },
+  { title: 'Rencontres de recrutement', detail: 'Lors d’un job dating, les employeurs présentent leurs missions et échangent avec plusieurs candidats sur des entretiens courts. Chaque entreprise reprend ensuite contact avec les profils qu’elle souhaite revoir.' },
+  { title: 'Ateliers métier et visites sur le terrain', detail: 'Une équipe peut accueillir un petit groupe dans ses locaux ou intervenir à l’école. Démonstration, entretien blanc ou étude de cas, le format se choisit en fonction du métier et de la promotion.' },
 ];
 
 const email = 'aurelie@integraleacademy.com';
@@ -69,11 +85,11 @@ export default async function PartnersClubPage({ searchParams }: {
           <div className={styles.heroCopy}>
             <p className={styles.kicker}>Intégrale Academy · Relations entreprises</p>
             <h1 id="club-title">Le Club <em>Partenaires</em></h1>
-            <p className={styles.heroLead}>Votre prochain alternant pourrait être dans l’une de nos classes.</p>
-            <p className={styles.heroText}>À Puget-sur-Argens, rencontrez les étudiants, faites découvrir votre entreprise et échangez avec d’autres employeurs autour d’un petit déjeuner.</p>
+            <p className={styles.heroLead}>Ouvrez les portes de votre entreprise à la prochaine génération.</p>
+            <p className={styles.heroText}>À Puget-sur-Argens, le club réunit les entreprises et les étudiants d’Intégrale Academy pour recruter, partager les réalités d’un métier et rencontrer d’autres professionnels du territoire.</p>
             <div className={styles.heroActions}>
               <a className={styles.joinButton} href="#rejoindre">Rejoindre le club <PlanningIcon name="arrow" /></a>
-              <a className={styles.heroLink} href="#membres">Découvrir les membres</a>
+              <a className={styles.heroLink} href="#participer">Découvrir le club</a>
             </div>
           </div>
           <div className={styles.heroArt}>
@@ -83,27 +99,10 @@ export default async function PartnersClubPage({ searchParams }: {
       </section>
       <PageSectionNavigation chapters={chapters} label="Club Partenaires" ariaLabel="Les rubriques du Club Partenaires" actionId="rejoindre" actionLabel="Rejoindre le club" />
 
-      <section id="membres" className={styles.members} aria-labelledby="membres-title">
-        <div className="page-container">
-          <h2 id="membres-title" className={styles.heading}>Ils font déjà partie <em>du club.</em></h2>
-          <p className={styles.intro}>Ces cinq entreprises de sécurité privée ont rejoint Intégrale Academy. Découvrez leurs équipes et leurs métiers.</p>
-          <ul className={styles.logoGrid}>
-            {members.map(({ name, url, logo, width, height }) => (
-              <li key={logo}>
-                <a className={styles.logoLink} href={url} target="_blank" rel="noopener noreferrer">
-                  <span className={styles.logoBox}><Image src={`/images/club-partenaires/${logo}.webp`} alt="" width={width} height={height} unoptimized /></span>
-                  <span className={styles.memberName}>{name} <span aria-hidden="true">↗︎</span></span><span className="sr-only"> (nouvel onglet)</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <section id="participer" className={styles.opportunities} aria-labelledby="participer-title">
         <div className="page-container">
-          <h2 id="participer-title" className={styles.heading}>Que faire <em>avec le club&nbsp;?</em></h2>
-          <p className={styles.intro}>Vous avez un poste à pourvoir, un savoir-faire à partager ou simplement envie de rencontrer la prochaine promotion&nbsp;? Choisissez une première action selon votre disponibilité.</p>
+          <h2 id="participer-title" className={styles.heading}>En quoi consiste <em>le club&nbsp;?</em></h2>
+          <p className={styles.intro}>Le Club Partenaires est le réseau d’entreprises d’Intégrale Academy. Dirigeants, responsables RH, tuteurs et professionnels de terrain peuvent y prendre part. Un artisan qui souhaite faire découvrir son métier y a autant sa place qu’une équipe qui recrute plusieurs alternants.</p>
           <div className={styles.opportunityGrid}>
             {opportunities.map(({ title, text, example, icon }) => (
               <article key={title} className={styles.opportunity}>
@@ -113,6 +112,18 @@ export default async function PartnersClubPage({ searchParams }: {
                 <p className={styles.example}>{example}</p>
               </article>
             ))}
+          </div>
+          <div className={styles.prepareAction}>
+            <div>
+              <h3>Comment se prépare une action avec l’école&nbsp;?</h3>
+              <p>Vous nous expliquez ce que vous souhaitez partager, avec quel public et à quelle période. Aurélie BAYARD-CHAUSSEZ, chargée des relations clients d’Intégrale Academy, vous met en relation avec l’équipe pédagogique ou les entreprises concernées.</p>
+              <p>Ensemble, vous fixez le format, la date et la personne qui accueille les participants. Après la rencontre, un échange permet de décider de la suite, qu’il s’agisse d’un second entretien, d’une autre visite ou d’un atelier avec une nouvelle classe.</p>
+            </div>
+            <aside className={styles.hiring}>
+              <h3>Vous avez déjà un poste à pourvoir&nbsp;?</h3>
+              <p>Comparez les parcours de recrutement proposés par l’école et identifiez celui qui correspond à vos missions.</p>
+              <Link href="/entreprises">Voir les solutions pour les entreprises <PlanningIcon name="arrow" /></Link>
+            </aside>
           </div>
         </div>
       </section>
@@ -124,18 +135,16 @@ export default async function PartnersClubPage({ searchParams }: {
             <figcaption>Intégrale Academy · Puget-sur-Argens</figcaption>
           </figure>
           <div className={styles.meetingCopy}>
-            <h2 id="rencontres-title" className={styles.heading}>Les petits déjeuners <em>du club.</em></h2>
-            <p>Un matin par trimestre, retrouvez d’autres dirigeants, recruteurs et tuteurs à l’école ou chez une entreprise membre. Vous pouvez venir avec une offre d’alternance, une question sur le tutorat ou une idée de visite.</p>
+            <h2 id="rencontres-title" className={styles.heading}>Les événements <em>du club</em></h2>
+            <p>Une rencontre peut se tenir à l’école ou dans vos locaux, en petit comité ou avec toute une promotion. Voici les formats que les entreprises peuvent rejoindre ou proposer.</p>
             <ul className={styles.agenda}>
-              <li><strong>Autour du café</strong><span>Chacun présente son entreprise, ses métiers et ce qui l’amène.</span></li>
-              <li><strong>Chez l’hôte</strong><span>L’équipe qui reçoit ouvre ses portes ou partage un cas concret de terrain.</span></li>
-              <li><strong>Avant de repartir</strong><span>Échangez vos coordonnées ou fixez une rencontre avec une promotion.</span></li>
+              {gatherings.map(({ title, detail }) => <li key={title}><strong>{title}</strong><span>{detail}</span></li>)}
             </ul>
             <div className={styles.meetingNote}>
-              <h3>Première rencontre envisagée à Puget-sur-Argens</h3>
-              <p>Quels profils recherchez-vous pour la rentrée 2027&nbsp;? Pour recevoir la date et le lieu une fois confirmés, choisissez «&nbsp;Participer à un petit déjeuner&nbsp;» dans votre demande.</p>
+              <h3>Proposez le sujet d’une prochaine rencontre</h3>
+              <p>Pour la rentrée 2027, par exemple, quelles missions aimeriez-vous confier à un alternant&nbsp;? Précisez le format qui vous intéresse dans votre demande. L’école vous communiquera les dates, les lieux et les modalités de participation au fur et à mesure des confirmations.</p>
             </div>
-            <a className={styles.meetingLink} href="#rejoindre">Demander une invitation <PlanningIcon name="arrow" /></a>
+            <a className={styles.meetingLink} href="#rejoindre">Participer ou proposer un événement <PlanningIcon name="arrow" /></a>
           </div>
         </div>
       </section>
@@ -146,8 +155,8 @@ export default async function PartnersClubPage({ searchParams }: {
             <h2 id="rejoindre-title" className={styles.heading}>Comment <em>rejoindre le club&nbsp;?</em></h2>
             <p>L’adhésion est gratuite, sur invitation de l’école. Une petite entreprise peut participer, y compris si elle n’a aucun recrutement en cours.</p>
             <ol className={styles.steps}>
-              <li><strong>Présentez votre entreprise.</strong><span>Indiquez qui vous êtes et l’action qui vous tente. Vous pouvez aussi demander conseil à Aurélie.</span></li>
-              <li><strong>Échangez avec Aurélie.</strong><span>Parlez de vos métiers, de vos disponibilités et de la promotion qui pourrait bénéficier de votre intervention.</span></li>
+              <li><strong>Présentez votre entreprise.</strong><span>Indiquez qui vous êtes et l’action qui vous tente. L’équipe du club peut aussi vous aider à choisir.</span></li>
+              <li><strong>Précisez votre projet avec l’école.</strong><span>Parlez de vos métiers, de vos disponibilités et de la promotion qui pourrait bénéficier de votre intervention.</span></li>
               <li><strong>Choisissez une action dans l’année.</strong><span>Après l’invitation, vous convenez ensemble du format, de la date et de la personne à contacter pour l’organiser.</span></li>
             </ol>
           </div>
@@ -155,7 +164,7 @@ export default async function PartnersClubPage({ searchParams }: {
             <h3 className={styles.formTitle}>Votre demande d’adhésion</h3>
             {formAvailable ? <MembershipForm requestId={randomUUID()} received={received} initialError={membershipErrorMessage(erreur)} /> : (
               <>
-                <p>Indiquez à Aurélie le nom de votre entreprise, vos coordonnées et la première action qui vous intéresse. Elle vous recontactera pour en discuter.</p>
+                <p>Envoyez le nom de votre entreprise, vos coordonnées et la première action qui vous intéresse. La chargée des relations clients vous recontactera pour en discuter.</p>
                 <a className={styles.sendButton} href={emailHref}>Envoyer ma demande par e-mail <PlanningIcon name="arrow" /></a>
               </>
             )}
@@ -163,25 +172,35 @@ export default async function PartnersClubPage({ searchParams }: {
         </div>
       </section>
 
-      <section id="contact-aurelie" className={styles.advisor} aria-labelledby="contact-title">
-        <div className={`page-container ${styles.advisorGrid}`}>
-          <div>
-            <h2 id="contact-title" className={styles.heading}>Parlez de votre projet <em>avec Aurélie.</em></h2>
-            <p className={styles.intro}>Une offre à transmettre, une visite à organiser ou une question avant d’adhérer&nbsp;? Aurélie est votre interlocutrice pour le club et les relations avec l’école.</p>
-          </div>
-          <div className={styles.contactCard}>
-            <div className={styles.identity}>
-              <TeamPortrait person="aurelie" size={80} />
-              <div><h3>Aurélie BAYARD-CHAUSSEZ</h3><p>Chargée des relations clients</p></div>
-            </div>
-            <address className={styles.contact}>
-              <a href="tel:+33487830615"><span>Ligne directe</span><strong>04 87 83 06 15</strong></a>
-              <a href="tel:+33769390457"><span>Portable</span><strong>07 69 39 04 57</strong></a>
-              <a href={emailHref}><span>E-mail</span><strong>{email}</strong></a>
-            </address>
-          </div>
+      <section id="membres" className={styles.members} aria-labelledby="membres-title">
+        <div className="page-container">
+          <h2 id="membres-title" className={styles.heading}>Parmi <em>nos partenaires</em></h2>
+          <p className={styles.intro}>Découvrez quelques entreprises membres du Club Partenaires. Cliquez sur leur logo pour découvrir leurs métiers et leurs équipes.</p>
+          <ul className={styles.logoGrid}>
+            {featuredPartners.map(({ name, url, logo, width, height }) => (
+              <li key={logo}>
+                <a className={styles.logoLink} href={url} target="_blank" rel="noopener noreferrer">
+                  <span className={styles.logoBox}><Image src={`/images/club-partenaires/${logo}.webp?v=2`} alt="" width={width} height={height} unoptimized /></span>
+                  <span className={styles.memberName}>{name} <span aria-hidden="true">↗︎</span></span><span className="sr-only"> (nouvel onglet)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
+
+      <div className={adviser.page}>
+        <section id="contact-aurelie" className={`${adviser.section} ${adviser.admission}`} aria-labelledby="contact-title">
+          <div className={`${adviser.container} ${styles.advisorInner}`}>
+            <AurelieContactPanel audience="club" emailHref={emailHref}>
+              <p className={adviser.eyebrow}>Relations entreprises · Intégrale Academy</p>
+              <h2 id="contact-title">Votre contact<br /><span>au Club Partenaires</span></h2>
+              <p>Aurélie BAYARD-CHAUSSEZ, chargée des relations clients d’Intégrale Academy, accompagne les entreprises du club. Contactez-la pour présenter une offre d’alternance, organiser une visite ou proposer le thème d’une prochaine rencontre.</p>
+              <Apply href="#rejoindre">Demander à rejoindre le club</Apply>
+            </AurelieContactPanel>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

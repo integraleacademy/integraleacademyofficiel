@@ -4,6 +4,10 @@ export const clubActivities = [
   'Présenter mon métier à une classe',
   'Participer à un petit déjeuner',
   'Accueillir un petit déjeuner',
+  'Participer à un afterwork ou à une table ronde',
+  'Participer à une rencontre de recrutement',
+  'Animer un atelier métier ou des entretiens blancs',
+  'Proposer un autre événement',
   'Choisir une action avec l’école',
 ];
 

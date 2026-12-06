@@ -195,6 +195,11 @@
 .supportGrid article > span { font-family: inherit; font-weight: 900; letter-spacing: -.04em; font-size: 30px; color: var(--gold); line-height: 1; }
 .supportGrid h3 { font-size: 16px; font-weight: 600; }
 .supportGrid p { margin-top: 9px; font-size: 14px; color: var(--muted); line-height: 1.8; }
+.clubInvite { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.8rem; padding: clamp(1.25rem, 2.4vw, 2rem); border: 1px solid var(--line); border-radius: 1.2rem; background: var(--cream); }
+.clubInvite > div { flex: 1 1 28rem; }
+.clubInvite h3 { margin: 0; font-size: clamp(1.25rem, 1.8vw, 1.65rem); font-weight: 780; line-height: 1.25; }
+.clubInvite p { margin: .4rem 0 0; line-height: 1.6; }
+.clubInvite a { max-width: 100%; }
 .partnerCard { display: grid; grid-template-columns: 1fr 1.5fr; gap: 45px; padding: 38px; border-radius: 20px; margin-top: 50px; background: var(--cream); }
 .partnerCard h3 { margin-top: 18px; font-family: inherit; font-weight: 800; letter-spacing: -.025em; font-size: 39px; line-height: 1.15; }
 .partnerCard ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
