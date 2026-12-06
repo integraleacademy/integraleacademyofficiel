@@ -19,7 +19,6 @@ import type { BtsTrainingHighlight } from '@/components/BtsTrainingGrid';
 import { CourseJourney } from '@/components/CourseJourney';
 import { TrainingPresentationFilm } from '@/components/TrainingPresentationFilm';
 import { TeamPortrait } from '@/components/TeamPortrait';
-import { AcademyNotification } from '@/components/AcademyNotification';
 import { TrainingSectionNavigation } from '@/components/TrainingSectionNavigation';
 import { TrainingReferencePage, TrainingReferenceHero } from '@/components/TrainingReferenceLayout';
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
@@ -268,9 +267,6 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
     <section id="admission" className={`${styles.section} ${styles.admission}`}>
       <div className={styles.container}>
         <Heading label="06 / Candidature et admission" title={<>Votre inscription en {shortName}.<br /><span>{parcoursup ? 'Deux possibilités' : 'Votre dossier en ligne'}</span></>} text={parcoursup ? 'Remplissez votre dossier sur le portail des admissions. Parcoursup vous permet également de formuler vos vœux. L’équipe vous accompagne ensuite jusqu’à l’inscription et au contrat d’apprentissage.' : 'Présentez votre parcours sur le portail des admissions. L’équipe vous accompagne jusqu’à votre inscription et à la signature de votre contrat d’apprentissage.'} />
-        <AcademyNotification id={`notification-${code}`} person="aurelie">
-          Vous cherchez encore votre entreprise pour le {shortName} ? <a href={contactHref}><strong>On prépare ensemble vos premières démarches.</strong></a>
-        </AcademyNotification>
         <div className={styles.applicationChoices}>
           <DirectAdmissionsCard label={parcoursup ? 'Option 01 · Auprès de l’école' : 'Auprès de l’école'}
             description="Présentez votre parcours et votre projet directement à Intégrale Academy. Vous pouvez candidater avant d’avoir trouvé votre entreprise." />
