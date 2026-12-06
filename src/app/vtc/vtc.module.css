@@ -94,7 +94,7 @@
   .included, .accreditations, .examExtras { grid-template-columns: minmax(0, 1fr); }
 }
 
-.wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.wrap { width: var(--site-content-width); margin-inline: auto; }
 .reviewStrip { padding: clamp(1.4rem, 3vw, 2.4rem) 0; background: #f1ebf5; color: #291b39; }
 .reviewStrip header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; }
 .reviewStrip h2 { font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 750; }

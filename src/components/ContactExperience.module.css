@@ -182,7 +182,6 @@
 .adviserActions .primaryAction { width: 100%; min-height: 50px; margin-top: 23px; border-radius: 12px; background: #192f45; color: white; }
 .primaryAction svg { color: #efd090; }
 .adviserActions .hours { margin-top: 12px; font-size: 12px; }
-.experience .privacy { width: min(820px, calc(100% - 40px)); }
 @media (max-width: 800px) {
   .adviserCard { grid-template-columns: minmax(0, 1fr); }
   .adviserLinks { grid-template-columns: repeat(2, minmax(0, 1fr)); }

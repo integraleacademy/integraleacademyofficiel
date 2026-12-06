@@ -38,6 +38,7 @@
     .parcours-alternance {
       /* The public course uses its own desktop scale inside the shared site layout. */
       zoom: calc(1 / var(--site-desktop-scale));
+      --site-zoom: 1;
     }
   }
 }
@@ -117,10 +118,8 @@
   color: var(--blue);
 }
 .parcours-alternance .wrap {
-  max-width: 1256px;
-  margin: auto;
-  padding-left: 36px;
-  padding-right: 36px;
+  width: var(--site-content-width);
+  margin-inline: auto;
 }
 .parcours-alternance .section {
   padding-top: 94px;
@@ -726,10 +725,6 @@
   }
 }
 @media (max-width: 760px) {
-  .parcours-alternance .wrap {
-    padding-left: 22px;
-    padding-right: 22px;
-  }
   .parcours-alternance .section {
     padding-top: 62px;
     padding-bottom: 62px;

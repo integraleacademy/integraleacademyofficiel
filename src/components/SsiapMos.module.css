@@ -25,7 +25,7 @@
   --sm-red: #ffb4aa;
 }
 
-.container { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
+.container { width: var(--site-content-width); margin-inline: auto; }
 .page section[id], .page [id='dates-tarifs'], .page [id='pack-integrale'] { scroll-margin-top: 155px; }
 .page .section { padding: clamp(64px, 7vw, 96px) 0; }
 .page h3 { letter-spacing: -.025em; }
@@ -246,7 +246,6 @@
 }
 
 @media (max-width: 600px) {
-  .container { width: calc(100% - 32px); }
   .page .section { padding-block: 54px; }
   .sectionHeading { margin-bottom: 28px; gap: 20px; }
   .page .sectionHeading h2, .page .adviser h2 { font-size: 34px; }

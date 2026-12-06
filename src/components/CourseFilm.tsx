@@ -292,9 +292,7 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
       <div ref={mount} hidden={display !== 'player'} className={styles.player} />
       {display !== 'player' && (
         <a className={styles.poster} href={watchUrl} target="_blank" rel="noopener noreferrer" onClick={playFromPoster} aria-label={`Lire « ${fullTitle} »`}>
-          {!portrait && <Image src={`/images/course-videos/${film}.webp`} alt="" fill sizes={film === 'aps'
-            ? '(max-width: 760px) 94vw, (max-width: 1520px) 46vw, 680px'
-            : '(max-width: 760px) min(92vw, 512px), (max-width: 1150px) 44vw, 512px'} />}
+          {!portrait && <Image src={`/images/course-videos/${film}.webp`} alt="" fill sizes="(max-width: 760px) 94vw, (max-width: 1520px) 46vw, 680px" />}
           <span className={styles.play}>{playIcon}{display === 'unavailable' ? 'Lire sur YouTube' : 'Lire la vidéo'}</span>
         </a>
       )}

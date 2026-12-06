@@ -19,7 +19,7 @@
   grid-template-areas: 'copy conditions' 'action conditions' 'advisor advisor';
   align-items: center;
   gap: 26px 52px;
-  width: min(1180px, calc(100% - 42px));
+  width: var(--site-content-width);
   margin: 0 auto;
   padding: 64px 0;
 }
@@ -224,7 +224,7 @@
 }
 
 @media (max-width: 480px) {
-  .banner { width: calc(100% - 36px); padding: 38px 0; }
+  .banner { padding: 38px 0; }
   .eyebrow { font-size: 9px; letter-spacing: .035em; padding: 7px 9px; }
   .title { font-size: clamp(28px, 8vw, 36px); }
   .description { font-size: 14px; }

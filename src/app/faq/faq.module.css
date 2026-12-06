@@ -1,6 +1,6 @@
 .page { background: #fffdf9; color: #172a3c; }
 .hero { background: #f4efe4; border-bottom: 1px solid #dfd7c8; }
-.heroInner, .results { width: min(1120px, calc(100% - 2 * var(--site-gutter, 24px))); margin-inline: auto; }
+.heroInner, .results { width: var(--site-content-width); margin-inline: auto; }
 .heroInner { padding-block: clamp(36px, 5vw, 68px); }
 .hero h1 { margin: 0; color: #172a3c; font-size: clamp(40px, 5.2vw, 76px); font-weight: 780; letter-spacing: -.06em; line-height: 1.06; }
 .hero h1 em { font-family: Georgia, serif; font-weight: 400; color: #78571e; }
@@ -37,7 +37,7 @@
 
 .contactBand { position: relative; isolation: isolate; overflow: hidden; background: #182c40; color: #fffaf0; }
 .contactBand::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #172b40 3%, #172b40f0 42%, #172b40b8 100%), url('/images/campus/salle-reunion.webp') center 48% / cover no-repeat; }
-.bandInner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(26px, 6vw, 90px); width: min(1120px, calc(100% - 2 * var(--site-gutter, 24px))); margin-inline: auto; padding-block: clamp(44px, 6.3vw, 94px); }
+.bandInner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(26px, 6vw, 90px); width: var(--site-content-width); margin-inline: auto; padding-block: clamp(44px, 6.3vw, 94px); }
 .contactBand h2 { margin: 0; color: #fffdf8; font: inherit; font-size: clamp(32px, 4.6vw, 64px); font-weight: 720; line-height: 1.08; letter-spacing: -.047em; }
 .contactBand h2 em { color: #f2d399; font-family: Georgia, serif; font-weight: 400; }
 .bandActions { display: grid; gap: 11px; align-content: center; justify-items: start; }

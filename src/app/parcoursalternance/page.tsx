@@ -34,7 +34,7 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
 
 export default function ParcoursSecuriteAlternance() {
   return (
-    <div className="parcours-alternance" id="main" tabIndex={-1}>
+    <div className="parcours-alternance" data-site-native-scale id="main" tabIndex={-1}>
       <section className="hero wrap">
         <div className="hero-copy">
           <p className="eyebrow">

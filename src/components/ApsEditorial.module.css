@@ -1,5 +1,5 @@
-.enrollment { background:#f6f4ee; color:#192f41; padding:clamp(3.25rem,6vw,6rem) 1rem; scroll-margin-top:5rem; }
-.wrap { width:min(100%,73rem); margin-inline:auto; }
+.enrollment { background:#f6f4ee; color:#192f41; padding:clamp(3.25rem,6vw,6rem) 0; scroll-margin-top:5rem; }
+.wrap { width:var(--site-content-width); margin-inline:auto; }
 .kicker { color:#64502e; font-size:.72rem; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
 .intro { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:1.5rem 3rem; margin-top:.75rem; }
 .intro h2,.funding h3,.options h3 { font-size:clamp(1.8rem,3.5vw,3.35rem); font-weight:700; letter-spacing:-.047em; line-height:1.07; text-wrap:balance; }
@@ -82,7 +82,6 @@
 }
 
 @media (max-width: 359px) {
-  .schoolInner { width: calc(100% - 1.25rem); }
   .adviserRole { font-size: .79rem; letter-spacing: -.012em; }
 }
 

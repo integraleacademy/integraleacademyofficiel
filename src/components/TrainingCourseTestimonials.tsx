@@ -35,7 +35,7 @@ export async function TrainingCourseTestimonials({ category, layout = 'course', 
   if (layout === 'home') return <GoogleReviewsSection reviews={courseReviews} audience={audience} copy={copy} />;
   const reviews = courseReviews.slice(0, 3);
   if (layout === 'editorial') return <section aria-labelledby="course-reviews-title" className="relative scroll-mt-24 bg-academy-bg px-4 py-20">
-    <div className="page-container max-w-6xl">
+    <div className="page-container">
       <header className="mx-auto max-w-3xl text-center">
         <p className={styles.eyebrow}>Les retours de nos stagiaires</p>
         <h2 id="course-reviews-title" className="mt-6 text-3xl font-black tracking-tight text-academy-ink md:text-5xl">Leur formation. Leurs mots</h2>

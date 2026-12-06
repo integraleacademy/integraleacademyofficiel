@@ -1,22 +1,3 @@
-.courseLayout {
-  /* Match the Paris venue's visible frame, including on the zoomed desktop site. */
-  --aps-gutter: clamp(20px, 5.25vw, 88px);
-  --site-content-width: calc(min(100%, 1520px / var(--site-zoom, 1)) - 2 * var(--aps-gutter) / var(--site-zoom, 1));
-}
-
-.courseLayout > section:has(> :is([data-course-content], :global(.page-container))) {
-  padding-inline: 0;
-}
-
-.courseLayout :is([data-course-content], :global(.page-container)) {
-  width: var(--site-content-width);
-  max-width: none;
-}
-
-@media (max-width: 900px) {
-  .courseLayout { --aps-gutter: clamp(20px, 4vw, 40px); }
-}
-
 @media (min-width: 1024px) {
   .courseLayout [data-page-hero] figure { width: min(100%, clamp(20rem, 66svh, 48rem)); }
 }

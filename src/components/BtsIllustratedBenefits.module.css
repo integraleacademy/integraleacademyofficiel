@@ -1,4 +1,4 @@
-.benefits { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
+.benefits { width: var(--site-content-width); margin-inline: auto; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .card { min-width: 0; overflow: hidden; border-radius: 24px; border: 1px solid var(--mos-line); background: var(--mos-surface); }
 .benefitScene { position: relative; aspect-ratio: 16 / 10; overflow: hidden; margin: 0; border-bottom: 1px solid var(--mos-line); }
@@ -28,7 +28,6 @@
   .extras article { padding-block: 17px; }
 }
 @media (max-width: 600px) {
-  .benefits { width: calc(100% - 32px); }
   .benefitScene figcaption { font-size: 10px; left: 16px; bottom: 12px; }
   .copy { padding: 23px 21px; }
   .copy h3 { font-size: 27px; }
