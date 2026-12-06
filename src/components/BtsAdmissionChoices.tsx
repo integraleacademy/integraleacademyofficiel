@@ -39,7 +39,7 @@ export function BtsAdmissionChoices({ code, shortName, applicationUrl, parcoursu
         <div className={styles.schoolBody}>
           <p className={styles.schoolLabel}>Auprès de l’école</p>
           <h3>Votre dossier de candidature en ligne</h3>
-          <p className={styles.schoolCopy}>Choisissez votre format de cours et joignez vos justificatifs. L’école vous confirme la réception par e‑mail.</p>
+          <p className={styles.schoolCopy}>Déposez votre candidature directement sur notre site internet <a href={applicationUrl} target="_blank" rel="noopener noreferrer">admissions.<wbr />integraleconnect.com</a></p>
           <Apply className={styles.schoolAction} href={applicationUrl}>Candidater</Apply>
           <div className={styles.art}>
             <Image src="/images/bts/dossier-candidature.webp" alt="Un candidat prépare son CV sur son ordinateur." fill sizes="(max-width: 579px) 200px, (max-width: 999px) 62vw, (max-width: 1250px) 45vw, 36vw" />
