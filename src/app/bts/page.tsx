@@ -1,11 +1,15 @@
-import { ADMISSIONS_URL } from '@/data/admissions';
 import Image from 'next/image';
 import Link from 'next/link';
+import { BtsQuestionsPanel } from '@/components/AdviserContactPanel';
+import adviser from '@/components/BtsMosExperience.module.css';
 import { BtsTrainingComparisonModal } from '@/components/BtsTrainingComparisonModal';
 import { CatalogueHero } from '@/components/CatalogueHero';
 import { CourseJourney } from '@/components/CourseJourney';
+import { PlanningIcon } from '@/components/PlanningIcon';
 import { TrainingReferenceCampus } from '@/components/TrainingReferenceLayout';
+import { ADMISSIONS_URL } from '@/data/admissions';
 import { btsHighlights } from '@/data/bts-highlights';
+import { btsExpandedCourses } from '@/data/btsExpanded';
 import { btsArtwork } from '@/data/btsIllustrations';
 import { btsRhythms, type BtsCode } from '@/data/btsRhythms';
 import { originalArtwork } from '@/data/originalArtwork';
@@ -14,7 +18,6 @@ import identity from '@/components/BtsIdentity.module.css';
 import styles from './bts.module.css';
 
 export const metadata = createPageMetadata('/bts');
-
 
 export default function BtsPage() {
   return <>
@@ -26,30 +29,53 @@ export default function BtsPage() {
       actions={[{ label: 'Découvrir les sept BTS', href: '#formations-bts' }, { label: 'Déposer ma candidature', href: ADMISSIONS_URL }]}
     />
     <section id="formations-bts" aria-labelledby="catalogue-bts-title" className={styles.catalogue}>
-      <header className={styles.catalogueHeading}>
-        <h2 id="catalogue-bts-title">Quel BTS vous correspond ?</h2>
-        <BtsTrainingComparisonModal items={btsHighlights} className={styles.compare} />
-      </header>
+      <div className={`page-container ${styles.directory}`}>
+        <header className={styles.catalogueHeading}>
+          <h2 id="catalogue-bts-title">Quel BTS <em>vous correspond&nbsp;?</em></h2>
+          <div className={styles.directoryActions}>
+            <BtsTrainingComparisonModal items={btsHighlights} className={styles.compare} />
+            <Link href="/dossiersbts" className={styles.brochures}><PlanningIcon name="book" />Consulter les brochures</Link>
+          </div>
+        </header>
+        <nav className={styles.directoryLinks} aria-label="Accès aux BTS par domaine">
+          {btsHighlights.map((bts) => (
+            <a key={bts.visual} href={`#bts-${bts.visual}`} className={identity.identity} data-bts={bts.visual}>
+              <span className={styles.directoryCode}>{bts.shortTitle}<span aria-hidden="true">↓</span></span>
+              <span className={styles.domain}>{bts.category}</span>
+            </a>
+          ))}
+        </nav>
+      </div>
       {btsHighlights.map((bts) => {
         const artwork = btsArtwork[bts.visual];
         const rhythm = btsRhythms[bts.visual.toUpperCase() as BtsCode];
         return (
           <article key={bts.slug} id={`bts-${bts.visual}`} aria-labelledby={`titre-${bts.visual}`}
-            className={`${styles.band} ${identity.identity}`} data-bts={bts.visual}>
-            <div className={styles.bandInner}>
+            className={`${styles.band} ${identity.identity}`} data-bts={bts.visual} tabIndex={-1}>
+            <div className={`page-container ${styles.bandInner}`}>
               <div className={styles.bandCopy}>
-                <h3 id={`titre-${bts.visual}`}>{bts.shortTitle} <em>{bts.title}</em></h3>
-                <p>{bts.description}</p>
-                <dl className={styles.bandRhythm}>
-                  <dt>Rythme d’alternance</dt><dd>{rhythm.description}</dd>
+                <h3 id={`titre-${bts.visual}`}>
+                  <span className={styles.bandCode}>{bts.shortTitle}</span>
+                  <span className={styles.degreeName}>{bts.title}</span>
+                </h3>
+                <p className={styles.description}>{bts.description}</p>
+                <dl className={styles.facts}>
+                  <div><dt>Rythme d’alternance</dt><dd>{rhythm.description}</dd></div>
+                  <div>
+                    <dt>Exemples de métiers</dt>
+                    <dd><ul>{btsExpandedCourses[bts.visual].jobs.slice(0, 2).map(job => <li key={job}>{job}</li>)}</ul></dd>
+                  </div>
                 </dl>
-                <Link href={bts.slug} className={styles.discover} data-academy-action="training">
-                  Découvrir le {bts.shortTitle} <span aria-hidden="true">→</span>
-                </Link>
+                <div className={styles.bandActions}>
+                  <Link href={bts.slug} className={styles.discover} data-academy-action="training">
+                    Découvrir le {bts.shortTitle} <PlanningIcon name="arrow" />
+                  </Link>
+                  <a href="#formations-bts" className={styles.back}>Tous les BTS <span aria-hidden="true">↑</span></a>
+                </div>
               </div>
               <Link href={bts.slug} className={styles.bandArt} aria-label={`Voir la fiche du ${bts.shortTitle}`}>
                 <Image src={artwork.src} alt={artwork.alt} width={960} height={640}
-                  sizes="(max-width: 700px) 94vw, (max-width: 1400px) 45vw, 600px" />
+                  sizes="(max-width: 700px) 26vw, (max-width: 1520px) 43vw, 620px" />
               </Link>
             </div>
           </article>
@@ -70,5 +96,14 @@ export default function BtsPage() {
       </section>
     </CourseJourney>
     <TrainingReferenceCampus compact />
+    <div className={adviser.page}>
+      <section id="contact-bts" className={`${adviser.section} ${adviser.admission}`} aria-labelledby="contact-bts-title">
+        <div className={`${adviser.container} ${styles.contactInner}`}>
+          <BtsQuestionsPanel titleId="contact-bts-title" emailHref="mailto:aurelie@integraleacademy.com?subject=Question%20sur%20un%20BTS">
+            Vous hésitez entre deux BTS&nbsp;? Aurélie BAYARD-CHAUSSEZ, responsable des BTS, vous aide à choisir une spécialité et un rythme adaptés à votre projet. Vous pouvez aussi la contacter pour préparer votre candidature et votre recherche d’entreprise.
+          </BtsQuestionsPanel>
+        </div>
+      </section>
+    </div>
   </>;
 }
