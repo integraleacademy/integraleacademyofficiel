@@ -15,7 +15,7 @@ const stops = {
   puget: { x: 208, y: 192.5, label: 'Puget-sur-Argens' },
 } as const;
 type Campus = keyof typeof stops;
-const journey = 'M138.6 68 C194 69 227 131 208 192.5';
+const journey = 'M138.6 68 C180 73 179 148 208 192.5';
 
 export function CampusExplorer() {
   const [selected, setSelected] = useState<Campus | null>(null);
@@ -66,7 +66,7 @@ export function CampusExplorer() {
   const photo = arrived ? campusPhotos[arrived][0] : campusPhotos.puget[3];
   const detail = arrived ?? 'puget';
   const planningKey = detail === 'paris' ? 'paris' : 'cote-azur';
-  return <section className={hero.hero} data-page-hero aria-labelledby="centres-title">
+  return <section className={hero.hero} data-page-hero data-size="compact" aria-labelledby="centres-title">
     <div className={`${home.container} ${styles.explorer}`}>
       <div className={home.heroCopy}>
         <h1 id="centres-title">Nos centres sur la Côte d’Azur <em>et à Paris</em></h1>
@@ -94,7 +94,7 @@ export function CampusExplorer() {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 event.preventDefault(); setSelected(id);
               }} className={styles.pin} data-current={selected === id || undefined}>
-              <circle cx={x} cy={y} r="17" fill="transparent" />
+              <rect x={x - (id === 'paris' ? 53 : 132)} y={y - 18} width={id === 'paris' ? 72 : 150} height="44" fill="transparent" />
               <circle className={styles.pinHalo} cx={x} cy={y} r="7" />
               <circle cx={x} cy={y} r="2.8" fill="#ffdd96" />
               <text x={id === 'paris' ? x - 12 : x + 7} y={id === 'paris' ? y + 3 : y + 17} textAnchor="end">{label}</text>
