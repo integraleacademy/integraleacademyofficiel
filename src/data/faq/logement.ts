@@ -6,8 +6,8 @@ export const frejusStudentResidence = {
 export const btsHousingQuestions = [
   {
     q: 'Où trouver un logement pendant mon BTS à Puget-sur-Argens ?',
-    a: 'Le campus ne dispose pas d’internat pour les BTS. Notre partenaire Fac-Habitat propose des appartements meublés à la Maison des Étudiants, au 36 rue Léopold Sédar Senghor à Fréjus.\n\n' +
-      'Pour connaître le loyer et les places disponibles à vos dates, consultez la fiche de la résidence étudiante ou appelez-la au 04 83 08 62 90. Vous déposez votre demande de logement directement auprès de la résidence.',
+    a: 'L’école n’a pas d’internat pour les BTS. Si vous cherchez un logement près du centre de formation de Puget-sur-Argens, notre partenaire Fac-Habitat propose des appartements meublés à la Maison des Étudiants, au 36 rue Léopold Sédar Senghor à Fréjus.\n\n' +
+      'Consultez les tarifs et les disponibilités sur la fiche de la résidence étudiante, ou appelez-la au 04 83 08 62 90. Vous déposez votre demande de logement directement auprès de la résidence.',
     links: [frejusStudentResidence, { href: 'tel:+33483086290', label: 'Appeler la résidence au 04 83 08 62 90' }],
   },
   {
@@ -29,12 +29,12 @@ export const apprenticeHousingAidQuestions = [
   },
   {
     q: 'Comment louer sans garant quand je suis en alternance ?',
-    a: 'Avant de signer le bail, vérifiez si vous pouvez obtenir la garantie Visale. Si votre demande est acceptée, Action Logement peut se porter garant gratuitement pour votre logement. Transmettez le visa au propriétaire pour qu’il puisse valider la garantie avant la signature.',
+    a: 'Avant de signer le bail, vérifiez si vous pouvez obtenir la garantie Visale. Si votre demande est acceptée, Action Logement peut se porter caution gratuitement pour votre logement. Transmettez le visa au propriétaire pour qu’il puisse valider la garantie avant la signature.',
     links: [{ href: 'https://www.actionlogement.fr/la-garantie-visale', label: 'Vérifier mes droits et demander la garantie Visale' }],
   },
   {
     q: 'Comment avancer le dépôt de garantie de ma location en alternance ?',
-    a: 'Le dépôt de garantie est la somme que le propriétaire peut vous demander à la signature du bail, en plus du premier loyer. Pour votre logement, l’avance LOCA-PASS® peut financer tout ou partie de cette somme sous la forme d’un prêt sans intérêts. Vérifiez les conditions et le calendrier de remboursement avant de faire votre demande.',
+    a: 'Le dépôt de garantie, souvent appelé « caution », est la somme que le propriétaire peut vous demander à la signature du bail, en plus du premier loyer. L’avance LOCA-PASS® d’Action Logement peut en financer tout ou partie sous la forme d’un prêt sans intérêts. Vérifiez les conditions et le calendrier de remboursement avant de faire votre demande.',
     links: [{ href: 'https://www.actionlogement.fr/l-avance-loca-pass', label: 'Consulter les conditions de l’avance LOCA-PASS®' }],
   },
 ];

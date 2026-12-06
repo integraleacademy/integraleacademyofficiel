@@ -12,7 +12,7 @@ test('la recherche porte sur les réponses et tolère accents et majuscules', ()
   assert.ok(results[0].items.length);
   const answerWord = questionsByTopic.aps[0].a.split(/\W+/).find(word => word.length > 5 && !questionsByTopic.aps[0].q.includes(word));
   assert.ok(answerWord);
-  assert.ok(findFaqGroups(questionsByTopic, 'aps', answerWord)[0].items.includes(questionsByTopic.aps[0]));
+  assert.ok(findFaqGroups(questionsByTopic, 'aps', answerWord).find(group => group.topic.id === 'aps')?.items.includes(questionsByTopic.aps[0]));
 });
 
 test('les filtres se combinent, se partagent et acceptent zéro résultat', () => {
@@ -53,11 +53,15 @@ test('le logement en BTS présente d’abord la résidence et conserve les répo
   }
   assert.match(findFaqGroups(questionsByTopic, 'bts-mco', 'où trouver un logement pour mon BTS MCO ?')[0].items[0].a, /Fac-Habitat/);
   assert.match(findFaqGroups(questionsByTopic, 'bts-mos', 'aides au logement')[0].items[0].a, /simulateur de la Caf/);
+  for (const query of ['me loger près de l’école', 'logement proche du centre', 'j’ai besoin d’un logement', 'où habiter pendant mon BTS']) {
+    assert.match(findFaqGroups(questionsByTopic, 'bts', query)[0].items[0].a, /Fac-Habitat/);
+  }
 });
 
 test('un sujet absent de la rubrique sélectionnée affiche les réponses utiles du reste de la FAQ', () => {
   const groups = findFaqGroups(questionsByTopic, 'bts', 'parking');
   assert.equal(groups[0].topic.id, 'campus');
   assert.match(groups[0].items[0].q, /parking/);
+  assert.match(findFaqGroups(questionsByTopic, 'bts', 'où manger')[0].items[0].q, /repas/);
   assert.deepEqual(findFaqGroups(questionsByTopic, 'bts', '???'), []);
 });

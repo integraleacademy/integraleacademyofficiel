@@ -10,18 +10,20 @@ function normalize(value: string) {
     .replace(/ssiap\s*([123])/g, 'ssiap $1').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
-const stopWords = new Set(('a ai au aux avec c ca ce cette ces cherche chercher combien comment d dans de des dois du elle en ' +
+const stopWords = new Set(('a ai aimerais au aux avec avez besoin c ca ce cette ces cherche chercher combien comment d dans de des dois du elle en ' +
   'encore est et etre faire faut il ils j je la le les leur l ma me mes mon n ne on ou par pas peut peux pour ' +
-  'pendant puis qu quand que quel quelle quelles quels qui s sa se si son suis sur t trouver un une vais voudrais voulez vous y').split(' '));
+  'pendant proposez puis qu quand que quel quelle quelles quels qui s sa se si son suis sur t trouver un une vais voudrais voulez vous y').split(' '));
 
 const synonyms = [
-  ['prix', 'tarif', 'tarifs', 'cout', 'coute', 'couter', 'couteux', 'montant'],
+  ['prix', 'tarif', 'tarifs', 'cout', 'coute', 'couter', 'couteux', 'montant', 'cher', 'chere'],
   ['financement', 'financements', 'financer', 'finance', 'financable', 'financee'],
-  ['hebergement', 'hebergements', 'heberger', 'heberge', 'hebergee', 'logement', 'logements', 'loger', 'loge', 'logee', 'dormir', 'dortoir', 'dortoirs', 'internat', 'internats', 'appartement', 'appartements', 'studio', 'studios'],
+  ['hebergement', 'hebergements', 'heberger', 'heberge', 'hebergee', 'logement', 'logements', 'loger', 'loge', 'logee', 'habiter', 'dormir', 'dortoir', 'dortoirs', 'internat', 'internats', 'appart', 'apparts', 'appartement', 'appartements', 'studio', 'studios'],
   ['chambre', 'chambres'],
   ['residence', 'residences'],
   ['aide', 'aides'],
   ['loyer', 'loyers'],
+  ['proximite', 'proche', 'proches', 'pres'],
+  ['repas', 'manger', 'dejeuner', 'cantine'],
   ['parking', 'stationner', 'stationnement', 'garer'],
   ['salaire', 'remuneration', 'paye', 'payee', 'toucher'],
   ['candidature', 'candidatures', 'candidater', 'postuler', 'candidate'],
@@ -82,10 +84,12 @@ export function searchFaqIndex(index: ReturnType<typeof createFaqIndex>, selecte
       }
       return { item, score };
     }).filter(match => match.score > 0).sort((a, b) => b.score - a.score);
-    return { topic, matches };
+    // Une rubrique privilégiée départage les résultats proches. Un mot dans la question vaut 12 points.
+    const relevance = (matches[0]?.score ?? 0) + (topic.id === selected ? 6 : 0);
+    return { topic, matches, relevance };
   }).filter(group => group.matches.length).sort((a, b) =>
+    b.relevance - a.relevance ||
     Number(b.topic.id === selected) - Number(a.topic.id === selected) ||
-    b.matches[0].score - a.matches[0].score ||
     Number(b.topic.family === selectedFamily) - Number(a.topic.family === selectedFamily)
   );
 

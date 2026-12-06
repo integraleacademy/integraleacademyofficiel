@@ -159,7 +159,7 @@ export function FaqDirectory({ initialFormation, initialQuery, questions }: Prop
           update(findFaqTopic(String(choice ?? '')), query, true, true);
         }}>
           {query && <input type="hidden" name="q" value={query} />}
-          <label htmlFor="faq-formation">{searching ? 'Rubrique à afficher en premier' : 'Filtrer par rubrique'}</label>
+          <label htmlFor="faq-formation">{searching ? 'Privilégier une rubrique' : 'Filtrer par rubrique'}</label>
           <div><select id="faq-formation" name="formation" key={formation ?? 'all'} defaultValue={formation ?? ''}>
             <option value="">Toutes les rubriques</option>
             {[...new Set(faqTopics.map(topic => topic.family))].map(family => <optgroup key={family} label={family}>
@@ -176,7 +176,7 @@ export function FaqDirectory({ initialFormation, initialQuery, questions }: Prop
             <p className={styles.summaryText} aria-live="polite" aria-atomic="true">{filtered ?
               countLabel + (searching ? ' pour « ' + query.trim() + ' » dans toute la FAQ.' : '') :
               'Une première sélection parmi nos ' + catalogueSize + ' réponses.'}
-              {searching && selected && total > 0 && groups[0].topic.id !== formation &&
+              {searching && selected && total > 0 && !groups.some(group => group.topic.id === formation) &&
                 <span>Les réponses ci-dessous proviennent d’autres rubriques que « {selected.label} ».</span>}
             </p>
           </div>
