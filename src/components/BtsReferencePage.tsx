@@ -8,7 +8,7 @@ import { AcademicSummary, ApprenticeshipFundingCard, Apply, Arrow, Disclosure, H
 import { ApsFacilitiesSections } from '@/components/ApsFacilitiesSections';
 import { TrainingProgramExplorer, type TrainingProgramUnit } from '@/components/TrainingProgramExplorer';
 import { BtsStudentReviews } from '@/components/TrainingCourseTestimonials';
-import { AcademicAdmissionsSection } from './AcademicAdmissionsSection';
+import { AcademicAdmissionMobileActions, AcademicAdmissionsSection } from './AcademicAdmissionsSection';
 import { BtsIllustratedBenefits } from '@/components/BtsIllustratedBenefits';
 import { BtsPreparationPanel } from '@/components/BtsPreparationPanel';
 import { BtsMission, BtsCalendar } from '@/components/BtsExperience';
@@ -296,7 +296,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
     <div id={`faq-${code}`} className={styles.faq}>
       <FaqDirectoryLink embedded theme="bts" />
     </div>
-    <div data-fixed-actions="course" className={styles.mobileActions}><a href={phone} aria-label="Appeler Aurélie BAYARD-CHAUSSEZ, Responsable des BTS">Appeler Aurélie</a><Apply href={applicationUrl}>Je candidate</Apply></div>
+    <AcademicAdmissionMobileActions phone={phone} adviserLabel="Appeler Aurélie BAYARD-CHAUSSEZ, Responsable des BTS" applicationUrl={applicationUrl} />
     </TrainingReferencePage>
   </main>;
 }

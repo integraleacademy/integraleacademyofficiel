@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { ADMISSIONS_URL } from '@/data/admissions';
+import type { ManualIllustration } from '@/data/manualIllustrations';
 import type { ReactNode } from 'react';
 import styles from './BtsMosExperience.module.css';
 import { AdmissionTimeline } from './AdmissionTimeline';
@@ -45,12 +46,13 @@ export function DirectAdmissionsCard({ label, description, note = 'L’équipe a
   </article>;
 }
 
-export function AcademicAdmissionSteps({ steps, firstAction }: {
+export function AcademicAdmissionSteps({ steps, firstAction, timelineArtwork }: {
   steps: readonly (readonly string[])[];
   firstAction?: ReactNode;
+  timelineArtwork?: ManualIllustration;
 }) {
   return <AdmissionTimeline id="etapes-candidature" title="De votre candidature" accent="à votre rentrée"
-    steps={steps.map(([title, description]) => ({ title, description }))} firstAction={firstAction} />;
+    steps={steps.map(([title, description]) => ({ title, description }))} firstAction={firstAction} artwork={timelineArtwork} />;
 }
 
 export function ApprenticeshipFundingCard({ children, note }: { children?: ReactNode; note?: ReactNode }) {

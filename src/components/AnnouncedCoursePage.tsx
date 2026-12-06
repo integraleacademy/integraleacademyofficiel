@@ -2,7 +2,7 @@ import { BachelorReferencePage } from './BachelorReferencePage';
 import { TrainingPresentationFilm } from './TrainingPresentationFilm';
 import Image from 'next/image';
 import Link from 'next/link';
-import { SEPTEMBER_INTAKE, titleAdmissionsContact } from '@/data/admissions';
+import { professionalTitleApplicationUrl, SEPTEMBER_INTAKE, titleAdmissionsContact } from '@/data/admissions';
 import { contactInfo, MASTER_CAMPUSES, PARIS_ADDRESS, PARIS_LANDMARK, PUGET_ADDRESS } from '@/data/locations';
 import { upcomingCourseName, upcomingCourseSlug, type UpcomingCourse, type UpcomingFamily } from '@/data/upcoming-trainings';
 import { announcedCourseContent, type CourseContent } from '@/data/announced-course-content';
@@ -19,6 +19,7 @@ import { TrainingExamExperience, TrainingOfficialReferences } from './ApsExperie
 import { TrainingProgramExplorer } from './TrainingProgramExplorer';
 import { AcademicSummary, ApprenticeshipFundingCard, Heading } from './AcademicCourseLayout';
 import { AnnouncedCourseAdmissions } from './AnnouncedCourseAdmissions';
+import { AcademicAdmissionMobileActions } from './AcademicAdmissionsSection';
 import { ProfessionalTitleProgram, ProfessionalTitleExam, ProfessionalTitleAlternance } from './ProfessionalTitleSections';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import academic from './BtsMosExperience.module.css';
@@ -86,6 +87,7 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
   const project = detail.project;
   const jobNames = [...new Set([...(course.jobs ?? []), ...detail.jobs].map(job => job.replace(/\.$/, '')))];
   const tp = family.id === 'titres-professionnels';
+  const applicationUrl = tp ? professionalTitleApplicationUrl(name) : undefined;
   const curriculum = detail.curriculum;
   const images = announcedCourseArt[course.anchorId];
   const reviews = await listPublicGoogleReviews();
@@ -99,8 +101,8 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
       title={family.singular} tagline={detail.tagline} description={<><p>{course.description}</p>
         {course.certificationStatus && <p className={styles.instruction}>{course.certificationStatus}</p>}</>}
       illustration={images.hero} caption={detail.missions[0][0]}
-      primaryAction={{ href: '#admission', label: 'Candidature en alternance' }}
-      secondaryAction={{ href: contactInfo.phoneHref, label: `Appeler le ${contactInfo.phone}` }}>
+      primaryAction={applicationUrl ? { href: applicationUrl, label: 'Candidater', newTab: true } : { href: '#admission', label: 'Candidature en alternance' }}
+      secondaryAction={tp ? { href: '#programme', label: 'Découvrir le programme' } : { href: contactInfo.phoneHref, label: `Appeler le ${contactInfo.phone}` }}>
       <AcademicSummary name={name} lead="0 €" caption={<>de frais de scolarité<br />pour l’apprenti</>}
         facts={[['La rentrée', SEPTEMBER_INTAKE, 'en alternance'], ['Le lieu', venue, tp ? 'En présentiel sur la Côte d’Azur' : 'Deux campus au choix'],
           ['Le programme', `${detail.units.length} blocs`, detail.rncp ? `RNCP${detail.rncp}` : detail.level]]}>
@@ -109,7 +111,7 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
     </TrainingReferenceHero></div>
 
     <TrainingSectionNavigation mark={detail.mark} title={shortName}
-      items={curriculum ? titleChapters : chapters} theme={detail.theme} registrationHref="#admission" registrationLabel="Candidater" />
+      items={curriculum ? titleChapters : chapters} theme={detail.theme} registrationHref="#admission" registrationLabel={tp ? 'Je candidate' : 'Candidater'} />
     <TrainingPresentationFilm film={course.anchorId} />
     <AnnouncedCourseJourney course={course} detail={detail} images={images}>
       <Section id="metier" eyebrow="01 — Le métier" title="Les missions au quotidien">
@@ -165,6 +167,8 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
     <FaqDirectoryLink embedded id="questions-frequentes" theme={detail.theme === 'violet' ? 'violet' : 'blue'} />
     {!tp && <div id="contact-formation"><TrainingReferenceContact schoolStyle href={INFORMATION_REQUEST_URL} appointmentLabel="Parlons de votre projet"
       description={<p>Appelez l’équipe au {contactInfo.phone} pour échanger sur les conditions d’entrée et les prochaines étapes du parcours {name}.</p>} /></div>}
-    <TrainingReferenceMobileBar href="#admission" label="Candidater" phoneHref={tp ? titleAdmissionsContact.phoneHref : contactInfo.phoneHref} phoneLabel={tp ? "Appeler les admissions" : "Appeler l’école"} />
+    {applicationUrl ? <div className={academic.page}>
+      <AcademicAdmissionMobileActions phone={titleAdmissionsContact.phoneHref} adviserLabel="Appeler Aurélie Bayard-Chaussez, service admissions" applicationUrl={applicationUrl} />
+    </div> : <TrainingReferenceMobileBar href="#admission" label="Candidater" phoneHref={contactInfo.phoneHref} phoneLabel="Appeler l’école" />}
   </TrainingReferencePage>;
 }

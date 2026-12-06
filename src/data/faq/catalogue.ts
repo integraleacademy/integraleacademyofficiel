@@ -14,6 +14,7 @@ import {
   cnapsQuestions, examQuestions, financeQuestions,
 } from './demarches';
 import { dmsQuestions, eircQuestions, mastersQuestions, professionalTitleQuestions, titleQuestions } from './etudes';
+import { apprenticeHousingAidQuestions } from './logement';
 import type { FaqTopic } from './topics';
 
 export type CatalogueQuestion = { q: string; a: string; featured?: boolean; links?: readonly { href: string; label: string }[] };
@@ -21,7 +22,7 @@ export type CatalogueQuestion = { q: string; a: string; featured?: boolean; link
 export const questionsByTopic: Record<FaqTopic, readonly CatalogueQuestion[]> = {
   general: globalFaq,
   candidature: applicationQuestions,
-  apprentissage: apprenticeshipQuestions,
+  apprentissage: [...apprenticeshipQuestions, ...apprenticeHousingAidQuestions],
   campus: campusQuestions,
   accessibilite: accessibilityQuestions,
   examens: examQuestions,
@@ -42,7 +43,7 @@ export const questionsByTopic: Record<FaqTopic, readonly CatalogueQuestion[]> = 
   'recyclage-remise-a-niveau-ssiap': ssiapMaintenanceConfig.faq,
   sst: sstFaq,
   vtc: [...vtcFaq, ...vtcOptions],
-  bts: commonBtsFaq,
+  bts: [...commonBtsFaq, ...apprenticeHousingAidQuestions],
   'bts-mos': btsMosFaq,
   'bts-mco': btsMcoFaq,
   'bts-ndrc': btsNdrcFaq,
