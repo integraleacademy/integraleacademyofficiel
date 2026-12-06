@@ -46,7 +46,7 @@ function DossierCard({ dossier, isBts }: { dossier: PresentationDossier; isBts: 
         <Image src={dossier.image} width={560} height={792} sizes="(max-width:640px) 90vw, (max-width:1280px) 45vw, 360px" alt={`Couverture de la brochure ${dossier.title}`} className="h-full w-full object-contain" />
       </div>
       <div className="flex flex-1 flex-col items-start p-5 sm:p-6">
-        <p className="text-xs font-bold uppercase tracking-widest text-academy-muted">{dossier.title} · PDF de 12 pages</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-academy-muted">{dossier.title}</p>
         <h2 className="mt-2 text-2xl font-black leading-tight text-academy-ink">{dossier.category}</h2>
         <p className="mb-5 mt-3 text-sm leading-6 text-academy-muted">{dossier.description}</p>
         <BtsBrochureButton gallery code={dossier.btsCode} title={dossier.category} className="mt-auto inline-flex min-h-11 items-center gap-3 rounded-full bg-[#16384c] px-5 py-2 font-bold text-white after:absolute after:inset-0 after:rounded-[1.75rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Recevoir la brochure <span aria-hidden="true">→</span></BtsBrochureButton>

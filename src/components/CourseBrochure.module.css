@@ -75,3 +75,4 @@
 .related a:hover { color: #fff; }
 .related a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .button, .book { transition: none; } .section:hover .book { transform: rotate(7deg); } }
+:global([data-bts]) .section .book { transform: none; box-shadow: 0 10px 24px #1c393e40; }

@@ -38,7 +38,7 @@ export function CourseBrochureCard({ course, related, btsCode }: { course: strin
               {icon} Recevoir la brochure<span className="sr-only"> (formulaire dans un nouvel onglet)</span>
             </a>
           )}
-          <p className={styles.formNote}>{btsCode ? 'PDF de 12 pages · Rentrée 2027 · Envoi par e-mail' : brochure.referenceUrl ? 'Arrêté du 9 octobre 2026 · Première session d’examen en 2029' : brochure.file ? 'Brochure de la promotion 2027–2028 · 16 pages' : 'Le formulaire de demande d’informations s’ouvre dans un nouvel onglet.'}</p>
+          {!btsCode && <p className={styles.formNote}>{brochure.referenceUrl ? 'Arrêté du 9 octobre 2026 · Première session d’examen en 2029' : brochure.file ? 'Brochure de la promotion 2027–2028 · 16 pages' : 'Le formulaire de demande d’informations s’ouvre dans un nouvel onglet.'}</p>}
           {btsCode && brochure.referenceUrl && <p className={styles.related}><a href={brochure.referenceUrl} target="_blank" rel="noopener noreferrer">Consulter le référentiel officiel du BTS GPME ↗</a></p>}
           {relatedCourse && <p className={styles.related}>Pour aller plus loin : <a href={relatedCourse.href}>{relatedCourse.label} <span aria-hidden="true">→</span></a></p>}
         </div>
