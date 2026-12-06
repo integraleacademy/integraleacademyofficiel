@@ -4,12 +4,11 @@ import { useEffect, useRef, type RefObject } from 'react';
 
 const palette = ['#ffc571', '#a8d7ff', '#ffdbaa', '#ff9988', '#c4b8ff', '#ffd49a'];
 
-export type FireworkControls = { bouquet: () => void };
+export type FireworkControls = { cascade: () => void };
 type Spark = {
   x: number; y: number; vx: number; vy: number; color: string;
   age: number; duration: number; tail: number; gravity: number; width: number; glitter: boolean;
 };
-type Rocket = { x: number; y: number; targetX: number; targetY: number; age: number; duration: number; color: string };
 type Glow = { x: number; y: number; age: number; size: number; color: string };
 
 // Drag slows the outward motion while gravity turns each sparkling trail downwards.
@@ -23,11 +22,13 @@ export function LaunchFireworks({ className, controls }: { className: string; co
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sparks: Spark[] = [], rockets: Rocket[] = [], glows: Glow[] = [];
-    let width = 0, height = 0, frame = 0, last = 0, nextLaunch = 0, sequence = 0;
+    const sparks: Spark[] = [], glows: Glow[] = [];
+    let width = 0, height = 0, frame = 0, last = 0, sequence = 0;
+    let cascadeAt: number | null = null;
+    let cue = 0;
     let lastGesture = -Infinity;
 
-    function burst(x: number, y: number, color: string, age = 0, scale = 1) {
+    function burst(x: number, y: number, color: string, age = 0, scale = 1, durationScale = 1) {
       const narrow = width < 600;
       const count = narrow ? 74 : 108;
       const capacity = narrow ? 460 : 780;
@@ -41,7 +42,7 @@ export function LaunchFireworks({ className, controls }: { className: string; co
         const speed = spread * depth * (i % 5 === 0 ? .57 : 1 + .34 * Math.random());
         sparks.push({
           x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-          age, duration: 1.75 + Math.random() * 1.05,
+          age, duration: (1.75 + Math.random() * 1.05) * durationScale,
           tail: .68 + Math.random() * .75,
           gravity: spread * (.24 + Math.random() * .18),
           width: .75 + Math.random() * 1.05,
@@ -50,17 +51,39 @@ export function LaunchFireworks({ className, controls }: { className: string; co
       }
     }
 
-    function userBurst(event?: PointerEvent) {
+    function wake() {
+      if (frame || !width || motion.matches || document.hidden) return;
+      last = 0;
+      frame = requestAnimationFrame(draw);
+    }
+
+    function userBurst(event: PointerEvent) {
       if (!canvas || !width || motion.matches || document.hidden || performance.now() - lastGesture < 360) return;
       lastGesture = performance.now();
-      if (event) {
-        const bounds = canvas.getBoundingClientRect();
-        burst(event.clientX - bounds.left, event.clientY - bounds.top, palette[sequence++ % palette.length]);
-      } else {
-        burst(width * .16, height * .32, '#ffc26c', .12, 1.15);
-        burst(width * .83, height * .20, '#a8d7ff', .07, 1.05);
-        burst(width * .77, height * .57, '#ffab92', .04, .85);
+      const bounds = canvas.getBoundingClientRect();
+      burst(event.clientX - bounds.left, event.clientY - bounds.top, palette[sequence++ % palette.length]);
+      wake();
+    }
+
+    function goldenRain() {
+      const count = width < 600 ? 70 : 140;
+      const speed = Math.min(height * .24, 185);
+      for (let i = 0; i < count; i++) {
+        sparks.push({
+          x: width * (.04 + Math.random() * .92), y: height * (.05 + Math.random() * .46),
+          vx: speed * (.025 + .08 * Math.random()), vy: speed * (.42 + Math.random()),
+          age: -Math.random() * .30, duration: .65 + Math.random() * .55, tail: .09 + Math.random() * .15,
+          gravity: speed * .42, width: .6 + Math.random(), color: i % 4 === 0 ? '#fff1c8' : '#f8bf71', glitter: true,
+        });
       }
+    }
+
+    function playCues(now: number) {
+      if (cascadeAt === null) return;
+      const elapsed = now - cascadeAt;
+      if (cue === 0) { burst(width * .16, height * .29, '#ffcb79', .05, 1.18, .68); cue++; }
+      if (cue === 1 && elapsed >= 290) { burst(width * .84, height * .22, '#a8d7ff', .04, 1.1, .67); cue++; }
+      if (cue === 2 && elapsed >= 640) { goldenRain(); cascadeAt = null; }
     }
 
     function draw(now: number) {
@@ -70,30 +93,7 @@ export function LaunchFireworks({ className, controls }: { className: string; co
       last = now;
       ctx.clearRect(0, 0, width, height);
       ctx.globalCompositeOperation = 'lighter';
-      if (now >= nextLaunch) {
-        const left = sequence % 2 === 0;
-        const outer = .055 + Math.random() * .21;
-        const targetX = width * (left ? outer : 1 - outer);
-        rockets.push({
-          x: targetX + width * (left ? .10 : -.10), y: height * .99,
-          targetX, targetY: height * (.10 + Math.random() * .50), age: 0,
-          duration: .54 + Math.random() * .26, color: palette[sequence++ % palette.length],
-        });
-        nextLaunch = now + 490 + Math.random() * 290;
-      }
-      for (let i = rockets.length - 1; i >= 0; i--) {
-        const r = rockets[i];
-        r.age += dt;
-        const t = Math.min(1, r.age / r.duration);
-        const tail = Math.max(0, t - .17);
-        const x = r.x + (r.targetX - r.x) * t, y = r.y + (r.targetY - r.y) * t;
-        const tx = r.x + (r.targetX - r.x) * tail, ty = r.y + (r.targetY - r.y) * tail;
-        const streak = ctx.createLinearGradient(tx, ty, x, y);
-        streak.addColorStop(0, r.color + '00'); streak.addColorStop(1, r.color);
-        ctx.strokeStyle = streak; ctx.lineWidth = 1.45; ctx.globalAlpha = .8;
-        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
-        if (t === 1) { burst(r.targetX, r.targetY, r.color); rockets.splice(i, 1); }
-      }
+      playCues(now);
       for (let i = glows.length - 1; i >= 0; i--) {
         const g = glows[i];
         g.age += dt;
@@ -107,6 +107,7 @@ export function LaunchFireworks({ className, controls }: { className: string; co
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
         s.age += dt;
+        if (s.age <= 0) continue;
         const life = s.duration - s.age;
         if (life <= 0) { sparks.splice(i, 1); continue; }
         const end = s.age, start = Math.max(0, end - s.tail), mid = (start + end) / 2;
@@ -126,20 +127,15 @@ export function LaunchFireworks({ className, controls }: { className: string; co
         }
       }
       ctx.globalAlpha = 1;
-      frame = requestAnimationFrame(draw);
+      frame = sparks.length || glows.length || cascadeAt !== null ? requestAnimationFrame(draw) : 0;
     }
 
-    function restart() {
+    function stopIfHidden() {
+      if (!motion.matches && !document.hidden) return;
       cancelAnimationFrame(frame);
+      frame = 0; cascadeAt = null;
+      sparks.length = 0; glows.length = 0;
       ctx?.clearRect(0, 0, width, height);
-      sparks.length = 0; rockets.length = 0; glows.length = 0;
-      if (!width || !height || motion.matches || document.hidden) return;
-      last = 0; nextLaunch = 0;
-      burst(width * .15, height * .23, palette[0], .60);
-      burst(width * .86, height * .23, palette[1], .43);
-      burst(width * .90, height * .57, '#ffab88', .3, .67);
-      burst(width * .07, height * .64, '#ffdc9b', .18, .58);
-      frame = requestAnimationFrame(draw);
     }
     function resize() {
       if (!canvas || !ctx) return;
@@ -149,21 +145,24 @@ export function LaunchFireworks({ className, controls }: { className: string; co
       const scale = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(width * scale); canvas.height = Math.round(height * scale);
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
-      restart();
     }
 
     resize();
-    controls.current = { bouquet: () => userBurst() };
+    controls.current = { cascade() {
+      if (motion.matches || document.hidden) return;
+      cascadeAt = performance.now(); cue = 0;
+      wake();
+    } };
     canvas.addEventListener('pointerdown', userBurst);
     const observer = new ResizeObserver(resize); observer.observe(canvas);
-    motion.addEventListener('change', restart);
-    document.addEventListener('visibilitychange', restart);
+    motion.addEventListener('change', stopIfHidden);
+    document.addEventListener('visibilitychange', stopIfHidden);
     return () => {
       controls.current = null;
       canvas.removeEventListener('pointerdown', userBurst);
       cancelAnimationFrame(frame); observer.disconnect();
-      motion.removeEventListener('change', restart);
-      document.removeEventListener('visibilitychange', restart);
+      motion.removeEventListener('change', stopIfHidden);
+      document.removeEventListener('visibilitychange', stopIfHidden);
     };
   }, [controls]);
 

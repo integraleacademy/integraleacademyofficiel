@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LaunchFireworks, type FireworkControls } from './LaunchFireworks';
+import { LandingCover, LaunchFlight } from './LaunchFlight';
 import { LaunchSky } from './LaunchSky';
 import styles from './LaunchWelcome.module.css';
 
@@ -18,59 +19,82 @@ function wasDismissed() {
 function WelcomeDialog({ onDismiss }: { onDismiss: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const discover = useRef<HTMLButtonElement>(null);
+  const brand = useRef<HTMLDivElement>(null);
+  const word = useRef<HTMLSpanElement>(null);
+  const openedAt = useRef(0);
   const fireworks = useRef<FireworkControls | null>(null);
   const closeTimer = useRef<number | undefined>(undefined);
+  const curtainFrame = useRef(0);
   const [leaving, setLeaving] = useState(false);
 
   useLayoutEffect(() => {
     const node = dialog.current;
     if (!node?.showModal) { onDismiss(); return; }
+    openedAt.current = performance.now();
     node.showModal();
     discover.current?.focus({ preventScroll: true });
-    return () => { window.clearTimeout(closeTimer.current); node.close(); };
+    return () => {
+      window.clearTimeout(closeTimer.current);
+      cancelAnimationFrame(curtainFrame.current);
+      node.close();
+    };
   }, [onDismiss]);
 
-  function dismiss() {
-    if (leaving) return;
-    function finish() { dialog.current?.close(); onDismiss(); }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+  function dismiss(withCurtains = false) {
+    const node = dialog.current;
+    if (!node?.open) return;
+    function finish() { node?.close(); onDismiss(); }
+    if (!withCurtains || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+    if (closeTimer.current !== undefined) return;
     setLeaving(true);
-    closeTimer.current = window.setTimeout(finish, 340);
+    const start = performance.now();
+    function openCurtains(now: number) {
+      const t = Math.min(1, (now - start) / 500);
+      const opening = t * t * (3 - 2 * t);
+      node?.style.setProperty('--opening-width', `${.1 + 160 * opening}%`);
+      node?.style.setProperty('--opening-height', `${.1 + 155 * opening}%`);
+      if (t < 1) curtainFrame.current = requestAnimationFrame(openCurtains);
+    }
+    curtainFrame.current = requestAnimationFrame(openCurtains);
+    closeTimer.current = window.setTimeout(finish, 500);
   }
 
   return createPortal(
     <dialog ref={dialog} className={styles.dialog} data-leaving={leaving || undefined}
       aria-labelledby="launch-welcome-title" onCancel={event => { event.preventDefault(); dismiss(); }}>
       <div className={styles.sky}>
-        <LaunchSky className={styles.skyArt} />
+        <LaunchSky />
         <LaunchFireworks className={styles.fireworks} controls={fireworks} />
       </div>
+      <LaunchFlight brand={brand} word={word} openedAt={openedAt} />
       <div className={styles.frame}>
         <div className={styles.masthead}>
-          <Image className={styles.logo} src="/images/logo.png" width={5906} height={1772}
-            sizes="(max-width: 600px) 140px, 190px" loading="eager" alt="Intégrale Academy" />
-          <button type="button" className={styles.skip} onClick={dismiss} aria-label="Passer l’introduction">
+          <div className={styles.brand} ref={brand}>
+            <Image className={styles.logo} src="/images/logo.png" width={5906} height={1772}
+              sizes="(max-width: 600px) 140px, 190px" loading="eager" alt="Intégrale Academy" />
+            <LandingCover />
+          </div>
+          <button type="button" className={styles.skip} onClick={() => dismiss()} aria-label="Passer l’introduction">
             Passer <span className={styles.cross} aria-hidden="true">×</span>
           </button>
         </div>
         <div className={styles.message}>
           <div className={styles.ornament} aria-hidden="true"><i /><b>✦</b><i /></div>
           <h2 className={styles.title} id="launch-welcome-title">
-            <span className={styles.welcome}>Bienvenue</span>{' '}
+            <span className={styles.wordLine} ref={word}>
+              <span className={styles.welcome} onAnimationEnd={event => {
+                if (event.target === event.currentTarget && !leaving) fireworks.current?.cascade();
+              }}>Bienvenue</span>
+              <i className={styles.writingLight} aria-hidden="true" />
+            </span>{' '}
             <span className={styles.subtitle}>sur notre nouveau site internet.</span>
           </h2>
-          <button ref={discover} type="button" className={styles.discover} onClick={() => {
-            fireworks.current?.bouquet();
-            dismiss();
-          }}>
+          <button ref={discover} type="button" className={styles.discover} onClick={() => dismiss(true)}>
             Découvrir le site <span aria-hidden="true">→</span>
           </button>
         </div>
         <div className={styles.foot}>
           <p>Faites le premier pas vers votre futur métier&nbsp;!</p>
-          <button type="button" className={styles.bouquet} onClick={() => fireworks.current?.bouquet()}>
-            <span aria-hidden="true">✧</span> Lancer un bouquet
-          </button>
         </div>
       </div>
     </dialog>, document.body

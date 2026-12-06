@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import styles from './LaunchWelcome.module.css';
 
 // Each strand follows a different cubic curve. Where the curves cross, the ribbon twists.
 function strand(t: number, fold: number, gold: boolean) {
@@ -12,15 +13,18 @@ function strand(t: number, fold: number, gold: boolean) {
   return u ** 3 * start + 3 * u ** 2 * t * controlOne + 3 * u * t ** 2 * controlTwo + t ** 3 * end;
 }
 
-function paintSky(canvas: HTMLCanvasElement, reduced: boolean) {
+function paintSky(canvas: HTMLCanvasElement, blue: HTMLCanvasElement, amber: HTMLCanvasElement, reduced: boolean) {
   const context = canvas.getContext('2d');
-  if (!context) return;
+  const blueInk = blue.getContext('2d'), amberInk = amber.getContext('2d');
+  if (!context || !blueInk || !amberInk) return;
   const { width, height } = canvas.getBoundingClientRect();
   if (!width || !height) return;
-  const scale = Math.min(window.devicePixelRatio || 1, 1.5);
-  canvas.width = Math.round(width * scale);
-  canvas.height = Math.round(height * scale);
-  context.setTransform(scale, 0, 0, scale, 0, 0);
+  const scale = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(2_400_000 / (width * height)));
+  for (const layer of [context, blueInk, amberInk]) {
+    layer.canvas.width = Math.round(width * scale);
+    layer.canvas.height = Math.round(height * scale);
+    layer.setTransform(scale, 0, 0, scale, 0, 0);
+  }
 
   // A fixed seed keeps the same sky when the phone turns or the address bar moves.
   let seed = 1206;
@@ -46,6 +50,7 @@ function paintSky(canvas: HTMLCanvasElement, reduced: boolean) {
     }
   }
   for (const gold of [false, true]) {
+    const context = gold ? amberInk : blueInk;
     const light = context.createLinearGradient(0, 0, width, height * .16);
     const tones = gold
       ? ['#d98d51', '#ffe4ac', '#b77648', '#694b45', '#d2a167', '#fff1be']
@@ -94,18 +99,23 @@ function paintSky(canvas: HTMLCanvasElement, reduced: boolean) {
   context.globalAlpha = 1;
 }
 
-export function LaunchSky({ className }: { className: string }) {
+export function LaunchSky() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const blue = useRef<HTMLCanvasElement>(null);
+  const amber = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const canvas = ref.current;
-    if (!canvas) return;
+    const canvas = ref.current, cool = blue.current, warm = amber.current;
+    if (!canvas || !cool || !warm) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const paint = () => paintSky(canvas, motion.matches);
-    paint();
+    const paint = () => paintSky(canvas, cool, warm, motion.matches);
     const observer = new ResizeObserver(paint);
     observer.observe(canvas);
     motion.addEventListener('change', paint);
     return () => { observer.disconnect(); motion.removeEventListener('change', paint); };
   }, []);
-  return <canvas ref={ref} className={className} aria-hidden="true" />;
+  return <>
+    <canvas ref={ref} className={styles.skyArt} aria-hidden="true" />
+    <canvas ref={blue} className={styles.blueRibbon} aria-hidden="true" />
+    <canvas ref={amber} className={styles.goldRibbon} aria-hidden="true" />
+  </>;
 }
