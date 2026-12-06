@@ -52,7 +52,7 @@ export function AnnouncedCourseAdmissions({ course, detail, name }: {
       : <>Retrouvez les coordonnées des admissions pour le <strong>{displayName}</strong> et préparez votre premier échange avec l’école.</>,
     label: action.label, documents: guide.prepare, documentsTitle: dms ? 'Les pièces à préparer' : 'À préparer pour le premier échange', parcoursupPending: dms,
   };
-  return <div className={styles.page} data-academic-course>
+  return <div className={`${styles.page} ${styles.higherStudyAdmission}`} data-academic-course>
     <AcademicAdmissionsSection audience={bachelor ? 'bachelor' : 'mastere'} code={course.anchorId} shortName={displayName} schoolCard={card}
       applicationUrl={action.href} phone={titleAdmissionsContact.phoneHref} email={email} steps={steps}
       conditions={<>
