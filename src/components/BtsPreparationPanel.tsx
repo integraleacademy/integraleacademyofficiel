@@ -33,7 +33,7 @@ export function BtsPreparationPanel({ course, id, isMos, schoolDays, contactHref
     secondBody: "Vous êtes dispensé de la formation APS si votre carte professionnelle « surveillance humaine et gardiennage » est en cours de validité. Notre équipe vérifiera avec vous les activités autorisées et sa date d’expiration.",
     thirdLabel: "Vous avez besoin de la formation APS",
     thirdTitle: <>Nous préparons<br />votre parcours APS</>,
-    thirdBody: "Si vous n’avez ni carte valide ni diplôme reconnu pour la demander, notre équipe vérifie votre situation et vous oriente vers la formation Agent de prévention et de sécurité (TFP APS). Contactez-nous dès votre pré-inscription pour préparer les démarches et choisir une session.",
+    thirdBody: "Si vous n’avez ni carte valide ni diplôme reconnu pour la demander, notre équipe vérifie votre situation et vous oriente vers la formation Agent de prévention et de sécurité (TFP APS). Contactez-nous dès votre candidature pour préparer les démarches et choisir une session.",
     stepsLabel: "Si une formation APS est nécessaire",
     footerLabel: "Tarif spécial futurs étudiants BTS MOS",
     footerTitle: <>950 € <span>pour la formation APS</span></>,
@@ -61,7 +61,7 @@ export function BtsPreparationPanel({ course, id, isMos, schoolDays, contactHref
   return <section id={id} className={styles.cnapsPanel} aria-labelledby={titleId}>
     <div className={styles.cnapsHeading}>
       <div>
-        <p className={styles.eyebrow}>À préparer avec votre inscription</p>
+        <p className={styles.eyebrow}>À préparer dès votre candidature</p>
         <h3 id={titleId}>{copy.heading}</h3>
         <p className={styles.cnapsIntro}>{isMos ? course.specificPanel?.body : `En ${course.shortName}, l’entreprise vous confie des missions liées au diplôme. Voici comment identifier un employeur et lui présenter votre projet.`}</p>
       </div>

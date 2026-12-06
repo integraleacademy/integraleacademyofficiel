@@ -113,7 +113,7 @@ export const globalFaq = [
       'Pour un BTS, partez de la fiche du diplôme et de la modalité souhaitée, sur le campus ou à distance. Vous y retrouverez le parcours de candidature et les accès Parcoursup lorsqu’ils sont proposés. Si vous préférez échanger d’abord, le standard répond au 04 22 47 07 68 du lundi au vendredi, de 9 h à 17 h.',
     links: [
       { href: '/contact', label: 'Contacter l’équipe Intégrale Academy' },
-      { href: '/bts', label: 'Préparer mon inscription en BTS' },
+      { href: '/bts', label: 'Candidater en BTS' },
     ],
   },
   {

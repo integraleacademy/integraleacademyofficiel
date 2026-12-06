@@ -3,8 +3,8 @@ import { contactInfo } from '@/data/locations';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { TrainingActionLink } from './TrainingActionLink';
 
-export function AdmissionsLink() {
-  return <a href={ADMISSIONS_URL} className="mt-2 block w-fit max-w-full font-semibold leading-relaxed underline underline-offset-2">{ADMISSIONS_LINK_LABEL}</a>;
+export function AdmissionsLink({ children = ADMISSIONS_LINK_LABEL, href = ADMISSIONS_URL }: { children?: string; href?: string }) {
+  return <a href={href} className="mt-2 block w-fit max-w-full font-semibold leading-relaxed underline underline-offset-2">{children}</a>;
 }
 
 export function EnrollmentContact() {

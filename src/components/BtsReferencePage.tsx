@@ -1,6 +1,6 @@
 import { TrainingImmersionSection } from './TrainingImmersionSection';
 import { btsImmersion } from '@/data/bts-immersion';
-import { ADMISSIONS_URL, SEPTEMBER_INTAKE } from '@/data/admissions';
+import { btsApplicationUrl, SEPTEMBER_INTAKE } from '@/data/admissions';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -50,10 +50,10 @@ const generalSubjects = [
 ];
 function admissionSteps(hasParcoursup: boolean) {
   return [
-  ['Je choisis comment m’inscrire', hasParcoursup ? 'Je remplis le dossier de pré-inscription en ligne ou je formule mon vœu sur Parcoursup.' : 'Je choisis mon BTS et le format de cours dans le dossier de pré-inscription en ligne.'],
-  ['L’école étudie ma candidature', hasParcoursup ? 'L’équipe examine mon dossier et mon projet. Pour Parcoursup, l’étude intervient dans les 10 jours suivant la réception du vœu.' : 'L’équipe étudie mon parcours et mon projet de formation.'],
-  ['Je complète mon inscription', 'Si je suis admis, je reçois le dossier d’inscription par e-mail. Je le complète et le retourne à l’école par courrier.'],
-  ['Mon inscription est confirmée', 'Une fois le dossier complet, l’école confirme mon inscription et m’envoie par courrier ma carte étudiante et mon certificat de scolarité.'],
+  ['Je choisis comment candidater', hasParcoursup ? 'Je remplis le dossier de candidature de l’école ou je formule un vœu sur Parcoursup.' : 'Je choisis mon BTS et le format des cours, puis j’envoie mon dossier de candidature en ligne.'],
+  ['L’école étudie ma candidature', hasParcoursup ? 'L’équipe examine mon dossier et mon projet. Si je passe par Parcoursup, l’école étudie mon vœu dans les 10 jours suivant sa réception.' : 'L’équipe étudie mon parcours et mon projet de formation.'],
+  ['Je confirme ma place', 'Si ma candidature est acceptée, je reçois un e-mail. Je suis le lien pour confirmer que je souhaite rejoindre le BTS.'],
+  ['J’accède à mon espace étudiant', 'Une fois ma place confirmée, j’accède à mon espace étudiant. Je reçois ma carte étudiante et mon certificat de scolarité par courrier.'],
   ['Je prépare mon alternance', 'Je recherche une entreprise avec l’accompagnement de l’équipe et je signe mon contrat d’apprentissage.'],
   ['Je rejoins ma promotion', 'Je suis les cours à Puget-sur-Argens ou en live sur ZOOM. Je peux commencer les cours avant la signature du contrat, selon les modalités validées avec l’école.'],
   ];
@@ -61,6 +61,7 @@ function admissionSteps(hasParcoursup: boolean) {
 
 export function BtsReferencePage({ training }: { training: BtsTrainingHighlight }) {
   const code = training.visual;
+  const applicationUrl = btsApplicationUrl(code);
   const isMos = code === 'mos';
   const isGpme = code === 'gpme';
   const course = btsExpandedCourses[code];
@@ -81,7 +82,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
     { label: 'Le métier', href: '#metier' }, { label: 'Alternance', href: '#alternance' },
     { label: 'Formats', href: '#formats' }, { label: 'Le campus', href: campusHref },
     { label: 'Programme', href: '#programme' }, { label: 'À l’école', href: '#experience' },
-    { label: 'S’inscrire', href: '#admission' }, { label: 'FAQ', href: `#faq-${code}` },
+    { label: 'Candidater', href: '#admission' }, { label: 'FAQ', href: `#faq-${code}` },
   ] as const;
   const missionSteps = specialty?.missions.map(mission => {
     const artwork = btsPracticeArtwork[code][mission.scene] ?? btsMissionArtwork[code];
@@ -122,7 +123,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
       tagline={isMos ? 'Apprenez à prendre les commandes' : journey.opening.heading.join(' ')}
       description={<p>{isMos ? 'Organiser les missions, encadrer une équipe, accompagner un client. Construisez votre avenir dans la sécurité avec l’expérience de l’alternance.' : course.summary}</p>}
       illustration={btsHeroArtwork[code]} caption={isMos ? 'Du terrain au management' : training.category}
-      primaryAction={{ href: ADMISSIONS_URL, label: 'S’inscrire en ligne', newTab: true }}
+      primaryAction={{ href: applicationUrl, label: 'Candidater', newTab: true }}
       secondaryAction={parcoursup ? { href: '#candidature-parcoursup', label: <span className={styles.heroParcoursup}><span>Formuler un vœu sur</span><ParcoursupLogo /><Arrow /></span> } : { href: '#programme', label: <span className={styles.heroParcoursup}>Découvrir le programme <Arrow /></span> }}
     >
       <AcademicSummary name={shortName} lead={<>0 €<sup>*</sup></>} caption={<>de frais de scolarité<br />pour l’apprenti</>}
@@ -131,7 +132,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
       </AcademicSummary>
     </TrainingReferenceHero>
 
-    <div className={styles.navigation}><TrainingSectionNavigation mark={upperCode} title={shortName} items={navigation} registrationHref="#admission" registrationLabel="Je m’inscris" theme="bts" ariaLabel={`Sommaire du ${shortName}`} /></div>
+    <div className={styles.navigation}><TrainingSectionNavigation mark={upperCode} title={shortName} items={navigation} registrationHref="#admission" registrationLabel="Je candidate" theme="bts" ariaLabel={`Sommaire du ${shortName}`} /></div>
 
 
     <TrainingPresentationFilm film={journeyId} />
@@ -183,13 +184,13 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
           <div className={styles.fundingCard}><p className={styles.eyebrow}>Côté budget</p><p className={styles.fundingAmount}>0 €<sup>*</sup></p><h3>de frais de scolarité pour l’apprenti</h3><p>La formation BTS est prise en charge dans le cadre du contrat d’apprentissage et de l’accord de l’entreprise avec son OPCO.</p><a href={isMos ? contactHref : subjectLink(`Question sur le financement du ${mailCourse}`)} className={styles.textLink}>Poser ma question à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS <Arrow /></a><p className={styles.small}>* Sous réserve de la conclusion et de la prise en charge du contrat.{isMos && ' La formation APS préalable, si nécessaire, est distincte du BTS : tarif spécial futurs étudiants BTS MOS de 950 €, à la charge de l’apprenti.'}</p></div>
         </div>
         <div className={styles.practicalGrid}>
-          <div><p className={styles.eyebrow}>Votre recherche d’entreprise</p><h3>Vous avancez avec notre équipe</h3><p>Préparer votre candidature, comprendre le contrat et les étapes jusqu’à sa signature : l’équipe admissions vous guide dans vos démarches.</p><a className={styles.textLink} href="#admission">Voir les étapes d’admission <Arrow /></a></div>
+          <div><p className={styles.eyebrow}>Votre recherche d’entreprise</p><h3>Une offre d’alternance vous intéresse ?</h3><p>Envoyez la description du poste à Aurélie, responsable des BTS. Elle pourra vous dire si les missions proposées correspondent à votre formation.</p><a className={styles.textLink} href="#admission">Voir les étapes de candidature <Arrow /></a></div>
           <div>
-            <Disclosure title="Puis-je candidater sans avoir d’entreprise ?"><p>Oui, commencez par votre candidature. L’équipe vérifie votre situation et vous accompagne dans la préparation de votre recherche. L’équipe vous précise le calendrier de signature de votre promotion.</p></Disclosure>
-            <Disclosure title="Quelles missions et quelles entreprises d’accueil ?"><p>Les missions sont adaptées à l’activité de l’entreprise et à votre progression.</p><h4>Les missions possibles</h4><List items={course.missions} /><h4>Les structures d’accueil</h4><List items={course.employers} /></Disclosure>
+            <Disclosure title="Puis-je candidater sans avoir d’entreprise ?"><p>Oui. Vous pouvez déposer votre candidature même si vous cherchez encore une entreprise. Aurélie, responsable des BTS, peut vous conseiller sur les employeurs à contacter. Quand une entreprise souhaite vous recruter, l’école vous aide à préparer le contrat d’apprentissage.</p></Disclosure>
+            <Disclosure title="Dans quelles entreprises puis-je faire mon alternance ?"><p>Voici des exemples de missions à rechercher dans les offres et de structures à contacter pour ce BTS.</p><h4>Les missions possibles</h4><List items={course.missions} /><h4>Les structures d’accueil</h4><List items={course.employers} /></Disclosure>
           </div>
         </div>
-        <div className={styles.applicationBanner}><div><p className={styles.eyebrow}>Votre candidature</p><h3>Votre projet se précise ?</h3><p>Déposez votre candidature sur le portail des admissions d’Intégrale Academy.</p></div><Apply>Je m’inscris en {shortName}</Apply></div>
+        <div className={styles.applicationBanner}><div><p className={styles.eyebrow}>Votre candidature</p><h3>Prêt à candidater en {shortName} ?</h3><p>Déposez votre candidature sur le portail des admissions d’Intégrale Academy.</p></div><Apply>Je candidate en {shortName}</Apply></div>
       </div>
     </section>
 
@@ -281,10 +282,10 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
 
     <section id="admission" className={`${styles.section} ${styles.admission}`}>
       <div className={styles.container}>
-        <Heading label="06 / Candidature et admission" title={<>Votre inscription en {shortName}.<br /><span>{parcoursup ? 'Deux possibilités' : 'Votre dossier en ligne'}</span></>} text={parcoursup ? 'Remplissez votre dossier sur le portail des admissions. Parcoursup vous permet également de formuler vos vœux. L’équipe vous accompagne ensuite jusqu’à l’inscription et au contrat d’apprentissage.' : 'Présentez votre parcours sur le portail des admissions. L’équipe vous accompagne jusqu’à votre inscription et à la signature de votre contrat d’apprentissage.'} />
+        <Heading label="06 / Candidature et admission" title={<>Candidature en {shortName}<br /><span>{parcoursup ? 'Deux possibilités' : 'Votre dossier en ligne'}</span></>} text={parcoursup ? 'Vous pouvez candidater directement auprès de l’école ou formuler un vœu sur Parcoursup.' : 'Choisissez votre BTS, joignez les pièces demandées et envoyez votre dossier de candidature en ligne.'} />
         <div className={styles.applicationChoices}>
-          <DirectAdmissionsCard label={parcoursup ? 'Option 01 · Auprès de l’école' : 'Auprès de l’école'}
-            description="Présentez votre parcours et votre projet directement à Intégrale Academy. Vous pouvez candidater avant d’avoir trouvé votre entreprise." />
+          <DirectAdmissionsCard applicationUrl={applicationUrl} label={parcoursup ? 'Option 01 · Auprès de l’école' : 'Auprès de l’école'}
+            description="Indiquez le BTS et le format de cours souhaités, puis ajoutez vos justificatifs." note="Nous vous confirmons la réception du dossier par e-mail." />
           <article id={parcoursup ? 'candidature-parcoursup' : `orientation-${code}`} className={`${styles.applicationCard} ${styles.parcoursupCard}`}>
             <p className={styles.eyebrow}>{parcoursup ? 'Option 02 · Sur Parcoursup' : 'Votre projet d’alternance'}</p>
             {parcoursup ? <ParcoursupLogo /> : <span className={styles.admissionsBrand}><Image src="/images/favicon.png" alt="" width={32} height={32} />Intégrale Academy</span>}
@@ -302,7 +303,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
           </article>
         </div>
         <div className={styles.admissionIntro}><p className={styles.eyebrow}>Et ensuite ?</p><h3>De votre candidature à votre rentrée</h3></div>
-        <ol className={styles.admissionSteps}>{admissionSteps(Boolean(parcoursup)).map(([title, text], i) => <li key={title}><span className={styles.admissionStepNumber}>0{i + 1}</span><h3>{title}</h3><p>{text}</p>{i === 0 && <AdmissionsLink />}</li>)}</ol>
+        <ol className={styles.admissionSteps}>{admissionSteps(Boolean(parcoursup)).map(([title, text], i) => <li key={title}><span className={styles.admissionStepNumber}>0{i + 1}</span><h3>{title}</h3><p>{text}</p>{i === 0 && <AdmissionsLink href={applicationUrl}>Candidater</AdmissionsLink>}</li>)}</ol>
         <Disclosure title="Les conditions d’admission et d’alternance">
           <p>Le BTS est accessible après un baccalauréat ou un titre équivalent, sous réserve de l’étude de votre dossier.</p><List items={course.admission} />
           {!isMos && course.specificPanel && <><h4>{course.specificPanel.title}</h4><p>{course.specificPanel.body}</p><List items={course.specificPanel.items} /></>}
@@ -318,7 +319,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
     <div id={`faq-${code}`} className={styles.faq}>
       <FaqDirectoryLink embedded theme="bts" />
     </div>
-    <div data-fixed-actions="course" className={styles.mobileActions}><a href={phone} aria-label="Appeler Aurélie BAYARD-CHAUSSEZ, Responsable des BTS">Appeler Aurélie</a><Apply href={ADMISSIONS_URL}>Je m’inscris</Apply></div>
+    <div data-fixed-actions="course" className={styles.mobileActions}><a href={phone} aria-label="Appeler Aurélie BAYARD-CHAUSSEZ, Responsable des BTS">Appeler Aurélie</a><Apply href={applicationUrl}>Je candidate</Apply></div>
     </TrainingReferencePage>
   </main>;
 }
