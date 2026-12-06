@@ -153,13 +153,6 @@ export function HomeHeroIllustrations() {
           </button>}
         </div>
       </div>
-      <nav className={styles.navigation} aria-label="Accès direct aux formations">
-        {scenes.map((scene, index) => (
-          <a key={scene.label} href={scene.href} data-active={index === current} onClick={() => { setCurrent(index); setPaused(true); }}>
-            {scene.label} <span aria-hidden="true">↓</span>
-          </a>
-        ))}
-      </nav>
     </div>
   );
 }

@@ -55,13 +55,12 @@ export default async function Home() {
               <h1 id="home-hero-title" data-home-hero-item>Votre futur métier mérite une formation <em>à la hauteur</em></h1>
               <p data-home-hero-item>Formez-vous aux métiers de la sécurité ou du VTC, ou préparez un BTS, un bachelor, un mastère ou un titre professionnel avec notre équipe.</p>
               <CompactGoogleRating href="#avis-google" />
-              <div className={heroStyles.heroActions} data-home-hero-item>
+              <nav className={heroStyles.heroActions} aria-label="Accès direct aux formations" data-home-hero-item>
                 <Link href="/formations-securite" className={heroStyles.primaryButton}>Sécurité</Link>
                 <Link href="/vtc" className={heroStyles.secondaryButton}>Chauffeur VTC</Link>
                 <Link href="/bts" className={heroStyles.secondaryButton}>BTS en alternance</Link>
                 {upcomingFamilies.map(family => <Link key={family.id} href={`#${family.id}`} className={heroStyles.secondaryButton}>{family.label}</Link>)}
-
-              </div>
+              </nav>
               <div className={heroStyles.heroProofs} data-home-hero-item aria-label="Points forts d’Intégrale Academy">
                 <span>Formations réglementées</span>
                 <span>Financements possibles</span>
