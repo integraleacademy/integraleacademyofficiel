@@ -94,13 +94,11 @@
 .missionResult li > span { color: var(--mos-blue); }
 .nextStep { display: flex; width: 100%; justify-content: space-between; gap: 10px; align-items: center; margin-top: 4px; padding: 15px 0 0; min-height: 44px; border: 0; border-top: 1px solid var(--mos-line); background: none; font-size: 13px; font-weight: 750; color: var(--mos-blue); cursor: pointer; text-align: left; }
 .nextStep > span { font-size: 22px; }
-.profile, .practicalGrid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 60px; margin-top: 48px; }
-.profile { border-top: 1px solid var(--mos-line); padding-top: 34px; }
-.profile h3, .practicalGrid h3, .careers h3, .schoolResources h3 { margin: 12px 0 16px; font-size: 27px; }
-.profile > div > p:not(.eyebrow), .practicalGrid > div > p:not(.eyebrow), .careers > p:not(.eyebrow), .schoolResources > div > p:not(.eyebrow) { color: var(--mos-muted); margin: 0 0 15px; }
+.practicalGrid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 60px; margin-top: 48px; }
+.practicalGrid h3, .careers h3, .schoolResources h3 { margin: 12px 0 16px; font-size: 27px; }
+.practicalGrid > div > p:not(.eyebrow), .careers > p:not(.eyebrow), .schoolResources > div > p:not(.eyebrow) { color: var(--mos-muted); margin: 0 0 15px; }
 .careers { margin-top: 32px; padding: 30px; border-radius: 20px; background: var(--mos-soft); }
 .careers > p:not(.eyebrow) { max-width: 800px; font-size: 14px; }
-.twoColumns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .disclosure { border-bottom: 1px solid var(--mos-line); }
 .disclosure summary { display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 60px; padding: 17px 0; list-style: none; font-size: 14px; font-weight: 700; line-height: 1.6; cursor: pointer; }
 .disclosure summary::-webkit-details-marker, .programRow summary::-webkit-details-marker { display: none; }
@@ -113,6 +111,100 @@
 .list { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 10px; }
 .list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--mos-muted); line-height: 1.75; }
 .list li > span { color: var(--mos-blue); flex: 0 0 16px; }
+
+.orientationGrid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(28px, 4vw, 54px);
+}
+.orientationGrid:has(details[open]) { align-items: start; }
+.profileCard, .outlookCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(22px, 3vw, 42px);
+  border: 1px solid var(--mos-line);
+  border-radius: 24px;
+  color: var(--mos-ink);
+}
+.profileCard {
+  --mos-ink: #fff;
+  --mos-muted: #e0ebf7;
+  --mos-blue: #bedfff;
+  --mos-line: #b6d6f544;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: radial-gradient(ellipse at 100% 0%, #345f8b, transparent 70%), #152f4c;
+  border-color: #244565;
+}
+.outlookCard { background: var(--mos-surface); }
+.orientationGrid .eyebrow { display: flex; align-items: center; gap: 10px; }
+.orientationGrid .eyebrow::before { content: ''; flex: 0 0 24px; height: 2px; background: currentColor; }
+.profileCard .eyebrow { padding-right: 60px; }
+.courseEmblem {
+  position: absolute;
+  z-index: -1;
+  top: 16px;
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid #d5eaff5c;
+  border-radius: 50%;
+  background: #d7edff12;
+  box-shadow: 0 0 0 10px #d7edff09, 0 0 0 11px #d7edff28, 0 0 0 28px #d7edff05, 0 0 0 29px #d7edff19;
+  color: #d9edff;
+}
+.courseEmblem svg { width: 28px; height: 28px; }
+.orientationGrid h3 {
+  margin: 24px 0 14px;
+  font-size: clamp(1.7rem, 2.6vw, 2.65rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.profileCard h3 { max-width: 23ch; }
+.orientationGrid h3 em { color: var(--mos-blue); font-family: Georgia, serif; font-weight: 400; }
+.orientationIntro { max-width: 64ch; margin: 0 0 24px; color: var(--mos-muted); font-size: var(--site-body-size); line-height: 1.65; }
+.profileCard > .disclosure, .outlookOptions { margin-top: auto; }
+.outlookOptions { display: grid; gap: 8px; }
+.orientationGrid .disclosure { border: 1px solid var(--mos-line); border-radius: 14px; }
+.profileCard .disclosure { background: #ffffff0b; }
+.orientationGrid .disclosure summary { min-height: 52px; gap: 12px; padding: 10px 14px; border-radius: 13px; text-align: left; }
+.orientationGrid .disclosure summary:hover { background: color-mix(in srgb, var(--mos-blue) 8%, transparent); }
+.orientationGrid .disclosure summary:focus-visible { outline: 3px solid var(--mos-blue); outline-offset: 3px; }
+.orientationGrid .disclosure summary > span:last-child {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--mos-line);
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+}
+.outlookLabel { display: flex; align-items: center; gap: 12px; }
+.outlookLabel svg { flex: 0 0 34px; width: 34px; height: 34px; padding: 7px; border-radius: 9px; background: color-mix(in srgb, var(--mos-blue) 9%, transparent); color: var(--mos-blue); }
+.orientationGrid .disclosureBody { margin: 0 14px; padding: 14px 0; border-top: 1px solid var(--mos-line); }
+.orientationGrid .disclosureBody > .list { margin: 0; }
+.profileCard .textLink { margin-top: 8px; }
+
+@media (max-width: 760px) {
+  .orientationGrid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .profileCard, .outlookCard { border-radius: 19px; }
+  .orientationGrid .eyebrow { gap: 8px; text-wrap: balance; }
+  .orientationGrid .eyebrow::before { flex-basis: 16px; }
+  .profileCard .eyebrow { padding-right: 44px; }
+  .courseEmblem { top: 14px; right: 17px; width: 42px; height: 42px; }
+  .courseEmblem svg { width: 23px; height: 23px; }
+}
+@media (max-width: 380px) {
+  .profileCard, .outlookCard { padding: 20px; }
+  .orientationGrid h3 { font-size: 1.5rem; }
+}
 .tinted { background: var(--mos-soft); }
 .calendar { display: grid; grid-template-columns: 1.5fr 1fr; background: var(--mos-surface); border: 1px solid var(--mos-line); border-radius: 24px; overflow: hidden; }
 .calendarSheet { padding: 30px; min-width: 0; }
@@ -393,7 +485,7 @@
   .missionPanel { grid-template-columns: 1fr; }
   .missionScene { max-width: 700px; width: 100%; margin: auto; }
   .missionCopy { border-left: 0; border-top: 1px solid var(--mos-line); min-height: 0; }
-  .profile, .practicalGrid { gap: 30px; grid-template-columns: 1fr 1.3fr; }
+  .practicalGrid { gap: 30px; grid-template-columns: 1fr 1.3fr; }
   .calendar { grid-template-columns: 1fr; }
   .periodDetail { position: relative; padding-right: 145px; min-height: 300px; }
   .periodNumber { position: absolute; right: 28px; top: 28px; font-size: 62px; }
@@ -465,11 +557,10 @@
   .sceneImage { border-radius: 10px; }
   .missionCopy { padding: 24px 20px; min-height: 0; }
   .missionCopy h3 { font-size: 27px; }
-  .profile, .practicalGrid, .twoColumns { grid-template-columns: 1fr; gap: 22px; }
-  .profile h3, .practicalGrid h3 { font-size: 27px; }
+  .practicalGrid { grid-template-columns: 1fr; gap: 22px; }
+  .practicalGrid h3 { font-size: 27px; }
   .careers { padding: 24px 20px; }
   .careers h3 { font-size: 25px; }
-  .twoColumns { gap: 0; }
   .calendarSheet { padding: 22px 16px; }
   .calendarTitle h3 { font-size: 18px; }
   .calendarTitle > span { font-size: 10px; }

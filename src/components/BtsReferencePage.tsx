@@ -15,7 +15,8 @@ import { BtsMission, BtsCalendar } from '@/components/BtsExperience';
 import { btsSpecialtyContent } from '@/data/btsSpecialtyContent';
 import { courseJourneys } from '@/data/courseJourneys';
 import { btsRhythms, type BtsCode } from '@/data/btsRhythms';
-import type { BtsTrainingHighlight } from '@/components/BtsTrainingGrid';
+import { BtsIcon, type BtsTrainingHighlight } from '@/components/BtsTrainingGrid';
+import { PlanningIcon } from '@/components/PlanningIcon';
 import { CourseJourney } from '@/components/CourseJourney';
 import { TrainingPresentationFilm } from '@/components/TrainingPresentationFilm';
 import { BtsQuestionsPanel } from '@/components/AdviserContactPanel';
@@ -140,17 +141,31 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
         <div className={styles.container}>
           <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>01 / Votre futur métier</p><h2 id={`${code}-mission-title`}>{isMos ? 'Un site à sécuriser.' : journey.opening.heading[0]}<br /><span>{isMos ? 'Une équipe à guider' : journey.opening.heading[1]}</span></h2></div><p>{isMos ? 'Découvrez une mise en situation : quatre décisions qui relient le terrain, l’organisation et la relation client. À vous de faire avancer la mission.' : journey.opening.text}</p></div>
           <div id="competences"><BtsMission code={code} steps={missionSteps} /></div>
-          <div id="pour-qui" className={styles.profile}>
-            <div><p className={styles.eyebrow}>Ce BTS est-il fait pour vous ?</p><h3>{specialty ? specialty.studentTitle : <>Le sens du terrain.<br />L’envie de manager</>}</h3></div>
-            <div>
-              <p>{specialty ? specialty.studentDetails[0] : 'Vous aimez le travail en équipe, vous êtes rigoureux et vous voulez prendre des responsabilités ? Le BTS MOS vous apprend à organiser une prestation et à faire progresser un collectif.'}</p>
+          <div className={styles.orientationGrid}>
+            <section id="pour-qui" className={styles.profileCard} aria-labelledby="titre-profil-bts">
+              <span className={styles.courseEmblem} aria-hidden="true"><BtsIcon type={code} /></span>
+              <p className={styles.eyebrow}>Ce BTS est-il fait pour vous&nbsp;?</p>
+              <h3 id="titre-profil-bts">{specialty ? specialty.studentTitle : <>Le sens du terrain.<br /><em>L’envie de manager</em></>}</h3>
+              <p className={styles.orientationIntro}>{specialty ? specialty.studentDetails[0] : 'Vous aimez le travail en équipe, vous êtes rigoureux et vous voulez prendre des responsabilités ? Le BTS MOS vous apprend à organiser une prestation et à faire progresser un collectif.'}</p>
               <Disclosure title="Voir le profil et les qualités attendues">
                 <List items={specialty ? [...course.profile, ...specialty.studentDetails.slice(1)] : course.profile} />
                 {specialty && <><h4>{specialty.parentTitle}</h4><List items={specialty.parentDetails} /><a href={subjectLink(`Question d’un parent sur le ${mailCourse}`)} className={styles.textLink}>Poser une question à Aurélie <Arrow /></a></>}
               </Disclosure>
-            </div>
+            </section>
+            <section id="apres-le-bts" className={styles.outlookCard} aria-labelledby="titre-apres-bts">
+              <p className={styles.eyebrow}>Après le diplôme</p>
+              <h3 id="titre-apres-bts">Des responsabilités <em>qui se construisent</em></h3>
+              <p className={styles.orientationIntro}>{isMos ? 'Chef de poste, chef d’équipe, assistant d’exploitation ou coordinateur : votre évolution dépend aussi de vos missions et de votre expérience.' : course.jobs.slice(0, 3).join(' · ')}</p>
+              <div className={styles.outlookOptions}>
+                <Disclosure title={<span className={styles.outlookLabel}><PlanningIcon name="briefcase" />Les métiers et les perspectives d’évolution</span>}>
+                  <List items={course.jobs} />
+                </Disclosure>
+                <Disclosure title={<span className={styles.outlookLabel}><PlanningIcon name="book" />Poursuivre ses études après le BTS</span>}>
+                  <List items={course.furtherStudies} />
+                </Disclosure>
+              </div>
+            </section>
           </div>
-          <div id="apres-le-bts" className={styles.careers}><p className={styles.eyebrow}>Après le diplôme</p><h3>Des responsabilités qui se construisent</h3><p>{isMos ? 'Chef de poste, chef d’équipe, assistant d’exploitation ou coordinateur : votre évolution dépend aussi de vos missions et de votre expérience.' : course.jobs.slice(0, 3).join(' · ')}</p><div className={styles.twoColumns}><Disclosure title="Les métiers et les perspectives d’évolution"><List items={course.jobs} /></Disclosure><Disclosure title="Poursuivre ses études après le BTS"><List items={course.furtherStudies} /></Disclosure></div></div>
         </div>
       </section>
     </CourseJourney>
