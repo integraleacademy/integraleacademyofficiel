@@ -3,6 +3,7 @@ import type { BtsCode } from './btsRhythms';
 
 export type PresentationDossier = {
   id: string;
+  alternateId?: string;
   label: string;
   title: string;
   description: string;
@@ -29,13 +30,6 @@ export const professionalPresentationDossiers = [
     href: '/documents/brochure-a3p-2027.pdf',
   },
   {
-    id: 'ssiap-1', label: 'SSIAP 1 · Sécurité incendie',
-    title: 'Agent de sécurité incendie',
-    description: 'Préparez-vous à intégrer un service de sécurité incendie et d’assistance à personnes.',
-    image: '/images/dossiers/ssiap-1-2027.webp',
-    href: '/documents/brochure-ssiap-1-2027.pdf',
-  },
-  {
     id: 'aps', label: 'TFP APS · Sécurité privée',
     title: 'Agent de prévention et de sécurité',
     description: 'Retrouvez le programme, les prérequis et les débouchés du TFP Agent de prévention et de sécurité.',
@@ -43,18 +37,25 @@ export const professionalPresentationDossiers = [
     href: '/documents/brochure-aps-2027.pdf',
   },
   {
-    id: 'desp-initial', label: 'DESP · Formation initiale',
-    title: 'Dirigeant d’entreprise de sécurité privée',
-    description: 'Découvrez le parcours initial pour créer, reprendre ou diriger une entreprise de sécurité privée.',
-    image: '/images/dossiers/desp-2027.webp',
-    href: '/documents/brochure-desp-2027.pdf',
+    id: 'ssiap-1', label: 'SSIAP 1 · Sécurité incendie',
+    title: 'Agent de sécurité incendie',
+    description: 'Préparez-vous à intégrer un service de sécurité incendie et d’assistance à personnes.',
+    image: '/images/dossiers/ssiap-1-2027.webp',
+    href: '/documents/brochure-ssiap-1-2027.pdf',
   },
   {
-    id: 'desp-vae', label: 'DESP · Validation des acquis',
-    title: 'Dirigeant par la VAE',
-    description: 'Accédez directement au parcours de validation des acquis pour faire reconnaître votre expérience de dirigeant d’entreprise de sécurité privée.',
+    id: 'ssiap-3', label: 'SSIAP 3 · Sécurité incendie',
+    title: 'Chef de service de sécurité incendie',
+    description: 'Retrouvez les conditions d’entrée, le programme et les dates de la formation pour diriger un service de sécurité incendie.',
+    image: '/images/dossiers/ssiap-3-2027.webp',
+    href: '/documents/brochure-ssiap-3-2027.pdf',
+  },
+  {
+    id: 'desp-initial', alternateId: 'desp-vae', label: 'DESP · Formation initiale et VAE',
+    title: 'Dirigeant d’entreprise de sécurité privée',
+    description: 'Comparez les deux parcours pour obtenir le titre de dirigeant en formation initiale ou par la validation des acquis de l’expérience (VAE).',
     image: '/images/dossiers/desp-2027.webp',
-    href: '/documents/brochure-desp-2027.pdf#page=20',
+    href: '/documents/brochure-desp-2027.pdf',
   },
   {
     id: 'vtc', label: 'VTC · Transport de personnes',

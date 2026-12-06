@@ -16,7 +16,7 @@ function DossierCard({ dossier }: { dossier: PresentationDossier }) {
     <div className={styles.cardCopy}>
       <div className={styles.cardHeading}>
         <p className={styles.cardLabel}>{label}</p>
-        <h3>{title}</h3>
+        <h3 id={dossier.alternateId}>{title}</h3>
       </div>
       <p className={styles.summary}>{description}</p>
       <div className={styles.cardLinks}>

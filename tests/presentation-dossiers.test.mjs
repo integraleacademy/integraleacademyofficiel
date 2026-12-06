@@ -14,6 +14,9 @@ const btsPage = readFileSync('src/app/dossiersbts/page.tsx', 'utf8');
 const footer = readFileSync('src/components/ui.tsx', 'utf8');
 const contactCta = readFileSync('src/components/GlobalContactCTA.tsx', 'utf8');
 
+const professionalFiles = ['a3p', 'aps', 'ssiap-1', 'ssiap-3', 'desp', 'vtc']
+  .map(code => `brochure-${code}-2027.pdf`);
+
 const originalBts2027 = {
   mos: 'e32e06f2ee350270ada4dfcfdab8f2afa74fa4b5e81d29cce4c2f4572f3a8c95',
   mco: '86bdb677fabab1f8f9f094dbce6849718d6ccd70e750c59482d2a5dba60b76ce',
@@ -35,10 +38,10 @@ test('les deux routes utilisent la galerie de dossiers adaptée', () => {
 test('les six parcours professionnels et les sept BTS ouvrent les PDF publics 2027', () => {
   const [professional, bts] = data.split('export const btsPresentationDossiers');
   const files = [...professional.matchAll(/href: '(\/documents\/[^'#]+\.pdf)(?:#[^']+)?'/g)].map(match => match[1]);
-  assert.equal(files.length, 6);
-  assert.equal(new Set(files).size, 5);
+  assert.deepEqual(files.sort(), professionalFiles.map(file => `/documents/${file}`).sort());
   for (const file of files) assert.equal(readFileSync(`public${file}`, {encoding: 'latin1'}).slice(0,5), '%PDF-');
-  assert.match(professional, /brochure-desp-2027\.pdf#page=20/);
+  assert.match(professional, /id: 'desp-initial', alternateId: 'desp-vae', label: 'DESP · Formation initiale et VAE'/);
+  assert.match(gallery, /<h3 id=\{dossier\.alternateId\}/);
   assert.match(bts, /btsHighlights.map/);
   for (const [code, hash] of Object.entries(originalBts2027)) {
     assert.ok(existsSync(`public/images/dossiers/bts-${code}-2027.webp`));
@@ -84,13 +87,14 @@ test('les boutons brochure ouvrent le formulaire CRM et les dossiers sont retir�
 
 test('les doubles pages réunissent les pages intérieures, avec les couvertures et les liens d’origine', async () => {
   execFileSync(process.execPath, ['--import', 'tsx', 'scripts/build-brochure-spreads.ts']);
-  const files = [
-    ...Object.keys(originalBts2027).map(code => `bts/bts-${code}-2027.pdf`),
-    ...['a3p', 'ssiap-1', 'aps', 'desp', 'vtc'].map(code => `brochure-${code}-2027.pdf`),
-  ];
-  for (const file of files) {
-    const original = file.startsWith('bts/') ? `originaux/${file}` : file;
-    const source = await PDFDocument.load(readFileSync(`public/documents/${original}`));
+  for (const file of professionalFiles) {
+    const source = readFileSync(`public/documents/${file}`);
+    const reading = readFileSync(`public/documents/doubles-pages/${file}`);
+    assert.ok(reading.equals(source), `La brochure en doubles pages doit rester identique au PDF fourni : ${file}`);
+  }
+  for (const code of Object.keys(originalBts2027)) {
+    const file = `bts/bts-${code}-2027.pdf`;
+    const source = await PDFDocument.load(readFileSync(`public/documents/originaux/${file}`));
     const reading = await PDFDocument.load(readFileSync(`public/documents/doubles-pages/${file}`));
     const pages = source.getPages();
     const sheets = reading.getPages();

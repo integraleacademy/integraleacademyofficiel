@@ -88,6 +88,13 @@ function removeSourceSignatures(doc: PDFDocument) {
 async function makeSpreads(bytes: Uint8Array) {
   const doc = await PDFDocument.load(bytes, { updateMetadata: false });
   const pages = doc.getPages();
+  const [cover, ...interior] = pages.map(page => page.getCropBox());
+  // The supplied professional PDFs already have a single cover followed by full spreads.
+  // Preserve the original file, including its links and attachments.
+  if (interior.length > 0 && interior.every(({ width, height }) =>
+    Math.abs(width - cover.width * 2) < 1 && Math.abs(height - cover.height) < 1
+  )) return bytes;
+
   const placements = new Map<PDFObject, Placement>();
   const labels = doc.context.obj([]);
   for (let index = 0; index < pages.length;) {
