@@ -5,10 +5,11 @@ import { CourseBrochureCard } from '@/components/CourseBrochureCard';
 import Image from 'next/image';
 import Link from 'next/link';
 import { AdmissionsLink } from './EnrollmentContact';
-import { AcademicAdmissionSteps, AcademicSummary, ApprenticeshipFundingCard, Apply, Arrow, DirectAdmissionsCard, Disclosure, Heading, List, ParcoursupLogo } from './AcademicCourseLayout';
+import { AcademicAdmissionSteps, AcademicSummary, ApprenticeshipFundingCard, Apply, Arrow, Disclosure, Heading, List, ParcoursupLogo } from './AcademicCourseLayout';
 import { ApsFacilitiesSections } from '@/components/ApsFacilitiesSections';
 import { TrainingProgramExplorer, type TrainingProgramUnit } from '@/components/TrainingProgramExplorer';
 import { BtsStudentReviews } from '@/components/TrainingCourseTestimonials';
+import { BtsAdmissionChoices } from './BtsAdmissionChoices';
 import { BtsIllustratedBenefits } from '@/components/BtsIllustratedBenefits';
 import { BtsPreparationPanel } from '@/components/BtsPreparationPanel';
 import { BtsMission, BtsCalendar } from '@/components/BtsExperience';
@@ -31,7 +32,6 @@ import identity from './BtsIdentity.module.css';
 import styles from './BtsMosExperience.module.css';
 
 
-const parcoursupBase = 'https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=';
 const parcoursupCodes: Partial<Record<BtsTrainingHighlight['visual'], readonly [string, string]>> = {
   mos: ['34004', '46600&typeBac=0'],
   mco: ['39517', '46733'],
@@ -282,28 +282,9 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
       <BtsIllustratedBenefits courseName={shortName} artwork={btsMosArtwork} />
     </section>
 
-    <section id="admission" className={`${styles.section} ${styles.admission}`}>
+    <section id="admission" aria-labelledby="titre-candidature-bts" className={`${styles.section} ${styles.admission}`}>
       <div className={styles.container}>
-        <Heading label="06 / Candidature et admission" title={<>Candidature en {shortName}<br /><span>{parcoursup ? 'Deux possibilités' : 'Votre dossier en ligne'}</span></>} text={parcoursup ? 'Vous pouvez candidater directement auprès de l’école ou formuler un vœu sur Parcoursup.' : 'Choisissez votre BTS, joignez les pièces demandées et envoyez votre dossier de candidature en ligne.'} />
-        <div className={styles.applicationChoices}>
-          <DirectAdmissionsCard applicationUrl={applicationUrl} label={parcoursup ? 'Option 01 · Auprès de l’école' : 'Auprès de l’école'}
-            description="Indiquez le BTS et le format de cours souhaités, puis ajoutez vos justificatifs." note="Nous vous confirmons la réception du dossier par e-mail." />
-          <article id={parcoursup ? 'candidature-parcoursup' : `orientation-${code}`} className={`${styles.applicationCard} ${styles.parcoursupCard}`}>
-            <p className={styles.eyebrow}>{parcoursup ? 'Option 02 · Sur Parcoursup' : 'Votre projet d’alternance'}</p>
-            {parcoursup ? <ParcoursupLogo /> : <span className={styles.admissionsBrand}><Image src="/images/favicon.png" alt="" width={32} height={32} />Intégrale Academy</span>}
-            <h3>{parcoursup ? <>Choisissez votre format<br />et formulez votre vœu</> : <>Préparez votre candidature<br />avec Aurélie</>}</h3>
-            <div className={styles.parcoursupLinks}>
-              {(parcoursup ? [
-                { href: parcoursupBase + parcoursup[0], title: `${shortName} en présentiel`, detail: 'Intégrale Academy · Puget-sur-Argens' },
-                { href: parcoursupBase + parcoursup[1], title: `${shortName} 100 % à distance`, detail: 'Intégrale Academy Paris · Cours en live sur ZOOM' },
-              ] : [
-                { href: phone, title: 'Appeler Aurélie', detail: 'Ligne directe · 04 87 83 06 15' },
-                { href: email, title: 'Écrire à Aurélie', detail: 'aurelie@integraleacademy.com' },
-              ]).map(link => <a key={link.href} href={link.href} target={parcoursup ? '_blank' : undefined} rel={parcoursup ? 'noopener noreferrer' : undefined}><span><strong>{link.title}</strong><small>{link.detail}</small></span><Arrow /></a>)}
-            </div>
-            <p className={styles.small}>{parcoursup ? 'Selon le calendrier Parcoursup. Pour une candidature en cours d’année, utilisez le dossier en ligne ou contactez Aurélie BAYARD-CHAUSSEZ, Responsable des BTS.' : 'Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, vous accompagne pour choisir votre format et préparer la recherche d’une entreprise.'}</p>
-          </article>
-        </div>
+        <BtsAdmissionChoices code={code} shortName={shortName} applicationUrl={applicationUrl} parcoursup={parcoursup} phone={phone} email={email} />
         <AcademicAdmissionSteps steps={admissionSteps(Boolean(parcoursup))} firstAction={<AdmissionsLink href={applicationUrl}>Candidater</AdmissionsLink>} />
         <Disclosure title="Les conditions d’admission et d’alternance">
           <p>Le BTS est accessible après un baccalauréat ou un titre équivalent, sous réserve de l’étude de votre dossier.</p><List items={course.admission} />
