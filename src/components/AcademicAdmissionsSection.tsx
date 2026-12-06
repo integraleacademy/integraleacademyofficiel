@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { homeEditorialArtwork } from '@/data/siteIllustrations';
-import { AcademicAdmissionSteps, Disclosure } from './AcademicCourseLayout';
+import { AcademicAdmissionSteps, Apply, Disclosure } from './AcademicCourseLayout';
 import { BtsAdmissionChoices, type AdmissionChoicesProps } from './BtsAdmissionChoices';
 import { AdmissionsLink } from './EnrollmentContact';
 import styles from './BtsMosExperience.module.css';
@@ -24,4 +24,13 @@ export function AcademicAdmissionsSection({ steps, conditions, preparation, cont
       {contact}
     </div>
   </section>;
+}
+
+export function AcademicAdmissionMobileActions({ phone, adviserLabel, applicationUrl }: {
+  phone: string; adviserLabel: string; applicationUrl: string;
+}) {
+  return <div data-fixed-actions="course" className={styles.mobileActions}>
+    <a href={phone} aria-label={adviserLabel}>Appeler Aurélie</a>
+    <Apply href={applicationUrl}>Je candidate</Apply>
+  </div>;
 }

@@ -6,11 +6,15 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 
 test('le BTS MOS et les titres utilisent la même rubrique de candidature', () => {
   const bts = read('src/components/BtsReferencePage.tsx');
+  const coursePage = read('src/components/AnnouncedCoursePage.tsx');
   const titles = read('src/components/ProfessionalTitleAdmission.tsx');
   const section = read('src/components/AcademicAdmissionsSection.tsx');
   assert.match(bts, /<AcademicAdmissionsSection /);
   assert.match(titles, /<AcademicAdmissionsSection audience="title"/);
   assert.match(titles, /professionalTitleApplicationUrl\(name\)/);
+  assert.match(coursePage, /professionalTitleApplicationUrl\(name\)/);
+  assert.match(coursePage, /<AcademicAdmissionMobileActions [^>]+applicationUrl=\{applicationUrl\}/);
+  assert.match(section, /<Apply href=\{applicationUrl\}>Je candidate<\/Apply>/);
   assert.match(section, /<BtsAdmissionChoices [\s\S]*<AcademicAdmissionSteps [\s\S]*<Disclosure [\s\S]*\{preparation\}[\s\S]*\{contact\}/);
 });
 

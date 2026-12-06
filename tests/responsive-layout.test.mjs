@@ -34,19 +34,25 @@ test('une seule barre mobile est affichée selon le gabarit de page', () => {
 test('les barres propres aux pages respectent aussi la zone sûre des téléphones', () => {
   const dedicatedPages = [
     'ApsReferencePage.tsx',
-    'SsiapReferencePage.tsx',
+    'SsiapInitialSections.tsx',
     'SstReferencePage.tsx',
     'A3pReferencePage.tsx',
   ];
 
   for (const filename of dedicatedPages) {
     const source = readFileSync(`src/components/${filename}`, 'utf8');
-    assert.match(source, /pb-\[calc\(\.75rem\+env\(safe-area-inset-bottom\)\)\]/, filename);
+    assert.match(source, /<TrainingReferenceMobileBar /, filename);
   }
+  const ssiapPage = readFileSync('src/components/SsiapReferencePage.tsx', 'utf8');
+  const referenceStyles = readFileSync('src/components/TrainingReferenceLayout.module.css', 'utf8');
+  assert.match(ssiapPage, /<SsiapInitialContact /);
+  assert.match(referenceStyles, /\.mobileBar \{[^}]*env\(safe-area-inset-bottom\)/);
 
   const btsPage = readFileSync('src/components/BtsReferencePage.tsx', 'utf8');
+  const admissions = readFileSync('src/components/AcademicAdmissionsSection.tsx', 'utf8');
   const btsStyles = readFileSync('src/components/BtsMosExperience.module.css', 'utf8');
-  assert.match(btsPage, /data-fixed-actions="course" className=\{styles.mobileActions\}/);
+  assert.match(btsPage, /<AcademicAdmissionMobileActions /);
+  assert.match(admissions, /data-fixed-actions="course" className=\{styles.mobileActions\}/);
   assert.match(btsStyles, /\.mobileActions \{[^}]*env\(safe-area-inset-bottom\)/);
 
   const planning = readFileSync('src/app/planning/PlanningClient.tsx', 'utf8');
