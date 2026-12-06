@@ -9,11 +9,11 @@ type Props = { curriculum: ProfessionalCurriculum; rncp: string };
 const registry = (rncp: string) => `https://www.francecompetences.fr/recherche/rncp/${rncp}/`;
 
 export function ProfessionalTitleProgram({ curriculum, rncp, slug, illustrations }: Props & { slug: string; illustrations: readonly ManualIllustration[] }) {
-  return <Section id="programme" eyebrow="Programme de formation" title={curriculum.heading}
-    intro="Le titre se prépare en deux certificats de compétences professionnelles (CCP). Retrouvez les compétences travaillées, un exemple d’exercice et les attentes du jury pour chacun." tone="paper">
-    <nav className={styles.jumpLinks} aria-label="Accès aux deux blocs du programme">
-      {curriculum.units.map((unit, index) => <a href={`#programme-ccp-${index + 1}`} key={unit.number}><b>{unit.number}</b> {unit.title} ↓</a>)}
-    </nav>
+  const contents = <nav aria-label="Accéder aux deux blocs du programme">
+    <p className={styles.jumpHeading}>Les deux certificats de compétences professionnelles</p>
+    <div className={styles.jumpLinks}>{curriculum.units.map((unit, index) => <a href={`#programme-ccp-${index + 1}`} key={unit.number} aria-label={`${unit.number} · ${unit.title}`}><b>{unit.number}</b> {unit.shortTitle}</a>)}</div>
+  </nav>;
+  return <Section id="programme" eyebrow="Programme de formation" title={curriculum.heading} intro={contents} className={styles.programSection} tone="paper">
     <div className={styles.units}>{curriculum.units.map((unit, index) => <article id={`programme-ccp-${index + 1}`} className={styles.unit} key={unit.number}>
       <header><span className={styles.marker}>{unit.number}</span><h3>{unit.title}</h3></header>
       <ul className={styles.skills}>{unit.items.map(item => <li key={item}>{item}</li>)}</ul>
