@@ -1,3 +1,7 @@
+import { btsHighlights } from './bts-highlights';
+import type { BtsCode } from './btsRhythms';
+import { btsBrochureCover } from './course-brochures';
+
 export type PresentationDossier = {
   id?: string;
   title: string;
@@ -5,6 +9,7 @@ export type PresentationDossier = {
   description: string;
   image: string;
   href: string;
+  btsCode?: Lowercase<BtsCode>;
 };
 
 export const professionalPresentationDossiers = [
@@ -53,47 +58,8 @@ export const professionalPresentationDossiers = [
   },
 ] satisfies readonly PresentationDossier[];
 
-export const btsPresentationDossiers = [
-  {
-    title: 'MOS (sécurité)',
-    category: 'Management de la sécurité',
-    description: 'BTS Management opérationnel de la sécurité : programme, alternance et perspectives professionnelles.',
-    image: '/images/dossiers/cover-07.png',
-    href: 'https://www.canva.com/design/DAFUjJ2ck_Y/Ji5vFzieMTAIrqi7tMaq3A/view?utm_content=DAFUjJ2ck_Y&utm_campaign=designshare&utm_medium=link&utm_source=editor',
-  },
-  {
-    title: 'Immobilier (PI)',
-    category: 'Professions immobilières',
-    description: 'BTS Professions immobilières : transaction, gestion locative, copropriété et conseil.',
-    image: '/images/dossiers/cover-08.png',
-    href: 'https://www.canva.com/design/DAFybcvNoTQ/jKbiMsxw999hPOqqrwA0Gg/view?utm_content=DAFybcvNoTQ&utm_campaign=designshare&utm_medium=link&utm_source=editor',
-  },
-  {
-    title: 'MCO (commerce)',
-    category: 'Management commercial',
-    description: 'BTS Management commercial opérationnel : vente, relation client et pilotage d’une unité commerciale.',
-    image: '/images/dossiers/cover-09.png',
-    href: 'https://www.canva.com/design/DAFUiO79cvQ/eeZw3en3IPUIII2uLuId4Q/view?utm_content=DAFUiO79cvQ&utm_campaign=designshare&utm_medium=link&utm_source=editor',
-  },
-  {
-    title: 'NDRC (commerce)',
-    category: 'Relation client',
-    description: 'BTS Négociation et digitalisation de la relation client : prospection, négociation et fidélisation.',
-    image: '/images/dossiers/cover-10.png',
-    href: 'https://www.canva.com/design/DAFybfJcfhc/IFxFNlVqR1TcqEt6xfAEhA/view?utm_content=DAFybfJcfhc&utm_campaign=designshare&utm_medium=link&utm_source=editor',
-  },
-  {
-    title: 'Commerce international (CI)',
-    category: 'International',
-    description: 'BTS Commerce international : développement de marchés et coordination des opérations import-export.',
-    image: '/images/dossiers/cover-11.png',
-    href: 'https://www.canva.com/design/DAGVNpUITsI/2wf_HST7zlm7a8AzYczlxQ/view?utm_content=DAGVNpUITsI&utm_campaign=designshare&utm_medium=link&utm_source=editor',
-  },
-  {
-    title: 'Comptabilité et gestion (CG)',
-    category: 'Gestion et comptabilité',
-    description: 'Programme du BTS Comptabilité et gestion, rythme de l’alternance et candidature.',
-    image: '/images/bts/tenues-2026/cg-carte.webp',
-    href: '/bts/comptabilite-gestion',
-  },
-] satisfies readonly PresentationDossier[];
+export const btsPresentationDossiers: PresentationDossier[] = btsHighlights.map(course => ({
+  id: course.visual, btsCode: course.visual, title: course.shortTitle,
+  category: course.title, description: course.description,
+  image: btsBrochureCover(course.visual), href: course.slug,
+}));

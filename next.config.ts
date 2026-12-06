@@ -1,7 +1,6 @@
 import type { NextConfig } from 'next';
 import imageWidths from './src/data/image-widths.json';
 import urlRedirects from './src/data/url-redirects.json';
-import { INFORMATION_REQUEST_URL } from './src/lib/contact-request';
 
 const renderHost = [{ type: 'host' as const, value: '.*\\.onrender\\.com' }];
 
@@ -11,7 +10,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/34poissonniere', destination: 'https://www.integraleconnect.com/34poissonniere', permanent: true },
-      { source: '/dossiersbts', has: renderHost, destination: INFORMATION_REQUEST_URL, permanent: false },
       ...urlRedirects.map(redirect => ({ ...redirect, permanent: true })),
     ];
   },
