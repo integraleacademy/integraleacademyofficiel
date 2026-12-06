@@ -1,3 +1,4 @@
+import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import Image from 'next/image';
 import { ADMISSIONS_URL } from '@/data/admissions';
 import type { ManualIllustration } from '@/data/manualIllustrations';
@@ -9,7 +10,7 @@ export function Arrow() {
   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 export function Apply({ children = 'Candidater', className = '', href = '#admission' }: { children?: ReactNode; className?: string; href?: string }) {
-  const external = href.startsWith('https://');
+  const external = href.startsWith('https://') || href.split(/[?#]/, 1)[0] === INFORMATION_REQUEST_URL;
   return <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} className={`${styles.button} ${className}`}>{children}<Arrow /></a>;
 }
 export function List({ items }: { items: readonly string[] }) {

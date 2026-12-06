@@ -36,12 +36,12 @@ test('les liens déjà enregistrés gardent session, suivi publicitaire et ancre
 
 test('les applications externes gardent leur domaine et leur chemin', () => {
   for (const href of [
-    'https://assistance-alw9.onrender.com/demande-informations-formations?formation=desp',
     'https://inscriptionsbts.onrender.com/',
     'https://gestionstagiaires-r5no.onrender.com/test-positionnement',
     'mailto:ecole@integraleacademy.com',
     '#programme',
   ]) assert.equal(canonicalSiteHref(href), href);
+  assert.equal(canonicalSiteHref('https://assistance-alw9.onrender.com/demande-informations-formations?formation=desp'), INFORMATION_REQUEST_URL + '?formation=desp');
   assert.equal(canonicalSiteHref('/candidature'), 'https://admissions.integraleconnect.com/');
 });
 
@@ -56,8 +56,8 @@ test('aucune redirection ne reboucle ni ne passe par une autre redirection', () 
 
 test('les anciens liens de rappel rejoignent le CRM avec la formation et la campagne', () => {
   for (const [path, formation] of [['/rdvteldirigeant', 'DESP_INIT'], ['/reservationrdvvtc', 'VTC']]) {
-    const target = new URL(canonicalSiteHref(`${path}?utm_source=google&gclid=campagne`));
-    assert.equal(`${target.origin}${target.pathname}`, INFORMATION_REQUEST_URL);
+    const target = new URL(canonicalSiteHref(`${path}?utm_source=google&gclid=campagne`), SITE_ORIGIN);
+    assert.equal(target.pathname, INFORMATION_REQUEST_URL);
     assert.equal(target.searchParams.get('formation'), formation);
     assert.equal(target.searchParams.get('utm_source'), 'google');
     assert.equal(target.searchParams.get('gclid'), 'campagne');
@@ -66,14 +66,14 @@ test('les anciens liens de rappel rejoignent le CRM avec la formation et la camp
 
 test('la page contact transmet une formation reconnue et les paramètres publicitaires au CRM', () => {
   for (const [formation, expected] of [['desp-initial', 'DESP_INIT'], ['desp-vae', 'DESP_VAE'], ['a3p-apr', 'A3P'], ['ssiap-1', 'SSIAP'], ['vtc', 'VTC'], ['APS', 'APS']]) {
-    const url = new URL(informationRequestHref({ formation, gclid: 'abc+123', utm_campaign: 'Formation & avenir' }));
+    const url = new URL(informationRequestHref({ formation, gclid: 'abc+123', utm_campaign: 'Formation & avenir' }), SITE_ORIGIN);
     assert.equal(url.searchParams.get('formation'), expected);
     assert.equal(url.searchParams.get('gclid'), 'abc+123');
     assert.equal(url.searchParams.get('utm_campaign'), 'Formation & avenir');
   }
-  const fallback = new URL(informationRequestHref({ formation: 'sst', redirect: 'https://example.com', mail: 'private@example.com' }));
-  assert.equal(fallback.href, INFORMATION_REQUEST_URL);
-  assert.equal(new URL(informationRequestHref({ formation: ['vtc', 'aps'] })).searchParams.get('formation'), 'VTC');
+  const fallback = new URL(informationRequestHref({ formation: 'sst', redirect: 'https://example.com', mail: 'private@example.com' }), SITE_ORIGIN);
+  assert.equal(fallback.pathname + fallback.search, INFORMATION_REQUEST_URL);
+  assert.equal(new URL(informationRequestHref({ formation: ['vtc', 'aps'] }), SITE_ORIGIN).searchParams.get('formation'), 'VTC');
 });
 
 test('le sitemap ne contient que les pages canoniques du domaine public', () => {

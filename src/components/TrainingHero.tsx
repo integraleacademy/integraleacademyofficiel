@@ -1,3 +1,4 @@
+import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import viewportStyles from './TrainingHeroViewport.module.css';
 import Image from 'next/image';
@@ -15,7 +16,7 @@ import { TrainingSessionSummary, type TrainingSessionFact } from '@/components/T
 type HeroTheme = 'orange' | 'red' | 'green' | 'violet';
 type HeroFacts = ReadonlyArray<ReadonlyArray<string>>;
 
-export const trainingRegistrationUrl = 'https://assistance-alw9.onrender.com/demande-informations-formations';
+export const trainingRegistrationUrl = INFORMATION_REQUEST_URL;
 
 const formatMonthDayYearParis = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: 'short', year: 'numeric' });
 

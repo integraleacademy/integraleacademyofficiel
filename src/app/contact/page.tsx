@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from '@/lib/site-urls';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { CampusFormationTags } from '@/components/CampusFormationTags';
 import { PageSectionNavigation } from '@/components/PageSectionNavigation';
@@ -109,7 +110,7 @@ function contactInterest(formation: string, requestHref: string): ContactInteres
   if (formation === 'parcoursalternance') return 'parcoursalternance';
   if (formation === 'vtc') return 'vtc';
   if (formation.startsWith('bts')) return 'bts';
-  if (new URL(requestHref).searchParams.has('formation') || formation.includes('ssiap') || securityFormations.some(item => item.slug === `/formations-securite/${formation}`)) return 'security';
+  if (new URL(requestHref, SITE_ORIGIN).searchParams.has('formation') || formation.includes('ssiap') || securityFormations.some(item => item.slug === `/formations-securite/${formation}`)) return 'security';
   return 'undecided';
 }
 

@@ -49,7 +49,7 @@ const calendlyDirigeantUrl = 'https://calendly.com/integraleacademy/dirigeant';
 const apsFormation = securityFormations.find(formation => formation.slug === '/formations-securite/aps');
 
 const formations: AssistantFormation[] = [
-  { key: 'aps', label: 'Agent de sécurité privée (APS)', artwork: '/images/planning-metiers/aps.webp', infoUrl: '/formations-securite/aps', rdvUrl: 'https://assistance-alw9.onrender.com/demande-informations-formations', homeTitle: 'Agent de sécurité', homeSubtitle: 'APS · surveillance' },
+  { key: 'aps', label: 'Agent de sécurité privée (APS)', artwork: '/images/planning-metiers/aps.webp', infoUrl: '/formations-securite/aps', rdvUrl: INFORMATION_REQUEST_URL, homeTitle: 'Agent de sécurité', homeSubtitle: 'APS · surveillance' },
   { key: 'a3p', label: 'Agent de protection physique des personnes (A3P)', artwork: '/images/planning-metiers/a3p.webp', infoUrl: '/formations-securite/a3p-apr', rdvUrl: '/contact?formation=a3p&type=rdv', homeTitle: 'Agent de protection', homeSubtitle: 'A3P · APR' },
   { key: 'desp', label: 'Dirigeant d’entreprise de sécurité (DESP)', artwork: '/images/planning-metiers/dirigeant.webp', infoUrl: '/despvaeouinitial', rdvUrl: '/contact?formation=desp&type=rdv', homeTitle: 'Dirigeant d’entreprise', homeSubtitle: 'Initial · VAE' },
   { key: 'vtc', label: vtcCourse.label, artwork: '/images/planning-metiers/vtc.webp', infoUrl: '/vtc', rdvUrl: '/contact?formation=vtc&type=rdv', homeTitle: vtcCourse.label, homeSubtitle: 'Théorie · pratique' },

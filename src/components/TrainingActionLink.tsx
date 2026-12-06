@@ -13,7 +13,7 @@ export function TrainingActionLink({ href = INFORMATION_REQUEST_URL, ...props }:
   const destination = canonicalSiteHref(href);
   const path = destination.split(/[?#]/, 1)[0].replace(/\/+$/, '');
   if (path === INFORMATION_REQUEST_URL) {
-    return <Link {...props} href={destination} target="_blank" rel="noopener noreferrer" aria-description="Ouvre un nouvel onglet" />;
+    return <Link {...props} href={destination} prefetch={false} target="_blank" rel="noopener noreferrer" aria-description="Ouvre un nouvel onglet" />;
   }
   return <Link {...props} href={href} />;
 }

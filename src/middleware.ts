@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { AD_SESSION_COOKIE, grantedAdSession, readAdClick, readAdSession } from './lib/google-ad-click';
 
 const ADMIN_SESSION_COOKIE='ia_admin_session';
 const protectedAdminPaths=new Set(['/admin/ia','/admin/ia/formations','/admin/ia/sessions','/admin/ia/leads']);
@@ -15,7 +16,22 @@ export function middleware(request:NextRequest){
   if(protectedAdminPaths.has(pathname) && !request.cookies.has(ADMIN_SESSION_COOKIE)){
     return NextResponse.redirect(new URL('/admin/ia/login',request.url));
   }
-  return NextResponse.next();
+  const response = NextResponse.next();
+  const click = readAdClick(request.nextUrl.searchParams);
+  if (click && readAdSession(request.cookies.get(AD_SESSION_COOKIE)?.value).choice === 'granted') {
+    response.cookies.set(AD_SESSION_COOKIE, grantedAdSession(click), { path: '/', sameSite: 'lax', secure: request.nextUrl.protocol === 'https:' });
+    response.headers.set('Cache-Control', 'private, no-store');
+  }
+  return response;
 }
 
-export const config={matcher:['/admin/ia/:path*','/api/admin/:path*','/_next/:path*','/favicon.ico']};
+export const config = {
+  matcher: [
+    '/admin/ia/:path*', '/api/admin/:path*', '/_next/:path*', '/favicon.ico',
+    {
+      source: '/((?!api/|admin/|_next/|.*\\.).*)',
+      has: [{ type: 'cookie', key: 'ia_ads_session' }],
+      missing: [{ type: 'header', key: 'next-router-prefetch' }, { type: 'header', key: 'purpose', value: 'prefetch' }],
+    },
+  ],
+};
