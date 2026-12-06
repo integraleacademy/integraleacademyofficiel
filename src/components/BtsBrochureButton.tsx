@@ -91,10 +91,10 @@ export function BtsBrochureButton({ code, title, className, children, gallery = 
         <div className={styles.editorial}>
           <div className={styles.edition}>INTÉGRALE <b>ACADEMY</b></div>
           <div className={styles.book}><img src={btsBrochureCover(code)} width="280" height="396" alt="" /></div>
-          <div className={styles.caption}><span>{name}</span><small>Brochure PDF · 12 pages</small></div>
+          <p className={styles.caption}>{name}</p>
         </div>
         <div className={styles.body}>
-          <p className={styles.kicker}>{name} · Rentrée 2027</p>
+          <p className={styles.kicker}>{name}</p>
           <h2 id={heading}>Recevoir <em>la brochure</em></h2>
           <p className={styles.intro}>Retrouvez le programme du BTS {title}, le rythme d’alternance et les débouchés dans votre boîte mail.</p>
           <form onSubmit={submit} aria-busy={sending}>
