@@ -91,7 +91,8 @@
   @media screen and (min-width: 1024px) {
     @supports (zoom: 1) {
       :root {
-        zoom: var(--site-desktop-scale);
+        --site-zoom: var(--site-desktop-scale);
+        zoom: var(--site-zoom);
         /* Viewport units are scaled with the document. Convert back to layout pixels. */
         --site-layout-viewport-height: calc(var(--site-viewport-height) / var(--site-desktop-scale));
       }

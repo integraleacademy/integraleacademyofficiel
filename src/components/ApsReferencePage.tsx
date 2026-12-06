@@ -243,7 +243,7 @@ function HeroSession({ sessions }: { sessions: any[] }) {
 
 export function ApsReferencePage({ sessions }: { sessions: any[] }) {
   const visibleSessions = sortSessionsChronologically(sessions);
-  return <TrainingReferencePage theme="blue">
+  return <TrainingReferencePage theme="blue" className={styles.courseLayout}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeCourseJsonLd({ '@context': 'https://schema.org', '@graph': [
       { '@type': 'Course', name: 'Formation Agent de Prévention et de Sécurité APS', description: 'Formation TFP APS de 175 heures à Puget-sur-Argens : 124 heures en présentiel, dont 63,5 heures de pratique et 60,5 heures de théorie, et 51 heures à distance.', provider: { '@type': 'Organization', name: 'Intégrale Academy', telephone: '04 22 47 07 68' } },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: '/' }, { '@type': 'ListItem', position: 2, name: 'Formations sécurité', item: '/formations-securite' }, { '@type': 'ListItem', position: 3, name: 'APS', item: '/formations-securite/aps' }] },
@@ -333,7 +333,7 @@ export function ApsReferencePage({ sessions }: { sessions: any[] }) {
       }
       enrollment={
         <section id="inscription-financement" className={editorial.enrollment}>
-          <div className={editorial.wrap}>
+          <div className={editorial.wrap} data-course-content>
             <p className={editorial.kicker}>08 — Inscriptions &amp; financement</p>
             <header className={editorial.intro}>
               <div>

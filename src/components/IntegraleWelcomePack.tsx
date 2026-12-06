@@ -48,7 +48,7 @@ export function IntegraleWelcomePack({ course, title = 'Pack Intégrale' }: { co
   const manual = manuals[course];
 
   return <section id="pack-integrale" className={styles.banner} aria-labelledby="pack-integrale-title">
-    <div className={styles.shell}>
+    <div className={styles.shell} data-course-content>
       <div className={styles.heading}>
         <div>
           <p className={styles.eyebrow}>Les essentiels de votre formation</p>
