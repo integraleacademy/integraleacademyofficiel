@@ -108,7 +108,6 @@ export function LaunchSky() {
     if (!canvas || !cool || !warm) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const paint = () => paintSky(canvas, cool, warm, motion.matches);
-    paint();
     const observer = new ResizeObserver(paint);
     observer.observe(canvas);
     motion.addEventListener('change', paint);

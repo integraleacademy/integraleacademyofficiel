@@ -206,7 +206,7 @@
     80% { top: 57%; opacity: 1; }
     100% { left: 98%; top: 39%; opacity: 0; }
   }
-  @keyframes appear { from { opacity: .15; } to { opacity: 1; } }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
   @keyframes withdraw { to { opacity: 0; transform: translateY(-4px); } }
   @keyframes goldCurtain { 28% { transform: translate(-5%, -11%) rotate(-4deg); } to { transform: translate(-86%, -105%) rotate(-22deg); } }
   @keyframes blueCurtain { 28% { transform: translate(5%, -11%) rotate(4deg); } to { transform: translate(86%, -105%) rotate(22deg); } }
