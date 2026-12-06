@@ -5,18 +5,17 @@ import { directorPlanningLocations, sessionMatchesLocation, type DirectorLocatio
 import styles from './planning.module.css';
 import { destinationArtwork } from '@/data/siteIllustrations';
 
-export function DirectorLocationChoices({ sessions, onChoose, selected, compact = false }: {
+export function DirectorLocationChoices({ sessions, onChoose, selected }: {
   sessions: { location?: string | null }[];
   onChoose: (location: DirectorLocationFilterKey) => void;
   selected?: DirectorLocationFilterKey | null;
-  compact?: boolean;
 }) {
-  return <div className={`${styles.directorLocations} ${compact ? styles.directorLocationsCompact : ''}`} role="group" aria-label="Choisir le lieu de formation DIRIGEANT">
+  return <div className={styles.directorLocations} role="group" aria-label="Choisir le lieu de formation DIRIGEANT">
     {directorPlanningLocations.map(location => {
       const count = sessions.filter(session => sessionMatchesLocation(session, location.key)).length;
-      return <button key={location.key} type={compact ? 'submit' : 'button'} name="lieu" value={location.key} className={styles.directorLocation} aria-label={`Choisir ${location.label}`} aria-pressed={selected === location.key} onClick={event => { event.preventDefault(); onChoose(location.key); }}>
+      return <button key={location.key} type="submit" name="lieu" value={location.key} className={styles.directorLocation} aria-label={`Choisir ${location.label}`} aria-pressed={selected === location.key} onClick={event => { event.preventDefault(); onChoose(location.key); }}>
         <span className={styles.directorLocationImage}>
-          <Image src={destinationArtwork[location.key].src} alt={destinationArtwork[location.key].alt} width={1536} height={1024} sizes={compact ? '(max-width: 640px) 42vw, 320px' : '(max-width: 640px) 92vw, 650px'} />
+          <Image src={destinationArtwork[location.key].src} alt={destinationArtwork[location.key].alt} width={1536} height={1024} sizes="(max-width: 640px) 92vw, 650px" />
           <span className={styles.directorLocationBadge}><span aria-hidden="true" />{count ? `${count} ${count > 1 ? 'sessions' : 'session'}` : 'Dates à venir'}</span>
           <span className={styles.directorLocationCheck} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 6" /></svg></span>
         </span>

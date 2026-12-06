@@ -75,6 +75,16 @@ try {
       assert.equal(await summary.evaluate(node => getComputedStyle(node).color), 'rgb(23, 19, 13)', path + ' dark theme FAQ contrast');
       report.push({ path, width, faqCount: await items.count(), keyboard: 'passed', font, darkContrast: 'passed' });
     }
+    await page.goto(base + '/planning#choisir-formation', { waitUntil: 'networkidle', timeout: 90000 });
+    const chooser = page.locator('#choisir-formation');
+    assert.equal(await chooser.getByRole('heading', { name: 'Quelle formation vous intéresse ?', exact: true }).count(), 1);
+    assert.equal(await chooser.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(16, 26, 41)');
+    assert.ok(await chooser.evaluate(node => node.offsetWidth >= document.documentElement.clientWidth - 1));
+    await chooser.locator('button[name="formation"][value="aps"]').click();
+    await page.waitForFunction(() => document.querySelector('#sessions select')?.value === 'aps');
+    assert.equal(await page.getByRole('heading', { name: 'Prochaine formation', exact: true }).count(), 0);
+    assert.equal(await chooser.locator('button[name="formation"]').count(), 5);
+    report.push({ path: '/planning', width, formationBand: 'passed' });
     await context.close();
   }
 } catch (error) {
