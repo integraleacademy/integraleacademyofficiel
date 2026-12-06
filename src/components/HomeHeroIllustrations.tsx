@@ -44,7 +44,6 @@ const scenes = [
 
 export function HomeHeroIllustrations() {
   const root = useRef<HTMLDivElement>(null);
-  const navigationRef = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState(0);
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
@@ -77,17 +76,6 @@ export function HomeHeroIllustrations() {
   const [visited, setVisited] = useState<number[]>([0]);
   useEffect(() => {
     setVisited(previous => previous.includes(current) ? previous : [...previous, current]);
-  }, [current]);
-
-  useEffect(() => {
-    const nav = navigationRef.current;
-    const link = nav?.querySelector<HTMLAnchorElement>('[data-active="true"]');
-    if (!nav || !link || nav.scrollWidth <= nav.clientWidth) return;
-
-    const left = link.offsetLeft;
-    const right = left + link.offsetWidth;
-    if (left < nav.scrollLeft) nav.scrollLeft = left;
-    else if (right > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = right - nav.clientWidth;
   }, [current]);
 
   const running = visible && pageVisible && !paused && !hovered && !quietMode;
@@ -133,7 +121,7 @@ export function HomeHeroIllustrations() {
                   alt={scene.alt}
                   width={1536}
                   height={1024}
-                  sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1320px) 50vw, 640px"
+                  sizes="(min-width: 1520px) 690px, (min-width: 1024px) 46vw, (min-width: 501px) 92vw, calc(100vw - 40px)"
                   priority={index === 0}
                   loading={index === 0 ? undefined : 'lazy'}
                   draggable={false}
@@ -165,7 +153,7 @@ export function HomeHeroIllustrations() {
           </button>}
         </div>
       </div>
-      <nav ref={navigationRef} className={styles.navigation} aria-label="Accès direct aux formations">
+      <nav className={styles.navigation} aria-label="Accès direct aux formations">
         {scenes.map((scene, index) => (
           <a key={scene.label} href={scene.href} data-active={index === current} onClick={() => { setCurrent(index); setPaused(true); }}>
             {scene.label} <span aria-hidden="true">↓</span>
