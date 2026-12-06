@@ -1,3 +1,7 @@
+import type { BtsCode } from './btsRhythms';
+
+export const btsBrochureCover = (code: Lowercase<BtsCode>) => `/images/brochures-bts/${code}.webp`;
+
 type BrochureCardContent = { title: string; category: string; cover: string; file?: string; referenceUrl?: string };
 
 const cover = (index: number) => '/images/dossiers/cover-' + String(index).padStart(2, '0') + '.png';
@@ -17,15 +21,15 @@ export const courseBrochures: Record<string, BrochureCardContent | undefined> = 
   'dirigeant': { title: 'Dirigeant d’entreprise de sécurité privée', category: 'DESP · Formation initiale', cover: cover(4) },
   'vaedirigeant': { title: 'Dirigeant d’entreprise de sécurité privée', category: 'DESP · VAE', cover: cover(6) },
   'vtc': { title: 'Chauffeur VTC', category: 'Formation VTC', cover: cover(5) },
-  'mos': { title: 'Management opérationnel de la sécurité', category: 'BTS en alternance', cover: cover(7) },
-  'mco': { title: 'Management commercial opérationnel', category: 'BTS en alternance', cover: cover(9) },
-  'ndrc': { title: 'Négociation et digitalisation de la relation client', category: 'BTS en alternance', cover: cover(10) },
-  'commerce-international': { title: 'Commerce international', category: 'BTS en alternance', cover: cover(11) },
-  'professions-immobilieres': { title: 'Professions immobilières', category: 'BTS en alternance', cover: cover(8) },
+  'mos': { title: 'Management opérationnel de la sécurité', category: 'BTS en alternance', cover: btsBrochureCover('mos') },
+  'mco': { title: 'Management commercial opérationnel', category: 'BTS en alternance', cover: btsBrochureCover('mco') },
+  'ndrc': { title: 'Négociation et digitalisation de la relation client', category: 'BTS en alternance', cover: btsBrochureCover('ndrc') },
+  'commerce-international': { title: 'Commerce international', category: 'BTS en alternance', cover: btsBrochureCover('ci') },
+  'professions-immobilieres': { title: 'Professions immobilières', category: 'BTS en alternance', cover: btsBrochureCover('pi') },
   gpme: {
     title: 'Gestion de la PME', category: 'BTS GPME · Session 2029',
-    cover: '/images/fiches-tp/charge-accueil-gestion-administrative/examen.webp',
+    cover: btsBrochureCover('gpme'),
     referenceUrl: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055058068',
   },
-  'comptabilite-gestion': { title: 'Comptabilité et gestion', category: 'BTS en alternance', cover: '/images/bts/tenues-2026/cg-carte.webp' },
+  'comptabilite-gestion': { title: 'Comptabilité et gestion', category: 'BTS en alternance', cover: btsBrochureCover('cg') },
 };

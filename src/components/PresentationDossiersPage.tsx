@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { Button, Highlight } from '@/components/ui';
 import type { PresentationDossier } from '@/data/presentation-dossiers';
 import { SITE_ORIGIN } from '@/lib/site-urls';
+import { BtsBrochureButton } from './BtsBrochureButton';
 
 type PresentationDossiersPageProps = {
   variant: 'professional' | 'bts';
@@ -39,6 +40,19 @@ function DossierStack({ dossiers, isBts }: { dossiers: readonly PresentationDoss
 }
 
 function DossierCard({ dossier, isBts }: { dossier: PresentationDossier; isBts: boolean }) {
+  if (dossier.btsCode) {
+    return <article id={dossier.id} data-dossier-card className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-academy-line bg-academy-surface shadow-soft transition hover:-translate-y-1 hover:shadow-card">
+      <div className="mx-4 mt-4 aspect-[600/850] overflow-hidden rounded-[1.15rem] bg-academy-soft">
+        <Image src={dossier.image} width={560} height={792} sizes="(max-width:640px) 90vw, (max-width:1280px) 45vw, 360px" alt={`Couverture de la brochure ${dossier.title}`} className="h-full w-full object-contain" />
+      </div>
+      <div className="flex flex-1 flex-col items-start p-5 sm:p-6">
+        <p className="text-xs font-bold uppercase tracking-widest text-academy-muted">{dossier.title} · PDF de 12 pages</p>
+        <h2 className="mt-2 text-2xl font-black leading-tight text-academy-ink">{dossier.category}</h2>
+        <p className="mb-5 mt-3 text-sm leading-6 text-academy-muted">{dossier.description}</p>
+        <BtsBrochureButton gallery code={dossier.btsCode} title={dossier.category} className="mt-auto inline-flex min-h-11 items-center gap-3 rounded-full bg-[#16384c] px-5 py-2 font-bold text-white after:absolute after:inset-0 after:rounded-[1.75rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Recevoir la brochure <span aria-hidden="true">→</span></BtsBrochureButton>
+      </div>
+    </article>;
+  }
   const isPdf = dossier.href.split('#')[0].endsWith('.pdf');
   const isCoursePage = dossier.href.startsWith('/') && !isPdf;
   const documentLabel = isCoursePage ? `Consulter la fiche ${dossier.title}` : `Consulter le dossier de présentation ${dossier.title} ${isPdf ? 'en PDF' : 'sur Canva'}`;
@@ -115,8 +129,8 @@ export function PresentationDossiersPage({ variant, dossiers }: PresentationDoss
       <div className="page-container">
         <div className="mx-auto mb-10 max-w-3xl text-center reveal">
           <span className="text-xs font-black uppercase tracking-[.22em] text-academy-gold-strong">{dossiers.length} dossiers disponibles</span>
-          <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">Cliquez sur une couverture pour consulter le dossier détaillé</h2>
-          <p className="mt-4 text-base font-medium leading-7 text-academy-muted">Chaque document s’ouvre dans un nouvel onglet afin que vous puissiez le lire, le télécharger ou le partager facilement.</p>
+          <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">{isBts ? 'Choisissez votre brochure BTS' : 'Cliquez sur une couverture pour consulter le dossier détaillé'}</h2>
+          <p className="mt-4 text-base font-medium leading-7 text-academy-muted">{isBts ? 'Choisissez le BTS qui vous intéresse pour recevoir son PDF. Les brochures déjà demandées dans cette session sont disponibles au téléchargement.' : 'Chaque document s’ouvre dans un nouvel onglet afin que vous puissiez le lire, le télécharger ou le partager facilement.'}</p>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {dossiers.map((dossier) => <DossierCard key={dossier.title} dossier={dossier} isBts={isBts} />)}

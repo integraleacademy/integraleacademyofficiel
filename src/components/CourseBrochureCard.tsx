@@ -2,6 +2,8 @@ import Image from 'next/image';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { courseBrochures } from '@/data/course-brochures';
 import styles from './CourseBrochure.module.css';
+import { BtsBrochureButton } from './BtsBrochureButton';
+import type { BtsCode } from '@/data/btsRhythms';
 
 const relatedCourses: Record<string, { href: string; label: string } | undefined> = {
   aps: { href: '/formations-securite/a3p-apr', label: 'Découvrir la protection rapprochée (A3P)' },
@@ -9,7 +11,7 @@ const relatedCourses: Record<string, { href: string; label: string } | undefined
   mos: { href: '/#bachelors', label: 'Explorer nos Bachelors en sécurité' },
 };
 
-export function CourseBrochureCard({ course, related }: { course: string; related?: { href: string; label: string } }) {
+export function CourseBrochureCard({ course, related, btsCode }: { course: string; btsCode?: Lowercase<BtsCode>; related?: { href: string; label: string } }) {
   const brochure = courseBrochures[course];
   if (!brochure) return null;
   const relatedCourse = related ?? relatedCourses[course];
@@ -22,10 +24,12 @@ export function CourseBrochureCard({ course, related }: { course: string; relate
       <div className={styles.band}>
         <div className={styles.copy}>
           <p className={styles.category}>{brochure.category}</p>
-          <h2 id="brochure-title">{brochure.referenceUrl ? <>Le référentiel <em>officiel</em></> : <>La brochure <em>détaillée</em></>}</h2>
+          <h2 id="brochure-title">{!btsCode && brochure.referenceUrl ? <>Le référentiel <em>officiel</em></> : <>La brochure <em>détaillée</em></>}</h2>
           <p className={styles.course}>{brochure.title}</p>
-          <p className={styles.details}>{brochure.referenceUrl ? 'Consultez les compétences, les enseignements et les épreuves prévus pour votre promotion.' : 'Dates, informations pratiques, programme et financement… Toutes les informations utiles pour préparer votre formation.'}</p>
-          {brochure.file || brochure.referenceUrl ? (
+          <p className={styles.details}>{btsCode ? 'Découvrez les enseignements, le rythme de l’alternance et les métiers accessibles après le diplôme.' : brochure.referenceUrl ? 'Consultez les compétences, les enseignements et les épreuves prévus pour votre promotion.' : 'Dates, informations pratiques, programme et financement… Toutes les informations utiles pour préparer votre formation.'}</p>
+          {btsCode ? (
+            <BtsBrochureButton code={btsCode} title={brochure.title} className={styles.button}>{icon} Recevoir la brochure</BtsBrochureButton>
+          ) : brochure.file || brochure.referenceUrl ? (
             <a href={brochure.file ?? brochure.referenceUrl} target="_blank" rel="noopener noreferrer" className={styles.button} data-academy-action="brochure">
               {icon} {brochure.referenceUrl ? 'Consulter le référentiel' : 'Ouvrir la brochure PDF'}<span className="sr-only"> (nouvel onglet)</span>
             </a>
@@ -34,7 +38,8 @@ export function CourseBrochureCard({ course, related }: { course: string; relate
               {icon} Recevoir la brochure<span className="sr-only"> (formulaire dans un nouvel onglet)</span>
             </a>
           )}
-          <p className={styles.formNote}>{brochure.referenceUrl ? 'Arrêté du 9 octobre 2026 · Première session d’examen en 2029' : brochure.file ? 'Brochure de la promotion 2027–2028 · 16 pages' : 'Le formulaire de demande d’informations s’ouvre dans un nouvel onglet.'}</p>
+          <p className={styles.formNote}>{btsCode ? 'PDF de 12 pages · Rentrée 2027 · Envoi par e-mail' : brochure.referenceUrl ? 'Arrêté du 9 octobre 2026 · Première session d’examen en 2029' : brochure.file ? 'Brochure de la promotion 2027–2028 · 16 pages' : 'Le formulaire de demande d’informations s’ouvre dans un nouvel onglet.'}</p>
+          {btsCode && brochure.referenceUrl && <p className={styles.related}><a href={brochure.referenceUrl} target="_blank" rel="noopener noreferrer">Consulter le référentiel officiel du BTS GPME ↗</a></p>}
           {relatedCourse && <p className={styles.related}>Pour aller plus loin : <a href={relatedCourse.href}>{relatedCourse.label} <span aria-hidden="true">→</span></a></p>}
         </div>
         <div className={styles.art} aria-hidden="true">

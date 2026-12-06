@@ -220,7 +220,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
     </ApsFacilitiesSections>
 
     <div className="page-container flex flex-wrap items-center justify-between gap-3 py-4"><strong>Prochaine rentrée · {SEPTEMBER_INTAKE}</strong></div>
-    <CourseBrochureCard course={slug} related={isMos ? undefined : { href: '#apres-le-bts', label: `Les débouchés et les poursuites d’études du ${shortName}` }} />
+    <CourseBrochureCard btsCode={code} course={slug} related={isMos ? undefined : { href: '#apres-le-bts', label: `Les débouchés et les poursuites d’études du ${shortName}` }} />
     <section id="programme" className={`${styles.section} ${styles.program}`}>
       <div id="guide-complet" className={styles.container}>
         <Heading label="04 / Le programme complet"

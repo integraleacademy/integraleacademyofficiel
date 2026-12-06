@@ -16,14 +16,18 @@ test('les deux routes utilisent la galerie de dossiers adaptée', () => {
   assert.match(btsPage, /btsPresentationDossiers/);
 });
 
-test('les six dossiers professionnels ouvrent les PDF 2027 et les BTS gardent leurs dossiers', () => {
+test('les six dossiers professionnels ouvrent les PDF 2027 et la galerie propose les brochures des sept BTS', () => {
   const [professional, bts] = data.split('export const btsPresentationDossiers');
   const files = [...professional.matchAll(/href: '(\/documents\/[^'#]+\.pdf)(?:#[^']+)?'/g)].map(match => match[1]);
   assert.equal(files.length, 6);
   assert.equal(new Set(files).size, 5);
   for (const file of files) assert.equal(readFileSync(`public${file}`, {encoding: 'latin1'}).slice(0,5), '%PDF-');
   assert.match(professional, /brochure-desp-2027\.pdf#page=20/);
-  for (const id of ['DAFUjJ2ck_Y', 'DAFybcvNoTQ', 'DAFUiO79cvQ', 'DAFybfJcfhc', 'DAGVNpUITsI']) assert.ok(bts.includes(id));
+  assert.match(bts, /btsHighlights.map/);
+  for (const code of ['mos','mco','ndrc','ci','pi','cg','gpme']) {
+    assert.ok(existsSync(`public/images/brochures-bts/${code}.webp`));
+  }
+  assert.match(component, /<BtsBrochureButton gallery/);
   for (const match of data.matchAll(/image: '(\/images\/[^']+)'/g)) assert.ok(existsSync(`public${match[1]}`));
 });
 
