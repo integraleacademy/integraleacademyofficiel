@@ -25,35 +25,32 @@ export function PlanningHero({ formations, activeFormation, onChoose }: {
   activeFormation: PlanningFormationKey | 'all';
   onChoose: (key: PlanningFormationKey | 'all') => void;
 }) {
-  return <>
-    <section className={`${styles.hero} relative isolate overflow-hidden border-b border-academy-line/70 bg-[#f7f1e7] px-4 py-9 text-[#141820] sm:py-12`} data-page-hero>
-      <div aria-hidden="true" className="absolute -right-40 -top-48 -z-10 h-[34rem] w-[34rem] rounded-full bg-academy-gold/20" />
-      <div aria-hidden="true" className="absolute -bottom-48 left-[38%] -z-10 h-[28rem] w-[28rem] rounded-full border border-academy-gold/20" />
+  return <div className="bg-[#101a29] text-white">
+    <section className={`${styles.hero} bg-inherit pt-9 sm:pt-12`} data-page-hero>
       <div className="page-container flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#d9b548] bg-white/60 px-4 py-2 text-[10px] font-black uppercase tracking-[.2em] text-[#8f6810]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-academy-gold/40 px-4 py-2 text-[10px] font-black uppercase tracking-[.2em] text-academy-gold">
             <Icon name="calendar" className="h-4 w-4" />Planning des formations
           </span>
           <h1 className={`mt-4 font-black tracking-[-.045em] ${styles.heroTitle}`}>
-            Consultez les dates,<br />{' '}<em className="text-[#926400]">trouvez votre formation</em>
+            Consultez les dates,<br />{' '}<em className="text-academy-gold">trouvez votre formation</em>
           </h1>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a href="#choisir-formation" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#111b2a] px-6 py-4 text-sm font-black text-white transition hover:-translate-y-0.5">
-            Choisir ma formation <Icon name="arrow" className="h-4 w-4 text-academy-gold" />
+          <a href="#choisir-formation" className="inline-flex items-center justify-center gap-2 rounded-full bg-academy-gold px-6 py-4 text-sm font-black text-academy-gold-text transition hover:-translate-y-0.5">
+            Choisir ma formation <Icon name="arrow" className="h-4 w-4" />
           </a>
           <form action="/planning#sessions" method="get" onSubmit={event => { event.preventDefault(); onChoose('all'); }}>
-            <button type="submit" name="dates" value="toutes" className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#cfc3ae] bg-white/70 px-6 py-4 text-sm font-black text-[#141820] transition hover:-translate-y-0.5 hover:border-academy-gold">
-              Voir toutes les dates <Icon name="calendar" className="h-4 w-4 text-[#926400]" />
+            <button type="submit" name="dates" value="toutes" className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:border-academy-gold hover:bg-white/5">
+              Voir toutes les dates <Icon name="calendar" className="h-4 w-4 text-academy-gold" />
             </button>
           </form>
         </div>
       </div>
     </section>
 
-    <section id="choisir-formation" aria-labelledby="choisir-formation-titre" className="relative overflow-hidden bg-[#101a29] py-14 text-white sm:py-16">
-      <div aria-hidden="true" className="absolute -left-40 -top-40 h-80 w-80 rounded-full bg-academy-gold/[.07]" />
-      <div className="page-container relative">
+    <section id="choisir-formation" aria-labelledby="choisir-formation-titre" className="bg-inherit pb-14 pt-9 sm:pb-16 sm:pt-12">
+      <div className="page-container">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-[11px] font-black uppercase tracking-[.2em] text-academy-gold">Accès direct</p>
@@ -103,5 +100,5 @@ export function PlanningHero({ formations, activeFormation, onChoose }: {
         </details>
       </div>
     </section>
-  </>;
+  </div>;
 }

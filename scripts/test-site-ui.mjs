@@ -79,6 +79,7 @@ try {
     const chooser = page.locator('#choisir-formation');
     assert.equal(await chooser.getByRole('heading', { name: 'Quelle formation vous intéresse ?', exact: true }).count(), 1);
     assert.equal(await chooser.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(16, 26, 41)');
+    assert.equal(await page.locator('[data-page-hero]').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(16, 26, 41)');
     assert.ok(await chooser.evaluate(node => node.offsetWidth >= document.documentElement.clientWidth - 1));
     await chooser.locator('button[name="formation"][value="aps"]').click();
     await page.waitForFunction(() => document.querySelector('#sessions select')?.value === 'aps');
