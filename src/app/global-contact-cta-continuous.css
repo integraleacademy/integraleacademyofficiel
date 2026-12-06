@@ -98,3 +98,11 @@
     filter: none !important;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-course-motto] #global-contact-cta-title > span::after { transform: scaleX(0); }
+  [data-course-motto] #global-contact-cta-title > span[data-contact-zoom='active']::after {
+    animation: courseInk .95s cubic-bezier(.36,.1,.22,1) .25s both !important;
+  }
+  @keyframes courseInk { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}

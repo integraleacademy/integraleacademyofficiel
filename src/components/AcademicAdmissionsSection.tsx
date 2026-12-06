@@ -1,3 +1,4 @@
+import { CourseMotto } from '@/components/FirstStep';
 import type { ReactNode } from 'react';
 import { homeEditorialArtwork } from '@/data/siteIllustrations';
 import { AcademicAdmissionSteps, Apply, Disclosure } from './AcademicCourseLayout';
@@ -22,6 +23,7 @@ export function AcademicAdmissionsSection({ steps, conditions, preparation, cont
       <Disclosure title="Les conditions d’admission et d’alternance">{conditions}</Disclosure>
       {preparation}
       {contact}
+      <CourseMotto />
     </div>
   </section>;
 }

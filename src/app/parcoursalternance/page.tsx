@@ -1,3 +1,4 @@
+import { CourseMotto } from '@/components/FirstStep';
 import { AdmissionTimeline } from '@/components/AdmissionTimeline';
 import type { Metadata } from 'next';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
@@ -576,6 +577,7 @@ export default function ParcoursSecuriteAlternance() {
               La brochure complète <span aria-hidden="true">↓</span>
             </a>
           </div>
+          <CourseMotto />
           <p className="adviser-address">
             <strong>On se retrouve à l’école ?</strong>
             <br />

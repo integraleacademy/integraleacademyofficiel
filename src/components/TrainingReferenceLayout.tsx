@@ -1,3 +1,4 @@
+import { FirstStep } from '@/components/FirstStep';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { TrainingSchoolWelcome } from './TrainingCampusVisit';
 import { CourseTeamBanner } from './CourseTeamBanner';
@@ -165,7 +166,7 @@ export function TrainingReferenceContact({ description, title, href, headingEnd 
   const heading = <>
     <p className={schoolStyle ? editorial.schoolLabel : reference.eyebrow}>Une question sur votre projet ?</p>
     <h2 id="course-contact-title" className={schoolStyle ? editorial.schoolTitle : reference.sectionTitle}>
-      Faites le premier pas<br /><em>{headingEnd}</em>
+      Faites le <FirstStep /><br /><em>{headingEnd}</em>
     </h2>
   </>;
   const intro = <>
