@@ -1,25 +1,29 @@
 import type { Metadata } from 'next';
+import { SITE_ORIGIN } from '@/lib/site-urls';
+import { SITE_NAME, SOCIAL_IMAGE } from '@/lib/seo';
+import { seoPages } from '@/data/seo-pages';
+import { OrganizationSeo } from '@/components/OrganizationSeo';
+import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
+import { PageSeo } from '@/components/PageSeo';
 import './globals.css';
-import { Button, Header, Footer, FullWidthBand, StickyMobileCTA } from '@/components/ui';
-import { ProjectTrainingPopup } from '@/components/ProjectTrainingPopup';
-import { AIChatWidget } from '@/components/AIChatWidget';
+import './global-contact-cta-continuous.css';
+import { Header, Footer } from '@/components/ui';
+import { GoogleRatingBadge } from '@/components/GoogleRatingBadge';
 import { GlobalContactCTA } from '@/components/GlobalContactCTA';
+import { GlobalMobileCTA } from '@/components/GlobalMobileCTA';
 
-export const metadata: Metadata = { title: { default:'Intégrale Academy - Formations sécurité, VTC et BTS', template:'%s | Intégrale Academy' }, description:'Centre de formation professionnelle spécialisé sécurité privée, sécurité incendie, VTC et BTS en alternance.' };
-const themeInitScript = `
-  (function () {
-    try {
-      var key = 'integrale-academy-theme';
-      var saved = window.localStorage.getItem(key);
-      var theme = saved === 'light' || saved === 'dark'
-        ? saved
-        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.classList.toggle('dark', theme === 'dark');
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-    } catch (error) {}
-  })();
-`;
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
+  applicationName: SITE_NAME,
+  title: { default: `${seoPages['/'].title} | ${SITE_NAME}`, template: `%s | ${SITE_NAME}` },
+  description: seoPages['/'].description,
+  openGraph: { type: 'website', locale: 'fr_FR', siteName: SITE_NAME, images: [SOCIAL_IMAGE] },
+  twitter: { card: 'summary_large_image', images: [{ url: SOCIAL_IMAGE.url, alt: SOCIAL_IMAGE.alt }] },
+  icons: {
+    icon: [{ url: '/images/favicon.png', type: 'image/png' }],
+    shortcut: '/images/favicon.png',
+    apple: [{ url: '/images/favicon.png', type: 'image/png' }],
+  },
+};
 
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="fr" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:themeInitScript}} /></head><body className="bg-academy-bg text-academy-ink"><Header/><main>{children}</main><GlobalContactCTA/><Footer/><StickyMobileCTA/><ProjectTrainingPopup/><AIChatWidget/></body></html>}
-
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="fr" style={{ colorScheme: 'light' }}><body className="bg-academy-bg text-academy-ink"><OrganizationSeo/><Header/><GoogleRatingBadge/><main>{children}<FaqDirectoryLink /></main><PageSeo/><GlobalContactCTA/><Footer/><GlobalMobileCTA/></body></html>}

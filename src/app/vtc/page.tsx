@@ -1,29 +1,309 @@
-import { FormationHero } from '@/components/FormationHero';
-import { Button, ConversionStrip, FeatureCard, Highlight, PremiumFAQSection } from '@/components/ui';
-import { formationFaq } from '@/data/faq';
-import { formations } from '@/data/site';
+import { informationRequestHref } from '@/lib/contact-request';
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { TrainingAdmission, TrainingExamExperience, TrainingOfficialReferences } from '@/components/ApsExperienceSections';
+import experience from '@/components/ApsExperience.module.css';
+import { CourseBrochureCard } from '@/components/CourseBrochureCard';
+import { CourseJourney } from '@/components/CourseJourney';
+import { LocalCourseFilm } from '@/components/LocalCourseFilm';
+import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
+import { IntegraleWelcomePack } from '@/components/IntegraleWelcomePack';
+import { courseReviewCopy } from '@/components/TrainingCourseTestimonials';
+import { GoogleReviewsSection } from '@/components/GoogleReviewsSection';
+import { listPublicGoogleReviews } from '@/lib/google-reviews-data';
+import { VtcLessonSample } from './VtcLessonSample';
+import { VtcFareWorkshop } from './VtcFareWorkshop';
+import { TrainingDatesPricingSection } from '@/components/TrainingDatesPricingSection';
+import { TrainingEnrollmentSection } from '@/components/TrainingEnrollmentSection';
+import { getSessionSeatAvailability } from '@/lib/session-seat-availability';
+import { TrainingHeroSessionCard } from '@/components/TrainingHero';
+import { TrainingPracticeArtwork, TrainingPracticeCards } from '@/components/TrainingPracticeCards';
+import { TrainingProgramExplorer } from '@/components/TrainingProgramExplorer';
+import {
+  TrainingCourseSections, TrainingReferenceAction, TrainingReferenceCampus, TrainingReferenceContact,
+  TrainingReferenceHero, TrainingReferenceMissions, TrainingReferenceMobileBar, TrainingReferencePage,
+  TrainingReferenceSection as Section,
+} from '@/components/TrainingReferenceLayout';
+import { TrainingSectionNavigation } from '@/components/TrainingSectionNavigation';
+import { VtcAutonomousEnrollmentBanner } from '@/components/VtcAutonomousEnrollmentBanner';
+import { courseJourneys } from '@/data/courseJourneys';
+import { vtcArtwork } from '@/data/manualIllustrations';
+import { vtcAppointmentHref, vtcCourse, vtcFormation, vtcFundingHref, vtcRegistrationHref } from '@/data/vtc';
+import { loadPlanningSessions } from '@/lib/planning-sessions';
+import { formatSessionNumericDate } from '@/lib/public-sessions';
+import { createPageMetadata } from '@/lib/seo';
+import { VtcElearningPreview } from './VtcElearningPreview';
+import { vtcProgram } from './programme';
+import styles from './vtc.module.css';
 
-export const metadata={title:'Formation VTC',description:'Formation chauffeur VTC tout inclus avec e-learning, pratique et CPF.'};
+export const dynamic = 'force-dynamic';
+const registrationForm = informationRequestHref({ formation: 'vtc' });
 
-function formatContactSlug(slug:string){return slug.replace(/^\//,'').replace(/[^a-z0-9-]/gi,'-')}
+export const metadata: Metadata = createPageMetadata('/vtc');
 
-function heroStats(f:typeof formations[number]){return [['Durée',f.duration],['Lieux',f.locations],['Tarif',f.price || 'Sur devis'],['Certification',f.certification]]}
+const contactHref = (subject: string) => `/contact?formation=vtc&objet=${encodeURIComponent(subject)}`;
+const fundingHref = contactHref('Étude de financement formation VTC');
+const appointmentAction = { href: vtcAppointmentHref, label: 'Réservez un RDV téléphonique' };
+const practiceBooking = 'https://admissions.integraleconnect.com/vtc';
+const detailedProgram = 'https://www.canva.com/design/DAFhLhaNPtg/JTpC91OFj5kP1K96Zq7LGQ/view?utm_campaign=designshare&utm_content=DAFhLhaNPtg&utm_medium=link&utm_source=editor';
+const cmaCalendar = 'https://www.cmar-paca.fr/galerie/1/0a500ccd55a994cd8ef5b03c77af67b9.pdf';
+const identityUrl = 'https://lidentitenumerique.laposte.fr/';
 
-function VtcSection({eyebrow,title,intro,children}:{eyebrow:string;title:React.ReactNode;intro?:React.ReactNode;children:React.ReactNode}){return <section className="page-container py-10 sm:py-12"><div className="mb-6 max-w-3xl"><span className="inline-flex rounded-full bg-academy-gold/15 px-4 py-2 text-xs font-black uppercase tracking-[.2em] text-academy-gold-strong">{eyebrow}</span><h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{title}</h2>{intro&&<p className="mt-4 text-base font-semibold leading-8 text-academy-muted sm:text-lg">{intro}</p>}</div>{children}</section>}
+const navigationItems = [
+  { label: 'Métier', href: '#metier' },
+  { label: 'Immersion', href: '#pratique' },
+  { label: 'Programme', href: '#programme' },
+  { label: 'Examen', href: '#examen' },
+  { label: 'Dates & tarifs', href: '#dates-tarifs' },
+  { label: 'Inscriptions', href: '#inscription-financement' },
+  { label: 'Débouchés', href: '#debouches' },
+  { label: 'FAQ', href: '#faq-vtc' },
+] as const;
 
-function VtcCard({icon,title,text}:{icon:string;title:string;text:string}){return <article className="reveal rounded-[1.5rem] border border-academy-line bg-academy-surface p-5 shadow-soft"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-academy-gold/18 text-xl" aria-hidden="true">{icon}</span><h3 className="mt-4 text-xl font-black">{title}</h3><p className="mt-2 text-sm font-semibold leading-7 text-academy-muted">{text}</p></article>}
+const included = [
+  ['Théorie en ligne', 'Cours accessibles 24h/24 et 7j/7 pour avancer à votre rythme.'],
+  ['Préparation intensive', 'QCM, entraînements et révisions sur les 7 matières de l’examen.'],
+  ['Conduite professionnelle', 'Mises en situation réelles avec un formateur spécialisé VTC.'],
+  ['Véhicule double commande', 'Le véhicule réglementaire est mis à disposition pour l’épreuve pratique.'],
+  ['Frais d’examen inclus', 'Votre budget est lisible dès le départ, sans mauvaise surprise.'],
+  ['Accompagnement humain', 'Notre équipe vous guide dans le dossier, le financement et les démarches.'],
+] as const;
 
-const vtcMissions = [
-  ['🚘','Préparer l’examen VTC','Travailler les connaissances théoriques et la conduite professionnelle attendues pour l’examen.'],
-  ['🧭','Construire son projet chauffeur','Comprendre l’activité VTC, les obligations métier, la relation client et l’organisation des courses.'],
-  ['🛣️','S’entraîner en pratique','Pratiquer sur véhicule à doubles-commandes dans les secteurs Nice, Cannes, Toulon ou Fréjus.'],
-  ['🤝','Être accompagné','Bénéficier d’un suivi administratif et financement, notamment pour les démarches CPF selon éligibilité.'],
-  ['📚','Apprendre en e-learning','Accéder à la théorie à distance, avec une organisation souple avant les temps pratiques.'],
-  ['✅','Passer à l’action','Avancer vers la carte professionnelle de conducteur VTC après réussite et démarches réglementaires.'],
+const missions = [
+  { title: 'Organiser la réservation', description: 'Confirmer le lieu, l’horaire, le nombre de passagers et les bagages pour proposer une prestation adaptée.', illustration: vtcArtwork.communication },
+  { title: 'Préparer la course', description: 'Étudier l’itinéraire, prévoir un trajet de remplacement et anticiper la prise en charge.', illustration: vtcArtwork.accueil },
+  { title: 'Accueillir le passager', description: 'Se présenter au point de rendez-vous, prendre en charge les bagages et installer le client confortablement.', illustration: vtcArtwork.pratique },
+  { title: 'Conduire en sécurité', description: 'Adapter sa conduite à la circulation, préserver le confort du passager et le tenir informé de l’heure d’arrivée.', illustration: vtcArtwork.conduite },
+  { title: 'Finaliser la prestation', description: 'Vérifier le prix convenu, remettre la facture et encaisser le règlement.', illustration: vtcArtwork.gestion },
+  { title: 'Fidéliser sa clientèle', description: 'Recueillir les préférences des clients réguliers et développer les réservations auprès des hôtels et des entreprises.', illustration: vtcArtwork.commercial },
 ];
 
-function VtcProgram({items}:{items:string[]}){return <div className="space-y-3">{items.map((item,index)=><details key={item} open={index===0} className="group rounded-2xl border border-academy-line bg-academy-elevated p-5 shadow-soft"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-black"><span>{item.split(':')[0]}</span><span className="grid h-8 w-8 place-items-center rounded-full bg-academy-gold text-academy-gold-text transition group-open:rotate-45">+</span></summary><p className="mt-4 leading-7 text-academy-muted">{item}</p></details>)}</div>}
+const prerequisites = [
+  ['Permis B', 'Être titulaire du permis B et avoir dépassé la période probatoire.'],
+  ['Aptitude médicale', 'Être reconnu médicalement apte à la conduite professionnelle.'],
+  ['Carte professionnelle T3P', 'Ne pas avoir subi de retrait définitif d’une carte professionnelle T3P durant les dix dernières années.'],
+  ['Accès à l’examen', 'Ne pas avoir été exclu pour fraude d’un examen T3P durant les cinq dernières années.'],
+] as const;
 
-function VtcEnrollmentShowcase({f}:{f:typeof formations[number]}){const steps=[['Premier rendez-vous','Nous faisons le point sur votre projet VTC, votre situation et vos disponibilités.'],['Organisation de la formation','Nous expliquons le déroulement : théorie e-learning, pratique, examen et documents à prévoir.'],['Financement','Nous vérifions les possibilités CPF ou autres solutions selon votre dossier.'],['Finalisation du dossier','Nous validons les pièces, les modalités pratiques et l’accès à la formation.'],['Démarrage','Vous démarrez la théorie en ligne puis les temps pratiques prévus.']];return <section id="inscription-financement-vtc" className="relative isolate overflow-hidden bg-[linear-gradient(135deg,#111111,#263752_60%,#151515)] px-4 py-14 text-white md:py-20"><div className="absolute inset-0 -z-10 opacity-70"><div className="absolute -left-20 top-12 h-72 w-72 rounded-full bg-academy-gold/25 blur-3xl"/><div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-white/10 blur-3xl"/></div><div className="page-container"><div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between"><div><span className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-black text-academy-gold shadow-soft backdrop-blur">Inscription & financement</span><h2 className="mt-4 text-3xl font-black tracking-tight md:text-5xl">Inscription en <Highlight>5 étapes</Highlight></h2><p className="mt-4 max-w-3xl text-base leading-8 text-stone-200 md:text-lg">Comme sur la page APS, le parcours VTC présente clairement les étapes à suivre jusqu’au démarrage de la formation.</p></div><div className="flex shrink-0 flex-wrap gap-3"><Button href="tel:0422470768" variant="secondary">Appeler</Button><Button href="/contact?formation=vtc" variant="ghost">Demander un devis</Button></div></div><div className="rounded-[2rem] bg-white/95 p-5 text-academy-ink shadow-[0_28px_90px_rgba(0,0,0,.28)] ring-1 ring-white/20 sm:p-6 md:p-7"><div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">{steps.map(([title,text],index)=><article key={title} className="flex h-full min-h-[18rem] flex-col rounded-[1.5rem] border border-academy-line bg-gradient-to-b from-white to-academy-bg/80 p-6 shadow-soft"><span className="grid h-12 w-12 place-items-center rounded-full bg-academy-ink text-sm font-black text-academy-gold">{String(index+1).padStart(2,'0')}</span><h4 className="mt-5 text-lg font-black leading-6 text-academy-ink">{title}</h4><p className="mt-4 flex-1 text-sm font-semibold leading-7 text-academy-muted">{index===2?f.financing:text}</p></article>)}</div></div></div></section>}
+const practice = [
+  ['M9 5H6v16h12V5h-3 M9 3h6v4H9z M8.5 13l2.5 2.5 4.5-5', 'Préparer la prise en charge', 'Vérifiez le véhicule et les documents, puis accueillez le passager, confirmez sa destination et installez ses bagages.', vtcArtwork.profession],
+  ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M4 10l6 2m10-2-6 2m-2 2v6 M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0', 'Conduire en sécurité', 'Adapter sa vitesse et ses distances pour assurer un trajet souple et confortable.', vtcArtwork.conduite],
+  ['M5 3l2 1 2-1 3 1 3-1 2 1 2-1v18l-2-1-2 1-3-1-3 1-2-1-2 1z M8 8h8m-8 4h8m-5 4h5', 'Calculer et facturer', 'Présenter un devis, expliquer le prix au client et établir la facture en fin de course.', vtcArtwork.gestion],
+] as const;
 
-export default function Page(){const f=formations.find(x=>x.slug==='/vtc')!;const contactSlug=formatContactSlug(f.slug);return <main className="relative overflow-hidden pb-28 lg:pb-0"><FormationHero formation="vtc"/><VtcSection eyebrow="Métier" title="À quoi prépare la formation Chauffeur VTC ?" intro={f.audience}><div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{vtcMissions.map(([icon,title,text])=><VtcCard key={title} icon={icon} title={title} text={text}/>)}</div></VtcSection><VtcSection eyebrow="Repères" title="Informations clés"><div className="grid gap-4 md:grid-cols-3"><FeatureCard title="Public concerné">{f.audience}</FeatureCard><FeatureCard title="Prérequis">{f.prerequisites}</FeatureCard><FeatureCard title="Financement">{f.financing}</FeatureCard></div></VtcSection><VtcSection eyebrow="Compétences" title="Ce que vous allez apprendre"><div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{f.objectives.map(item=><div key={item} className="reveal flex gap-3 rounded-2xl border border-academy-line bg-academy-surface p-4 shadow-soft"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-emerald-500 text-sm font-black text-white">✓</span><p className="text-sm font-semibold leading-6 text-academy-muted">{item}</p></div>)}</div></VtcSection><VtcSection eyebrow="Programme" title="Programme de la formation"><VtcProgram items={f.program}/></VtcSection><VtcSection eyebrow="Certification" title="Examen final"><div className="grid gap-4 md:grid-cols-3">{f.evaluation.map((item,index)=><div key={item} className="reveal rounded-2xl border border-academy-line bg-academy-surface p-5 shadow-soft"><span className="grid h-10 w-10 place-items-center rounded-full bg-academy-ink font-black text-academy-gold">{index+1}</span><h3 className="mt-4 text-xl font-black">Validation VTC</h3><p className="mt-2 text-sm leading-6 text-academy-muted">{item}</p></div>)}</div></VtcSection><VtcSection eyebrow="Budget" title={<>Tarif et <Highlight>financement</Highlight></>}><div className="grid gap-5 lg:grid-cols-[1fr_.75fr]"><div className="reveal rounded-[2rem] border border-academy-line bg-academy-elevated p-6 shadow-card sm:p-8"><p className="text-sm font-black uppercase tracking-[.2em] text-academy-gold">Tarif</p><p className="mt-2 text-4xl font-black sm:text-5xl">{f.price}</p><div className="mt-6 grid gap-3 sm:grid-cols-2">{[f.financing,'Accompagnement admissions','Conseiller dédié','Devis personnalisé'].map(x=><p key={x} className="rounded-2xl bg-academy-bg p-4 font-bold text-academy-muted">✓ {x}</p>)}</div><div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><Button href="/contact?formation=vtc&objet=financement">Étudier mon financement</Button><Button href="tel:0422470768" variant="secondary">Appeler</Button></div></div><div className="reveal rounded-[2rem] border border-blue-200 bg-blue-50 p-6 shadow-soft"><p className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-black uppercase tracking-[.16em] text-blue-700 ring-1 ring-blue-100">Financement</p><h3 className="mt-4 text-2xl font-black">Un dossier vérifié avec vous</h3><p className="mt-4 text-lg font-bold leading-8 text-academy-muted">Nous faisons le point sur votre situation, les dates disponibles, les prérequis et les solutions possibles avant de finaliser votre inscription.</p></div></div></VtcSection><VtcEnrollmentShowcase f={f}/><ConversionStrip/><VtcSection eyebrow="Débouchés" title="Après la formation"><div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{f.outcomes.map(item=><div key={item} className="rounded-2xl border border-academy-line bg-academy-elevated p-5 font-bold text-academy-muted shadow-soft">{item}</div>)}</div></VtcSection><VtcSection eyebrow="Intégrale Academy" title="Pourquoi suivre cette formation chez nous ?"><div className="grid gap-3 md:grid-cols-2">{f.why.map(item=><div key={item} className="rounded-2xl bg-academy-surface p-4 ring-1 ring-academy-line"><p className="font-semibold leading-7 text-academy-muted">✓ {item}</p></div>)}</div></VtcSection><PremiumFAQSection badge="FAQ Chauffeur VTC" title="Vos questions sur la formation Chauffeur VTC" description="Retrouvez ici les réponses aux questions les plus fréquentes sur le déroulement, l’inscription, le financement et l’examen." items={formationFaq} contactHref="/contact?formation=vtc"/></main>}
+const journey = [
+  ['On valide votre projet', 'Prérequis, financement, disponibilité et objectif professionnel.'],
+  ['Vous maîtrisez la théorie', 'Cours en ligne, quiz, annales et examens blancs.'],
+  ['Vous passez l’admissibilité', 'Préparation aux sept matières de l’examen théorique.'],
+  ['Vous vous entraînez au métier', 'Conduite, accueil client, itinéraire, devis et facturation.'],
+  ['Vous passez la pratique', 'Mise en situation complète avec le véhicule réglementaire.'],
+] as const;
+
+const onlineFeatures = [
+  `${vtcCourse.onlineLessons} cours illustrés, chacun accompagné d’une vidéo explicative`,
+  '48 dialogues en anglais pour préparer vos échanges avec les passagers',
+  'Des missions pour préparer un itinéraire, établir un devis et facturer une course',
+  'Des annales corrigées et un examen blanc en conditions réelles',
+];
+
+function PracticeBooking() {
+  return <article className={styles.practiceBooking}>
+    <div><p className={styles.label}>Pratique seule</p><h3>Vous avez déjà la théorie ?</h3></div>
+    <TrainingReferenceAction href={practiceBooking}>Réserver le véhicule pour l’examen (150 €) ou la préparation pratique avec véhicule (600 €).</TrainingReferenceAction>
+  </article>;
+}
+
+export default async function VtcPage() {
+  const [planning, publishedReviews] = await Promise.all([loadPlanningSessions(), listPublicGoogleReviews()]);
+  const reviews = publishedReviews.filter(review => review.categories.includes('VTC') && review.excerpt.trim());
+  const featuredIds = ['google-9e121d833bd0f44ff7754cef', 'google-92dfe365a0ab0bd6aad6c287'];
+  const featured = [...reviews].sort((a, b) => Number(featuredIds.includes(b.id)) - Number(featuredIds.includes(a.id))).slice(0, 2);
+  const sessions = planning
+    .filter(session => session.scheduleKind === 'vtc-exam' && session.vtcDates)
+    .sort((a, b) => {
+      const first = a.vtcDates?.theory;
+      const second = b.vtcDates?.theory;
+      if (!first || !second) return Number(Boolean(second)) - Number(Boolean(first));
+      return +new Date(first) - +new Date(second);
+    });
+  const dates = sessions.map(session => ({ ...session.vtcDates!, sessionId: session.id }));
+  const next = dates[0];
+  const theoryDate = formatSessionNumericDate(next?.theory);
+  const deadline = formatSessionNumericDate(next?.deadline);
+  const examHeadline = theoryDate ? `Prochain examen théorique le ${theoryDate}` : 'Prochain examen théorique à confirmer';
+  const deadlineDetails = deadline ? <>Inscription avant le <strong>{deadline} à 12 h</strong>.</> : 'Date limite d’inscription à confirmer.';
+
+  return <TrainingReferencePage theme="violet" className={styles.page}>
+    <TrainingReferenceHero id="chauffeur-vtc" badge="Formation VTC · Côte d’Azur"
+      heading="Devenez chauffeur VTC" accent="sur la Côte d’Azur" title="Chauffeur VTC" caption="Accueil d’un passager"
+      tagline="100 h de théorie en ligne et 5 h au volant avec votre formateur" illustration={vtcArtwork.accueil}
+      description={<><p>Révisez à votre rythme, puis entraînez-vous sur un véhicule à double commande. <strong>{vtcCourse.priceLabel}, frais d’examen et prêt du véhicule le jour de l’épreuve inclus.</strong></p>
+        {theoryDate && <p className={styles.mobileExamDates}><strong>{examHeadline}</strong><span>{deadlineDetails}</span></p>}</>}
+      primaryAction={{ href: registrationForm, label: sessions.length ? 'Commencer mon inscription VTC' : 'Demander les prochaines dates' }}
+      secondaryAction={appointmentAction}
+      highlights={['Centre agréé', 'Qualiopi', 'CPF selon éligibilité']}>
+      <TrainingHeroSessionCard theme="violet" assistantKey="vtc" label="Calendrier VTC" session={sessions[0]} sessionCount={sessions.length}
+        defaultPrice={vtcCourse.priceLabel} defaultLocation={vtcCourse.location} registrationHref={sessions[0] && getSessionSeatAvailability(sessions[0]).tone !== 'full' ? '#dates-tarifs' : registrationForm} sessionActionLabel={sessions.length > 1 ? "Choisir une autre date" : "Voir le détail de l’examen"}
+        emptyTitle="Prochain examen théorique à confirmer" emptyDescription="Contactez l’équipe pour connaître la prochaine date d’examen et la limite d’inscription."
+        timing={next && { title: examHeadline, description: deadlineDetails }}
+        priceNote="Financement possible" locationNote="Nice, Cannes, Toulon ou Fréjus"
+        facts={[
+          { label: 'Durée', value: `${vtcCourse.durationHours} h`, details: ['Parcours complet'] },
+          { label: 'Format', value: 'Hybride', details: ['En ligne + pratique'] },
+          { label: 'Tout inclus', value: 'Frais d’examen inclus', details: ['Véhicule fourni à l’examen'] },
+        ]} />
+    </TrainingReferenceHero>
+    <TrainingSectionNavigation mark="VTC" title="Chauffeur VTC" items={navigationItems} registrationHref={registrationForm} theme="violet" />
+    <LocalCourseFilm film="vtc" label="VTC" title="Devenir chauffeur VTC" duration="30 s" assetVersion={4} action={{ href: '#dates-tarifs', label: 'Voir les prochains examens' }} transcriptId="vtc-film-transcript">
+      Devenez chauffeur VTC avec Intégrale Academy, centre de formation agréé à Puget-sur-Argens.
+      La formule à 1 500 € tout inclus comprend la formation théorique en ligne, la formation pratique avec un formateur,
+      les frais d’examen et le prêt du véhicule le jour de l’examen pratique. Vous pouvez mobiliser votre CPF selon vos droits disponibles.
+      Pour vous inscrire, contactez-nous vite au 04 22 47 07 68.
+    </LocalCourseFilm>
+    {featured.length > 0 && <section className={styles.reviewStrip} aria-label="Témoignages de stagiaires VTC">
+      <div className={styles.wrap}><header><h2>Ils ont préparé leur examen avec nous</h2><a href="#avis-vtc">Tous les avis VTC</a></header>
+        <div className={styles.featuredReviews}>{featured.map(review => <figure key={review.id}>
+          <blockquote>« {review.excerpt} »</blockquote><figcaption><a href={review.sourceUrl} target="_blank" rel="noopener noreferrer">{review.author} · Avis Google</a></figcaption>
+        </figure>)}</div></div>
+    </section>}
+
+    <CourseJourney course="vtc">
+      <Section id="metier" eyebrow="01 — Le métier" title="Au volant, chaque détail compte"
+        intro="Apprenez à offrir une expérience de transport sûre, fluide et professionnelle.">
+        <TrainingReferenceMissions items={missions} />
+        <aside className={styles.audience}>
+          <h3>À qui s’adresse la formation&nbsp;?</h3>
+          <div><p>Vous envisagez une reconversion, souhaitez rejoindre une entreprise de transport ou lancer votre propre activité de chauffeur VTC&nbsp;? Le parcours vous prépare aux épreuves théorique et pratique.</p>
+            <a className={styles.textLink} href="#admission">Vérifier mes prérequis →</a></div>
+        </aside>
+      </Section>
+    </CourseJourney>
+
+    <TrainingCourseSections
+      admission={<Section id="admission" eyebrow="02 — Admission" title="Votre dossier est-il prêt pour la formation VTC ?" tone="stone">
+        <TrainingAdmission course="vtc" action={contactHref('Vérifier mes prérequis VTC')} actionLabel="Vérifier mon dossier"
+          lead={<><h3>Les prérequis<br /><em>à vérifier</em></h3><p>Notre équipe contrôle votre situation avec vous avant la constitution définitive du dossier.</p></>}
+          note="Avant de vous inscrire, notre équipe vérifie avec vous les pièces de votre dossier."
+          steps={<>Échange avec un conseiller <span>→</span> Vérification des prérequis <span>→</span> Inscription</>}
+          points={prerequisites.map(([title, text]) => ({ title, content: <p>{text}</p> }))} />
+      </Section>}
+
+      immersion={<><Section id="pratique" eyebrow="03 — Immersion terrain" title="Trois mises en situation au volant"
+        intro="Mises en situation réelles avec un formateur spécialisé VTC." tone="dark">
+        <TrainingPracticeCards columns={3} iconClassName={styles.immersionIcon} items={practice.map(([path, title, text, illustration]) => ({
+          icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={path} /></svg>,
+          title, text, visuals: [{ kind: title, illustration: <TrainingPracticeArtwork illustration={illustration} /> }],
+        }))} />
+        <details id="premiere-course" className={styles.workshopDisclosure}><summary>Essayer l’atelier de calcul du prix d’une course</summary><VtcFareWorkshop /></details>
+      </Section></>}
+
+      campus={<TrainingReferenceCampus editorialId="ecole-vtc" title="Apprenez là où vous allez conduire"
+        description="Les gares, les hôtels, les aéroports, les événements et les exigences d’une clientèle internationale font de notre territoire un cadre idéal pour apprendre le métier."
+        groupLabel="Pratique sur la Côte d’Azur" groupSize="Nice · Cannes · Fréjus · Toulon" />}
+      brochure={<CourseBrochureCard course="vtc" />}
+
+      program={<Section id="programme" eyebrow="04 — Programme" title="Les 7 matières de l’examen et la conduite en pratique"
+        intro="Découvrez ce que vous étudierez dans chaque matière, puis les gestes que vous travaillerez avec votre formateur au volant.">
+        <div className={styles.programLink}><TrainingReferenceAction newTab href={detailedProgram}>Consulter le programme détaillé ↗</TrainingReferenceAction></div>
+        <TrainingProgramExplorer idPrefix="vtc-programme" menuTitle="Les unités du programme" tabListLabel="Programme chauffeur VTC" units={vtcProgram}
+          hours={String(vtcCourse.durationHours)} overview="Parcours complet" subtitle="Théorie et pratique"
+          facts={[[ 'Théorie dans la formule', '100 h' ], [ 'Modules en ligne', String(vtcCourse.onlineModules) ], [ 'Pratique sur véhicule', '5 h' ]]}
+          nextLabel="Rubrique suivante" restartLabel="Revenir au début du programme" />
+      </Section>}
+
+      format={<><Section id="formation" eyebrow="05 — Votre formation théorique" title="Découvrez votre espace e-learning VTC"
+        intro="Dès que votre inscription est finalisée, vous recevez vos identifiants par e-mail. Votre espace de formation personnel est accessible 24 h/24 et 7 j/7." tone="paper">
+        <div className={experience.hybrid}>
+          <div className={experience.remoteCopy}><p className={experience.kicker}>Votre parcours en ligne</p><h3><strong>{vtcCourse.onlineModules} modules</strong> pour préparer l’examen</h3>
+            <p>Sept modules couvrent les matières de l’examen théorique. Le huitième vous place dans le rôle du chauffeur, de la réservation à la fin de la course.</p>
+            <ul className={styles.checklist}>{onlineFeatures.map(item => <li key={item}>{item}</li>)}</ul>
+          </div>
+          <VtcElearningPreview />
+        </div>
+        <div className={`${experience.inPerson} ${styles.driving}`}>
+          <div><p className={experience.kicker}>Avec votre formateur</p><h3><strong>5 h</strong> de pratique</h3></div>
+          <p><strong>Sur véhicule à double commande</strong><span>Travaillez le trajet, l’accueil du passager et la facturation dans les conditions de l’épreuve.</span></p>
+          <p><strong>Sur la Côte d’Azur</strong><span>À Nice, Cannes, Toulon ou Fréjus. Le lieu et le créneau sont confirmés avec l’équipe.</span></p>
+          <a href="#pratique">Voir les mises en situation →</a>
+        </div>
+      </Section><VtcLessonSample /></>}
+
+      pack={<div id="formule"><IntegraleWelcomePack course="vtc" title="Pack Intégrale Academy" /></div>}
+
+      exam={<Section id="examen" eyebrow="06 — Examen" title="Deux épreuves. Une préparation complète"
+        intro="La Chambre de métiers et de l’artisanat (CMA) fixe les dates des deux épreuves et vous adresse votre convocation. Nous vous préparons à la théorie et à la conduite en conditions réelles." tone="dark">
+        <TrainingExamExperience metric="2" label="L’examen VTC expliqué simplement" description="Admissibilité puis admission"
+          theory={<><p className={experience.kicker}>Admissibilité · L’examen théorique</p><h3>7 épreuves<span>Environ 3 h 50</span></h3>
+            <ul><li>5 matières communes Taxi/VTC</li><li>2 matières spécifiques au VTC</li><li>Questions sous forme de QCM et de QRC</li><li>Moyenne pondérée minimale : 10/20</li><li>Certaines notes sont éliminatoires</li></ul></>}
+          practice={<><Image src="/images/planning-metiers/vtc.webp" alt="Un chauffeur accueille une passagère à son véhicule" width={960} height={640} sizes="(max-width: 800px) 92vw, 740px" />
+            <div><p className={experience.kicker}>Admission</p><h3>La mise en situation pratique</h3><p>Conduite en circulation · 20 min minimum</p>
+              <ul className={styles.examSkills}><li>Sécurité et souplesse de conduite</li><li>Accueil et relation client</li><li>Construction et adaptation du parcours</li><li>Devis, facturation et encaissement</li><li>Note minimale pour réussir : 12/20</li></ul></div></>}
+          validation={<><div><p className={experience.kicker}>3 tentatives pratiques</p><p>possibles dans l’année suivant l’admissibilité</p></div><strong>12/20<small>Note minimale en pratique</small></strong></>}>
+          <div className={styles.examExtras}><p><strong>Véhicule fourni</strong>double commande réglementaire inclus dans l’offre</p><p><strong>Frais inclus</strong>aucun supplément d’examen dans la formule présentée</p></div>
+        </TrainingExamExperience>
+      </Section>}
+
+      dates={<TrainingDatesPricingSection id="dates-tarifs" eyebrow="07 — Dates & tarifs" title="Choisissez votre prochain examen"
+        intro={<>{vtcCourse.examNotice} La théorie en ligne démarre dès votre inscription. <a className={styles.textLink} href={cmaCalendar}>Calendrier officiel CMA PACA 2027 (PDF)</a></>}
+        compact theme="violet" sessions={sessions} initialSessionLimit={2} showSessionTitle={false} showSessionPrice={false} underlineDisclosure={false}
+        registrationHref={session => vtcRegistrationHref(session.id)} emptyTitle="Prochain examen à confirmer" emptyDescription="Contactez l’équipe pour connaître la prochaine date d’examen et la limite d’inscription." emptyAction={appointmentAction}
+        fundingSimulatorHref={vtcFundingHref} defaultPrice={vtcCourse.priceLabel} defaultLocation={vtcCourse.location}
+        priceDescription="Formule complète · Frais d’examen et véhicule double commande inclus" priceAction={{ href: fundingHref, label: 'Étudier mon financement' }}>
+        <details className={styles.offerDetails}><summary>Ce que comprend la formule et les options de pratique seule</summary>
+          <dl className={styles.included}>{included.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+          <PracticeBooking />
+        </details>
+      </TrainingDatesPricingSection>}
+
+      enrollment={<>
+        <TrainingEnrollmentSection number="08" simpleHeading title="Du premier appel à votre entrée en formation" registrationAnchor={null} fundingSimulatorHref={vtcFundingHref}
+          intro="Choisissez votre examen et transmettez votre demande en ligne. Cassandre MENARD peut vous accompagner pour vérifier vos prérequis et préparer votre financement."
+          steps={[
+            { title: 'Planifiez votre premier échange', description: 'Choisissez avec Cassandre la date d’examen qui convient à votre projet.' },
+            { title: 'Préparez votre projet', description: 'Avec votre conseillère, vérifiez votre permis, les pièces du dossier et la date limite d’inscription à l’examen.' },
+            { title: 'Choisissez votre financement', description: <>Étudiez vos droits CPF, une demande auprès de France Travail ou un règlement personnel.<br /><a href={identityUrl} target="_blank" rel="noopener noreferrer">Préparer mon Identité Numérique →</a></> },
+            { title: 'Finalisez votre inscription', description: 'Avec l’équipe, validez votre dossier et les modalités de règlement avec votre conseillère.' },
+            { title: 'Commencez la théorie', description: 'Recevez vos identifiants par e-mail, ouvrez votre première séquence et organisez votre préparation pratique avec l’équipe.' },
+          ]}
+          registration={{ href: registrationForm, label: 'Commencer mon inscription →' }} fundingTitle="Préparez votre financement"
+          fundingNote={<><p>Vous souhaitez utiliser votre CPF ?</p><p>Vérifiez vos droits disponibles et préparez votre connexion FranceConnect+ pour valider le dossier.</p>
+            <a href="#inscription">Accéder à l’inscription CPF en autonomie →</a><br /><Link href="/financements?formation=vtc">Comprendre les financements →</Link></>}
+          funding={{ href: fundingHref, label: 'Étudier mon financement' }}
+          options={[
+            ['CPF', 'Mobilisez vos droits. Financement possible selon votre éligibilité et les règles applicables à votre dossier.'],
+            ['France Travail', 'Présentez votre projet. Nous préparons avec vous les éléments utiles à transmettre à votre conseiller.'],
+            ['Paiement personnel', 'Échelonnez votre règlement. Des solutions en 3, 4 ou 10 fois peuvent être étudiées selon votre situation.'],
+          ]} />
+        <VtcAutonomousEnrollmentBanner />
+      </>}
+
+      outcomes={<Section id="debouches" eyebrow="09 — Débouchés & emploi" title="De votre projet à vos premières courses"
+        intro="Vous savez toujours où vous en êtes et quelle est la prochaine étape." tone="paper">
+        <div id="parcours" className={styles.outcome}>
+          <div><p className={styles.label}>Votre parcours</p><h3>{vtcFormation.outcomes[0]}</h3><p>{courseJourneys.vtc.outcome.note}</p>
+            <TrainingReferenceAction href={contactHref('Recevoir le détail du parcours VTC')}>Recevoir le programme</TrainingReferenceAction></div>
+          <ol>{journey.map(([title, text]) => <li key={title}><h4>{title}</h4><p>{text}</p></li>)}</ol>
+        </div>
+      </Section>}
+
+      references={<TrainingOfficialReferences id="reperes-officiels" course="vtc" number="10" title="Les repères officiels de votre formation VTC"
+        intro="Agrément préfectoral, certification et qualité de la formation." certificateLabel="Certification" qualification="Chauffeur VTC"
+        name="Examen d’accès à la profession de conducteur de voiture de transport avec chauffeur (VTC)"
+        registryLabel="Répertoire spécifique" registryCode="RS 5637" url="https://www.francecompetences.fr/recherche/rs/5637/"
+        facts={[[ 'Certification', 'Enregistrée jusqu’au 31/12/2026' ], [ 'Agrément préfectoral', 'VTC-26-001' ], [ 'Délivrance', 'Délivré le 02/12/2025' ]]}
+        conditionsLabel="Accès au métier" profession="Les prérequis à vérifier" conditions={prerequisites.map(([, text]) => text)}
+        professionNote={courseJourneys.vtc.outcome.note} detailsTitle="Intégrale Sécurité Formations · Qualité et déclaration d’activité"
+        details={<dl className={styles.accreditations}><div><dt>Qualité</dt><dd><strong>Qualiopi n°03169</strong><br />Processus de formation certifié</dd></div>
+          <div><dt>Déclaration d’activité</dt><dd><strong>NDA 93830600283</strong><br />Intégrale Sécurité Formations</dd></div></dl>} />}
+    />
+
+    <div id="avis-vtc"><GoogleReviewsSection reviews={reviews} copy={courseReviewCopy} /></div>
+    <div id="faq-vtc"><FaqDirectoryLink embedded theme="violet" /></div>
+    <TrainingReferenceContact schoolStyle
+      title="Rendez-vous téléphonique avec votre conseillère"
+      description="Cassandre MENARD, Responsable commerciale, vérifie votre éligibilité, vous explique le calendrier et vous aide à choisir le financement adapté."
+      href={vtcAppointmentHref} appointmentLabel="Prendre rendez-vous avec Cassandre MENARD" />
+    <TrainingReferenceMobileBar href={registrationForm} label={sessions.length ? 'M’inscrire' : 'Demander les dates'} contactAction={appointmentAction} />
+  </TrainingReferencePage>;
+}

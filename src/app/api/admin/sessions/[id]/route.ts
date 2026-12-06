@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { validateInPersonSplit } from '@/lib/public-sessions';
 import { requireAdmin } from '@/lib/admin/guard';
 import { getPrisma } from '@/lib/db';
+import { validateSessionSeatCounts } from '@/lib/session-capacity';
 
 export const runtime = 'nodejs';
 
@@ -11,10 +13,13 @@ function sessionUpdateData(data: any) {
   const update: any = { ...data };
   if ('startDate' in data) update.startDate = new Date(String(data.startDate || ''));
   if ('endDate' in data) update.endDate = new Date(String(data.endDate || ''));
+  if ('inPersonStartDate' in data) update.inPersonStartDate = toDate(data.inPersonStartDate);
+  if ('inPersonEndDate' in data) update.inPersonEndDate = toDate(data.inPersonEndDate);
+  if ('inPersonFirstEndDate' in data) update.inPersonFirstEndDate = toDate(data.inPersonFirstEndDate);
+  if ('inPersonResumeDate' in data) update.inPersonResumeDate = toDate(data.inPersonResumeDate);
+  if ('remoteStartDate' in data) update.remoteStartDate = toDate(data.remoteStartDate);
+  if ('remoteEndDate' in data) update.remoteEndDate = toDate(data.remoteEndDate);
   if ('examDate' in data) update.examDate = toDate(data.examDate);
-  for (const field of ['remoteStartDate', 'remoteEndDate', 'onsiteStartDate', 'onsiteEndDate']) {
-    if (field in data) update[field] = toDate(data[field]);
-  }
   if ('priceCents' in data) update.priceCents = Number(data.priceCents || 0);
   if ('seatsTotal' in data) update.seatsTotal = nullableNumber(data.seatsTotal);
   if ('seatsLeft' in data) update.seatsLeft = nullableNumber(data.seatsLeft);
@@ -31,6 +36,10 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
   const { id } = await params;
   console.log('[ADMIN_SESSIONS] update session:', id);
   const data = await request.json();
+  const current = await prisma.trainingSession.findUnique({ where: { id } });
+  if (!current) return NextResponse.json({ error: 'Session introuvable.' }, { status: 404 });
+  const validationError = validateSessionSeatCounts({ ...current, ...data }) ?? validateInPersonSplit({ ...current, ...data });
+  if (validationError) return NextResponse.json({ error: validationError }, { status: 400 });
   const session = await prisma.trainingSession.update({ where: { id }, data: sessionUpdateData(data), include: { training: true } });
   return NextResponse.json(session);
 }

@@ -1,45 +1,156 @@
-import { Button, ChatGptAgentBanner, ConversionStrip, FeatureCard, FinancingCard, FormationCard, FullWidthBand, Hero, Highlight, LocationCard, PremiumFAQSection, ProofBar, SectionTitle, StatCard } from '@/components/ui';
-import { OrientationAssistant } from '@/components/OrientationAssistant';
-import { RecognitionMarquee } from '@/components/RecognitionMarquee';
+import { CompactGoogleRating } from '@/components/GoogleRatingBadge';
+import { createPageMetadata } from '@/lib/seo';
+import Link from 'next/link';
+import { HomeHeroComposition, HomeHeroFamilyLinks, HomeHeroIllustrations } from '@/components/HomeHeroIllustrations';
+import { AcademyJourney } from '@/components/AcademyExperience';
+import { BtsTrainingGrid } from '@/components/BtsTrainingGrid';
+import { BtsTrainingComparisonModal } from '@/components/BtsTrainingComparisonModal';
+import { TrainingCarousel } from '@/components/TrainingCarousel';
+import { upcomingFamilies, upcomingCoursePath, upcomingDiscoveryLabel } from '@/data/upcoming-trainings';
+import { btsCommon, btsHighlights } from '@/data/bts-highlights';
+import { locations } from '@/data/locations';
 import { CampusSection } from '@/components/CampusSection';
 import { GoogleReviewsSection } from '@/components/GoogleReviewsSection';
-import { AnimatedTrainingCTA } from '@/components/AnimatedTrainingCTA';
-import { FloatingBadge, VisualSection, VisualTimeline } from '@/components/visuals';
-import { globalFaq } from '@/data/faq';
-import { bts, contact, securityFormations, vtcFormation } from '@/data/site';
+import { listPublicGoogleReviews } from '@/lib/google-reviews-data';
+import { HomePageAnimations } from '@/components/HomePageAnimations';
+import { SecurityTrainingComparisonModal } from '@/components/SecurityTrainingComparisonModal';
+import { SecurityTrainingGrid } from '@/components/SecurityTrainingGrid';
+import { VtcTrainingCard } from '@/components/VtcTrainingCard';
+import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
+import { createHomeSecurityHighlights } from '@/lib/home-security-trainings';
+import { listPublicSessions as listSessions } from '@/lib/training-data';
+import { vtcFormation } from '@/data/site';
+import styles from './home.module.css';
+import heroStyles from './HomeHero.module.css';
+import carouselStyles from '@/components/TrainingCarousel.module.css';
 
-export const metadata={title:'Accueil',description:'Intégrale Academy forme aux métiers de la sécurité privée, sécurité incendie, VTC et BTS en alternance à Puget-sur-Argens, Paris et Aurillac.'};
+export const dynamic = 'force-dynamic';
 
-export default function Home(){
-  const securityHighlights=securityFormations.slice(0,5);
-  const btsHighlights=bts.slice(0,6).map(x=>({title:x.title,short:x.desc,slug:x.slug,tags:x.tags}));
-  return <>
-    <Hero badge="Centre de formation agréé" title={<>Formez-vous aux métiers qui <Highlight>recrutent</Highlight> vraiment.</>} subtitle="Centre de formation professionnelle spécialisé dans la sécurité privée, la sécurité incendie, le VTC et les BTS en alternance." actions={<><Button href="/formations-securite">Voir les formations</Button><Button href="/contact" variant="secondary">Être rappelé</Button><Button href="/contact" variant="ghost">Demander des informations</Button></>} visual={<OrientationAssistant/>}/>
-    <AnimatedTrainingCTA/>
-    <div className="relative"><FloatingBadge tone="academy" className="right-[8%] top-8"/><ProofBar/></div>
-    <RecognitionMarquee/>
-    <ConversionStrip/>
-    <ChatGptAgentBanner/>
-    <FullWidthBand eyebrow="Parcours lisible" title={<>Trois familles de <Highlight>formations certifiantes</Highlight></>} actions={<><Button href="/planning" variant="secondary">Voir le planning</Button><Button href="/tarifs" variant="ghost">Consulter les tarifs</Button></>}>Les formations professionnelles sécurité privée, la formation chauffeur VTC et les BTS en alternance répondent à des objectifs différents. La page d’accueil les présente donc séparément pour vous orienter plus vite.</FullWidthBand>
-    <VisualSection tone="academy" className="py-1"><section className="page-container py-12">
-      <SectionTitle eyebrow="3 parcours distincts" title="Choisissez d’abord votre famille de formation">Chaque bloc correspond à une demande différente : métier de la sécurité privée, chauffeur VTC ou diplôme BTS en alternance.</SectionTitle>
-      <div className="grid gap-5 lg:grid-cols-3">
-        <FormationCard title="1. Formations professionnelles métiers de la sécurité privée" desc="APS, SSIAP, A3P/APR, DESP ou CPSP : des parcours certifiants pour exercer, évoluer ou encadrer dans la sécurité privée et la sécurité incendie." href="/formations-securite" tags={['Sécurité privée','Certifications métier']}/>
-        <FormationCard title="2. Formation Chauffeur VTC" desc={vtcFormation.short} href={vtcFormation.slug} tags={['VTC','Transport de personnes']}/>
-        <FormationCard title="3. BTS en alternance" desc="Des diplômes d’État en alternance, séparés des formations professionnelles courtes : MOS, MCO, NDRC, Commerce International, Immobilier et Comptabilité-Gestion." href="/bts" tags={['Alternance','Diplômes d’État']}/>
-      </div><VisualTimeline tone="academy"/>
-    </section></VisualSection>
-    <VisualSection tone="security"><section id="formations-securite" className="scroll-mt-28 page-container py-12"><SectionTitle eyebrow="1. Sécurité privée" title={<>Formations professionnelles aux <Highlight>métiers qui recrutent</Highlight></>}>Ces formations visent l’accès ou l’évolution dans les métiers de la sécurité privée, de la protection rapprochée, du management sécurité ou de la sécurité incendie.</SectionTitle><div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{securityHighlights.map(f=><FormationCard key={f.slug} title={f.title} desc={f.short} href={f.slug} tags={['Sécurité privée',f.duration]}/>)}</div></section></VisualSection>
-    <VisualSection tone="vtc"><section className="page-container py-12"><SectionTitle eyebrow="2. Chauffeur VTC" title="Une formation dédiée au transport de personnes">Le parcours VTC est présenté à part : il ne relève ni des métiers de la sécurité privée, ni des BTS en alternance.</SectionTitle><div className="mx-auto max-w-3xl"><FormationCard title={vtcFormation.title} desc={vtcFormation.short} href={vtcFormation.slug} tags={[vtcFormation.duration,'VTC','CPF selon éligibilité']}/></div></section></VisualSection>
-    <VisualSection tone="bts"><section id="bts" className="scroll-mt-28 page-container py-12"><SectionTitle eyebrow="3. BTS en alternance" title="Diplômes BTS : un parcours long en entreprise et en centre">Les BTS sont des diplômes d’État en alternance. Ils sont volontairement séparés des formations professionnelles métiers de la sécurité privée et du VTC.</SectionTitle><div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{btsHighlights.map(f=><FormationCard key={f.slug} title={f.title} desc={f.short} href={f.slug} tags={f.tags}/>)}</div></section></VisualSection>
-    <section className="page-container py-12"><SectionTitle eyebrow="Pourquoi nous choisir" title="Un organisme rassurant pour candidats, financeurs et entreprises"/><div className="grid gap-5 md:grid-cols-3"><FeatureCard title="Agréments et certifications">Qualiopi, CNAPS, ADEF, SSIAP, INRS SST, UAI et références réglementaires affichées pour faciliter les démarches.</FeatureCard><FeatureCard title="Accompagnement candidat">Aide au choix de formation, financement, devis, rappel et préparation à l’inscription.</FeatureCard><FeatureCard title="Approche professionnelle">Pages longues restructurées, informations utiles visibles, CTA clairs et parcours sans friction.</FeatureCard></div></section>
-    <FullWidthBand eyebrow="Accompagnement" title={<>Des conseillers vous aident à valider un parcours <Highlight variant="large">finançable à 100%</Highlight></>} tone="gold" actions={<><Button href="/financements" variant="ghost">Explorer les financements</Button><Button href="/contact">Être accompagné</Button></>}>CPF, France Travail, alternance ou OPCO : nous vous orientons selon votre situation avant l’inscription, le devis ou la constitution du dossier.</FullWidthBand>
-    <section className="page-container py-12"><SectionTitle eyebrow="Nos centres" title="Paris, Côte d’Azur et Centre France"/><div className="grid gap-5 md:grid-cols-3">{contact.locations.map(l=><LocationCard key={l.name} {...l}/>)}</div></section>
-    <CampusSection/>
-    <section className="page-container py-12"><SectionTitle eyebrow="Financements" title={<>Des solutions de <Highlight>financement</Highlight> selon votre situation</>}/><div className="grid gap-5 md:grid-cols-4"><FinancingCard title="CPF" href="/financements/cpf">Mobilisable selon éligibilité de la formation.</FinancingCard><FinancingCard title="France Travail" href="/financements/france-travail">Accompagnement possible selon dossier.</FinancingCard><FinancingCard title="Alternance" href="/financements/alternance">BTS gratuits pour apprentis selon prise en charge.</FinancingCard><FinancingCard title="Entreprise / OPCO" href="/entreprises">Former salariés ou recruter un alternant.</FinancingCard></div></section>
-    <section className="page-container py-12"><div className="grid gap-4 md:grid-cols-4"><StatCard value="400 m²" label="Dédiés aux enseignements pratiques et théoriques"/><StatCard value="3" label="Implantations disponibles"/><StatCard value="10" label="Parcours formation et BTS présentés"/><StatCard value="08h-19h" label="Standard du lundi au vendredi"/></div></section>
-    <GoogleReviewsSection/>
-    <FullWidthBand eyebrow="Inscription" title="Une prochaine session peut correspondre à votre projet" tone="light" actions={<><Button href="/contact">Demander des informations</Button><Button href="tel:0422470768" variant="secondary">Appeler</Button></>}>Indiquez votre formation cible, votre ville et votre mode de financement : l’équipe revient vers vous avec les informations utiles.</FullWidthBand>
-    <PremiumFAQSection badge="FAQ" title="Questions fréquentes" description="Retrouvez les réponses aux questions les plus courantes sur nos formations, les financements, les inscriptions et l’accompagnement Intégrale Academy." items={globalFaq} contactHref="/contact"/>
-  </>
+export const metadata = createPageMetadata('/');
+
+const proofItems = [
+  ['Depuis 2018', 'Expérience terrain'],
+  ['400 m²', 'École principale'],
+  ['Qualiopi', 'Certification qualité'],
+  ['CNAPS · ADEF', 'Agréments métiers'],
+  ['2 centres', 'Côte d’Azur · Paris'],
+] as const;
+
+export default async function Home() {
+  const [sessions, googleReviews] = await Promise.all([listSessions(), listPublicGoogleReviews()]);
+  const securityHighlights = createHomeSecurityHighlights(sessions);
+
+  return (
+    <div className={styles.home} data-home-page>
+      <HomePageAnimations />
+      <section className={heroStyles.hero} data-page-hero aria-labelledby="home-hero-title">
+        <div className={heroStyles.container}>
+          <HomeHeroComposition>
+            <div className={heroStyles.heroCopy}>
+              <nav className={heroStyles.heroCentres} aria-label="Nos centres de formation" data-home-hero-item>
+                {locations.map(centre => (
+                  <a key={centre.id} href={`#centre-${centre.planningKey}`}>{centre.shortName}</a>
+                ))}
+              </nav>
+              <h1 id="home-hero-title" data-home-hero-item>Votre futur métier mérite une formation <em>à la hauteur</em></h1>
+              <p data-home-hero-item><strong>Faites le premier pas vers votre futur métier !</strong> Que vous souhaitiez apprendre un nouveau métier, préparer un diplôme en alternance ou mettre à jour vos connaissances, notre équipe vous accompagne dans toutes vos démarches.</p>
+              <CompactGoogleRating href="#avis-google" />
+              <HomeHeroFamilyLinks />
+              <div className={heroStyles.heroProofs} data-home-hero-item aria-label="Points forts d’Intégrale Academy">
+                <span>Formations réglementées</span>
+                <span>Financements possibles</span>
+                <span>École fondée en 2018</span>
+              </div>
+            </div>
+            <HomeHeroIllustrations />
+          </HomeHeroComposition>
+        </div>
+      </section>
+
+      <div id="formations" className="scroll-mt-[var(--site-header-height)]" aria-label="Catalogue des formations" role="region">
+        <section id="formations-securite" aria-labelledby="security-heading" className={carouselStyles.section}>
+          <div className="page-container">
+            <div className={carouselStyles.heading}>
+              <h2 id="security-heading">Les métiers de la sécurité</h2>
+              <p>5 formations et un parcours en alternance</p>
+            </div>
+            <SecurityTrainingGrid items={securityHighlights} />
+            <div className={carouselStyles.footer}>
+              <div className={carouselStyles.actions}>
+                <Link href="/parcoursalternance" className={carouselStyles.secondary}>Parcours sécurité en alternance <span aria-hidden="true">→</span></Link>
+                <SecurityTrainingComparisonModal items={securityHighlights} className={carouselStyles.secondary} />
+                <Link href="/planning" className={carouselStyles.secondary}>Voir le planning <span aria-hidden="true">→</span></Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="formation-vtc" aria-labelledby="formation-vtc-title" className={`${carouselStyles.section} ${carouselStyles.sectionAlternate}`}>
+          <div className="page-container">
+            <div className={carouselStyles.heading}>
+              <h2 id="formation-vtc-title">{vtcFormation.title}</h2>
+              <p>Théorie, pratique et examen · Une formule tout inclus</p>
+            </div>
+            <VtcTrainingCard
+              description="Apprenez la théorie à votre rythme, entraînez-vous au volant et préparez l’examen avec une formule tout inclus."
+              duration={vtcFormation.duration}
+              price={vtcFormation.price ?? '1 500 € tout inclus'}
+              href={vtcFormation.slug}
+            />
+          </div>
+        </section>
+
+        <section id="bts" aria-labelledby="bts-heading" className={carouselStyles.section}>
+          <div className="page-container">
+            <div className={carouselStyles.heading}>
+              <h2 id="bts-heading">BTS en alternance</h2>
+              <p>7 diplômes d’État · Bac +2 · 2 ans</p>
+            </div>
+            <BtsTrainingGrid items={btsHighlights} />
+            <div className={carouselStyles.footer}>
+              <p className={carouselStyles.formats}>Sur notre campus à <strong>{btsCommon.onsiteLocation}</strong> ou <strong>en visioconférence</strong>.</p>
+              <div className={carouselStyles.actions}>
+                <BtsTrainingComparisonModal items={btsHighlights} className={carouselStyles.secondary} />
+                <Link href="/bts#formations-bts" className={carouselStyles.secondary}>Découvrir les sept BTS <span aria-hidden="true">→</span></Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {upcomingFamilies.map(family => (
+          <section key={family.id} id={family.id} aria-labelledby={`${family.id}-heading`}
+            className={`${carouselStyles.section} ${family.id === 'masteres' ? '' : carouselStyles.sectionAlternate}`}>
+            <div className="page-container">
+              <div className={carouselStyles.heading}>
+                <h2 id={`${family.id}-heading`}>{family.label}</h2>
+                <p>{[family.level, family.location].filter(Boolean).join(' · ')}</p>
+              </div>
+              <TrainingCarousel
+                visualFirst={family.id === 'bachelors' || family.id === 'titres-professionnels'}
+                label={`Découvrir nos ${family.label.toLowerCase()}`}
+                tabListLabel={`Choisir un ${family.singular.toLowerCase()}`}
+                previousLabel={`${family.singular} précédent`}
+                nextLabel={`${family.singular} suivant`}
+                items={family.items.map(course => ({
+                  ...course,
+                  ctaLabel: upcomingDiscoveryLabel(family, course),
+                  slug: upcomingCoursePath(family, course),
+                }))}
+              />
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <AcademyJourney />
+
+      <section className={styles.proofBar} data-home-proof aria-label="Chiffres et reconnaissances">
+        <div className={styles.container}><div className={styles.proofGrid}>{proofItems.map(([value, label]) => <div key={value} data-home-proof-item><strong>{value}</strong><span>{label}</span></div>)}</div></div>
+      </section>
+
+      <CampusSection />
+      <GoogleReviewsSection reviews={googleReviews} />
+      <FaqDirectoryLink embedded id="questions-frequentes" theme="gold" />
+    </div>
+  );
 }

@@ -1,0 +1,104 @@
+/* Use the same reference layout as APS; these styles only cover project-specific content. */
+.project { overflow-wrap:normal; }
+.project :where(a,button,summary):focus-visible { outline:3px solid var(--course-accent,#007484); outline-offset:5px; }
+.summary { background:#fffdf8; border:1px solid #dfd9cd; }
+.identity { display:flex; align-items:center; gap:18px; min-width:0; }
+.logo { width:120px; height:120px; flex-shrink:0; object-fit:contain; background:white; border-radius:14px; padding:8px; }
+.identity strong { display:block; font-size:28px; line-height:1.2; font-weight:800; letter-spacing:-.04em; margin:7px 0; }
+.identity p:not(.kicker) { font-size:12px; line-height:1.65; color:#606b75; }
+.kicker { color:var(--course-accent); font-size:10px; line-height:1.6; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+.facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.facts > div { padding:13px; border:1px solid rgba(var(--course-rgb),.15); background:rgba(var(--course-rgb),.045); border-radius:14px; }
+.facts dt { font-size:10px; color:#53606b; margin-bottom:6px; }
+.facts dd { color:var(--course-accent); font-size:15px; line-height:1.35; font-weight:750; }
+.statusLabel { display:inline-flex; border:1px solid #e0c981; border-radius:99px; padding:5px 10px; background:#fff3cd; color:#755217; font-size:10px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+.status h2 { font-size:19px!important; font-weight:800; line-height:1.2; letter-spacing:-.025em; margin:10px 0!important; }
+.status > p { color:#606b75; font-size:12px; line-height:1.65; }
+.role { font-size:14px; line-height:1.75; color:#606b75; }
+.missionGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:24px; }
+.missionCard { border:1px solid #dfd9cd; background:#fffdf8; border-radius:22px; padding:26px; }
+.number { display:grid; place-items:center; width:44px; height:44px; border:1px solid rgba(var(--course-rgb),.2); background:rgba(var(--course-rgb),.07); color:var(--course-accent); border-radius:50%; font-size:13px; font-weight:800; margin-bottom:20px; }
+.missionCard h3 { font-size:22px; font-weight:800; letter-spacing:-.03em; line-height:1.2; }
+.missionCard p { font-size:14px; line-height:1.75; margin-top:12px; color:#606b75; }
+.audience { margin-top:32px; padding:24px 0 0; border-top:1px solid #dfd9cd; }
+.audience strong { font-size:16px; }
+.audience > div { display:flex; flex-wrap:wrap; gap:9px; margin-top:16px; }
+.audience span { padding:9px 14px; border-radius:99px; background:rgba(var(--course-rgb),.07); color:var(--course-accent); font-size:12px; font-weight:650; }
+.audience > p { font-size:12px; margin-top:12px; color:#606b75; }
+.admission :global([class*='admissionLead']) { border-color:var(--course-accent); }
+.admission :global([class*='kicker']),.admission :global([class*='admissionLead']) em,.admission summary > span:first-child { color:var(--course-accent); }
+.requirementList { padding:0 28px 25px 30px; list-style:disc; color:#5a6570; font-size:14px; line-height:1.8; }
+.requirementList li + li { margin-top:8px; }
+.program :global([class*='programHours']) > strong,.program :global([class*='kicker']),.program :global([class*='programTabs']) > button > span:first-child { color:var(--course-accent); }
+.program :global([class*='programHours']) > strong { display:flex; align-items:baseline; gap:8px; }
+.program :global([class*='programHours']) > strong > span { margin-left:0; letter-spacing:-.02em; }
+.program :global([class*='programTabs']) > button[aria-selected='true'] { background:rgba(var(--course-rgb),.1); }
+.program :global([class*='programDetail']) { background:rgba(var(--course-rgb),.065); }
+.program :global([class*='panelNavigation']) button { background:var(--course-accent); color:#fff; padding:11px 17px; border-radius:999px; font-size:12px; }
+.program :global([class*='programTabs']) { max-height:none; }
+.evaluation h2 em { color:var(--course-pale); }
+.examGrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.examCard { padding:25px; border:1px solid #ffffff26; border-radius:20px; background:#ffffff05; }
+.examCard > span { color:var(--course-pale); font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:800; }
+.examCard h3 { margin-top:20px; font-size:21px; line-height:1.25; letter-spacing:-.03em; font-weight:750; }
+.examCard > p { margin-top:16px; color:#bdc8d2; font-size:13px; line-height:1.75; }
+.oral { display:grid; grid-template-columns:1fr 2fr; gap:26px 38px; margin-top:28px; padding:32px; border-radius:22px; background:#faf7f0; color:#17212b; }
+.oralHeading > span { font-size:11px; color:var(--course-accent); font-weight:800; text-transform:uppercase; letter-spacing:.12em; }
+.oralHeading > strong { display:flex; align-items:center; gap:16px; margin-top:12px; font-size:64px; line-height:1; letter-spacing:-.06em; font-weight:800; }
+.oralHeading small { font-size:16px; line-height:1.3; letter-spacing:-.02em; max-width:85px; font-weight:650; }
+.oral ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-self:center; gap:20px; }
+.oral li { border-left:1px solid #d6d8d8; padding-left:20px; }
+.oral li strong { display:block; color:var(--course-accent); font-size:23px; font-weight:800; letter-spacing:-.04em; }
+.oral li span { display:block; font-size:13px; line-height:1.6; margin-top:8px; }
+.oral > p { grid-column:1/-1; border-top:1px solid #dedbd4; padding-top:20px; color:#53606b; font-size:12px; line-height:1.7; }
+.validation { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:50px; margin-top:32px; }
+.validation h3 { font-size:20px; font-weight:750; }
+.validation p { color:#bdc8d2; font-size:14px; line-height:1.8; margin-top:12px; }
+.pathways { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+.pathways article { padding:32px; border:1px solid #dfd9cd; border-radius:24px; background:#fffdf8; }
+.pathways .number { float:right; margin-left:12px; }
+.pathways h3 { font-size:28px; line-height:1.15; letter-spacing:-.04em; font-weight:800; margin:16px 0; max-width:350px; }
+.pathways article > p:not(.kicker) { color:#606b75; font-size:15px; line-height:1.8; }
+.note { margin-top:24px; border-top:1px solid #dfd9cd; padding-top:20px; font-size:13px; line-height:1.7; color:#606b75; }
+.accessibility { display:flex; align-items:center; gap:25px; border:1px solid #dfd9cd; border-radius:20px; padding:25px 30px; margin-top:24px; }
+.accessibility > span { display:grid; place-items:center; border-radius:50%; background:var(--course-accent); color:white; width:52px; height:52px; flex-shrink:0; font-size:27px; }
+.accessibility h3 { font-size:18px; font-weight:750; }
+.accessibility p { color:#606b75; font-size:13px; line-height:1.8; margin-top:8px; }
+.accessibility a { flex-shrink:0; color:var(--course-accent); font-size:13px; font-weight:750; }
+.careers { display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:start; }
+.careers h3 { font-size:27px; font-weight:800; letter-spacing:-.035em; }
+.jobs { display:grid; gap:10px; margin-top:20px; }
+.jobs li { display:flex; gap:16px; align-items:baseline; background:#fffdf8; border:1px solid #dfd9cd; border-radius:14px; padding:18px 20px; font-size:14px; font-weight:600; line-height:1.6; }
+.jobs li span { color:var(--course-accent); font-size:18px; }
+.sectors { padding:32px; border-radius:24px; background:#17212b; color:white; }
+.sectors .kicker { color:var(--course-pale); }
+.sectors h3 { margin-top:16px; }
+.sectors p:not(.kicker),.sectors li { font-size:14px; line-height:1.8; color:#c2cbd4; }
+.sectors p:not(.kicker) { margin-top:16px; }
+.sectors ul { list-style:disc; padding-left:18px; margin-top:24px; }
+.sectors li + li { margin-top:12px; }
+.employmentNote { margin-top:20px; font-size:12px; line-height:1.7; color:#606b75; }
+.legal p { width:var(--site-content-width); margin-inline:auto; }
+.legal { text-align:center; padding-block:24px; font-size:11px; line-height:1.8; border-top:1px solid #dfd9cd; background:#f0ebe2; color:#606b75; }
+:global(html.dark) .project :global([data-course-theme]) h2 em { color:var(--course-pale); }
+:global(html.dark) .missionCard,:global(html.dark) .pathways article,:global(html.dark) .jobs li { background:#18232f; border-color:#3a4959; color:#eef2f6; }
+:global(html.dark) :is(.role,.missionCard p,.audience > p,.pathways article > p:not(.kicker),.note,.accessibility p,.employmentNote,.requirementList,.identity p:not(.kicker),.status > p) { color:#c2cbd4; }
+:global(html.dark) :is(.kicker,.number,.audience span,.facts dd,.accessibility a) { color:var(--course-pale); }
+:global(html.dark) .facts > div { background:#18232f; border-color:#3a4959; }
+:global(html.dark) .facts dt { color:#c2cbd4; }
+:global(html.dark) .admission :global([class*='admissionLead']) { background:#18232f; color:#eef2f6; }
+:global(html.dark) .admission :global([class*='admissionLead']) p:not(.kicker),:global(html.dark) .admission :global([class*='requirement']) > p { color:#c2cbd4; }
+:global(html.dark) .admission :global([class*='kicker']),:global(html.dark) .admission :global([class*='admissionLead']) em,:global(html.dark) .admission summary > span:first-child { color:var(--course-pale); }
+:global(html.dark) .legal { background:#111c28; border-color:#3a4959; color:#c2cbd4; }
+@media (max-width:1100px) { .project .summary { grid-template-columns:repeat(2,minmax(0,1fr)); }.examGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }.identity { gap:12px; }.logo { width:100px; height:100px; }.summary .status { grid-column:1/-1; border-top:1px solid #dfd9cd; padding-top:18px; }.status h2 { margin-block:8px!important; }.accessibility { flex-wrap:wrap; }.accessibility > div { flex:1; min-width:220px; }.accessibility a { margin-left:77px; } }
+@media (max-width:700px) {
+  .project .summary { grid-template-columns:minmax(0,1fr); }
+  .missionGrid,.pathways,.careers,.validation { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .identity { gap:20px; }.logo { width:110px; height:110px; }.facts > div { padding:14px; }.summary .status { grid-column:auto; }
+  .missionCard { padding:24px; }.number { margin-bottom:15px; }.role { font-size:13px; }
+  .examGrid { grid-template-columns:minmax(0,1fr); }.examCard { padding:24px; }.examCard h3 { margin-top:14px; }
+  .oral { grid-template-columns:minmax(0,1fr); padding:25px; gap:24px; }.oral ol { grid-template-columns:minmax(0,1fr); gap:15px; }.oral li { display:flex; gap:20px; align-items:center; padding-left:15px; }.oral li strong { font-size:20px; flex-shrink:0; }.oral li span { margin-top:0; }
+  .validation { gap:25px; }.pathways article,.sectors { padding:26px; }.pathways h3 { font-size:25px; }
+  .accessibility { padding:24px; gap:18px; }.accessibility > div { min-width:0; flex-basis:calc(100% - 70px); }.accessibility a { margin-left:0; }
+  .careers { gap:28px; }.jobs li { padding:16px; }
+}

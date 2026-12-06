@@ -1,0 +1,253 @@
+/* Cards grow with their content. Only decorative artwork is clipped. */
+.card { --card-ink: #1b2026; --card-muted: #615d56; position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; min-height: 630px; padding: clamp(22px, 4.4cqi, 32px); overflow: clip; border: 1px solid #ffffffaa; border-radius: 36px; background: #fffdf9; color: var(--card-ink); font-size: 14px; box-shadow: 0 28px 55px -26px #35201145, 0 3px 8px #35201108; }
+.card > * { flex-shrink: 0; min-width: 0; }
+.cardHeader { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { display: flex; flex-direction: column; font-size: 13px; font-weight: 900; letter-spacing: -.025em; line-height: 1.08; }
+.brand > span { color: #b74211; }
+.cardLabel { max-width: 65%; padding: 7px 11px; border: 1px solid #8c847a; border-radius: 30px; color: var(--card-muted); font-size: 12px; font-weight: 700; line-height: 1.3; text-align: center; }
+.cardEyebrow { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .07em; line-height: 1.5; color: var(--card-muted); }
+.cardTitle { margin: 9px 0 0; font-size: clamp(32px, 6.8cqi, 48px); font-weight: 850; line-height: 1.07; letter-spacing: -.045em; }
+.cardTitle > span { color: #bf4614; }
+.cardAction { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 62px; margin-top: auto; padding-top: 16px; border-top: 1px solid #1b20262b; color: inherit; font-size: 15px; font-weight: 800; line-height: 1.4; text-align: left; }
+.cardNextAction { justify-content: flex-end; }
+.actionArrow { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--card-ink); color: #fff; transition: transform .2s ease, background .2s ease; }
+.cardAction:hover .actionArrow { transform: rotate(-35deg); background: #c74a11; }
+.actionArrow svg { width: 20px; height: 20px; }
+
+/* 01 — Ambition. */
+.ambitionCard { --card-ink: #fff; --card-muted: #e0e3e7; border-color: #ffffff24; background: #141b23; color: #fff; }
+.ambitionPhoto { position: absolute; z-index: -3; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 39% center; filter: saturate(.65); }
+.ambitionCard::before { position: absolute; z-index: -2; inset: 0; content: ''; background: linear-gradient(90deg, #111820f5 0%, #111820c9 50%, #11182040), linear-gradient(0deg, #111820 0%, #11182018 85%); }
+.ambitionCard .brand > span { color: #ffad72; }
+.ambitionCard .cardLabel { background: #121a2380; border-color: #ffffff60; }
+.ambitionOrbit { position: absolute; z-index: -1; top: 18%; right: -20%; width: 65%; aspect-ratio: 1; border: 1px solid #f0ab7859; border-radius: 50%; box-shadow: 0 0 0 32px #f1ad7910, 0 0 0 64px #f1ad7909; }
+/* Reserve space for the arrow in the content grid, above the footer labels. */
+.ambitionBody { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) clamp(72px, 16cqi, 144px); column-gap: clamp(12px, 2.5cqi, 24px); align-content: center; padding: 26px 0; }
+.ambitionBody > p { grid-column: 1 / -1; min-width: 0; }
+.ambitionBody > .ambitionSubtitle { grid-column: 1; align-self: start; }
+.openingArrow { grid-column: 2; grid-row: 3; align-self: end; width: clamp(72px, 16cqi, 144px); aspect-ratio: 1; color: #ffb075; pointer-events: none; }
+.openingArrow svg { display: block; width: 100%; height: 100%; stroke-width: .9; }
+.ambitionBody .cardEyebrow { color: #ffd0ad; }
+.ambitionTitle { margin: 18px 0 0; font-size: clamp(42px, 9.7cqi, 74px); font-weight: 850; letter-spacing: -.055em; line-height: 1; }
+.ambitionTitle > span { color: #ffac72; }
+.ambitionSubtitle { margin: 22px 0 0; font-size: 16px; line-height: 1.6; color: #e0e3e7; }
+.ambitionVerbs { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; padding: 17px 0; border-top: 1px solid #ffffff40; }
+.ambitionVerbs > span { display: flex; align-items: baseline; gap: 8px; font-size: 16px; font-weight: 750; }
+.ambitionVerbs small { font-size: 12px; font-weight: 600; color: #f4b58a; }
+.ambitionCard .cardAction { border-color: #ffffff40; }
+.ambitionCard .actionArrow { background: #ffac72; color: #1a232c; }
+.ambitionCard .cardAction:hover .actionArrow { background: #ffd5b9; }
+
+/* 02 — Formation initiale: equal columns and readable secondary text. */
+.trainingCard { background: radial-gradient(ellipse at 100% 0%, #fff0df 0, transparent 55%), #fffdf9; }
+.durationHeadline { display: flex; align-items: center; gap: 22px; margin: 22px 0; }
+.durationHeadline > strong { color: #de5014; font-size: clamp(96px, 18cqi, 130px); font-weight: 850; line-height: .9; letter-spacing: -.07em; }
+.durationHeadline .cardEyebrow { display: block; color: #a33e12; }
+.durationHeadline p { margin: 9px 0 0; font-size: clamp(26px, 5cqi, 36px); font-weight: 850; letter-spacing: -.04em; line-height: 1.08; }
+.durationHeadline p > span { color: #776a60; }
+.studyPlan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.studyPlan > div { min-width: 0; padding: 18px; border-radius: 18px; }
+.remoteStudy { background: #ede9e1; }
+.schoolStudy { background: #1b232c; color: #fff; }
+.studyTop { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 800; line-height: 1.4; }
+.studyTop svg { width: 21px; height: 21px; flex-shrink: 0; }
+.schoolStudy .studyTop { color: #ffbc88; }
+.studyPlan p { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 15px 0; }
+.studyPlan p > strong { font-size: clamp(52px, 9cqi, 68px); font-weight: 850; line-height: .95; letter-spacing: -.055em; }
+.schoolStudy p > strong { color: #ffae76; }
+.studyPlan p > span { font-size: 15px; font-weight: 750; line-height: 1.35; }
+.studyPlan small { display: block; margin-top: 4px; font-size: 14px; font-weight: 500; color: #625b53; }
+.schoolStudy small { color: #d3d8dd; }
+.weekMarks { display: flex; gap: 5px; height: 4px; }
+.weekMarks i { flex: 1; border-radius: 5px; background: #afa494; }
+.schoolStudy .weekMarks i { background: #ffae76; }
+.expertise { margin: 24px 0; }
+.expertise > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; margin-top: 14px; }
+.expertise > div > span { display: flex; align-items: baseline; gap: 9px; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.expertise small { flex-shrink: 0; color: #ab4217; font-size: 12px; font-weight: 700; }
+
+/* 03 — The paper has an intrinsic height; its seal contains only artwork. */
+.experienceCard { background: #f7f1e8; }
+.experienceHeading { margin-top: 22px; }
+.proofScene { position: relative; margin: auto 0; padding: 24px 8px; }
+.proofBack { position: absolute; top: 27px; bottom: 23px; left: 22px; width: calc(100% - 70px); border: 1px solid #db702e; border-radius: 15px; background: #e97938; transform: rotate(-5deg); }
+.proofPaper { position: relative; width: calc(100% - 54px); padding: 20px 22px; border: 1px solid #dfd6c8; border-radius: 15px; background: #fffefb; box-shadow: 0 16px 30px -17px #5d351859; transform: rotate(2deg); }
+.paperHeading { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #675e53; font-size: 12px; font-weight: 800; line-height: 1.4; }
+.paperHeading > span:last-child { color: #ad4114; }
+.proofPaper > strong { display: block; margin-top: 13px; font-size: clamp(25px, 4.7cqi, 32px); line-height: 1.1; letter-spacing: -.035em; }
+.proofPaper > p { margin: 10px 0 0; color: #6b6156; font-size: 14px; line-height: 1.5; }
+.experienceSeal { position: absolute; right: 0; bottom: 30px; display: grid; place-items: center; width: 76px; height: 76px; border: 5px solid #f7f1e8; border-radius: 50%; background: #202932; color: #ffba87; }
+.experienceSeal > svg { width: 36px; height: 36px; }
+.vaeRoute { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 10px 0 24px; padding: 0; list-style: none; }
+.vaeRoute li { position: relative; min-width: 0; }
+.vaeRoute li::before { position: absolute; top: 14px; right: 0; left: 37px; height: 1px; content: ''; background: #cdb9a3; }
+.vaeRoute li > span { display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 9px; border-radius: 50%; background: #e5d8c7; color: #775033; font-size: 12px; font-weight: 800; }
+.vaeRoute strong { display: block; font-size: 14px; line-height: 1.45; font-weight: 800; }
+
+/* 04 — Both options keep the same padding and a full-sized description. */
+.futureCard { --card-muted: #512711; background: #f37a38; border-color: #ffb17e; }
+.futureCard .brand > span { color: #57240e; }
+.futureCard .cardLabel { border-color: #753916; }
+.futureOrbit { position: absolute; z-index: -1; top: 17%; right: -43%; width: 105%; aspect-ratio: 1; border: 1px solid #ffddbd88; border-radius: 50%; box-shadow: 0 0 0 32px #ffdfb817, 0 0 0 64px #ffdfb812, 0 0 0 96px #ffdfb80c; }
+.futureHeading { margin: 22px 0 0; font-size: clamp(26px, 4.6cqi, 34px); font-weight: 850; letter-spacing: -.04em; line-height: 1.12; }
+.futureHeading > span { color: #63301a; }
+.despDestination { display: flex; flex: 1; flex-direction: column; justify-content: center; padding: 26px 0; }
+.despDestination > strong { display: flex; align-items: flex-start; width: fit-content; font-size: clamp(84px, 17cqi, 126px); font-weight: 900; letter-spacing: -.075em; line-height: .85; }
+.despDestination > strong > span { margin-left: 12px; font-size: .38em; line-height: 1; letter-spacing: 0; }
+.despDestination > strong > span svg { display: block; width: 1em; height: 1em; stroke-width: 1.3; }
+.despDestination > p { margin: 12px 0 0; font-size: 20px; font-weight: 750; line-height: 1.25; letter-spacing: -.025em; }
+.futurePaths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.futurePaths > a { display: flex; flex-direction: column; min-width: 0; padding: 18px; border: 1px solid #272d31; border-radius: 17px; background: #20272e; color: #fff; transition: transform .2s ease, background .2s ease; }
+.futurePaths > a:hover { transform: translateY(-3px); background: #303940; }
+.futurePaths > a > span { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #ffbc8c; font-size: 12px; font-weight: 800; line-height: 1.4; }
+.futurePaths svg { flex: 0 0 18px; width: 18px; height: 18px; }
+.futurePaths strong { margin-top: 12px; font-size: clamp(24px, 4.1cqi, 30px); font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
+.futurePaths small { display: block; margin-top: 8px; font-size: 14px; line-height: 1.45; color: #e0e4e7; }
+.validationNote { margin: 12px 0 16px; color: #5d2b13; font-size: 14px; line-height: 1.5; }
+.futureCard .cardAction { border-color: #66341159; }
+.futureCard .cardAction:hover .actionArrow { background: #fff3e7; color: #20272e; }
+
+/* Small containers reflow the content; essential text never scales below 14px. */
+@container (max-width: 530px) {
+  .card { min-height: 630px; padding: 24px; }
+  .cardHeader { gap: 10px; }
+  .cardLabel { font-size: 12px; }
+  .ambitionTitle { font-size: 46px; }
+  .ambitionVerbs > span { font-size: 14px; gap: 6px; }
+  .durationHeadline { gap: 16px; }
+  .durationHeadline p { font-size: 27px; }
+  .durationHeadline .cardEyebrow { max-width: 180px; }
+  .studyPlan > div { padding: 15px; }
+  .expertise > div { gap: 12px; }
+  .expertise > div > span { font-size: 14px; }
+  .cardTitle { font-size: 36px; }
+  .proofPaper { padding: 19px; }
+  .futurePaths > a { padding: 15px; }
+  .futurePaths > a > span { font-size: 12px; }
+  .futurePaths strong { font-size: 25px; }
+}
+
+@container (max-width: 390px) {
+  .card { min-height: 0; padding: 22px; border-radius: 22px; }
+  .cardHeader { align-items: flex-start; }
+  .cardLabel { max-width: 58%; }
+  .cardAction { margin-top: 24px; }
+  .ambitionBody { padding: 36px 0; }
+  .ambitionTitle { font-size: clamp(37px, 11.5cqi, 45px); }
+  .ambitionSubtitle { font-size: 15px; }
+  .ambitionVerbs { gap: 8px; margin-bottom: 0; }
+  .ambitionVerbs > span { flex-direction: column; gap: 4px; }
+  .durationHeadline { align-items: flex-start; gap: 18px; margin: 28px 0; }
+  .durationHeadline > strong { font-size: 86px; }
+  .durationHeadline p { font-size: 25px; }
+  .studyPlan { grid-template-columns: 1fr; }
+  .studyPlan > div { padding: 18px; }
+  .studyPlan p { flex-wrap: nowrap; margin: 12px 0; }
+  .studyPlan p > strong { font-size: 58px; }
+  .expertise { margin-bottom: 0; }
+  .expertise > div { grid-template-columns: 1fr; }
+  .expertise > div > span { font-size: 15px; }
+  .cardTitle { font-size: clamp(29px, 8.5cqi, 34px); }
+  .proofScene { padding: 26px 0; }
+  .proofPaper { width: calc(100% - 18px); padding: 18px; }
+  .proofBack { left: 8px; width: calc(100% - 20px); }
+  .paperHeading > span:last-child { display: none; }
+  .proofPaper > strong { font-size: 27px; }
+  .experienceSeal { display: none; }
+  .vaeRoute { gap: 10px; margin-bottom: 0; }
+  .futureHeading { font-size: 28px; }
+  .despDestination { padding: 34px 0; }
+  .despDestination > strong { font-size: clamp(76px, 25cqi, 98px); }
+  .despDestination > strong > span { margin-left: 8px; }
+  .despDestination > p { font-size: 19px; }
+  .futurePaths { grid-template-columns: 1fr; }
+  .futurePaths > a { padding: 20px; }
+  .futurePaths strong { font-size: 28px; }
+  .validationNote { margin: 17px 0 0; }
+}
+
+@media (min-width: 1024px) {
+  .card { padding: 20px 24px; }
+  .cardAction { min-height: 48px; padding-top: 10px; }
+  .actionArrow { flex-basis: 38px; height: 38px; }
+  .ambitionBody { padding: 18px 0; }
+  .ambitionTitle { margin-top: 12px; font-size: clamp(36px, 7.4cqi, 50px); }
+  .ambitionSubtitle { margin-top: 16px; }
+  .ambitionVerbs { padding: 12px 0; margin-bottom: 6px; }
+  .durationHeadline { margin: 12px 0; gap: 16px; }
+  .durationHeadline > strong { font-size: 76px; }
+  .durationHeadline p { font-size: 27px; }
+  .studyPlan > div { padding: 12px 16px; }
+  .studyPlan p { margin: 10px 0; }
+  .studyPlan p > strong { font-size: 42px; }
+  .expertise { margin: 12px 0; }
+  .expertise > div { margin-top: 10px; gap: 8px 16px; }
+  .expertise > div > span { font-size: 14px; }
+  .experienceHeading { margin-top: 14px; }
+  .cardTitle { font-size: 32px; }
+  .proofScene { padding: 18px 8px; }
+  .proofPaper { padding: 14px 18px; }
+  .proofPaper > strong { font-size: 27px; }
+  .vaeRoute { margin: 8px 0 16px; }
+  .futureHeading { margin-top: 16px; font-size: 28px; }
+  .despDestination { padding: 12px 0; }
+  .despDestination > strong { font-size: 88px; }
+  .despDestination > p { margin-top: 8px; font-size: 18px; }
+  .futurePaths > a { padding: 12px 14px; }
+  .futurePaths strong { margin-top: 8px; font-size: 24px; }
+  .futurePaths small { margin-top: 6px; }
+  .validationNote { margin: 10px 0 12px; }
+}
+
+/* Wide cards use the available width for their content instead of a square poster. */
+@container (min-width: 650px) {
+  .card { aspect-ratio: 3 / 2; min-height: 0; padding: 26px 30px; }
+  .ambitionTitle { font-size: clamp(44px, 7.6cqi, 64px); }
+  .ambitionBody { padding: 20px 0; }
+  .trainingCard { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr auto auto; column-gap: 24px; }
+  .trainingCard .cardHeader, .trainingCard .expertise, .trainingCard .cardAction { grid-column: 1 / -1; }
+  .durationHeadline { align-self: center; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+  .durationHeadline > strong { font-size: clamp(80px, 12cqi, 104px); }
+  .durationHeadline p { font-size: 27px; }
+  .studyPlan { align-self: center; gap: 10px; margin: 20px 0; }
+  .studyPlan > div { padding: 16px 12px; }
+  .studyTop { align-items: flex-start; }
+  .studyPlan p { gap: 10px; }
+  .studyPlan p > strong { font-size: 48px; }
+  .expertise { margin: 0 0 22px; }
+  .experienceCard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; column-gap: 20px; }
+  .experienceCard .cardHeader, .experienceCard .cardAction { grid-column: 1 / -1; }
+  .experienceHeading { align-self: end; margin: 24px 0; }
+  .experienceHeading .cardTitle { font-size: clamp(32px, 4.6cqi, 40px); }
+  .proofScene { grid-column: 2; grid-row: 2 / 4; align-self: center; margin: 0; padding: 28px 0; }
+  .proofPaper { width: calc(100% - 18px); padding: 24px 18px; }
+  .proofBack { left: 8px; width: calc(100% - 20px); }
+  .proofPaper > strong { font-size: 28px; }
+  .paperHeading { gap: 8px; font-size: 11px; }
+  .experienceSeal { right: -8px; width: 62px; height: 62px; }
+  .vaeRoute { align-self: start; margin: 0 0 28px; gap: 10px; }
+  .futureCard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto auto; column-gap: 24px; }
+  .futureCard .cardHeader, .validationNote, .futureCard .cardAction { grid-column: 1 / -1; }
+  .futureHeading { grid-column: 1; margin: 24px 0 8px; font-size: 25px; }
+  .despDestination { grid-column: 1; align-self: center; padding: 12px 0; }
+  .despDestination > strong { font-size: clamp(78px, 11cqi, 96px); }
+  .futurePaths { grid-column: 2; grid-row: 2 / 4; grid-template-columns: 1fr; align-self: center; gap: 10px; margin: 24px 0 12px; }
+  .futurePaths > a { padding: 14px 18px; }
+  .futurePaths strong { margin-top: 6px; font-size: 25px; }
+  .futurePaths small { margin-top: 4px; }
+  .validationNote { margin: 6px 0 14px; }
+}
+
+/* Narrow columns and phones keep a clear portrait rectangle and readable text. */
+@container (min-width: 391px) and (max-width: 649px) {
+  .card { width: min(100%, 420px); min-height: 630px; margin-inline: auto; }
+}
+
+@media (min-width: 1024px) {
+  .card { width: 100%; min-height: 0; }
+  .trainingCard, .experienceCard { aspect-ratio: auto; }
+}
+
+@media (min-width: 1024px) and (max-height: 850px) {
+  .card { aspect-ratio: auto; padding: 18px 22px; }
+}

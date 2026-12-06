@@ -1,0 +1,90 @@
+.enrollment { background:#f6f4ee; color:#192f41; padding:clamp(3.25rem,6vw,6rem) 0; scroll-margin-top:5rem; }
+.wrap { width:var(--site-content-width); margin-inline:auto; }
+.kicker { color:#64502e; font-size:.72rem; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
+.intro { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:1.5rem 3rem; margin-top:.75rem; }
+.intro h2,.funding h3,.options h3 { font-size:clamp(1.8rem,3.5vw,3.35rem); font-weight:700; letter-spacing:-.047em; line-height:1.07; text-wrap:balance; }
+.intro h2 span { display:block; }
+.intro h2 span:last-child { color:#315b71; font-family:Georgia,serif; font-weight:400; font-style:italic; }
+.intro p { max-width:78ch; margin-top:1rem; color:#435666; line-height:1.7; }
+.steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:1.35rem; margin:clamp(2rem,4vw,3.5rem) 0; padding:0; list-style:none; }
+.steps li { display:flex; flex-direction:column; align-items:start; gap:.8rem; border-top:2px solid #c2c9c7; padding-top:.85rem; min-width:0; }
+.stepNumber { font-family:Georgia,serif; font-size:1.55rem; line-height:1; color:#526a78; }
+.steps h3,.option h4 { font-size:1.05rem; font-weight:750; line-height:1.28; }
+.steps p,.option p { color:#435667; margin-top:.45rem; font-size:.92rem; line-height:1.55; }
+.steps a,.identity a { display:inline-block; margin-top:.55rem; font-size:.86rem; font-weight:700; text-decoration:underline; text-underline-offset:.2em; }
+.funding { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.1fr) minmax(0,.88fr); align-items:center; gap:clamp(1rem,2.5vw,2.2rem); border-radius:1.5rem; background:#193547; color:#fffaf0; padding:clamp(1.3rem,3.5vw,2.6rem); }
+.funding .kicker { color:#f0cb83; margin-bottom:.55rem; }
+.funding h3,.options h3 { font-size:clamp(1.75rem,2.6vw,2.65rem); }
+.identity { border-inline-start:1px solid #ffffff38; padding-inline-start:clamp(1rem,2.3vw,2rem); }
+.identity p:first-child { font-weight:700; line-height:1.4; }
+.identity p+p { margin-top:.35rem; font-size:.9rem; line-height:1.55; color:#e3eaf0; }
+.identity a { color:#f4d08a; }
+.fundingActions { display:grid; gap:.55rem; }
+.fundingActions a { width:100%; min-height:44px; font-size:.88rem; white-space:normal; }
+.fundingActions a:first-child { background:#f1ce89; color:#192f41; }
+.fundingActions a:last-child { background:transparent; border:1px solid #b6c5cf; color:white; }
+.options { display:grid; grid-template-columns:minmax(13rem,.68fr) minmax(0,1.6fr); align-items:start; gap:2rem; margin-top:clamp(2rem,4.5vw,3.5rem); }
+.options header h3 { margin-top:.6rem; }
+.optionGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem 1.5rem; }
+.option { display:grid; grid-template-columns:3.2rem minmax(0,1fr); gap:.85rem; padding-block:.8rem; border-top:1px solid #c2c9c7; }
+.logo { background:#fff; border:1px solid #deded7; border-radius:.7rem; width:3.2rem; height:3.2rem; display:grid; place-items:center; }
+.logo > div,.logo > span { margin:0; width:100%; min-width:0; height:auto; background:transparent; border:none; box-shadow:none; padding:3px; }
+.logo img,.logo svg { margin:auto; width:100%; height:auto; max-height:2.35rem; object-fit:contain; }
+.schoolContact { padding-block: clamp(3rem, 6vw, 6rem); background: #142a3a; color: #fff8ea; }
+.schoolInner { width: var(--site-content-width); margin-inline: auto; }
+.schoolIntro { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 5vw, 5rem); }
+.schoolLabel, .adviserLabel { margin: 0; color: #f0cc83; font-size: .78rem; font-weight: 700; line-height: 1.45; }
+.schoolLabel { display: flex; align-items: center; gap: .7rem; letter-spacing: .09em; text-transform: uppercase; }
+.schoolLabel::before { content: ''; width: 2rem; height: 2px; background: currentColor; }
+.schoolTitle { margin: .95rem 0 0; color: #fff8ea; font-size: clamp(2.15rem, 3.75vw, 4.1rem); font-weight: 750; letter-spacing: -.052em; line-height: 1.05; }
+.schoolTitle em { font-family: Georgia, serif; font-weight: 400; color: #efd097; }
+.description { color: #fff8ea; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.55; }
+.support { margin: .75rem 0 0; font-size: .93rem; line-height: 1.55; color: #d2dfe6; }
+.assurances { display: flex; flex-wrap: wrap; gap: .4rem .5rem; margin-top: 1rem; }
+.assurances span { padding: .28rem .65rem; border: 1px solid #75909e70; border-radius: 1rem; color: #dfebf0; font-size: .78rem; line-height: 1.4; }
+.teamLink { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-top: .25rem; color: #f1d297; font-size: .88rem; font-weight: 650; text-decoration: underline; text-underline-offset: .22em; }
+.adviser { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.3rem 2.25rem; margin-top: clamp(1.65rem, 3vw, 3rem); padding-top: clamp(1.5rem, 2.5vw, 2.5rem); border-top: 1px solid #81939e70; }
+.person { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'photo label' 'photo name' 'photo role'; column-gap: 1rem; row-gap: .2rem; align-items: center; max-width: 100%; }
+.adviserPortrait { grid-area: photo; width: clamp(3.8rem, 6vw, 5.2rem); height: auto; aspect-ratio: 1; }
+.adviserLabel { grid-area: label; font-size: .9rem; letter-spacing: .01em; }
+.person h3 { grid-area: name; margin: 0; color: #fff8ea; font-weight: 720; font-size: clamp(1.65rem, 2.5vw, 2.35rem); letter-spacing: -.04em; line-height: 1.08; }
+.adviserRole { grid-area: role; margin: 0; font-size: .91rem; line-height: 1.4; color: #dce6eb; }
+.call { display: grid; gap: .2rem; color: #e0e9ee; font-size: .84rem; line-height: 1.4; }
+.call strong { color: #fff8ea; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 700; letter-spacing: -.035em; }
+.call:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.appointment { display: grid; justify-items: center; gap: .45rem; }
+.appointment > a { padding: .8rem 1.35rem; background: #efcb84; color: #152b38; }
+.appointment small { color: #dce6eb; font-size: .77rem; }
+.schoolContact a:focus-visible,.enrollment a:focus-visible { outline:3px solid #538ace; outline-offset:4px; }
+@media(max-width:900px) {
+  .intro,.options { grid-template-columns:1fr; }
+  .intro > a { justify-self:start; }
+  .funding { grid-template-columns:1fr 1.2fr; }
+  .fundingActions { grid-column:1/-1; grid-template-columns:1fr 1fr; }
+  .schoolIntro { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+@media(max-width:640px) {
+  .steps { grid-template-columns:1fr; gap:.75rem; }
+  .steps li { display:grid; grid-template-columns:2rem minmax(0,1fr); gap:.7rem; }
+  .funding,.fundingActions,.optionGrid { grid-template-columns:1fr; }
+  .fundingActions { grid-column:auto; }
+  .identity { border-inline:0; border-top:1px solid #ffffff38; padding:1rem 0 0; }
+  .optionGrid { gap:0; }
+  .adviser { display: grid; justify-content: stretch; gap: 1rem; }
+  .appointment { justify-items: start; }
+}
+@media (max-width: 480px) {
+  .person { grid-template-areas: 'label label' 'photo name' 'role role'; justify-self: start; gap: .55rem .7rem; }
+  .adviserPortrait { width: 2.85rem; }
+  .adviserRole { font-size: .855rem; }
+  .adviserLabel { font-size: .875rem; }
+  .schoolTitle { font-size: clamp(2rem, 8vw, 2.7rem); }
+}
+
+@media (max-width: 359px) {
+  .adviserRole { font-size: .79rem; letter-spacing: -.012em; }
+}
+
+.textOption { border-top:1px solid #c2c9c7; padding:.8rem 0; }
+.textOption h4 { font-size:1.05rem; font-weight:750; line-height:1.3; }
+.textOption p { margin-top:.45rem; color:#435667; font-size:.92rem; line-height:1.55; }

@@ -49,11 +49,63 @@
     color-scheme: dark;
   }
 
-  html { scroll-behavior: smooth; background: rgb(var(--background)); color: rgb(var(--text-main)); }
-  body { min-height: 100vh; background: rgb(var(--background)); color: rgb(var(--text-main)); font-feature-settings: "ss01" on; transition: background-color .25s ease, color .25s ease; }
+  :root {
+    --site-desktop-scale: 1;
+    --site-viewport-height: 100vh;
+    --site-layout-viewport-height: var(--site-viewport-height);
+    --site-gutter: clamp(20px, 5.25vw, 88px);
+    --site-content-max: 1520px;
+    --site-section-space: calc(clamp(3rem, 4.5vw, 6rem) * var(--site-desktop-scale));
+    --site-body-size: clamp(1rem, calc((.9rem + .15vw) * var(--site-desktop-scale)), 1.125rem);
+    --site-title-size: calc(clamp(2.5rem, 1.7rem + 2.8vw, 5rem) * var(--site-desktop-scale));
+    --site-heading-size: calc(clamp(2rem, 1.3rem + 2vw, 3.5rem) * var(--site-desktop-scale));
+    --site-section-nav-height: 0px;
+    --site-header-logo-height: 44px;
+    --site-header-height: calc(var(--site-header-logo-height) + .75rem + 1px);
+  }
 
+  /* Compute the frame at each scale boundary, so its visible edges line up. */
+  :root, [data-site-native-scale] {
+    --site-content-width: calc(min(100%, var(--site-content-max) / var(--site-zoom, 1)) - 2 * var(--site-gutter) / var(--site-zoom, 1));
+  }
+
+  @supports (height: 100dvh) {
+    :root { --site-viewport-height: 100dvh; }
+  }
+
+  @media (min-width: 640px) {
+    :root { --site-header-logo-height: 50px; }
+  }
+
+  /* Keep reading text and content width stable. Display sizes and whitespace
+     also follow the window height, so a wide laptop is not treated as a tall monitor. */
   @media (min-width: 1024px) {
-    html { font-size: 80%; }
+    :root {
+      --site-desktop-scale: .9;
+      --site-header-logo-height: clamp(48px, 6svh, 54px);
+      --site-section-space: calc(clamp(2.5rem, min(4.5vw, 6svh), 5rem) * var(--site-desktop-scale));
+      --site-title-size: calc(clamp(2.75rem, min(1.7rem + 2.8vw, 7svh), 5rem) * var(--site-desktop-scale));
+      --site-heading-size: calc(clamp(2.25rem, min(1.3rem + 2vw, 5.4svh), 3.5rem) * var(--site-desktop-scale));
+    }
+  }
+
+  html { font-size: 100%; scroll-behavior: smooth; background: rgb(var(--background)); color: rgb(var(--text-main)); }
+  /* Match the preferred 90% desktop view across every component. Native CSS
+     zoom reflows content and preserves sticky positioning and natural heights. */
+  @media screen and (min-width: 1024px) {
+    @supports (zoom: 1) {
+      :root {
+        --site-zoom: var(--site-desktop-scale);
+        zoom: var(--site-zoom);
+        /* Viewport units are scaled with the document. Convert back to layout pixels. */
+        --site-layout-viewport-height: calc(var(--site-viewport-height) / var(--site-desktop-scale));
+      }
+    }
+  }
+  body { min-height: 100vh; overflow-x: hidden; overflow-x: clip; background: rgb(var(--background)); color: rgb(var(--text-main)); font-feature-settings: "ss01" on; transition: background-color .25s ease, color .25s ease; }
+
+  @media (max-width: 900px) {
+    :root { --site-gutter: clamp(20px, 4vw, 40px); }
   }
   a, button, input, select, textarea, summary { outline-color: rgb(var(--accent)); outline-offset: 3px; }
   input, select, textarea { background: rgb(var(--surface-elevated)); color: rgb(var(--text-main)); border-color: rgb(var(--border)); }
@@ -62,35 +114,34 @@
 
 
 @layer components {
+  @media screen {
+    [data-page-hero] {
+      min-height: calc(var(--site-layout-viewport-height) - var(--site-header-height) - var(--section-nav-height, var(--site-section-nav-height)));
+      align-content: center;
+    }
+  }
+
   .page-container,
   .content-container,
   .section-inner {
-    width: min(100% - 96px, 1320px);
+    width: var(--site-content-width);
     margin-left: auto;
     margin-right: auto;
-    padding-left: 48px;
-    padding-right: 48px;
+    padding-left: 0;
+    padding-right: 0;
+    min-width: 0;
   }
 
   .text-container {
     max-width: 720px;
   }
 
-  @media (max-width: 1024px) {
-    .page-container,
-    .content-container,
-    .section-inner {
-      width: min(100% - 48px, 1320px);
-    }
+  /* A full-width band gets its side margins from its content container. */
+  section:has(> .page-container) {
+    padding-inline: 0;
   }
 
-  @media (max-width: 640px) {
-    .page-container,
-    .content-container,
-    .section-inner {
-      width: min(100% - 32px, 1320px);
-    }
-  }
+  input, select, textarea { font-size: 1rem; }
 }
 
 @layer utilities {
@@ -106,6 +157,37 @@
 .reveal { animation: rise .7s ease both; }
 .grid-soft { background-image: linear-gradient(rgb(var(--text-main) / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--text-main) / .07) 1px, transparent 1px); background-size: 44px 44px; }
 .gold-glow { background: radial-gradient(circle at 50% 0%, rgb(var(--accent) / .30), transparent 42%), linear-gradient(180deg, rgb(var(--surface-elevated) / .62), rgb(var(--background))); }
+.training-glow-blue { background: radial-gradient(circle at 50% 0%, rgb(37 99 235 / .22), transparent 42%), linear-gradient(180deg, rgb(var(--surface-elevated) / .62), rgb(var(--background))); }
+.training-glow-green { background: radial-gradient(circle at 50% 0%, rgb(5 150 105 / .22), transparent 42%), linear-gradient(180deg, rgb(var(--surface-elevated) / .62), rgb(var(--background))); }
+.training-glow-orange { background: radial-gradient(circle at 50% 0%, rgb(234 88 12 / .22), transparent 42%), linear-gradient(180deg, rgb(var(--surface-elevated) / .62), rgb(var(--background))); }
+.training-glow-red { background: radial-gradient(circle at 50% 0%, rgb(220 38 38 / .22), transparent 42%), linear-gradient(180deg, rgb(var(--surface-elevated) / .62), rgb(var(--background))); }
+.training-glow-violet { background: radial-gradient(circle at 50% 0%, rgb(124 58 237 / .22), transparent 42%), linear-gradient(180deg, rgb(var(--surface-elevated) / .62), rgb(var(--background))); }
+
+.planning-theme-blue { --planning-accent: 37 99 235; --planning-accent-strong: 29 78 216; --planning-accent-light: 147 197 253; --planning-accent-contrast: 255 255 255; }
+.planning-theme-green { --planning-accent: 4 120 87; --planning-accent-strong: 4 120 87; --planning-accent-light: 110 231 183; --planning-accent-contrast: 255 255 255; }
+.planning-theme-orange { --planning-accent: 249 115 22; --planning-accent-strong: 180 83 9; --planning-accent-light: 253 186 116; --planning-accent-contrast: 67 20 7; }
+.planning-theme-red { --planning-accent: 220 38 38; --planning-accent-strong: 185 28 28; --planning-accent-light: 252 165 165; --planning-accent-contrast: 255 255 255; }
+.planning-theme-violet { --planning-accent: 124 58 237; --planning-accent-strong: 109 40 217; --planning-accent-light: 196 181 253; --planning-accent-contrast: 255 255 255; }
+.planning-theme-gold { --planning-accent: 230 176 58; --planning-accent-strong: 139 88 18; --planning-accent-light: 253 224 71; --planning-accent-contrast: 31 22 10; }
+.planning-accent-text { color: rgb(var(--planning-accent-strong)); }
+.planning-accent-indicator { background-color: rgb(var(--planning-accent)); }
+.planning-accent-border { border-color: rgb(var(--planning-accent) / .36); }
+.planning-accent-soft { border-color: rgb(var(--planning-accent) / .20); background: linear-gradient(90deg, rgb(var(--planning-accent) / .075), rgb(var(--planning-accent) / .025)); }
+.planning-accent-hover:hover { border-color: rgb(var(--planning-accent) / .38); }
+.planning-accent-card { border-color: rgb(var(--planning-accent) / .14); }
+.planning-accent-card:hover { border-color: rgb(var(--planning-accent) / .32); background-color: rgb(var(--planning-accent) / .035); box-shadow: 0 18px 46px rgb(16 26 41 / .08); }
+.planning-accent-icon { border: 1px solid rgb(var(--planning-accent) / .20); background-color: rgb(var(--planning-accent) / .075); color: rgb(var(--planning-accent-strong)); }
+.planning-accent-selected { border-color: rgb(var(--planning-accent) / .30); background-color: rgb(var(--planning-accent) / .075); color: rgb(var(--planning-accent-strong)); box-shadow: 0 8px 22px rgb(16 26 41 / .07); }
+.planning-calendar-bar { border: 1px solid rgb(var(--planning-accent) / .24); background: linear-gradient(90deg, rgb(var(--planning-accent) / .16), rgb(var(--planning-accent) / .075)); color: #111923; box-shadow: inset 3px 0 0 rgb(var(--planning-accent) / .82), 0 8px 20px rgb(16 26 41 / .08); }
+.planning-neutral-action { background-color: #101a29; color: #fff; box-shadow: 0 12px 28px rgb(16 26 41 / .15); }
+.planning-neutral-action:hover { background-color: #17263a; }
+.planning-formation-card { border-color: rgb(255 255 255 / .11); background-color: rgb(255 255 255 / .045); color: #fff; }
+.planning-formation-card:hover { border-color: rgb(255 255 255 / .24); background-color: rgb(255 255 255 / .075); }
+.planning-formation-card-selected { border-color: rgb(230 176 58 / .68); background-color: rgb(255 255 255 / .09); box-shadow: 0 18px 42px rgb(0 0 0 / .16); }
+.planning-accent-selected:focus-visible, .planning-accent-card:focus-visible, .planning-formation-card:focus-visible { outline-color: rgb(var(--planning-accent)); }
+.dark .planning-accent-text, [data-theme="dark"] .planning-accent-text { color: rgb(var(--planning-accent-light)); }
+.dark .planning-accent-icon, .dark .planning-accent-selected, [data-theme="dark"] .planning-accent-icon, [data-theme="dark"] .planning-accent-selected { border-color: rgb(var(--planning-accent) / .30); background-color: rgb(var(--planning-accent) / .13); color: rgb(var(--planning-accent-light)); }
+.dark .planning-neutral-action, [data-theme="dark"] .planning-neutral-action { border: 1px solid rgb(255 255 255 / .16); background-color: rgb(255 255 255 / .12); color: #fff; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 
 .status-dot { height: .625rem; width: .625rem; border-radius: 9999px; background: rgb(var(--success)); box-shadow: 0 0 0 0 rgb(var(--success) / .55), 0 0 18px rgb(var(--success) / .42); animation: statusPulse 2.4s ease-out infinite; }
@@ -359,4 +441,25 @@
     -webkit-mask-image: none;
     mask-image: none;
   }
+}
+
+@media (max-width: 1023px) and (max-height: 480px) {
+  body [data-fixed-actions="course"],
+  body [data-fixed-actions="global"] {
+    position: static;
+  }
+}
+
+/* A consistent, restrained hover response on the principal actions only. */
+:where(a, button)[data-academy-action] {
+  transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease, border-color .22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(a, button)[data-academy-action]:hover { transform: translateY(-2px); }
+  :where(a, button)[data-academy-action]:hover > svg:last-child { transform: translateX(3px); }
+}
+:where(a, button)[data-academy-action] > svg:last-child { transition: transform .22s ease; }
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button)[data-academy-action], :where(a, button)[data-academy-action] > svg:last-child { transition: none; }
+  :where(a, button)[data-academy-action]:hover { transform: none; }
 }

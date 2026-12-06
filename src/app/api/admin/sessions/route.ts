@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { validateInPersonSplit } from '@/lib/public-sessions';
 import { requireAdmin } from '@/lib/admin/guard';
 import { getPrisma } from '@/lib/db';
-import { listSessions } from '@/lib/training-data';
+import { listStoredSessions } from '@/lib/training-data';
+import { validateSessionSeatCounts } from '@/lib/session-capacity';
 
 export const runtime = 'nodejs';
 
@@ -14,11 +16,13 @@ function sessionData(data: any) {
     title: String(data.title || ''),
     startDate: new Date(String(data.startDate || '')),
     endDate: new Date(String(data.endDate || '')),
-    examDate: toDate(data.examDate),
+    inPersonStartDate: toDate(data.inPersonStartDate),
+    inPersonEndDate: toDate(data.inPersonEndDate),
+    inPersonFirstEndDate: toDate(data.inPersonFirstEndDate),
+    inPersonResumeDate: toDate(data.inPersonResumeDate),
     remoteStartDate: toDate(data.remoteStartDate),
     remoteEndDate: toDate(data.remoteEndDate),
-    onsiteStartDate: toDate(data.onsiteStartDate),
-    onsiteEndDate: toDate(data.onsiteEndDate),
+    examDate: toDate(data.examDate),
     priceCents: Number(data.priceCents || 0),
     priceLabel: String(data.priceLabel || ''),
     location: String(data.location || ''),
@@ -39,7 +43,7 @@ function sessionData(data: any) {
 export async function GET() {
   const denied = await requireAdmin();
   if (denied) return denied;
-  return NextResponse.json(await listSessions());
+  return NextResponse.json(await listStoredSessions());
 }
 
 export async function POST(request: NextRequest) {
@@ -49,6 +53,8 @@ export async function POST(request: NextRequest) {
   if (!prisma) return NextResponse.json({ error: 'Base de données serveur indisponible.' }, { status: 503 });
   console.log('[ADMIN_SESSIONS] create session');
   const data = await request.json();
+  const validationError = validateSessionSeatCounts(data) ?? validateInPersonSplit(data);
+  if (validationError) return NextResponse.json({ error: validationError }, { status: 400 });
   const session = await prisma.trainingSession.create({ data: sessionData(data), include: { training: true } });
   return NextResponse.json(session);
 }

@@ -1,3 +1,30 @@
 import type { NextConfig } from 'next';
-const nextConfig: NextConfig = { output: 'standalone' };
+import imageWidths from './src/data/image-widths.json';
+import urlRedirects from './src/data/url-redirects.json';
+
+const renderHost = [{ type: 'host' as const, value: '.*\\.onrender\\.com' }];
+
+const nextConfig: NextConfig = {
+  output: 'standalone',
+  images: { ...imageWidths, loader: 'custom', loaderFile: './src/lib/static-image-loader.ts' },
+  async redirects() {
+    return [
+      { source: '/34poissonniere', destination: 'https://www.integraleconnect.com/34poissonniere', permanent: true },
+      ...urlRedirects.map(redirect => ({ ...redirect, permanent: true })),
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        has: renderHost,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
+      },
+      ...['/admin/:path*', '/api/:path*'].map((source) => ({
+        source,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      })),
+    ];
+  },
+};
 export default nextConfig;

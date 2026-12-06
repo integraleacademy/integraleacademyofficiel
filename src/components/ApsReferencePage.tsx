@@ -1,0 +1,401 @@
+import { informationRequestHref } from '@/lib/contact-request';
+import { EnrollmentContact } from './EnrollmentContact';
+import { TrainingPracticeCards } from './TrainingPracticeCards';
+import { TrainingFundingOptions } from './TrainingFundingOptions';
+import { TrainingActionLink } from '@/components/TrainingActionLink';
+import { CourseBrochureCard } from '@/components/CourseBrochureCard';
+import type { ReactNode } from 'react';
+import editorial from './ApsEditorial.module.css';
+import { TrainingCourseSections, TrainingReferencePage, TrainingReferenceHero, TrainingReferenceSection as Section, TrainingReferenceContact, TrainingReferenceMobileBar } from '@/components/TrainingReferenceLayout';
+import { TrainingCourseTestimonials } from '@/components/TrainingCourseTestimonials';
+
+import { originalArtwork } from '@/data/originalArtwork';
+import { ssiapArtwork } from '@/data/manualIllustrations';
+import { serializeCourseJsonLd } from '@/lib/seo';
+
+
+import { CourseFilm } from '@/components/CourseFilm';
+import { ApsSectionNavigation } from '@/components/ApsSectionNavigation';
+import { ApsTrainingSummary } from '@/components/ApsTrainingSummary';
+import { ApsFacilitiesSections } from '@/components/ApsFacilitiesSections';
+import { ApsProgramExplorer } from '@/components/ApsProgramExplorer';
+import { TrainingProgramDownload } from '@/components/TrainingProgramDownload';
+import { ApsAdmission, ApsHybridExperience, ApsExamExperience, ApsWorkplaces, ApsOfficialReferences } from '@/components/ApsExperienceSections';
+import { ApsJourney } from '@/components/ApsJourney';
+import { IntegraleWelcomePack } from '@/components/IntegraleWelcomePack';
+import { OrientationAssistant } from '@/components/OrientationAssistant';
+import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
+import { TrainingDatesPricingSection } from '@/components/TrainingDatesPricingSection';
+import { trainingSessionAction } from '@/lib/training-session-action';
+import { TrainingMissionCards } from '@/components/TrainingMissionCards';
+import { ManualArtwork } from '@/components/ManualArtwork';
+import { SessionCalendarLink } from '@/components/SessionCalendarLink';
+import { getSessionSeatAvailability } from '@/lib/session-seat-availability';
+import styles from './ApsReferencePage.module.css';
+
+const apsCpfUrl = 'https://www.moncompteformation.gouv.fr/espace-prive/html/#/formation/recherche/84089988400026_CQPAPS2022/84089988400026_CQPAPS2022?contexteFormation=ACTIVITE_PROFESSIONNELLE';
+const identityNumeriqueUrl = 'https://lidentitenumerique.laposte.fr/';
+const apsRegistrationFormUrl = informationRequestHref({ formation: 'aps' });
+const apsContact = (subject = 'inscription') => `/contact?formation=aps&objet=${encodeURIComponent(subject)}`;
+
+const missions = [
+  ['◉', 'Surveillance générale', 'Observer, prévenir et sécuriser les personnes, les biens et les espaces.', true],
+  ['⇥', 'Contrôle d’accès', 'Filtrer les entrées, orienter le public et appliquer les consignes du site.', false],
+  ['↻', 'Rondes de sécurité', 'Identifier les anomalies, contrôler les installations et rendre compte.', false],
+  ['△', 'Prévention des risques', 'Repérer les situations dangereuses et adopter les bons réflexes.', false],
+  ['!', 'Gestion des incidents', 'Alerter, protéger et réagir avec calme, méthode et proportion.', false],
+  ['✚', 'Secours aux personnes', 'Porter assistance dans le cadre des compétences du SST.', false],
+];
+
+const apsMissionArtwork = ['aps-mission-surveillance', 'aps-mission-acces', 'aps-mission-ronde', 'aps-mission-prevention', 'aps-mission-incident', 'aps-mission-secours'].map(key => originalArtwork[key as keyof typeof originalArtwork]);
+
+const audiences = ['Reconversion professionnelle', 'Demandeurs d’emploi', 'Salariés en évolution', 'Débutants motivés', 'Futurs agents de sécurité', 'Projet APS + SSIAP 1'];
+
+const prerequisites = [
+  ['Autorisation préalable d’entrée en formation', 'Notre équipe vous accompagnera pour constituer et déposer votre demande auprès du CNAPS (ministère de l’Intérieur). Nous vérifierons avec vous les pièces nécessaires et vous guiderons à chaque étape. Vous devrez obtenir cette autorisation avant votre entrée en formation, sauf si vous possédez déjà une carte professionnelle en cours de validité permettant cet accès.'],
+  ['Compréhension du français', 'Vous passerez un test de français avant votre entrée en formation. Il permettra de vérifier votre compréhension des consignes et votre capacité à lire et à rédiger un compte rendu simple. Si vous êtes ressortissant étranger, y compris européen, vous devrez également justifier d’un niveau de français B1 minimum avec un diplôme ou une attestation reconnue. La formation abordera aussi les principes de la République, dont la liberté, l’égalité, la fraternité et la laïcité.'],
+  ['Antécédents judiciaires et enquête administrative', 'Avant de délivrer l’autorisation, le CNAPS (ministère de l’Intérieur) vérifiera que vos antécédents et votre comportement sont compatibles avec le métier. Cette enquête administrative portera notamment sur le bulletin n° 2 du casier judiciaire et sur les fichiers de police et de gendarmerie, dont le traitement des antécédents judiciaires (TAJ). Des condamnations ou des faits incompatibles avec l’exercice de la sécurité privée pourront entraîner un refus d’autorisation.'],
+  ['Ressortissants étrangers', 'Si vous êtes ressortissant hors Union européenne et Espace économique européen, vous devrez disposer d’un titre de séjour en cours de validité autorisant à travailler et justifier d’au moins cinq ans de détention d’un titre de séjour, conformément à la réglementation applicable à l’autorisation préalable. Les règles diffèrent pour les ressortissants européens. Selon votre situation, vous devrez également fournir un extrait de casier judiciaire du pays d’origine ou de provenance de moins de trois mois, avec une traduction en français. Nous vérifierons avec vous les pièces nécessaires.'],
+  ['Pièce d’identité en cours de validité', 'Vous devrez fournir une copie lisible de votre carte nationale d’identité, de votre passeport ou de votre titre de séjour, selon votre situation. Votre document devra être en cours de validité. Pour une carte d’identité ou un titre de séjour, vous devrez transmettre le recto et le verso ; pour un passeport, la page comportant votre photo et votre identité.'],
+  ['Justificatif de domicile de moins de trois mois', 'Vous devrez fournir un justificatif de domicile de moins de trois mois : par exemple une facture d’électricité, de gaz, d’eau ou une quittance de loyer délivrée par un organisme social ou une agence immobilière. Si vous êtes hébergé, vous devrez joindre une attestation d’hébergement signée, la pièce d’identité de l’hébergeant et son justificatif de domicile de moins de trois mois.'],
+];
+
+const program = [
+  ['UV 1', 'SST — Secours à personne', '14 h', 'Présentiel · 7 h de pratique', 'Situer le cadre de l’intervention, protéger, examiner, alerter et secourir, puis contribuer à la prévention des risques professionnels.'],
+  ['UV 2', 'Environnement juridique', '22 h', '20 h à distance · 1 h de pratique', 'Livre VI du Code de la sécurité intérieure, déontologie et secret professionnel, responsabilités civiles et pénales, légitime défense, état de nécessité, article 73, libertés publiques, CNIL, droit de propriété, principes de la République et convention collective.'],
+  ['UV 3', 'Gestion des conflits', '14 h', '3 h à distance · 7 h de pratique', 'Origines et types de conflits, émotions, techniques verbales, posture, évaluation de la dangerosité, résolution et gestion des conséquences au travers de mises en situation.'],
+  ['UV 4', 'Module stratégique', '7 h', '4 h à distance', 'Comprendre, transmettre et restituer les consignes, rédiger un rapport circonstancié, utiliser les outils informatiques et exploiter une main courante électronique.'],
+  ['UV 5', 'Prévention des risques d’incendie', '7 h', 'Présentiel · 3 h de pratique', 'Phénomène de l’incendie, alarmes, évacuation, mise en sécurité, accueil des secours et manipulation des moyens de première intervention sur feu réel.'],
+  ['UV 6', 'Appréhension dans le cadre du métier', '7 h', '3 h à distance', 'Appliquer l’article 73 du Code de procédure pénale et appréhender une personne dans le strict respect des textes et des missions confiées à l’agent APS.'],
+  ['UV 7', 'Prévention des risques terroristes', '13 h', '7 h à distance · 3,5 h de pratique', 'Identifier les menaces et matériels, détecter les comportements suspects, se protéger, protéger les autres, alerter, faciliter l’intervention des forces de l’ordre et appliquer les premières notions de secourisme tactique.'],
+  ['UV 8', 'Module professionnel', '45 h', 'Présentiel · 25 h de pratique', 'Accueil et communication, préparation d’une intervention, préservation des traces et indices, contrôle des personnes, véhicules, objets et matériels, prise en compte du poste de sécurité et rondes de surveillance.'],
+  ['UV 9', 'Palpation et inspection des bagages', '7 h', 'Présentiel · 4 h de pratique', 'Cadre légal, agréments et sanctions, point d’inspection-filtrage, découverte d’un objet prohibé, prise en compte des mineurs et des personnes en situation de handicap, palpation et inspection visuelle.'],
+  ['UV 10', 'Surveillance électronique', '7 h', 'Présentiel · 4 h de pratique', 'Cadres juridiques de la télésurveillance et de la vidéoprotection, chaîne de télésécurité et principes d’installation d’un système de vidéoprotection.'],
+  ['UV 11', 'Gestion des risques', '11 h', '2 h à distance · 5 h de pratique', 'Alarmes intrusion et incendie, levée de doute, accueil des secours, GTC/GTB, protection du travailleur isolé, PTI/DATI et sensibilisation au risque électrique.'],
+  ['UV 12', 'Événementiel spécifique', '7 h', '7 h à distance', 'Cadre légal des rassemblements, sécurisation des événements, acteurs et publics, zones d’accès, filtrage, billetterie, fraude, mouvements de foule et procédures d’urgence.'],
+  ['UV 13', 'Situations conflictuelles dégradées', '7 h', 'Présentiel · 4 h de pratique', 'Comprendre et maîtriser le stress, récupérer après l’événement et agir de manière actuelle, nécessaire et proportionnée face à une agression.'],
+  ['UV 14', 'Risques industriels', '7 h', '5 h à distance', 'Évaluation des risques professionnels, document unique, ICPE, SEVESO, ORSEC, équipements de protection, produits dangereux, SGH, CLP et zones ATEX.'],
+];
+
+const examSteps = [
+  ['01', 'QCU contextualisés', 'Questionnaires à choix unique organisés électroniquement à partir d’une banque de plus de 1 000 questions régulièrement actualisée.'],
+  ['02', 'Mise en situation n° 1', 'Épreuve individuelle portant notamment sur une ronde, la détection d’anomalies et le compte rendu.'],
+  ['03', 'Mise en situation n° 2', 'Épreuve individuelle au poste de contrôle, face à un événement ou à un incident professionnel.'],
+  ['04', 'Jury professionnel', 'Au minimum un représentant salarié et un représentant employeur justifiant chacun d’au moins deux années d’exercice dans le domaine.'],
+];
+
+const practicalExercises = [
+  {
+    icon: '⇥', title: 'Un visiteur arrive sans badge',
+    text: 'Un stagiaire joue le rôle d’un visiteur attendu pour un rendez-vous. À l’accueil, vous lui expliquez où patienter pendant la vérification. Le formateur revient avec vous sur les mots choisis.',
+    illustration: { src: '/images/aps/experience/atelier-acces.webp', alt: 'Une visiteuse échange avec un agent à l’accueil.' },
+  },
+  {
+    icon: '↻', title: 'Un passage encombré pendant la ronde',
+    text: 'Vous trouvez un chariot de cartons devant une porte. Vous appelez votre collègue au poste de sécurité. Peut-il situer le problème à partir de votre seul message ?',
+    illustration: { src: '/images/aps/experience/atelier-incendie.webp', alt: 'Dans un couloir, un agent repère des cartons et un chariot devant une double porte.' },
+  },
+  {
+    icon: '✎', title: 'Au poste, un appel à consigner',
+    text: 'Cette fois, vous recevez l’appel et rédigez une entrée dans la main courante. Un stagiaire qui n’était pas sur place lit votre texte et raconte ce qu’il a compris.',
+    illustration: { src: '/images/aps/experience/atelier-pc-securite.webp', alt: 'Une agente assise au poste de sécurité prend un appel devant ses écrans.' },
+  },
+];
+
+const enrollmentSteps = [
+  ['01', 'Planifiez votre premier rendez-vous téléphonique'],
+  ['02', 'Échangeons sur votre projet', 'Avec un conseiller, vérifiez les prérequis, choisissez une session et identifiez les financements adaptés à votre situation.'],
+  ['03', 'Créez votre Identité Numérique', 'Si vous souhaitez utiliser votre compte CPF ou demandez un financement à France Travail, vous devez créer votre Identité Numérique La Poste afin de sécuriser et valider vos démarches en ligne.'],
+  ['04', 'Finalisons votre inscription', 'Lors d’un second entretien téléphonique, votre conseiller fait le point avec vous sur le financement et les pièces du dossier.'],
+  ['05', 'Recevez votre convocation officielle', 'Vous y trouverez la date, l’horaire et le lieu où vous présenter.'],
+];
+
+const financingOptions = [
+  ['CPF', 'Mobilisez vos droits disponibles depuis Mon Compte Formation. Préparez votre Identité Numérique La Poste avant la validation de votre inscription.'],
+  ['France Travail', 'Votre conseiller peut étudier une prise en charge selon votre projet professionnel. Nous préparons la demande avec vous lors du second rendez-vous téléphonique.'],
+  ['Employeur ou OPCO', 'La formation peut être financée dans le cadre d’un projet de recrutement, d’une évolution professionnelle ou du plan de développement des compétences.'],
+  ['Financement personnel', 'Vous financez directement votre parcours. Des facilités de paiement peuvent être étudiées avec notre équipe selon votre dossier.'],
+];
+
+const jobs = [
+  ['◉', 'Agent de prévention et de sécurité'],
+  ['⌁', 'Agent de surveillance et de gardiennage'],
+  ['◆', 'Agent de sécurité privée'],
+  ['↻', 'Agent rondier en sécurité privée'],
+  ['⌖', 'Agent d’intervention mobile en sécurité privée'],
+  ['pré-vol', 'Agent de sécurité pré-vol'],
+  ['★', 'Agent de sécurité événementielle'],
+  ['▣', 'Agent de sécurité arrière-caisse'],
+  ['⇥', 'Agent de contrôle d’accès'],
+  ['▦', 'Opérateur de vidéoprotection selon poste et habilitations'],
+];
+const workplaces = ['Commerces et grande distribution', 'Centres commerciaux', 'Bureaux et services internes', 'Hôtels et hébergements', 'Sites industriels', 'Entrepôts et plateformes logistiques', 'Transports', 'Événements', 'Établissements de santé et de soins', 'Chantiers', 'Résidences', 'Parkings', 'Sites culturels et de loisirs'];
+
+const workConditions = [
+  'Activité possible 24 h/24 et 7 j/7, de nuit, le week-end et les jours fériés',
+  'Poste fixe, poste de sécurité, rondes ou interventions en mobilité',
+  'Travail sous la responsabilité d’un chef de poste, chef d’équipe ou responsable d’exploitation',
+  'Port d’une tenue professionnelle obligatoire, sauf exception réglementaire',
+  'Utilisation possible d’un dispositif de protection du travailleur isolé PTI/DATI',
+  'Relations régulières avec le public, la police, la gendarmerie, les pompiers et les équipes d’intervention',
+];
+
+const nationalStats = [
+  ['2020', '7 560 certifiés', '91 %', '79 %', '65 %'],
+  ['2019', '7 487 certifiés', '94 %', '87 %', '76 %'],
+];
+
+
+const formatMonthDayYearParis = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: 'short', year: 'numeric' });
+
+function formatDate(value?: string | null, compact = false) {
+  if (!value) return 'À confirmer';
+  return formatMonthDayYearParis.format(new Date(value)).replace(/^0/, compact ? '' : '0');
+}
+
+function sessionHref(session?: { id?: string | number | null }) {
+  return session?.id ? informationRequestHref({ formation: 'aps', session: String(session.id) }) : apsRegistrationFormUrl;
+}
+
+function isSessionFull(session: any) {
+  const seats = session?.seatsLeft;
+  const hasSeatCount = seats !== null && seats !== undefined && seats !== '';
+  return session?.status === 'FULL' || (hasSeatCount && Number(seats) === 0);
+}
+
+function priceLabel(value: unknown) {
+  if (typeof value === 'number') return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(value);
+  const text = String(value || '1 700 € TTC').trim();
+  return /^\d+(?:[.,]\d+)?$/.test(text) ? new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Number(text.replace(',', '.'))) : text;
+}
+
+function sortSessionsChronologically(sessions: any[]) {
+  const timestamp = (value?: string | Date | null) => {
+    if (!value) return Number.POSITIVE_INFINITY;
+    const time = new Date(value).getTime();
+    return Number.isNaN(time) ? Number.POSITIVE_INFINITY : time;
+  };
+
+  return sessions
+    .map((session, index) => ({ session, index, startTime: timestamp(session?.startDate) }))
+    .sort((a, b) => a.startTime - b.startTime || a.index - b.index)
+    .map(({ session }) => session);
+}
+
+function CTA({ href, children, variant = 'dark', className = '', external = false }: { href: string; children: ReactNode; variant?: 'dark' | 'gold' | 'light' | 'outline' | 'blue'; className?: string; external?: boolean }) {
+  const variantStyles = {
+    dark: 'bg-academy-ink text-white hover:bg-black',
+    gold: 'bg-academy-gold text-academy-gold-text hover:brightness-105',
+    light: 'border border-academy-line bg-white text-academy-ink hover:bg-academy-bg',
+    outline: 'border border-white/30 bg-white/5 text-white hover:bg-white/12',
+    blue: 'bg-gradient-to-r from-blue-700 to-sky-500 text-white hover:brightness-105',
+  };
+  const focusStyle = variant === 'blue' ? 'focus-visible:ring-blue-300/55' : 'focus-visible:ring-academy-gold/30';
+  const classNames = `${styles.cta} inline-flex min-h-12 items-center justify-center rounded-full px-5 py-3 text-center text-sm font-black transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 ${focusStyle} ${variantStyles[variant]} ${className}`;
+  if (external) return <a href={href} target="_blank" rel="noopener noreferrer" className={classNames}>{children}</a>;
+  return <TrainingActionLink href={href} className={classNames}>{children}</TrainingActionLink>;
+}
+
+function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
+  return <p className={`text-[.66rem] font-black uppercase tracking-[.24em] ${light ? 'text-blue-300' : 'text-blue-700'}`}>{children}</p>;
+}
+
+function ApsPracticalVisual({ illustration }: { illustration: { src: string; alt: string } }) {
+  return <ManualArtwork
+    illustration={illustration}
+    natural className={`${styles.manualVisual} ${styles.naturalVisual}`}
+    sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 560px" />;
+}
+
+function CompactAssistant() {
+  return <div className="mt-3"><OrientationAssistant initialFormationKey="aps" hideInfoAction variant="modalTrigger" /></div>;
+}
+
+function HeroSession({ sessions }: { sessions: any[] }) {
+  const [session] = sessions;
+  const full = isSessionFull(session);
+  const seatAvailability = session ? getSessionSeatAvailability(session, 12) : null;
+  const action = trainingSessionAction(full, sessions.length, session
+    ? { href: full ? apsRegistrationFormUrl : sessionHref(session), label: 'Réserver ma place →' }
+    : { href: '/contact?formation=aps', label: 'Me renseigner sur les prochaines dates' });
+  return <aside data-aps-session aria-label="Prochaine session APS" className={`${styles.sessionCard} rounded-[2rem] border border-white/80 bg-[#FFFDF8] p-5 text-academy-ink sm:p-6 lg:p-7`}>
+    <div data-session-grid className="grid gap-5">
+      <div data-session-overview>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-blue-50 px-3 py-1.5 text-[.62rem] font-black uppercase tracking-[.16em] text-blue-800 ring-1 ring-blue-200">Prochaine session</span>
+          {seatAvailability && <span className={`rounded-full border px-3 py-1.5 text-[.68rem] font-black ${seatAvailability.badgeClassName}`}>{seatAvailability.label}</span>}
+        </div>
+        <h2 className={`${styles.sessionDate} mt-4 text-3xl font-black tracking-[-.04em] sm:text-4xl`}>{session ? <>{formatDate(session.startDate, true)} <span className="text-yellow-600">→</span><br />{formatDate(session.endDate, true)}</> : 'Dates à venir'}</h2>
+        {session?.examDate && <p className="mt-2 text-sm font-extrabold text-academy-muted">Examen final le {formatDate(session.examDate, true)}</p>}
+        <p className={styles.sessionApproval}>Agrément ADEF n° 8320032701</p>
+      </div>
+      <ApsTrainingSummary location={String(session?.location || 'Puget-sur-Argens').replace(/\s*\/\s*(?=Côte d[’']Azur)/g, ' · ')} />
+      <div data-session-actions>
+        <p className={styles.sessionPrice}><span>Tarif de la session</span><strong>{priceLabel(session?.priceLabel)}</strong></p>
+        <CTA href={action.href} variant={full ? 'light' : 'blue'} className="w-full">{action.label}</CTA>
+        {session && <SessionCalendarLink session={session} />}
+        <p className="mt-3 text-center text-xs font-bold text-academy-muted">Un conseiller vérifie votre dossier avant validation.</p>
+        <CompactAssistant />
+      </div>
+    </div>
+  </aside>;
+}
+
+export function ApsReferencePage({ sessions }: { sessions: any[] }) {
+  const visibleSessions = sortSessionsChronologically(sessions);
+  return <TrainingReferencePage theme="blue" className={styles.courseLayout}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeCourseJsonLd({ '@context': 'https://schema.org', '@graph': [
+      { '@type': 'Course', name: 'Formation Agent de Prévention et de Sécurité APS', description: 'Formation TFP APS de 175 heures à Puget-sur-Argens : 124 heures en présentiel, dont 63,5 heures de pratique et 60,5 heures de théorie, et 51 heures à distance.', provider: { '@type': 'Organization', name: 'Intégrale Academy', telephone: '04 22 47 07 68' } },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: '/' }, { '@type': 'ListItem', position: 2, name: 'Formations sécurité', item: '/formations-securite' }, { '@type': 'ListItem', position: 3, name: 'APS', item: '/formations-securite/aps' }] },
+    ] }, "/formations-securite/aps") }} />
+
+    <TrainingReferenceHero
+      id="aps" badge="Formation TFP APS"
+      heading="Devenez agent de" accent="prévention et de sécurité"
+      title="Formation agent de prévention et de sécurité"
+      tagline="Apprenez le métier sur le terrain"
+      description={<p>Préparez le TFP APS à Puget-sur-Argens pour travailler dans un magasin, sur un site industriel ou lors d’événements.</p>}
+      illustration={{ src: '/images/aps/manuel/equipe.webp', alt: 'Deux agents de sécurité préparent leur ronde, illustration du manuel APS Intégrale Academy' }}
+      caption="Observer, prévenir et protéger"
+      primaryAction={{ href: apsContact('démarrer mon projet'), label: 'Je démarre mon projet' }}
+    ><HeroSession sessions={visibleSessions} /></TrainingReferenceHero>
+
+    <ApsSectionNavigation registrationHref="#dates-tarifs" />
+
+
+    <CourseFilm film="aps" title="Devenir agent de sécurité" />
+
+    <ApsJourney>
+      <Section id="metier" eyebrow="01 — Le métier" title={<>Un métier de terrain, de vigilance et de sang-froid</>} intro={<>L’agent APS prévient les risques, protège les personnes et les biens, applique les consignes et rend compte de chaque événement.</>}>
+        <TrainingMissionCards items={missions.map(([, title, text, featured], index) => ({ title: String(title), description: String(text), featured: Boolean(featured), illustration: apsMissionArtwork[index] }))} />
+        <div className={`${styles.liftCard} mt-8 grid gap-5 rounded-[2rem] border border-academy-line bg-white p-6 shadow-soft lg:grid-cols-[.7fr_1.3fr] lg:p-8`}><div><Eyebrow>À qui s’adresse la formation ?</Eyebrow><h3 className="mt-3 text-3xl font-black">Un parcours accessible, un métier réglementé</h3><p className="mt-4 leading-7 text-academy-muted">Aucune expérience préalable dans la sécurité n’est obligatoire.</p></div><div className="grid gap-3 sm:grid-cols-2">{audiences.map((item,index) => <div key={item} className="flex items-center gap-3 rounded-2xl bg-academy-bg p-4 font-bold"><span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-black ${index === 5 ? 'bg-orange-100 text-orange-700' : 'bg-sky-100 text-sky-700'}`}>✓</span>{item}</div>)}</div></div>
+      </Section>
+    </ApsJourney>
+
+
+    <TrainingCourseSections
+      admission={
+        <Section id="admission" eyebrow="02 — Admission" title={<>Votre dossier est-il prêt pour l’APS&nbsp;?</>} intro={<>Les conditions essentielles, une équipe pour vous guider et un dossier préparé ensemble.</>} tone="stone">
+          <ApsAdmission prerequisites={prerequisites} href={apsContact('autorisation préalable CNAPS (ministère de l’Intérieur)')} />
+        </Section>
+      }
+      immersion={
+        <Section id="pratique" eyebrow="03 — Immersion terrain" title="Trois exemples de mises en situation" intro="En atelier, les stagiaires se donnent la réplique. En changeant de rôle, vous découvrez aussi comment votre interlocuteur comprend une consigne ou un message." tone="dark">
+          <TrainingPracticeCards columns={3} items={practicalExercises.map(({ icon, title, text, illustration }) => ({
+            icon, title, text, visuals: [{ kind: illustration.src, illustration: <ApsPracticalVisual illustration={illustration} /> }],
+          }))} />
+          <a href="#pc-securite" className="mt-6 inline-flex items-center gap-2 font-bold text-blue-200 underline underline-offset-4 hover:text-white">Voir le poste de sécurité de l’école <span aria-hidden="true">↓</span></a>
+        </Section>
+      }
+      campus={<ApsFacilitiesSections />}
+      brochure={<CourseBrochureCard course="aps" />}
+      program={
+        <Section id="programme" eyebrow="04 — Programme" title={<>Les 14 UV du programme officiel, sans raccourci</>} intro={<>Programme CPNEFP version V3.2 mis à jour le 23 juillet 2026 : 41 heures de socle de base et 134 heures de spécialité APS, soit 175 heures au total.</>}>
+          <TrainingProgramDownload href="/documents/programme-aps.pdf" course="APS" theme="blue" className="mb-6 w-full sm:w-auto" />
+          <ApsProgramExplorer units={program} />
+        </Section>
+      }
+      format={
+        <Section id="hybride" eyebrow="05 — Distanciel + Présentiel" title="Comment se répartissent vos heures de formation ?" tone="paper">
+          <ApsHybridExperience />
+        </Section>
+      }
+      pack={<IntegraleWelcomePack course="aps" title="Pack Intégrale Academy" />}
+      exam={
+        <Section id="examen" eyebrow="06 — Examen" title={<>Un examen qui valide vos réflexes</>} intro={<>Connaissances, gestes professionnels et capacité à réagir : l’évaluation finale associe des QCU et deux mises en situation individuelles, en présentiel.</>} tone="dark">
+          <ApsExamExperience steps={examSteps} />
+        </Section>
+      }
+      dates={
+        <TrainingDatesPricingSection
+          compact
+          priceYear={2027}
+          id="dates-tarifs"
+          eyebrow="07 — Dates & tarifs"
+          sessions={visibleSessions}
+          initialSessionLimit={2}
+          theme="blue"
+          showDeliveryPeriods
+          showSessionTitle
+          showOverallPeriodLabel={false}
+          seatCapacity={12}
+          underlineDisclosure={false}
+          remotePeriodFallback="51 h · calendrier détaillé à confirmer"
+          inPersonPeriodFallback="124 h · calendrier détaillé à confirmer"
+          defaultPrice="1 700 € TTC"
+          defaultLocation="Puget-sur-Argens"
+          priceDescription="Formation complète · SST inclus · examen final"
+          registrationHref={sessionHref}
+          showSessionPrice={false}
+          intro="Repérez vos dates et choisissez votre session. Le calendrier détaillé reste accessible en un clic."
+          priceAction={{ href: apsCpfUrl, label: 'S’inscrire avec mon CPF 🔐', external: true }}
+        />
+      }
+      enrollment={
+        <section id="inscription-financement" className={editorial.enrollment}>
+          <div className={editorial.wrap} data-course-content>
+            <p className={editorial.kicker}>08 — Inscriptions &amp; financement</p>
+            <header className={editorial.intro}>
+              <div>
+                <h2>Du premier appel à votre entrée en formation</h2>
+                <p>Vous pouvez aussi commencer en ligne en laissant vos coordonnées à notre équipe.</p>
+              </div>
+              <CTA href={apsRegistrationFormUrl} variant="gold">Commencer mon inscription →</CTA>
+            </header>
+            <ol className={editorial.steps}>
+              {enrollmentSteps.map(([number, title, text]) => (
+                <li key={number}><span className={editorial.stepNumber}>{number}</span>
+                  <div><h3>{title}</h3>{text && <p>{text}</p>}
+                    {number === '01' && <EnrollmentContact />}
+                    {number === '03' && <a href={identityNumeriqueUrl} target="_blank" rel="noopener noreferrer">Créer mon Identité Numérique →</a>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <article className={editorial.funding}>
+              <div className={editorial.fundingTitle}><p className={editorial.kicker}>Votre financement</p>
+                <h3>Préparez votre financement</h3>
+              </div>
+              <div className={editorial.identity}>
+                  <p>CPF ou France Travail ? Anticipez votre Identité Numérique.</p>
+                  <p>Créez votre Identité Numérique La Poste avant votre second rendez-vous téléphonique afin de pouvoir valider vos droits CPF ou votre demande de financement.</p>
+                  <a href={identityNumeriqueUrl} target="_blank" rel="noopener noreferrer">En savoir plus sur l’Identité Numérique →</a>
+              </div>
+              <div className={editorial.fundingActions}>
+                  <CTA href={apsCpfUrl} variant="blue" external>Consulter la formation sur Mon Compte Formation →</CTA>
+                  <CTA href={apsContact('étude de financement APS')} variant="light">Faire étudier mon financement</CTA>
+              </div>
+            </article>
+            <TrainingFundingOptions options={financingOptions} />
+          </div>
+        </section>
+      }
+      outcomes={
+        <Section id="debouches" eyebrow="09 — Débouchés & emploi" title={<>Un vrai diplôme dans un secteur qui recrute</>} intro={<>Les besoins sont réguliers dans de nombreux environnements : commerce, industrie, logistique, santé, bureaux, événementiel et sites sensibles. Le TFP APS ouvre l’accès à des missions variées, sous réserve d’obtenir la carte professionnelle CNAPS (ministère de l’Intérieur).</>} tone="paper"><div className="mb-8 grid gap-4 md:grid-cols-3"><article className={`${styles.outcomeCard} rounded-[1.7rem] border border-blue-200 bg-blue-50 p-6`}><p className="text-sm font-black uppercase tracking-[.16em] text-blue-700">Un besoin permanent</p><h3 className="mt-3 text-2xl font-black">Des recrutements toute l’année</h3><p className="mt-3 leading-7 text-blue-950/70">Les entreprises de sécurité doivent couvrir des prestations de jour, de nuit, en semaine, le week-end et lors de grands événements.</p></article><article className={`${styles.outcomeCard} rounded-[1.7rem] border border-sky-200 bg-sky-50 p-6`}><p className="text-sm font-black uppercase tracking-[.16em] text-sky-700">Des missions variées</p><h3 className="mt-3 text-2xl font-black">De nombreux sites à sécuriser</h3><p className="mt-3 leading-7 text-sky-950/70">Vous pouvez travailler sur un site fixe, effectuer des rondes, contrôler des accès, sécuriser un événement ou intervenir sur plusieurs sites.</p></article><article className={`${styles.outcomeCard} rounded-[1.7rem] border border-yellow-300 bg-yellow-50 p-6`}><p className="text-sm font-black uppercase tracking-[.16em] text-yellow-800">Des évolutions possibles</p><h3 className="mt-3 text-2xl font-black">Construire un parcours</h3><p className="mt-3 leading-7 text-yellow-950/70">Avec l’expérience et des qualifications complémentaires, vous pouvez viser des fonctions de chef de poste, de sécurité incendie, de télésurveillance ou d’encadrement.</p></article></div><div className="grid gap-4 md:grid-cols-4">{[['Réussir le TFP APS','Valider les épreuves'],['Recevoir le titre niveau 3 (CAP / BEP)','Obtenir la certification'],['Demander la carte CNAPS (ministère de l’Intérieur)','Constituer le dossier'],['Commencer à exercer','Après délivrance de la carte']].map(([title,text],index) => <article key={title} className={`${styles.examCard} rounded-[1.7rem] border border-academy-line bg-white p-5 text-center`}><span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-academy-gold font-black">0{index+1}</span><h3 className="mt-6 text-lg font-black">{title}</h3><p className="mt-2 text-sm text-academy-muted">{text}</p></article>)}</div><div className="mt-5 rounded-[1.4rem] border border-yellow-300 bg-yellow-50 p-4 font-bold text-yellow-900">Important : le TFP APS ne déclenche pas automatiquement la carte professionnelle.</div><div className="mt-8 grid gap-5 lg:grid-cols-2"><article className="rounded-[2rem] border border-academy-line bg-white p-6"><Eyebrow>Débouchés</Eyebrow><h3 className="mt-3 text-3xl font-black">Les métiers accessibles</h3><div className="mt-5 grid gap-3 sm:grid-cols-2">{jobs.map(([icon,title]) => <div key={title} className={styles.jobCard}><span className={styles.jobIcon} aria-hidden="true">{icon === 'pré-vol' ? <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M3 10h18l-2-6H5l-2 6Zm1 0v10h16V10M8 20v-6h5v6M3 10c0 3 4 3 4 0 0 3 5 3 5 0 0 3 5 3 5 0 0 3 4 3 4 0"/></svg> : icon}</span><span className="text-sm font-black leading-5">{title}</span></div>)}</div></article><article className={styles.dualSkill}>
+            <p className={styles.dualEyebrow}>Double compétence</p>
+            <h3>Deux expertises.<br /><span>Plus de possibilités</span></h3>
+            <p className={styles.dualIntro}>Associez le TFP APS et le SSIAP 1 pour élargir vos missions dans la surveillance humaine et la sécurité incendie.</p>
+            <div className={styles.dualPanels}>
+              <div className={styles.dualSecurity}><span className={styles.dualLabel}>TFP APS</span><ApsPracticalVisual illustration={originalArtwork['aps-metier-site']} /><h4>Prévenir & surveiller</h4><p>Rondes, contrôle d’accès, protection des personnes et des biens.</p></div>
+              <span className={styles.dualPlus} aria-hidden="true">+</span>
+              <div className={styles.dualFire}><span className={styles.dualLabel}>SSIAP 1</span><ApsPracticalVisual illustration={ssiapArtwork.evacuation} /><h4>Alerter & protéger</h4><p>Prévention incendie, évacuation et assistance aux personnes.</p></div>
+            </div>
+            <div className={styles.dualFooter}><span>Surveillance humaine <b>+</b> Sécurité incendie</span><CTA href="/formations-securite/ssiap-1" variant="dark" className="w-full">Découvrir le SSIAP 1 →</CTA><p>Deux qualifications complémentaires, chacune avec ses prérequis et son examen.</p></div>
+          </article></div><ApsWorkplaces places={workplaces} /></Section>
+      }
+      references={<ApsOfficialReferences conditions={workConditions} stats={nationalStats} />}
+    />
+
+    <TrainingCourseTestimonials category="APS" layout="home" />
+
+    <div id="faq-aps"><FaqDirectoryLink embedded theme="blue" /></div>
+
+    <TrainingReferenceContact
+      schoolStyle
+      description="Cassandre MENARD, Responsable commerciale, vérifie votre éligibilité, votre dossier CNAPS (ministère de l’Intérieur) et votre financement. Vous repartez avec des réponses claires et les prochaines étapes adaptées à votre situation."
+      href={apsRegistrationFormUrl}
+      assurances={['Sans engagement', 'Étude personnalisée', 'Réponse sur le CNAPS (ministère de l’Intérieur) et le financement']}
+    />
+    <TrainingReferenceMobileBar label="Réserver ma place" />
+  </TrainingReferencePage>;
+}

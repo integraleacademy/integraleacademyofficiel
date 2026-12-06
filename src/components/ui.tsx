@@ -1,8 +1,22 @@
+import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
+import { HeaderContactAction } from './HeaderContactAction';
+import { FooterFundingLink } from './FooterFundingLink';
+import { TrainingActionLink } from '@/components/TrainingActionLink';
+import { CampusFormationTags } from './CampusFormationTags';
+import { PARIS_ADDRESS, PUGET_ADDRESS, PARIS_LANDMARK } from '@/data/locations';
+import { premiumFaqThemes } from '@/components/FAQ';
 import Link from 'next/link';
-import { contact, legalRefs } from '@/data/site';
-import { ThemeToggle } from '@/components/ThemeToggle';
+import Image from 'next/image';
+import { ManualArtwork } from '@/components/ManualArtwork';
+import type { ManualIllustration } from '@/data/manualIllustrations';
+import { contact } from '@/data/site';
 import { MobileHeaderMenu } from '@/components/MobileHeaderMenu';
 import { DesktopTrainingDropdown } from '@/components/DesktopTrainingDropdown';
+import { navigation } from '@/data/navigation';
+import compactHeroStyles from '@/components/CompactHero.module.css';
+import footerStyles from '@/components/Footer.module.css';
+
+export type UiAccent = 'gold' | 'blue' | 'green' | 'orange' | 'red' | 'violet';
 
 export const chatGptAgentUrl = 'https://chatgpt.com/g/g-69cb47858f948191b7daabca5892786d-infos-formations-integrale-academy';
 
@@ -75,8 +89,35 @@ export function Highlight({children,variant='normal',className=''}:{children:Rea
   } as const;
   return <span className={`relative z-0 inline bg-gradient-to-r bg-left-bottom bg-no-repeat px-[0.08em] [border-radius:0.18em] [box-decoration-break:clone] [-webkit-box-decoration-break:clone] ${variants[variant]} ${className}`}>{children}</span>
 }
-export function Badge({children,tone='gold'}:{children:React.ReactNode;tone?:'gold'|'green'|'neutral'}){const c=tone==='green'?'bg-academy-green/10 text-green-700':tone==='gold'?'bg-academy-gold/25 text-stone-900':'bg-white text-stone-700 border border-academy-line';return <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${c}`}>{children}</span>}
-export function Button({href,children,variant='primary'}:{href:string;children:React.ReactNode;variant?:'primary'|'secondary'|'ghost'}){const c=variant==='primary'?'bg-academy-ink text-white hover:bg-black':variant==='secondary'?'bg-academy-gold text-academy-ink hover:brightness-95':'bg-white text-academy-ink ring-1 ring-academy-line hover:bg-stone-50';return <Link className={`inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold transition hover:-translate-y-0.5 ${c}`} href={href}>{children}</Link>}
+export function Badge({children,tone='gold'}:{children:React.ReactNode;tone?:UiAccent|'neutral'}){
+  const styles: Record<UiAccent|'neutral', string> = {
+    gold: 'bg-academy-gold/25 text-stone-900',
+    blue: 'bg-blue-50 text-blue-800 ring-1 ring-blue-200',
+    green: 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200',
+    orange: 'bg-orange-50 text-orange-800 ring-1 ring-orange-200',
+    red: 'bg-red-50 text-red-800 ring-1 ring-red-200',
+    violet: 'bg-violet-50 text-violet-800 ring-1 ring-violet-200',
+    neutral: 'border border-academy-line bg-white text-stone-700',
+  };
+  return <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${styles[tone]}`}>{children}</span>;
+}
+
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'bts' | Exclude<UiAccent, 'gold'>;
+
+export function Button({href,children,variant='primary',className=''}:{href:string;children:React.ReactNode;variant?:ButtonVariant;className?:string}){
+  const styles: Record<ButtonVariant, string> = {
+    primary: 'bg-academy-ink text-white hover:bg-black focus:ring-academy-gold/35',
+    secondary: 'bg-academy-gold text-academy-ink hover:brightness-95 focus:ring-academy-gold/35',
+    ghost: 'bg-white text-academy-ink ring-1 ring-academy-line hover:bg-stone-50 focus:ring-stone-300/55',
+    blue: 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-300/55',
+    green: 'bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-300/55',
+    orange: 'bg-orange-600 text-white hover:bg-orange-700 focus:ring-orange-300/55',
+    red: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-300/55',
+    violet: 'bg-violet-600 text-white hover:bg-violet-700 focus:ring-violet-300/55',
+    bts: 'bg-bts-700 text-white hover:bg-bts-800 focus:ring-bts-300/55',
+  };
+  return <TrainingActionLink className={`inline-flex min-h-11 max-w-full items-center justify-center whitespace-normal rounded-full px-5 py-3 text-center text-sm font-bold leading-tight transition hover:-translate-y-0.5 focus:outline-none focus:ring-4 ${styles[variant]} ${className}`} href={href}>{children}</TrainingActionLink>;
+}
 export function SectionTitle({eyebrow,title,children}:{eyebrow?:string;title:React.ReactNode;children?:React.ReactNode}){return <div className="mx-auto mb-10 max-w-3xl text-center reveal">{eyebrow&&<Badge>{eyebrow}</Badge>}<h2 className="mt-4 text-3xl font-black tracking-tight md:text-5xl">{title}</h2>{children&&<p className="mt-4 text-lg text-stone-600">{children}</p>}</div>}
 
 type ArtDirectionWorld = 'security' | 'aps' | 'bts' | 'vtc' | 'financement' | 'contact';
@@ -93,21 +134,21 @@ const artDirectionCopy: Record<ArtDirectionWorld, { label: string; title: string
     label: 'Formation APS',
     title: 'Carte professionnelle CNAPS · métier · examen',
     chips: ['TFP APS', 'CNAPS', '175h', 'Sécurité'],
-    stats: [['5', 'semaines'], ['1 650€', 'tarif'], ['CPF', 'possible']],
+    stats: [['5', 'semaines'], ['1 700 € TTC', 'tarif 2027'], ['CPF', 'possible']],
     glyphs: ['🛡', '✓', '◆'],
   },
   bts: {
     label: 'Alternance BTS',
     title: 'Diplôme d’État avec accompagnement entreprise',
     chips: ['MOS', 'MCO', 'NDRC', 'CI'],
-    stats: [['15j', 'école'], ['15j', 'entreprise'], ['OPCO', 'prise en charge']],
+    stats: [['2 ans', 'alternance'], ['6', 'spécialités'], ['OPCO', 'prise en charge']],
     glyphs: ['◇', '▱', '✦'],
   },
   vtc: {
     label: 'Préparation VTC',
     title: 'Formation, examen et projet chauffeur encadrés',
     chips: ['Examen', 'Carte pro', 'Projet', 'Financement'],
-    stats: [['140h', 'parcours'], ['CPF', 'possible'], ['RDV', 'conseil']],
+    stats: [['140h', 'parcours'], ['CPF', 'possible'], ['Rendez-vous', 'téléphonique']],
     glyphs: ['⌁', '◉', '→'],
   },
   financement: {
@@ -120,24 +161,25 @@ const artDirectionCopy: Record<ArtDirectionWorld, { label: string; title: string
   contact: {
     label: 'Contact conseiller',
     title: 'Une réponse claire pour lancer votre dossier',
-    chips: ['Téléphone', 'Email', 'WhatsApp', 'RDV'],
-    stats: [['04', 'appel'], ['24h', 'rappel'], ['3', 'lieux']],
+    chips: ['Téléphone', 'Email', 'WhatsApp', 'Rendez-vous téléphonique'],
+    stats: [['04', 'appel'], ['24h', 'rappel'], ['2', 'lieux']],
     glyphs: ['✉', '✓', '●'],
   },
 };
 
-export function ArtDirectionVisual({ world }: { world: ArtDirectionWorld }) {
+export function ArtDirectionVisual({ world, illustration }: { world: ArtDirectionWorld; illustration?: ManualIllustration }) {
   const copy = artDirectionCopy[world];
 
-  return <div className="relative isolate overflow-hidden rounded-[2rem] bg-academy-ink p-5 text-white shadow-soft ring-1 ring-academy-line reveal">
+  return <div className={`${compactHeroStyles.artVisual} relative isolate overflow-hidden rounded-[2rem] bg-academy-ink p-5 text-white shadow-soft ring-1 ring-academy-line reveal`}>
     <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(244,196,90,.35),transparent_34%),linear-gradient(135deg,rgba(17,17,17,.98),rgba(39,54,78,.88)_58%,rgba(17,17,17,.98))]" aria-hidden="true" />
     <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-academy-gold/25 blur-3xl" aria-hidden="true" />
     <div className="absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
-    <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
+    <div className={`${compactHeroStyles.artVisualHeader} flex items-center justify-between gap-4 border-b border-white/10 pb-5`}>
       <span className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[.18em] text-academy-gold">{copy.label}</span>
       <span className="status-dot" aria-hidden="true" />
     </div>
-    <div className="mt-6 grid gap-5">
+    {illustration && <div className={`${compactHeroStyles.artIllustration} mt-5 overflow-hidden rounded-[1.5rem]`}><ManualArtwork illustration={illustration} priority /></div>}
+    <div className={`${compactHeroStyles.artVisualDetails} mt-6 grid gap-5`}>
       <div className="rounded-[1.5rem] border border-white/10 bg-white/10 p-5 backdrop-blur">
         <div className="flex gap-3" aria-hidden="true">{copy.glyphs.map(glyph => <span key={glyph} className="premium-icon bg-white/10 text-academy-gold"><span>{glyph}</span></span>)}</div>
         <h3 className="mt-5 text-2xl font-black leading-tight md:text-3xl">{copy.title}</h3>
@@ -148,52 +190,126 @@ export function ArtDirectionVisual({ world }: { world: ArtDirectionWorld }) {
   </div>;
 }
 
-export function Hero({badge,title,subtitle,actions,visual}:{badge?:string;title:React.ReactNode;subtitle:string;actions?:React.ReactNode;visual?:React.ReactNode}){return <section className="grid-soft gold-glow overflow-hidden px-4 py-16 md:py-24"><div className="page-container grid gap-10 lg:grid-cols-[1.15fr_.85fr] lg:items-center"><div className="reveal">{badge&&<Badge>{badge}</Badge>}<h1 className="mt-5 text-4xl font-black tracking-tight md:text-6xl">{title}</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-stone-600">{subtitle}</p>{actions&&<div className="mt-8 flex flex-wrap gap-3">{actions}</div>}</div>{visual ?? <div className="relative rounded-[2rem] bg-white/90 p-6 shadow-soft ring-1 ring-academy-line backdrop-blur reveal"><div className="rounded-[1.5rem] bg-academy-bg p-6"><p className="text-sm font-bold text-stone-500">Centres & modalités</p><div className="mt-5 grid gap-3">{contact.locations.map(l=><div key={l.name} className="rounded-2xl bg-white p-4"><b>{l.name}</b><p className="text-sm text-stone-600">{l.address}</p></div>)}</div></div></div>}</div></section>}
-export const appointmentFormUrl = 'https://assistance-alw9.onrender.com/demande-informations-formations';
+export function Hero({badge,title,subtitle,actions,visual,theme='gold',fillViewport=true}:{badge?:string;title:React.ReactNode;subtitle:string;actions?:React.ReactNode;visual?:React.ReactNode;theme?:UiAccent;fillViewport?:boolean}){
+  const glows: Record<UiAccent, string> = {
+    gold: 'gold-glow',
+    blue: 'training-glow-blue',
+    green: 'training-glow-green',
+    orange: 'training-glow-orange',
+    red: 'training-glow-red',
+    violet: 'training-glow-violet',
+  };
+  return <section className={`${compactHeroStyles.hero} relative isolate grid-soft overflow-hidden px-4 py-16 md:py-24 ${glows[theme]}`} data-page-hero={fillViewport || undefined}><div className={`${compactHeroStyles.layout} page-container grid gap-10 lg:grid-cols-[1.15fr_.85fr] lg:items-center`}><div className="reveal">{badge&&<Badge tone={theme}>{badge}</Badge>}<h1 className="mt-5 text-4xl font-black tracking-tight md:text-6xl">{title}</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-stone-600">{subtitle}</p>{actions&&<div className="mt-8 flex flex-wrap gap-3">{actions}</div>}</div>{visual ?? <div className="relative rounded-[2rem] bg-white/90 p-6 shadow-soft ring-1 ring-academy-line backdrop-blur reveal"><div className="rounded-[1.5rem] bg-academy-bg p-6"><p className="text-sm font-bold text-stone-500">Centres & modalités</p><div className="mt-5 grid gap-3">{contact.locations.map(l=><div key={l.name} className="rounded-2xl bg-white p-4"><b>{l.name}</b><p className="text-sm text-stone-600">{l.address}</p></div>)}</div></div></div>}</div></section>;
+}
+export const appointmentFormUrl = INFORMATION_REQUEST_URL;
 
-function AppointmentButton(){
-  return <Link className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-academy-gold via-academy-gold to-academy-gold px-5 py-3 text-sm font-black text-academy-gold-text shadow-gold ring-1 ring-academy-gold/70 transition hover:-translate-y-0.5 hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-academy-gold focus:ring-offset-2" href={appointmentFormUrl}><span>Prendre RDV</span><span className="transition group-hover:translate-x-0.5" aria-hidden="true">→</span></Link>
+function BrandSigle({ placement }: { placement: 'header' | 'footer' }){
+  const size = placement === 'header'
+    ? 'h-[var(--site-header-logo-height)] w-[calc(var(--site-header-logo-height)*1.05)]'
+    : 'h-[48px] w-[51px]';
+
+  return <span className={`relative block shrink-0 overflow-hidden ${size}`} aria-hidden="true">
+    <Image src="/images/logo.png" alt="" width={5906} height={1772} sizes="(max-width: 767px) 144px, 192px" priority={placement === 'header'} className="absolute left-0 top-0 h-full w-auto max-w-none object-contain"/>
+  </span>
 }
 
 export function Header(){
-  const trainingNav=[
-    ['Métiers de la sécurité','/#formations-securite','Agent de sécurité privée (APS), Agent de Protection Physique des Personnes (A3P), SSIAP et Dirigeant d’entreprise de sécurité privée (DESP).','👮'],
-    ['BTS en alternance','/#bts','BTS sécurité (MOS), BTS commerce (CI, MCO, NDRC), BTS immobilier (PI).','🎓'],
-    ['Chauffeur VTC','/vtc','Formation Théorique et Formation Pratique VTC.','🚘'],
-  ] as const;
-  const nav=[['Nos formations',trainingNav],['Notre école','/ecole'],['Tarifs','/tarifs'],['Financements','/financements'],['Entreprises','/entreprises'],['Planning','/planning'],['Contact','/contact']] as const;
-  return <header className="sticky top-0 z-50 border-b border-white/60 bg-academy-surface/80 shadow-[0_18px_50px_rgba(17,17,17,.06)] backdrop-blur-xl"><div className="page-container flex items-center justify-between gap-4 py-3"><Link href="/" aria-label="Retour à l’accueil Intégrale Academy" className="group flex items-center gap-3 rounded-full pr-2 text-lg font-black focus:outline-none focus:ring-2 focus:ring-academy-gold"><span className="grid h-12 w-12 place-items-center rounded-[1.25rem] bg-gradient-to-br from-academy-gold to-academy-gold text-academy-gold-text shadow-gold transition group-hover:rotate-3" aria-hidden="true">IA</span><span className="leading-tight">Intégrale<br className="sm:hidden"/><span className="text-academy-gold-strong"> Academy</span></span></Link><nav className="hidden items-center gap-1 text-sm font-bold lg:flex" aria-label="Navigation principale">{nav.map(([n,h])=>typeof h!=='string'?<DesktopTrainingDropdown key={n} label={n} items={h}/>:<Link key={h} href={h} className="rounded-full px-3 py-2 text-academy-muted transition hover:text-academy-gold-strong focus:text-academy-gold-strong">{n}</Link>)}</nav><div className="hidden items-center gap-2 xl:flex"><ThemeToggle/><Button href="tel:0422470768" variant="ghost">Appeler</Button><AppointmentButton/></div><div className="flex items-center gap-2 lg:hidden"><ThemeToggle/><MobileHeaderMenu nav={nav} appointmentFormUrl={appointmentFormUrl}/></div></div></header>
+  return <header className="site-header sticky top-0 z-50 border-b border-white/15 bg-[linear-gradient(90deg,#40506a_0%,#344259_48%,#2b384d_100%)] text-white shadow-[0_16px_42px_rgba(31,42,58,.24)]"><div className="page-container flex items-center justify-between gap-2 px-0 py-1.5"><Link href="/" aria-label="Retour à l’accueil Intégrale Academy" className="group flex min-w-0 shrink items-center gap-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-academy-gold sm:gap-3"><BrandSigle placement="header"/><span className="min-w-0 whitespace-nowrap text-[11px] font-black tracking-[.06em] sm:text-[15px] sm:tracking-[.08em] xl:text-[calc(20px*var(--site-desktop-scale))]"><span className="text-white">INTÉGRALE</span><span className="ml-1 text-academy-gold sm:ml-1.5">ACADEMY</span></span></Link><nav className="hidden items-center gap-1 text-sm font-bold xl:flex" aria-label="Navigation principale">{navigation.map(item=>'children' in item?<DesktopTrainingDropdown key={item.label} label={item.label}/>:<Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-white/80 transition hover:bg-white/10 hover:text-academy-gold focus:bg-white/10 focus:text-academy-gold">{item.label}</Link>)}</nav><div className="hidden items-center gap-2 xl:flex"><div className="hidden items-center gap-2 min-[1440px]:flex"><HeaderContactAction><Button href={contact.phoneHref} variant="ghost">Appeler</Button></HeaderContactAction></div></div><div className="flex shrink-0 items-center gap-2 xl:hidden"><MobileHeaderMenu/></div></div></header>
 }
 export function Footer(){
   const footerLinks=[
-    {title:'Formations',links:[['APS','/formations-securite/aps'],['SSIAP 1','/formations-securite/ssiap-1'],['A3P / APR','/formations-securite/a3p-apr'],['BTS en alternance','/bts'],['Tarifs hors BTS','/tarifs']]},
-    {title:'Financements',links:[['CPF','/financements/cpf'],['France Travail','/financements/france-travail'],['Alternance','/financements/alternance'],['Financements','/financements']]},
-    {title:'Ressources',links:[['Planning','/planning'],['Centres','/centres'],['Entreprises','/entreprises'],['Contact','/contact']]},
+    {title:'Formations',links:[['Agent de sécurité','/formations-securite/aps'],['Sécurité incendie','/formations-securite/ssiap'],['Protection rapprochée','/formations-securite/a3p-apr'],['Dirigeant d’entreprise de sécurité privée','/despvaeouinitial'],['Chauffeur VTC','/vtc'],['BTS en alternance','/bts'],['Bachelors','/#bachelors'],['Mastères','/#masteres'],['Titres professionnels','/#titres-professionnels'],['Parcours sécurité en alternance','/parcoursalternance']]},
+    {title:'Financements',links:[['Financer ma formation','/financements'],['Estimer mon reste à charge','/financements#simulateur']]},
+    {title:'L’école',links:[['Notre école','/ecole'],['Nos centres','/centres'],['Planning','/planning'],['Entreprises','/entreprises'],['Club Partenaires','/club-partenaires'],['Questions fréquentes','/faq']]},
   ];
 
-  return <footer className="relative mt-20 overflow-hidden bg-academy-ink px-4 pb-10 pt-12 text-white">
-    <div className="absolute inset-0 opacity-80" aria-hidden="true"><div className="absolute -left-24 top-12 h-80 w-80 rounded-full bg-academy-gold/20 blur-3xl"/><div className="absolute right-0 top-0 h-96 w-96 translate-x-1/3 rounded-full bg-yellow-300/10 blur-3xl"/><div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-academy-gold/70 to-transparent"/></div>
-    <div className="relative page-container">
-      <div className="grid gap-10 py-12 lg:grid-cols-[1.2fr_2fr_.9fr]">
-        <div><Link href="/" className="inline-flex items-center gap-3 text-2xl font-black"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-academy-gold text-academy-gold-text shadow-gold">IA</span><span>Intégrale<br/><span className="text-academy-gold">Academy</span></span></Link><p className="mt-5 max-w-sm text-sm leading-7 text-stone-300">Centre de formation professionnelle spécialisé sécurité privée, sécurité incendie, VTC et BTS en alternance.</p><p className="mt-5 text-sm font-semibold text-stone-300">{contact.hours}</p></div>
-        <div className="grid gap-8 sm:grid-cols-3">{footerLinks.map(group=><div key={group.title}><h3 className="text-sm font-black uppercase tracking-[.18em] text-academy-gold">{group.title}</h3><ul className="mt-4 space-y-3 text-sm text-stone-300">{group.links.map(([label,href])=><li key={href}><Link href={href} className="transition hover:text-academy-gold">{label}</Link></li>)}</ul></div>)}</div>
-        <div className="rounded-[1.75rem] border border-white/10 bg-academy-surface/5 p-5"><div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-black uppercase tracking-[.18em] text-academy-gold">Coordonnées</h3><VerifiedBadge/></div><p className="mt-4 text-sm leading-7 text-stone-300"><Link href="tel:0422470768" className="font-black text-white hover:text-academy-gold">{contact.phone}</Link><br/><a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="font-black text-white hover:text-academy-gold">WhatsApp {contact.whatsapp}</a><br/>{contact.locations[0].address}</p><SocialLinks/><div className="mt-5 flex flex-wrap gap-3"><Link href="/contact" className="inline-flex text-sm font-black text-academy-gold hover:text-yellow-200">Nous contacter →</Link><Link href="/admin/ia" className="inline-flex items-center justify-center rounded-full border border-academy-gold/60 px-4 py-2 text-xs font-black uppercase tracking-[.16em] text-academy-gold transition hover:bg-academy-gold hover:text-academy-gold-text">Admin</Link></div></div>
+  return <footer className={footerStyles.footer} data-site-footer>
+    <div className="page-container">
+      <div className={footerStyles.main}>
+        <div className={footerStyles.identity}>
+          <Link href="/" aria-label="Retour à l’accueil Intégrale Academy" className={footerStyles.brand}>
+            <BrandSigle placement="footer"/>
+            <span className={footerStyles.wordmark}><span>INTÉGRALE</span><span>ACADEMY</span></span>
+          </Link>
+          <p className={footerStyles.expertise}>Centre de formation agréé Métiers de la sécurité privée, Formations professionnelles et Formations en alternance.</p>
+          <SocialLinks tone="dark"/>
+        </div>
+
+        <nav className={footerStyles.navigation} aria-label="Navigation du pied de page">
+          {footerLinks.map(group=><div className={footerStyles.navGroup} key={group.title}>
+            <h2 className={footerStyles.heading}>{group.title}</h2>
+            <ul>{group.links.map(([label,href])=><li key={href}>{group.title === 'Financements' ? <FooterFundingLink href={href}>{label}</FooterFundingLink> : <Link href={href}>{label}</Link>}</li>)}</ul>
+          </div>)}
+        </nav>
+
+        <aside className={footerStyles.contact} aria-labelledby="footer-contact-title">
+          <h2 id="footer-contact-title" className={footerStyles.heading}><TrainingActionLink href={INFORMATION_REQUEST_URL}>Parlons de votre projet</TrainingActionLink></h2>
+          <a href="tel:0422470768" className={footerStyles.phone}>{contact.phone}</a>
+          <p className={footerStyles.hours}>Standard téléphonique · {contact.hours}</p>
+          <TrainingActionLink href={INFORMATION_REQUEST_URL} className={footerStyles.contactLink}>Nous contacter <span aria-hidden="true">↗</span></TrainingActionLink>
+        </aside>
       </div>
-      <div className="flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-stone-400 md:flex-row md:items-center md:justify-between"><div className="space-y-2"><p>{legalRefs.join(' · ')}</p><p>Le site internet a été créé par SAS Intégrale Group - Clément Vaillant.</p></div><div className="flex flex-wrap gap-4"><Link href="/mentions-legales" className="hover:text-academy-gold">Mentions légales</Link><Link href="/politique-confidentialite" className="hover:text-academy-gold">Confidentialité</Link></div></div>
+
+      <section className={footerStyles.credentials} aria-label="Certification, autorisation et financements">
+        <div className={`${footerStyles.credential} ${footerStyles.qualityCredential}`}>
+          <div className={footerStyles.logoArea}>
+            <Image src="/images/certifications/qualiopi.png" alt="Qualiopi — processus certifié, République française" width={633} height={338} className={footerStyles.qualiopiLogo}/>
+          </div>
+          <div>
+            <p className={footerStyles.authorization}>Certificat Qualiopi n°03169 du 21/10/2024</p>
+            <p className={footerStyles.certificationText}>La certification qualité a été délivrée au titre de la ou des catégories d’actions suivantes : actions de formation, actions de formation en apprentissage, les actions permettant de faire valider les acquis de l'expérience (VAE)</p>
+            <Link href="/ecole#agrements" className={footerStyles.proofLink}>Nos certifications <span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
+        <div className={footerStyles.credential}>
+          <div className={footerStyles.logoArea}>
+            <Image src="/images/certifications/cnaps.jpg" alt="CNAPS — Conseil national des activités privées de sécurité" width={338} height={215} className={footerStyles.cnapsLogo}/>
+          </div>
+          <p className={footerStyles.authorization}>FOR-083-2027-02-08-20200755135</p>
+          <Link href="/ecole#references" className={footerStyles.proofLink}>Nos agréments et références <span aria-hidden="true">↗</span></Link>
+        </div>
+        <div className={footerStyles.credential}>
+          <div className={footerStyles.fundingLogos}>
+            <Link href="/financements#france-travail" aria-label="Financer sa formation avec France Travail"><Image src="/images/financements/france-travail.svg" alt="France Travail" width={386} height={358} className={footerStyles.franceTravailLogo}/></Link>
+            <Link href="/financements#entreprise-opco" aria-label="Financement entreprise et OPCO AKTO"><Image src="/images/financements/akto.svg" alt="AKTO" width={179} height={46} className={footerStyles.aktoLogo}/></Link>
+          </div>
+          <Link href="/financements" className={footerStyles.proofLink}>Les financements <span aria-hidden="true">↗</span></Link>
+        </div>
+      </section>
+
+      <section className={footerStyles.organization} aria-label="Identité et adresses de l’organisme">
+        <div className={footerStyles.company}>
+          <p><strong>Intégrale Sécurité Formations (SASU)</strong> - <span className={footerStyles.siren}>SIREN 840 899 884</span></p>
+          <a href="https://annuaire-entreprises.data.gouv.fr/etablissement/84089988400026" target="_blank" rel="noopener noreferrer" className={footerStyles.verifyCompany}>Vérifier l’entreprise <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul className={footerStyles.locations}>
+          <li><strong>Intégrale Academy Côte d’Azur</strong><br />{PUGET_ADDRESS}</li>
+          <li><strong>Intégrale Academy Paris</strong><br />{PARIS_ADDRESS}<br />{PARIS_LANDMARK}</li>
+        </ul>
+      </section>
+      <div className={footerStyles.bottom}>
+        <p>Site créé avec ❤️ par Clément VAILLANT</p>
+        <nav aria-label="Informations légales"><Link href="/mentions-legales">Mentions légales</Link><Link href="/politique-confidentialite">Confidentialité</Link><Link href="/admin/ia">Administration</Link></nav>
+      </div>
     </div>
   </footer>
 }
 export function Card({children}:{children:React.ReactNode}){return <div className="rounded-3xl bg-academy-surface p-6 shadow-card ring-1 ring-academy-line reveal">{children}</div>}
-export function FormationCard({title,desc,href,tags=[]}:{title:string;desc:string;href:string;tags?:string[]}){return <Card><div className="flex flex-wrap gap-2">{tags.map(t=><Badge key={t} tone="neutral">{t}</Badge>)}</div><h3 className="mt-5 text-xl font-black">{title}</h3><p className="mt-3 text-sm leading-6 text-academy-muted">{desc}</p><div className="mt-6 flex flex-wrap gap-2"><Button href={href}>Découvrir</Button><Button href="/contact" variant="ghost">Demander des informations</Button></div></Card>}
+export function FormationCard({title,desc,href,tags=[],illustration}:{title:string;desc:string;href:string;tags?:string[];illustration?:ManualIllustration}){return <Card>{illustration && <div className="mb-5 overflow-hidden rounded-2xl"><ManualArtwork illustration={illustration} /></div>}<div className="flex flex-wrap gap-2">{tags.map(t=><Badge key={t} tone="neutral">{t}</Badge>)}</div><h3 className="mt-5 text-xl font-black">{title}</h3><p className="mt-3 text-sm leading-6 text-academy-muted">{desc}</p><div className="mt-6 flex flex-wrap gap-2"><Button href={href}>Découvrir</Button><Button href="/contact" variant="ghost">Demander des informations</Button></div></Card>}
 export function FeatureCard({title,children}:{title:string;children:React.ReactNode}){return <Card><h3 className="text-lg font-black">{title}</h3><p className="mt-3 text-sm leading-6 text-academy-muted">{children}</p></Card>}
 export function StatCard({value,label}:{value:string;label:string}){return <div className="rounded-3xl border border-academy-line bg-academy-surface p-6 text-academy-ink shadow-card dark:border-white/10 dark:bg-academy-ink dark:text-white"><div className="text-3xl font-black text-academy-gold-strong dark:text-academy-gold">{value}</div><p className="mt-2 text-sm font-medium text-academy-muted dark:text-stone-200">{label}</p></div>}
-export function FAQ({items}:{items:{q:string;a:string}[]}){return <div className="mx-auto max-w-3xl space-y-4">{items.map(i=><details key={i.q} className="group overflow-hidden rounded-[1.35rem] border border-academy-line bg-academy-surface shadow-soft transition duration-300 open:border-academy-gold/45 open:shadow-card"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-base font-black leading-6 transition hover:bg-academy-bg/60 sm:p-6"><span>{i.q}</span><span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-academy-gold text-academy-gold-text transition duration-300 group-open:rotate-45" aria-hidden="true">+</span></summary><div className="px-5 pb-5 sm:px-6 sm:pb-6"><p className="border-t border-academy-line pt-4 text-sm font-medium leading-7 text-academy-muted sm:text-base">{i.a}</p></div></details>)}</div>}
+// All FAQ variants use the APS reference component.
 
-export function PremiumFAQSection({badge,title,description,items,contactHref='/contact',contactLabel='Je souhaite en savoir plus',callHref='tel:0422470768',callLabel='Être rappelé'}:{badge:string;title:React.ReactNode;description:React.ReactNode;items:{q:string;a:string}[];contactHref?:string;contactLabel?:string;callHref?:string;callLabel?:string}){return <section className="relative isolate overflow-hidden bg-[linear-gradient(135deg,#F7F1E6_0%,#FFFDF8_48%,#F2E6D1_100%)] py-14 lg:py-16"><div className="absolute left-0 top-0 -z-10 h-72 w-72 -translate-x-1/3 rounded-full bg-academy-gold/18 blur-3xl" aria-hidden="true"/><div className="absolute bottom-0 right-0 -z-10 h-96 w-96 translate-x-1/4 rounded-full bg-white/80 blur-3xl" aria-hidden="true"/><div className="page-container grid gap-7 lg:grid-cols-[0.78fr_1.22fr] lg:gap-10"><div className="reveal lg:sticky lg:top-28 lg:self-start"><span className="inline-flex rounded-full border border-academy-gold/30 bg-white/80 px-4 py-2 text-xs font-black uppercase tracking-[.24em] text-academy-gold-strong shadow-soft backdrop-blur">{badge}</span><h2 className="mt-4 text-3xl font-black tracking-tight text-academy-ink sm:text-4xl lg:text-[2.7rem] lg:leading-[1.05]">{title}</h2><p className="mt-4 max-w-xl text-base font-semibold leading-7 text-academy-muted">{description}</p><div className="mt-6 overflow-hidden rounded-[1.5rem] border border-academy-gold/35 bg-white/85 p-5 shadow-[0_20px_55px_rgba(92,64,16,.10)] backdrop-blur"><div className="flex items-start gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-academy-gold/20 text-lg" aria-hidden="true">☎️</span><div><h3 className="text-base font-black text-academy-ink">Besoin d’un renseignement ?</h3><p className="mt-1 text-sm font-semibold leading-6 text-academy-muted">Notre équipe peut vous accompagner avant votre inscription.</p></div></div><div className="mt-4 flex flex-wrap gap-2"><Button href={callHref}>{callLabel}</Button><Button href={contactHref} variant="ghost">{contactLabel}</Button></div></div></div><div className="grid gap-3 md:grid-cols-2 lg:gap-4">{items.map((item,index)=><details key={item.q} className="group reveal overflow-hidden rounded-[1.35rem] border border-academy-gold/20 bg-white/92 shadow-[0_14px_42px_rgba(54,43,24,.075)] transition duration-300 hover:-translate-y-0.5 hover:border-academy-gold/40 hover:shadow-[0_20px_60px_rgba(54,43,24,.11)] open:border-academy-gold/55 open:shadow-[0_24px_70px_rgba(54,43,24,.14)] md:open:col-span-2"><summary className="relative flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-[0.95rem] font-black leading-6 text-academy-ink transition sm:px-5 sm:py-4 sm:text-base"><span className="absolute inset-y-4 left-0 w-1 rounded-r-full bg-academy-gold opacity-0 transition group-open:opacity-100" aria-hidden="true"/><span className="flex items-start gap-3"><span className="hidden min-w-8 rounded-full bg-academy-bg px-2.5 py-1 text-center text-[0.68rem] font-black text-academy-gold-strong sm:inline-block">{String(index+1).padStart(2,'0')}</span><span>{item.q}</span></span><span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-academy-gold to-[#F6D77F] text-lg font-black text-academy-gold-text shadow-gold transition duration-300 group-open:rotate-180" aria-hidden="true"><span className="transition group-open:opacity-0">+</span><span className="absolute opacity-0 transition group-open:opacity-100">−</span></span></summary><div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-out group-open:grid-rows-[1fr]"><div className="overflow-hidden"><div className="px-4 pb-5 sm:px-5"><p className="border-t border-academy-line/80 pt-3 text-[0.95rem] font-medium leading-7 text-academy-muted sm:text-base sm:leading-8">{item.a}</p></div></div></div></details>)}</div></div></section>}
-export function LocationCard({name,address,detail}:{name:string;address:string;detail:string}){return <FeatureCard title={name}>{address}<br/>{detail}</FeatureCard>}
+export function LocationCard({name,address,detail,tags}:{name:string;address:string;detail:string;tags:string[]}) {
+  return <FeatureCard title={name}>
+    <CampusFormationTags tags={tags} />
+    <a className="underline underline-offset-2" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noopener noreferrer">{address}</a>
+    <br />{detail}
+  </FeatureCard>;
+}
 export function FinancingCard({title,children,href}:{title:string;children:React.ReactNode;href:string}){return <FeatureCard title={title}>{children}<br/><Link className="mt-4 inline-block font-bold text-academy-gold-strong" href={href}>En savoir plus →</Link></FeatureCard>}
 export function ProofBar(){const items=['Qualiopi','CNAPS','ADEF','SSIAP','INRS SST','UAI'];return <section className="border-y border-academy-line bg-academy-surface/70 px-4 py-4"><div className="page-container flex flex-wrap items-center justify-center gap-3 text-xs font-black uppercase tracking-[.18em] text-academy-muted">{items.map(item=><span key={item} className="rounded-full bg-academy-bg px-4 py-2">{item}</span>)}</div></section>}
-export function ConversionStrip(){return <section className="page-container py-8"><div className="grid gap-4 rounded-[2rem] bg-academy-surface p-5 shadow-soft ring-1 ring-academy-line md:grid-cols-3"><div><b className="text-academy-ink">Un doute sur la bonne formation ?</b><p className="mt-1 text-sm text-academy-muted">Un conseiller vérifie avec vous les prérequis, lieux, dates et financements.</p></div><div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-academy-green/10 font-black text-green-700">✓</span><p className="text-sm font-semibold text-academy-muted">Réponse orientée inscription, sans engagement.</p></div><div className="flex flex-wrap items-center justify-start gap-2 md:justify-end"><Button href="/contact">Demander des informations</Button><Button href="tel:0422470768" variant="secondary">Être rappelé</Button></div></div></section>}
+export function ConversionStrip({theme='gold'}:{theme?:UiAccent}){const styles=premiumFaqThemes[theme];const actionVariant:ButtonVariant=theme==='gold'?'primary':theme;const callbackVariant:ButtonVariant=theme==='gold'?'secondary':theme;return <section className="page-container py-8"><div className="grid gap-4 rounded-[2rem] bg-academy-surface p-5 shadow-soft ring-1 ring-academy-line md:grid-cols-3"><div><b className="text-academy-ink">Un doute sur la bonne formation ?</b><p className="mt-1 text-sm text-academy-muted">Un conseiller vérifie avec vous les prérequis, lieux, dates et financements.</p></div><div className="flex items-center gap-3"><span className={`grid h-11 w-11 place-items-center rounded-2xl font-black ${styles.check}`}>✓</span><p className="text-sm font-semibold text-academy-muted">Réponse orientée inscription, sans engagement.</p></div><div className="flex flex-wrap items-center justify-start gap-2 md:justify-end"><Button href="/contact" variant={actionVariant}>Demander des informations</Button><Button href="tel:0422470768" variant={callbackVariant}>Être rappelé</Button></div></div></section>}
 
 const splitFeatures = [
   {
@@ -217,7 +333,7 @@ const packCards = [
     title: 'Créer mon projet formation',
     subtitle: 'Lancez votre parcours de A à Z',
     theme: 'violet',
-    steps: ['Projet', 'Financement', 'Dossier', 'RDV'],
+    steps: ['Projet', 'Financement', 'Dossier', 'Rendez-vous téléphonique'],
   },
   {
     title: 'Accéder au financement',
@@ -319,5 +435,3 @@ export function VisualJourneyShowcase(){return <section className="page-containe
     </div>
   </article>
 </section>}
-
-export function StickyMobileCTA(){return <div className="fixed inset-x-0 bottom-0 z-40 border-t border-academy-line bg-academy-surface/95 p-3 shadow-soft backdrop-blur md:hidden"><div className="mx-auto grid max-w-md grid-cols-2 gap-2"><Button href="tel:0422470768" variant="ghost">Appeler</Button><Button href="/contact">Infos</Button></div></div>}

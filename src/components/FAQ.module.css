@@ -1,0 +1,32 @@
+/* Light reference panels stay legible independently of the parent page's theme. */
+.list { --text-main: 23 19 13; --text-muted: 70 58 42; --border: 214 199 174; --background: 246 240 228; --surface: 255 251 243; --accent-strong: 139 88 18; --accent-text: 31 22 10; color: rgb(var(--text-main)); color-scheme: light; }
+.list { align-self: start; align-content: start; }
+.list .item { min-width: 0; }
+.list .summary { padding: 16px; gap: 12px; font-size: .95rem; font-weight: 900; line-height: 24px; }
+.list .summary::-webkit-details-marker { display: none; }
+.list .answer { margin: 0; padding: 12px 0 0; font-size: .95rem; font-weight: 500; line-height: 28px; }
+.answer p { max-width: 80ch; margin: 0; }
+.answer p + p { margin-top: .85em; }
+.answerLinks { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 12px 0 0; padding: 0; list-style: none; }
+.answerLinks li { min-width: 0; max-width: 100%; }
+.answerLinks a { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; padding-block: 6px; color: var(--faq-focus, rgb(var(--accent-strong))); font-size: .95rem; font-weight: 750; line-height: 1.5; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.answerLinks a:hover { text-decoration-thickness: 2px; }
+.answerLinks a > span { flex-shrink: 0; }
+.list.list a:focus-visible, .list.list summary:focus-visible { outline: 3px solid var(--faq-focus, rgb(var(--accent-strong))); outline-offset: -3px; }
+@media (min-width: 640px) {
+  .list .summary { padding: 16px 20px; font-size: 16px; }
+  .list .answer { font-size: 16px; line-height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .list * { transition: none !important; animation: none !important; }
+  .list .item:hover { transform: none; }
+}
+
+/* Keep the APS layout, but use the host page's selected accent for focus. */
+.list[data-faq-theme='gold'] { --faq-focus: rgb(var(--accent-strong)); }
+.list[data-faq-theme='blue'] { --faq-focus: #2563eb; }
+.list[data-faq-theme='green'] { --faq-focus: #059669; }
+.list[data-faq-theme='red'] { --faq-focus: #dc2626; }
+.list[data-faq-theme='orange'] { --faq-focus: #ea580c; }
+.list[data-faq-theme='violet'] { --faq-focus: #7c3aed; }
+.list[data-faq-theme='bts'] { --faq-focus: rgb(var(--bts-700)); }

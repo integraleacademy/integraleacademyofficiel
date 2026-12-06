@@ -1,0 +1,35 @@
+.benefits { width: var(--site-content-width); margin-inline: auto; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.card { min-width: 0; overflow: hidden; border-radius: 24px; border: 1px solid var(--mos-line); background: var(--mos-surface); }
+.benefitScene { position: relative; aspect-ratio: 16 / 10; overflow: hidden; margin: 0; border-bottom: 1px solid var(--mos-line); }
+.benefitScene figcaption { position: absolute; bottom: 16px; left: 20px; max-width: calc(100% - 40px); border-radius: 999px; padding: 7px 13px; background: #fff; color: #142b43; font-size: 11px; font-weight: 750; box-shadow: 0 5px 20px #142b4312; }
+.benefitScene img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.copy { padding: 28px; }
+.badge { display: inline-block; border-radius: 999px; padding: 6px 11px; color: #204fab; background: #e9f1ff; font-size: 11px; font-weight: 750; line-height: 1.5; }
+.copy h3 { margin: 16px 0; font-size: clamp(25px, 2.5vw, 32px); }
+.copy h3 span { color: var(--mos-blue); }
+.copy > p { margin: 0; color: var(--mos-muted); font-size: 14px; line-height: 1.8; }
+.copy > .condition { margin-top: 14px; color: var(--mos-ink); font-size: 12px; font-weight: 700; }
+.detail { display: flex; align-items: center; gap: 9px; margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--mos-line); color: var(--mos-ink); font-size: 12px; font-weight: 650; }
+.detail > span { color: var(--mos-blue); }
+.extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-top: 26px; }
+.extras article { display: flex; align-items: flex-start; gap: 13px; padding: 20px 0; border-top: 1px solid var(--mos-line); }
+.extras article > span { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--mos-soft); color: var(--mos-blue); font-size: 10px; font-weight: 750; }
+.extras h3 { margin: 4px 0 7px; font-size: 15px; }
+.extras p { margin: 0; color: var(--mos-muted); font-size: 12px; line-height: 1.7; }
+@media (max-width: 950px) {
+  .copy { padding: 24px; }
+  .extras { gap: 16px; }
+  .extras article { gap: 9px; }
+}
+@media (max-width: 700px) {
+  .cards { grid-template-columns: 1fr; }
+  .extras { grid-template-columns: 1fr; gap: 0; padding-top: 20px; }
+  .extras article { padding-block: 17px; }
+}
+@media (max-width: 600px) {
+  .benefitScene figcaption { font-size: 10px; left: 16px; bottom: 12px; }
+  .copy { padding: 23px 21px; }
+  .copy h3 { font-size: 27px; }
+  .detail { font-size: 11px; }
+}

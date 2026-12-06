@@ -1,18 +1,21 @@
-import { listSessions } from '@/lib/training-data';
-import { isPublicUpcomingSession } from '@/lib/public-sessions';
+import { createPageMetadata } from '@/lib/seo';
+import { loadPlanningSessions } from '@/lib/planning-sessions';
+import { parseSessionLocationFilter } from '@/lib/session-location-filter';
 import { PlanningClient } from './PlanningClient';
 
 export const dynamic = 'force-dynamic';
+export const metadata = createPageMetadata('/planning');
 
-export const metadata = {
-  title: 'Planning des prochaines formations',
-  description: 'Consultez les prochaines sessions APS, A3P, DESP, SSIAP 1, VTC et BTS en alternance chez Intégrale Academy.',
-};
-
-export default async function Page() {
-  const sessions = (await listSessions())
-    .filter(isPublicUpcomingSession)
-    .sort((a: any, b: any) => +new Date(a.startDate) - +new Date(b.startDate));
-
-  return <PlanningClient initialSessions={JSON.parse(JSON.stringify(sessions))} />;
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const params = await searchParams;
+  const initialLocation = parseSessionLocationFilter(params.lieu);
+  const formation = typeof params.formation === 'string' ? params.formation : undefined;
+  const parcours = typeof params.parcours === 'string' ? params.parcours : undefined;
+  const requestedSession = formation === 'vtc' && typeof params.session === 'string' ? params.session : undefined;
+  const allDates = params.dates === 'toutes';
+  const publicSessions = await loadPlanningSessions();
+  return <PlanningClient key={[initialLocation, formation, parcours, allDates, requestedSession].join('/')}
+    initialLocation={initialLocation} requestedFormation={formation} requestedCourse={parcours} allDates={allDates}
+    requestedSession={requestedSession} initialSessions={JSON.parse(JSON.stringify(publicSessions))} />;
 }
+

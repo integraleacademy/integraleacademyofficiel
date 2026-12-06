@@ -29,35 +29,37 @@ model Training {
 }
 
 model TrainingSession {
-  id              String                @id @default(cuid())
-  trainingId      String
-  training        Training              @relation(fields: [trainingId], references: [id], onDelete: Cascade)
+  id         String   @id @default(cuid())
+  trainingId String
+  training   Training @relation(fields: [trainingId], references: [id], onDelete: Cascade)
 
-  title           String
-  startDate       DateTime
-  endDate         DateTime
-  examDate        DateTime?
-  remoteStartDate DateTime?
-  remoteEndDate   DateTime?
-  onsiteStartDate DateTime?
-  onsiteEndDate   DateTime?
-  priceCents      Int?
-  priceLabel      String?
-  location        String?
-  status          TrainingSessionStatus @default(OPEN)
-  seatsTotal      Int?
-  seatsLeft       Int?
-  showSeatsLeft   Boolean               @default(true)
-  durationLabel   String?
-  registrationUrl String?
-  fundingNotes    String?
-  publicNotes     String?
-  internalNotes   String?
-  sortOrder       Int                   @default(0)
-  isHighlighted   Boolean               @default(false)
+  title             String
+  startDate         DateTime
+  endDate           DateTime
+  inPersonStartDate DateTime?
+  inPersonEndDate   DateTime?
+  inPersonFirstEndDate DateTime?
+  inPersonResumeDate   DateTime?
+  remoteStartDate   DateTime?
+  remoteEndDate     DateTime?
+  examDate          DateTime?
+  priceCents        Int?
+  priceLabel        String?
+  location          String?
+  status            TrainingSessionStatus @default(OPEN)
+  seatsTotal        Int?
+  seatsLeft         Int?
+  showSeatsLeft     Boolean               @default(true)
+  durationLabel     String?
+  registrationUrl   String?
+  fundingNotes      String?
+  publicNotes       String?
+  internalNotes     String?
+  sortOrder         Int                   @default(0)
+  isHighlighted     Boolean               @default(false)
 
-  createdAt       DateTime              @default(now())
-  updatedAt       DateTime              @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model ChatLead {
@@ -79,4 +81,34 @@ model ChatConversationLog {
   selectedKnowledgeFiles String?
   selectedSessions       String?
   createdAt              DateTime @default(now())
+}
+
+model ApsGalleryPhoto {
+  id        String   @id @default(cuid())
+  gallery   String
+  slot      Int
+  caption   String
+  image     Bytes
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([gallery, slot])
+}
+
+model GoogleReview {
+  id           String   @id @default(cuid())
+  sourceId     String   @unique
+  author       String
+  rating       Int
+  originalText String   @default("")
+  excerpt      String   @default("")
+  categories   String[] @default([])
+  sourceUrl    String
+  reviewedAt   DateTime?
+  published    Boolean  @default(true)
+  featured     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([published, rating])
 }
