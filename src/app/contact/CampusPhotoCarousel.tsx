@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { campusPhotos } from '@/data/campus-photos';
+import { locations } from '@/data/locations';
 import { schoolVisitCampuses, type SchoolVisitCampus } from '@/lib/school-visit';
 import { GalleryIcon, usePhotoViewer } from '../ecole/SchoolGallery';
 import styles from './contact.module.css';
@@ -16,6 +17,19 @@ const covers = {
   puget: { hero: pugetReception, card: campusPhotos.puget[3] },
   paris: { hero: campusPhotos.paris[1], card: campusPhotos.paris[0] },
 };
+
+export function ContactCampusGallery() {
+  const [campus, setCampus] = useState<SchoolVisitCampus>('puget');
+  const galleryId = useId();
+
+  return <div className={styles.heroGallery} data-contact-reveal>
+    <div className={styles.campusChooser} role="group" aria-label="Choisir le centre à découvrir">
+      {locations.map(({ id }) => <button key={id} type="button" aria-controls={galleryId}
+        aria-pressed={campus === id} onClick={() => setCampus(id)}>{schoolVisitCampuses[id]}</button>)}
+    </div>
+    <div id={galleryId}><CampusPhotoCarousel key={campus} campus={campus} hero /></div>
+  </div>;
+}
 
 export function CampusPhotoCarousel({ campus, hero = false }: { campus: SchoolVisitCampus; hero?: boolean }) {
   const city = schoolVisitCampuses[campus];
@@ -53,13 +67,16 @@ export function CampusPhotoCarousel({ campus, hero = false }: { campus: SchoolVi
         }}>
         {photos.map((photo, index) => <div key={photo.src} className={styles.photoSlide}>
           <Image src={photo.src} alt={photo.alt} fill draggable={false} priority={hero && index === 0}
-            sizes={hero ? '(max-width: 800px) 46vw, (min-width: 1500px) 340px, 25vw' : '(max-width: 760px) 94vw, (min-width: 1500px) 620px, 46vw'} />
+            sizes={hero ? '(max-width: 860px) 94vw, (min-width: 1520px) 780px, 52vw' : '(max-width: 760px) 94vw, (min-width: 1520px) 680px, 46vw'} />
         </div>)}
       </div>
       <button type="button" className={styles.previousPhoto} aria-controls={trackId} aria-label={`Photo précédente du centre de ${city}`} onClick={() => show(active - 1)}><GalleryIcon kind="previous" /></button>
       <button type="button" className={styles.nextPhoto} aria-controls={trackId} aria-label={`Photo suivante du centre de ${city}`} onClick={() => show(active + 1)}><GalleryIcon kind="next" /></button>
       <div className={styles.photoCaption}>
-        {hero ? <a href={`#centre-${campus}`} aria-label={`Accès et formations du centre de ${city}`}>{city}<span aria-hidden="true">↓</span></a> : <strong>{photos[active].title}</strong>}
+        {hero ? <>
+          <strong>{photos[active].title}</strong>
+          <a href={`#centre-${campus}`} aria-label={`Accès et formations du centre de ${city}`}>Accès au centre <span aria-hidden="true">↓</span></a>
+        </> : <strong>{photos[active].title}</strong>}
         <span className={hero ? 'sr-only' : styles.photoCount} aria-live="polite" aria-atomic="true"><span className="sr-only">Photo </span>{active + 1} / {photos.length}</span>
       </div>
       {!hero && <button type="button" className={styles.expandPhoto} aria-label={`Agrandir la photo de ${city}`} onClick={event => open(active, event.currentTarget)}><GalleryIcon kind="expand" /></button>}
