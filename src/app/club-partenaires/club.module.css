@@ -96,7 +96,7 @@
 .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .form label:not([hidden]) { display: grid; align-content: start; gap: .4rem; color: var(--club-ink); font-size: .94rem; font-weight: 680; }
 .fullField, .privacy, .error, .sendButton { grid-column: 1 / -1; }
-.form input, .form select {
+.form input:not([type='hidden']), .form select {
   display: block;
   min-width: 0;
   width: 100%;

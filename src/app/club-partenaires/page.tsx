@@ -3,8 +3,10 @@ import Image from 'next/image';
 import { CatalogueHero } from '@/components/CatalogueHero';
 import { PlanningIcon, type PlanningIconName } from '@/components/PlanningIcon';
 import { contactInfo } from '@/data/locations';
+import { getPrisma } from '@/lib/db';
 import { createPageMetadata } from '@/lib/seo';
 import { MembershipForm } from './MembershipForm';
+import { membershipErrorMessage, requestIdPattern } from './membership';
 import styles from './club.module.css';
 
 export const metadata = createPageMetadata('/club-partenaires');
@@ -32,8 +34,16 @@ const opportunities: { title: string; text: string; icon: PlanningIconName }[] =
 const schoolEmail = 'ecole@integraleacademy.com';
 const emailHref = `mailto:${schoolEmail}?subject=${encodeURIComponent('Demande d’adhésion au Club Partenaires')}&body=${encodeURIComponent('Bonjour,\n\nJe souhaite rejoindre le Club Partenaires Intégrale Academy.\n\nMon entreprise : \nMon nom : \nLa première action qui m’intéresse : \n\nMerci et à bientôt,')}`;
 
-export default function PartnersClubPage() {
+export default async function PartnersClubPage({ searchParams }: {
+  searchParams: Promise<{ demande?: string; erreur?: string }>;
+}) {
+  const { demande, erreur } = await searchParams;
   const formAvailable = Boolean(process.env.DATABASE_URL);
+  let received = false;
+  if (typeof demande === 'string' && requestIdPattern.test(demande) && formAvailable) {
+    const db = await getPrisma();
+    received = Boolean(await db?.chatLead.findUnique({ where: { id: `club-${demande}` }, select: { id: true } }).catch(() => null));
+  }
   return (
     <div className={styles.page}>
       <CatalogueHero
@@ -93,7 +103,7 @@ export default function PartnersClubPage() {
           </div>
           <div className={styles.formCard}>
             <h3 className={styles.formTitle}>Votre demande d’adhésion</h3>
-            {formAvailable ? <MembershipForm requestId={randomUUID()} /> : (
+            {formAvailable ? <MembershipForm requestId={randomUUID()} received={received} initialError={membershipErrorMessage(erreur)} /> : (
               <>
                 <p>Présentez-nous votre entreprise et l’action qui vous intéresse. L’équipe vous répondra pour convenir d’un premier échange.</p>
                 <a className={styles.sendButton} href={emailHref}>Envoyer ma demande par e-mail <PlanningIcon name="arrow" /></a>
