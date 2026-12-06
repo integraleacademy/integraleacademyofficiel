@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { birdContours } from '@/components/launch-bird';
 import { campusPhotos } from '@/data/campus-photos';
 import { locations } from '@/data/locations';
@@ -20,10 +20,17 @@ const journey = 'M138.6 68 C180 73 179 148 208 192.5';
 export function CampusExplorer() {
   const [selected, setSelected] = useState<Campus | null>(null);
   const [arrived, setArrived] = useState<Campus | null>(null);
+  const choices = useRef<HTMLFieldSetElement>(null);
   const route = useRef<SVGPathElement>(null);
   const trail = useRef<SVGPathElement>(null);
   const bird = useRef<SVGGElement>(null);
   const progress = useRef<number | null>(null);
+
+  // Native radios remember a choice made before the interactive map has hydrated.
+  useLayoutEffect(() => {
+    const picked = choices.current?.querySelector<HTMLInputElement>('input:checked')?.value;
+    if (picked === 'puget' || picked === 'paris') setSelected(picked);
+  }, []);
 
   useEffect(() => {
     const path = route.current, mark = bird.current, ink = trail.current;
@@ -74,10 +81,12 @@ export function CampusExplorer() {
       <div className={home.heroCopy}>
         <h1 id="centres-title">Nos centres sur la Côte d’Azur <em>et à Paris</em></h1>
         <p>Retrouvez les formations, les dates et les informations d’accès de chaque centre. Notre école principale se situe à Puget-sur-Argens. Le DESP et les deux mastères en intelligence artificielle sont proposés à Paris et à Puget-sur-Argens.</p>
-        <div className={styles.choices} role="group" aria-label="Choisir un centre sur la carte">
-          {locations.map(({ id }) => <button key={id} type="button" aria-pressed={selected === id} aria-controls="apercu-centre"
-            onClick={() => setSelected(id)}>{stops[id].label}</button>)}
-        </div>
+        <fieldset ref={choices} className={styles.choices} aria-label="Choisir un centre sur la carte">
+          {locations.map(({ id }) => <label key={id}>
+            <input id={`campus-map-${id}`} type="radio" name="campus-map" value={id} aria-controls="apercu-centre" onChange={() => setSelected(id)} />
+            <span>{stops[id].label}</span>
+          </label>)}
+        </fieldset>
         <noscript><p><a href="#centre-cote-azur">Centre Côte d’Azur</a> · <a href="#centre-paris">Centre de Paris</a></p></noscript>
       </div>
       <div className={styles.scene}>
@@ -90,18 +99,16 @@ export function CampusExplorer() {
           <path d={franceOutline} fill="url(#campus-land)" stroke="#92a8ac" strokeWidth=".8" />
           <path ref={route} d={journey} fill="none" stroke="#e0c58d" strokeDasharray="2 4.5" strokeLinecap="round" />
           <path ref={trail} d={journey} pathLength="1" fill="none" stroke="#eecb83" strokeWidth="1.7" strokeDasharray="0 1" />
-          {locations.map(({ id, planningKey: key }) => {
+          {locations.map(({ id }) => {
             const { x, y, label } = stops[id];
-            return <a key={id} href={`#centre-${key}`} aria-label={`Voir ${label} sur la carte`}
-              onClick={event => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                event.preventDefault(); setSelected(id);
-              }} className={styles.pin} data-current={selected === id || undefined}>
-              <rect x={x - (id === 'paris' ? 53 : 132)} y={y - 18} width={id === 'paris' ? 72 : 150} height="44" fill="transparent" />
+            return <g key={id} className={styles.pin} data-current={selected === id || undefined}>
               <circle className={styles.pinHalo} cx={x} cy={y} r="7" />
               <circle cx={x} cy={y} r="2.8" fill="#ffdd96" />
               <text x={id === 'paris' ? x - 12 : x + 7} y={id === 'paris' ? y + 3 : y + 17} textAnchor="end">{label}</text>
-            </a>;
+              <foreignObject x={x - (id === 'paris' ? 53 : 132)} y={y - 18} width={id === 'paris' ? 72 : 150} height="44">
+                <label htmlFor={`campus-map-${id}`} title={`Voir ${label} sur la carte`} aria-hidden="true" />
+              </foreignObject>
+            </g>;
           })}
           <g ref={bird} className={styles.mapBird} fill="#ffdc91" opacity="0" aria-hidden="true">
             {birdContours.map(d => <path key={d} d={d} />)}
