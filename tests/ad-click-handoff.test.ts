@@ -37,7 +37,9 @@ test('acceptation, refus et absence de clic restent distincts et les liens ne tr
   const params = new URLSearchParams('gclid=Case_A-9');
   assert.equal(middleware(request('/?gclid=Case_A-9')).cookies.getAll().length, 0);
   assert.equal(destination('/demande-informations-formations', grantedAdSession(readAdClick(params))).get('gclid'), 'Case_A-9');
-  assert.equal(destination('/demande-informations-formations').has('gclid'), false);
+  assert.deepEqual(Object.fromEntries(destination('/demande-informations-formations')), { ia_ads: 'off' });
+  assert.deepEqual(Object.fromEntries(destination('/demande-informations-formations?gclid=Unapproved&formation=APS')), { formation: 'APS', ia_ads: 'off' });
+  assert.equal(middleware(request('/vtc?gclid=Ignored', 'denied')).cookies.getAll().length, 0);
   assert.deepEqual(Object.fromEntries(destination('/demande-informations-formations?gclid=ABC&mail=test&redirect=https://example.com', 'denied')), { ia_ads: 'off' });
   assert.equal(destination('/demande-informations-formations?wbraid=Another', grantedAdSession(readAdClick(params))).has('gclid'), false);
 });
