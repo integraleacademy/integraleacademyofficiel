@@ -5,3 +5,4 @@ dist/
 .env*
 !.env.example
 public/responsive-images/
+public/documents/doubles-pages/

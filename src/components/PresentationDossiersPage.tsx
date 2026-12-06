@@ -1,6 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { PresentationDossier } from '@/data/presentation-dossiers';
+import { Apply } from './AcademicCourseLayout';
+import { AdviserContactPanel, BtsQuestionsPanel } from './AdviserContactPanel';
+import adviser from './BtsMosExperience.module.css';
 import { DossierGallery } from './DossierGallery';
 import { PlanningIcon } from './PlanningIcon';
 import styles from './PresentationDossiers.module.css';
@@ -15,15 +18,11 @@ export function PresentationDossiersPage({ variant, dossiers }: Props) {
   const hero = isBts ? {
     edition: 'Brochures · Rentrée 2027',
     title: 'Les BTS', emphasis: 'en alternance',
-    description: 'Consultez les brochures de nos BTS pour comparer les programmes, le rythme d’alternance et les débouchés de chaque formation.',
     image: '/images/formation-scenes-manuel/bts-campus-mixte.webp',
-    otherLabel: 'Brochures pro', otherHref: '/dossiersfc',
   } : {
     edition: 'Brochures · Édition 2027',
     title: 'Les formations', emphasis: 'professionnelles',
-    description: 'Sécurité privée, sécurité incendie ou conduite VTC. Retrouvez les programmes, les prérequis et les financements dans nos brochures en libre accès.',
     image: '/images/formation-scenes-manuel/aps-atelier-radio.webp',
-    otherLabel: 'Brochures BTS', otherHref: '/dossiersbts',
   };
 
   return <div className={styles.page} data-collection={variant}>
@@ -32,10 +31,9 @@ export function PresentationDossiersPage({ variant, dossiers }: Props) {
         <div className={styles.heroCopy}>
           <p className={styles.edition}>{hero.edition}</p>
           <h1 id="collection-title">{hero.title} <em>{hero.emphasis}</em></h1>
-          <p className={styles.intro}>{hero.description}</p>
           <div className={styles.actions}>
             <a className={styles.primary} href="#dossiers">Voir les brochures <PlanningIcon name="arrow" className={styles.down} /></a>
-            <Link className={styles.secondary} href={hero.otherHref}>{hero.otherLabel} <PlanningIcon name="arrow" /></Link>
+            {!isBts && <Link className={styles.secondary} href="/dossiersbts">Brochures BTS <PlanningIcon name="arrow" /></Link>}
           </div>
         </div>
         <div className={styles.heroArt}>
@@ -46,24 +44,23 @@ export function PresentationDossiersPage({ variant, dossiers }: Props) {
 
     <DossierGallery dossiers={dossiers} isBts={isBts} />
 
-    <section className={styles.nextStep} aria-labelledby="next-step-title">
-      <div className={`page-container ${styles.nextInner}`}>
-        <div>
-          <p className={styles.kicker}>{isBts ? 'Admissions BTS' : 'Votre projet de formation'}</p>
-          <h2 id="next-step-title">{isBts ? <>Préparez votre <em>candidature.</em></> : <>Besoin d’aide pour <em>choisir&nbsp;?</em></>}</h2>
-          <p className={styles.nextCopy}>{isBts
-            ? 'Retrouvez les dates et le dossier de candidature pour la rentrée 2027. Pour une entrée tardive en 2026, contactez l’équipe BTS.'
-            : 'Vérifiez les prochaines dates ou échangez avec notre équipe pour choisir la formation qui correspond à votre projet.'}</p>
+    <div className={adviser.page}>
+      <section className={`${adviser.section} ${adviser.admission}`} aria-labelledby="dossier-contact-title">
+        <div className={`${adviser.container} ${styles.adviserInner}`}>
+          {isBts ? (
+            <BtsQuestionsPanel titleId="dossier-contact-title" emailHref="mailto:aurelie@integraleacademy.com?subject=Question%20sur%20un%20BTS">
+              Aurélie BAYARD-CHAUSSEZ, responsable des BTS, vous accompagne dans le choix de votre BTS et la préparation de votre candidature pour septembre 2027. Vous pouvez aussi la contacter pour une entrée tardive en 2026.
+            </BtsQuestionsPanel>
+          ) : (
+            <AdviserContactPanel audience="professional">
+              <p className={adviser.eyebrow}>Votre projet de formation</p>
+              <h2 id="dossier-contact-title">Vos questions ont<br /><span>un visage</span></h2>
+              <p>Cassandre MENARD, responsable commerciale, vous renseigne sur les prérequis, les dates de session et le financement de votre formation.</p>
+              <Apply href="/planning">Voir le planning</Apply>
+            </AdviserContactPanel>
+          )}
         </div>
-        <div className={styles.actions}>
-          {isBts
-            ? <a className={styles.primary} href="https://admissions.integraleconnect.com/" target="_blank" rel="noopener noreferrer">Accéder aux admissions 2027 <PlanningIcon name="arrow" className={styles.external} /></a>
-            : <>
-              <Link className={styles.primary} href="/planning">Voir le planning <PlanningIcon name="calendar" /></Link>
-              <Link className={styles.secondary} href="/contact">Être conseillé <PlanningIcon name="arrow" /></Link>
-            </>}
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </div>;
 }

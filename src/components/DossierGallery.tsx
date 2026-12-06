@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useRef, useState } from 'react';
-import type { PresentationDossier } from '@/data/presentation-dossiers';
+import { brochureSpreadHref, type PresentationDossier } from '@/data/presentation-dossiers';
 import identity from './BtsIdentity.module.css';
 import { PlanningIcon } from './PlanningIcon';
 import styles from './PresentationDossiers.module.css';
@@ -10,7 +10,7 @@ import styles from './PresentationDossiers.module.css';
 function DossierCard({ dossier }: { dossier: PresentationDossier }) {
   const { id, label, title, description, image, href, btsCode } = dossier;
   return <a id={id} data-dossier-card data-bts={btsCode} className={`${styles.card} ${btsCode ? identity.identity : ''}`}
-    href={href} target="_blank" rel="noopener noreferrer" aria-label={`Consulter la brochure ${label}, ${title} (PDF, nouvel onglet)`}>
+    href={brochureSpreadHref(href)} target="_blank" rel="noopener noreferrer" aria-label={`Consulter la brochure ${label}, ${title} (PDF, nouvel onglet)`}>
     <div className={styles.coverWell}>
       <Image src={image} alt="" width={560} height={795} loading="lazy" sizes="(max-width: 520px) 76px, 138px" className={styles.cover} />
     </div>

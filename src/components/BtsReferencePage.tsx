@@ -18,7 +18,7 @@ import { btsRhythms, type BtsCode } from '@/data/btsRhythms';
 import type { BtsTrainingHighlight } from '@/components/BtsTrainingGrid';
 import { CourseJourney } from '@/components/CourseJourney';
 import { TrainingPresentationFilm } from '@/components/TrainingPresentationFilm';
-import { AurelieContactPanel } from '@/components/AurelieContactPanel';
+import { BtsQuestionsPanel } from '@/components/AdviserContactPanel';
 import { TrainingSectionNavigation } from '@/components/TrainingSectionNavigation';
 import { TrainingReferencePage, TrainingReferenceHero } from '@/components/TrainingReferenceLayout';
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
@@ -294,13 +294,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
           <a className={styles.textLink} href={`#${preparationId}`}>{isMos ? 'Comprendre les démarches de carte professionnelle' : 'Préparer mes démarches en entreprise'} <Arrow /></a>
         </Disclosure>
         <BtsPreparationPanel id={preparationId} course={course} isMos={isMos} schoolDays={rhythm.schoolDays} contactHref={contactHref} />
-        <AurelieContactPanel id={`contact-${code}`} audience="bts" emailHref={email}>
-          <p className={styles.eyebrow}>Un interlocuteur pour vous et votre famille</p>
-          <h2>Vos questions ont<br /><span>un visage</span></h2>
-          <p>Votre projet, le choix du format, la candidature ou le contrat : Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, vous aide à comprendre la suite, avant toute décision définitive.</p>
-          <div className={styles.parentTrust}><span>Diplôme d’État</span><span>Suivi pédagogique</span><span>Équipe identifiée</span></div>
-          <Apply href={ADMISSIONS_URL}>Déposer ma candidature</Apply>
-        </AurelieContactPanel>
+        <BtsQuestionsPanel id={`contact-${code}`} emailHref={email} />
       </div>
     </section>
 

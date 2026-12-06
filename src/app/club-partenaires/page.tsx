@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Apply } from '@/components/AcademicCourseLayout';
-import { AurelieContactPanel } from '@/components/AurelieContactPanel';
+import { AdviserContactPanel } from '@/components/AdviserContactPanel';
 import adviser from '@/components/BtsMosExperience.module.css';
 import { PageSectionNavigation, type PageChapter } from '@/components/PageSectionNavigation';
 import navigation from '@/components/PageSectionNavigation.module.css';
@@ -192,12 +192,12 @@ export default async function PartnersClubPage({ searchParams }: {
       <div className={adviser.page}>
         <section id="contact-aurelie" className={`${adviser.section} ${adviser.admission}`} aria-labelledby="contact-title">
           <div className={`${adviser.container} ${styles.advisorInner}`}>
-            <AurelieContactPanel audience="club" emailHref={emailHref}>
+            <AdviserContactPanel audience="club" emailHref={emailHref}>
               <p className={adviser.eyebrow}>Relations entreprises · Intégrale Academy</p>
               <h2 id="contact-title">Votre contact<br /><span>au Club Partenaires</span></h2>
               <p>Aurélie BAYARD-CHAUSSEZ, chargée des relations clients d’Intégrale Academy, accompagne les entreprises du club. Contactez-la pour présenter une offre d’alternance, organiser une visite ou proposer le thème d’une prochaine rencontre.</p>
               <Apply href="#rejoindre">Demander à rejoindre le club</Apply>
-            </AurelieContactPanel>
+            </AdviserContactPanel>
           </div>
         </section>
       </div>
