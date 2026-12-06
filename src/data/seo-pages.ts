@@ -182,7 +182,7 @@ export const seoPages: Record<string, SeoPage> = {
   },
   '/club-partenaires': {
     title: 'Le Club Partenaires',
-    description: 'Rencontrez les entreprises du territoire et les étudiants d’Intégrale Academy à Puget-sur-Argens. Découvrez les petits déjeuners du Club et proposez votre première action.',
+    description: 'À Puget-sur-Argens, rejoignez le Club Partenaires d’Intégrale Academy pour rencontrer des alternants, accueillir une visite, animer un atelier ou échanger entre employeurs.',
     label: 'Club Partenaires', noindex: true,
   },
   '/contact': {

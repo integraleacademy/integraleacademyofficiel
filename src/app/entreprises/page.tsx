@@ -157,6 +157,13 @@ export default function EntreprisesPage() {
           <Link href={`#${solution.id}`}>{solution.cta}<Icon name="arrow" /></Link>
         </article>)}</div>
         <p className={styles.disclaimer}>Coûts et prises en charge indicatifs, à confirmer selon la situation du candidat, les aides en vigueur et l’accord du financeur.</p>
+        <aside className={styles.clubInvite} aria-labelledby="club-entreprises-title">
+          <div>
+            <h3 id="club-entreprises-title">Le Club Partenaires Intégrale Academy</h3>
+            <p>Rencontrez nos étudiants et d’autres employeurs, accueillez une visite d’entreprise ou proposez un atelier métier.</p>
+          </div>
+          <Link className={styles.primaryButton} href="/club-partenaires">Découvrir le Club Partenaires <Icon name="arrow" /></Link>
+        </aside>
       </div>
     </section>
 

@@ -18,7 +18,7 @@ import { btsRhythms, type BtsCode } from '@/data/btsRhythms';
 import type { BtsTrainingHighlight } from '@/components/BtsTrainingGrid';
 import { CourseJourney } from '@/components/CourseJourney';
 import { TrainingPresentationFilm } from '@/components/TrainingPresentationFilm';
-import { TeamPortrait } from '@/components/TeamPortrait';
+import { AurelieContactPanel } from '@/components/AurelieContactPanel';
 import { TrainingSectionNavigation } from '@/components/TrainingSectionNavigation';
 import { TrainingReferencePage, TrainingReferenceHero } from '@/components/TrainingReferenceLayout';
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
@@ -294,14 +294,13 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
           <a className={styles.textLink} href={`#${preparationId}`}>{isMos ? 'Comprendre les démarches de carte professionnelle' : 'Préparer mes démarches en entreprise'} <Arrow /></a>
         </Disclosure>
         <BtsPreparationPanel id={preparationId} course={course} isMos={isMos} schoolDays={rhythm.schoolDays} contactHref={contactHref} />
-        <div id={`contact-${code}`} className={styles.adviser}>
-          <div className={styles.adviserCopy}><p className={styles.eyebrow}>Un interlocuteur pour vous et votre famille</p><h2>Vos questions ont<br /><span>un visage</span></h2><p>Votre projet, le choix du format, la candidature ou le contrat : Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, vous aide à comprendre la suite, avant toute décision définitive.</p><div className={styles.parentTrust}><span>Diplôme d’État</span><span>Suivi pédagogique</span><span>Équipe identifiée</span></div><Apply href={ADMISSIONS_URL}>Déposer ma candidature</Apply></div>
-          <div className={styles.adviserCard}>
-            <div className={styles.adviserIdentity}><TeamPortrait person="aurelie" size={180} alt="Memoji d’Aurélie BAYARD-CHAUSSEZ, Responsable des BTS" className={styles.portrait} sizes="(max-width: 600px) 120px, 160px" /><div><p className={styles.eyebrow}>Votre contact BTS</p><h3>Aurélie <span>BAYARD-CHAUSSEZ</span></h3><p>Chargée des relations clients<br />Responsable des BTS</p></div></div>
-            <div className={styles.contactLinks}><a href={phone}>04 87 83 06 15 <span>Ligne directe <Arrow /></span></a><a href="tel:+33769390457">07 69 39 04 57 <span>Portable <Arrow /></span></a><a href={email}>aurelie@integraleacademy.com <Arrow /></a><a href="https://wa.me/33744304527" target="_blank" rel="noopener noreferrer">Échanger sur WhatsApp <Arrow /></a></div>
-            <a href={email} className={`${styles.button} ${styles.secondaryButton}`}>Écrire à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS <Arrow /></a><p className={styles.small}>Un premier échange gratuit et sans engagement.</p>
-          </div>
-        </div>
+        <AurelieContactPanel id={`contact-${code}`} audience="bts" emailHref={email}>
+          <p className={styles.eyebrow}>Un interlocuteur pour vous et votre famille</p>
+          <h2>Vos questions ont<br /><span>un visage</span></h2>
+          <p>Votre projet, le choix du format, la candidature ou le contrat : Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, vous aide à comprendre la suite, avant toute décision définitive.</p>
+          <div className={styles.parentTrust}><span>Diplôme d’État</span><span>Suivi pédagogique</span><span>Équipe identifiée</span></div>
+          <Apply href={ADMISSIONS_URL}>Déposer ma candidature</Apply>
+        </AurelieContactPanel>
       </div>
     </section>
 
