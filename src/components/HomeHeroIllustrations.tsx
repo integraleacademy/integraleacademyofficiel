@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
+import heroStyles from '@/app/HomeHero.module.css';
 import { upcomingFamilies } from '@/data/upcoming-trainings';
 import styles from './HomeHeroIllustrations.module.css';
 
@@ -11,9 +12,20 @@ const familyScenes = {
   'titres-professionnels': { image: '/images/accueil-formations/titres-professionnels.webp', alt: 'Une chargée d’accueil reçoit un visiteur pendant qu’une collègue traite les dossiers du service.' },
 };
 
-const scenes = [
+type HeroScene = {
+  label: string;
+  buttonLabel?: string;
+  href: `#${string}`;
+  title: string;
+  description: string;
+  action: string;
+  image: string;
+  alt: string;
+};
+
+const scenes: HeroScene[] = [
   {
-    label: 'Sécurité privée', href: '#formations-securite',
+    label: 'Sécurité privée', buttonLabel: 'Sécurité', href: '#formations-securite',
     title: 'Protéger, intervenir et évoluer',
     description: 'Sécurité privée, sécurité incendie, protection rapprochée, direction d’une entreprise de sécurité.',
     action: 'Découvrez nos formations métiers de la sécurité privée',
@@ -33,7 +45,7 @@ const scenes = [
     action: 'Découvrir nos BTS en alternance',
     image: '/images/formation-scenes-manuel/bts-campus-mixte.webp?v=manuel-aps-4', alt: 'Une étudiante et un étudiant en BTS préparent ensemble un projet en classe.',
   },
-  ...upcomingFamilies.map(family => ({
+  ...upcomingFamilies.map<HeroScene>(family => ({
     label: family.label, href: `#${family.id}`,
     title: { bachelors: 'Enquêter ou diriger une équipe de sécurité', masteres: 'Concevoir des produits et des applications IA', 'titres-professionnels': 'Apprendre un métier en alternance' }[family.id],
     description: { bachelors: 'Deux bachelors pour travailler dans le renseignement sur les cybermenaces ou le management de la sécurité.', masteres: 'Deux parcours à Paris et à Puget-sur-Argens, du pilotage de produit à l’ingénierie de l’IA générative.', 'titres-professionnels': 'Paie, ressources humaines, secrétariat médical, accueil et vidéoprotection.' }[family.id],
@@ -42,12 +54,53 @@ const scenes = [
   })),
 ];
 
+type HeroPlayback = {
+  current: number;
+  setCurrent: Dispatch<SetStateAction<number>>;
+  paused: boolean;
+  setPaused: Dispatch<SetStateAction<boolean>>;
+};
+
+const HeroPlaybackContext = createContext<HeroPlayback | null>(null);
+
+function useHeroPlayback() {
+  const playback = useContext(HeroPlaybackContext);
+  if (!playback) throw new Error('Home hero controls require HomeHeroComposition');
+  return playback;
+}
+
+export function HomeHeroComposition({ children }: { children: ReactNode }) {
+  const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
+  return (
+    <HeroPlaybackContext.Provider value={{ current, setCurrent, paused, setPaused }}>
+      <div className={heroStyles.heroComposition}>{children}</div>
+    </HeroPlaybackContext.Provider>
+  );
+}
+
+export function HomeHeroFamilyLinks() {
+  const { current, setCurrent, setPaused } = useHeroPlayback();
+  return (
+    <nav className={heroStyles.heroActions} aria-label="Accès direct aux formations" data-home-hero-item>
+      {scenes.map((scene, index) => (
+        <a
+          key={scene.href}
+          href={scene.href}
+          className={heroStyles.familyLink}
+          aria-current={current === index ? 'true' : undefined}
+          onClick={() => { setCurrent(index); setPaused(true); }}
+        >{scene.buttonLabel ?? scene.label}</a>
+      ))}
+    </nav>
+  );
+}
+
 export function HomeHeroIllustrations() {
   const root = useRef<HTMLDivElement>(null);
-  const [current, setCurrent] = useState(0);
+  const { current, setCurrent, paused, setPaused } = useHeroPlayback();
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
-  const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [quietMode, setQuietMode] = useState(true);
 
@@ -83,7 +136,7 @@ export function HomeHeroIllustrations() {
     if (!running) return;
     const timer = window.setTimeout(() => setCurrent(index => (index + 1) % scenes.length), 6000);
     return () => window.clearTimeout(timer);
-  }, [current, running]);
+  }, [current, running, setCurrent]);
 
   function moveScene(direction: number) {
     setPaused(true);
