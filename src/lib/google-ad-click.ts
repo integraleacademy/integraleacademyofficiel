@@ -34,7 +34,7 @@ export function crmFormDestination(params: URLSearchParams, sessionValue?: strin
   if (session.choice === 'granted') {
     const click = readAdClick(params) || session.click;
     if (click) target.searchParams.set(click.key, click.value);
-  } else if (session.choice === 'denied' || readAdClick(params)) {
+  } else {
     target.searchParams.set('ia_ads', 'off');
   }
   return target;
