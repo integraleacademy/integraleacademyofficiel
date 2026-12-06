@@ -41,7 +41,8 @@ export function DossierGallery({ dossiers, isBts }: { dossiers: readonly Present
   const terms = searchable(query).split(' ').filter(Boolean);
   const visible = dossiers.filter(({ label, title, description }) => {
     const text = searchable(`${label} ${title} ${description}`);
-    return terms.every(term => text.includes(term));
+    const compactLabel = searchable(label).replace(/ /g, '');
+    return terms.every(term => text.includes(term) || compactLabel.includes(term));
   });
 
   function clearSearch() {

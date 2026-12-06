@@ -44,7 +44,7 @@ export const professionalPresentationDossiers = [
   {
     id: 'desp-vae', label: 'DESP · Validation des acquis',
     title: 'Dirigeant par la VAE',
-    description: 'Accédez directement au parcours de validation des acquis pour faire reconnaître votre expérience de dirigeant.',
+    description: 'Accédez directement au parcours de validation des acquis pour faire reconnaître votre expérience de dirigeant d’entreprise de sécurité privée.',
     image: '/images/dossiers/desp-2027.webp',
     href: '/documents/brochure-desp-2027.pdf#page=20',
   },
