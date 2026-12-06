@@ -35,6 +35,7 @@ export function LocalCourseFilm({ film, label, title, duration, assetVersion, tr
   const [file, setFile] = useState(wide);
   const [muted, setMuted] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [blocked, setBlocked] = useState(false);
 
   useEffect(() => {
     const element = ref.current;
@@ -90,7 +91,7 @@ export function LocalCourseFilm({ film, label, title, duration, assetVersion, tr
   return (
     <CourseFilmSection film={film} title={title} description={description} credit={`Intégrale Academy · ${label}`} duration={duration}
       actions={<>
-        {!failed && (
+        {!failed && !blocked && (
           <button type="button" data-film-control="sound" className={styles.soundButton} aria-pressed={!muted} onClick={toggleSound}>
             {muted ? 'Activer le son' : 'Couper le son'}
           </button>
@@ -98,7 +99,7 @@ export function LocalCourseFilm({ film, label, title, duration, assetVersion, tr
         <a href={action.href} target={action.newTab ? '_blank' : undefined} rel={action.newTab ? 'noopener noreferrer' : undefined}>{action.label} <span aria-hidden="true">{action.newTab ? '↗' : '↓'}</span></a>
       </>}>
       <div className={singleSource ? styles.stage : `${styles.stage} ${styles.localStage}`}>
-        <ViewportVideo defer videoRef={ref} src={singleSource?.video} followPageSound={followPageSound} controls loop={!singleSource} tabIndex={failed ? -1 : 0} poster={file === portrait ? portraitPoster : widePoster} preload="none" aria-label={title} aria-describedby={transcriptId}
+        <ViewportVideo defer onAutoplayBlockedChange={setBlocked} videoRef={ref} src={singleSource?.video} followPageSound={followPageSound} controls loop={!singleSource} tabIndex={failed ? -1 : 0} poster={file === portrait ? portraitPoster : widePoster} preload="none" aria-label={title} aria-describedby={transcriptId}
           className={styles.localVideo} onError={() => { setFailed(true); onMediaError?.(); }}
           onVolumeChange={event => setMuted(event.currentTarget.muted || event.currentTarget.volume === 0)}>
           {!singleSource && <source media={mobile} src={portrait} type="video/mp4" />}

@@ -109,7 +109,8 @@
 .sectionIntro h2 { font-size: clamp(1.85rem, 4vw, 3.3rem); font-weight: 800; letter-spacing: -.042em; line-height: 1.05; margin: .45rem 0 .7rem; }
 .sectionIntro > p:last-child, .workInputs p { color: #53485b; line-height: 1.65; }
 .sampleGrid, .workGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(1.3rem, 4vw, 3.5rem); }
-.lessonFilm video { width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #201827; border-radius: 1rem; }
+.lessonPlayer { position: relative; }
+.lessonFilm video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #201827; border-radius: 1rem; }
 .lessonFilm figcaption { display: grid; gap: .2rem; margin-top: .7rem; }
 .lessonFilm figcaption span { color: #64566d; font-size: .9rem; }
 .sampleQuestion fieldset, .workInputs { min-width: 0; }

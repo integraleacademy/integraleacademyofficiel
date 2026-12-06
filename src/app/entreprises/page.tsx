@@ -1,6 +1,7 @@
 import { alternanceSessions, poeiSessions } from '@/data/employer-intakes';
 import { TrainingProgramExplorer } from '@/components/TrainingProgramExplorer';
 import { CatalogueHero } from '@/components/CatalogueHero';
+import navigation from '@/components/PageSectionNavigation.module.css';
 import { PageSectionNavigation } from '@/components/PageSectionNavigation';
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
 import { TeamPortrait } from '@/components/TeamPortrait';
@@ -131,8 +132,8 @@ const catalog = [
 
 
 export default function EntreprisesPage() {
-  return <div className={styles.page}>
-    <CatalogueHero
+  return <div className={`${styles.page} ${navigation.scope}`}>
+    <CatalogueHero size="full"
       id="entreprises-title"
       title={<>Recrutez et formez <em>vos équipes de sécurité</em></>}
       description="Vous recrutez un agent, préparez une embauche ou formez un futur chef d’équipe ? Comparez nos trois parcours et échangez avec l’équipe qui accompagne votre entreprise."

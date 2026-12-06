@@ -6,15 +6,16 @@ import styles from './CatalogueHero.module.css';
 
 type Props = {
   id: string;
+  size?: 'compact' | 'full';
   title: ReactNode;
   description: string;
   artwork: { src: string; alt: string };
   actions: { label: string; href: string }[];
 };
 
-export function CatalogueHero({ id, title, description, artwork, actions }: Props) {
+export function CatalogueHero({ id, size = 'compact', title, description, artwork, actions }: Props) {
   return (
-    <section className={styles.hero} data-page-hero aria-labelledby={id}>
+    <section className={styles.hero} data-page-hero data-size={size} aria-labelledby={id}>
       <div className={home.container}>
         <div className={home.heroComposition}>
           <div className={home.heroCopy}>

@@ -67,3 +67,13 @@
 @media (max-width: 760px) {
   .localStage { aspect-ratio: 4 / 5; }
 }
+
+.playWithSound {
+  position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 48px; max-width: 90%; padding: .7rem 1.15rem; border: 1px solid #ffffffb3;
+  border-radius: 2rem; background: #102331f5; color: white; font: inherit; font-weight: 720;
+  line-height: 1.25; white-space: nowrap; cursor: pointer; box-shadow: 0 3px 14px #0005;
+}
+.playWithSound:hover { background: #213e50; }
+.playWithSound:focus-visible { outline: 3px solid #f5c967; outline-offset: 3px; }
