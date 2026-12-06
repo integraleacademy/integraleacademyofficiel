@@ -311,7 +311,7 @@ export const examQuestions = [
   {
     q: 'Comment vérifier si un titre est reconnu et à quel niveau ?',
     a: 'Recherchez le numéro RNCP sur France compétences. Vérifiez l’intitulé exact, le niveau, le certificateur et les dates d’enregistrement de la fiche. Une formation annoncée avec un « niveau visé » et une demande en cours d’instruction attend encore la décision de France compétences.',
-    links: [{ href: 'https://www.francecompetences.fr/recherche_certificationprofessionnelle/', label: 'Consulter le répertoire de France compétences' }],
+    links: [{ href: 'https://www.francecompetences.fr/recherche-resultats/?types=certification', label: 'Consulter le répertoire de France compétences' }],
   },
   {
     q: 'Les cours à distance permettent-ils aussi de passer l’examen depuis chez moi ?',
