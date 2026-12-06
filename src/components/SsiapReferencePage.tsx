@@ -164,7 +164,7 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
           lead={<><h3>Les prérequis,<br /><em>expliqués simplement</em></h3>
             <p className={shared.admissionSupport}><strong>Secourisme, aptitude médicale et expression écrite</strong></p></>}
           note="Préparez votre justificatif de secourisme et votre certificat médical."
-          steps={<>{enrollment[0]} <span>→</span> {enrollment[1]} <span>→</span> {enrollment[2]} <span>→</span> {enrollment[4]}</>}
+          steps={<>{enrollment[0].title} <span>→</span> {enrollment[1].title} <span>→</span> {enrollment[2].title} <span>→</span> {enrollment[4].title}</>}
           afterPoints={<div className={styles.admissionLinks}>
             <a href="/documents/certificat-medical-ssiap.pdf" target="_blank" rel="noopener noreferrer">Télécharger le certificat médical (PDF) ↗</a>
             <a href="#dates-tarifs">Choisir entre SSIAP 1 et SSIAP 1 + SST →</a>
