@@ -70,7 +70,7 @@ export const titleQuestions = [
   },
   {
     q: 'Comment candidater à un titre professionnel sans avoir encore d’employeur ?',
-    a: 'Ouvrez la fiche du métier, puis la rubrique « Candidature et admission ». Dans le formulaire des titres professionnels, sélectionnez le titre qui vous intéresse. Vous pouvez envoyer votre candidature pendant votre recherche d’entreprise. Dès qu’un employeur vous propose des missions, communiquez-les au CFA.',
+    a: 'Sur la fiche du métier, cliquez sur « Candidater à ce titre ». Le formulaire s’ouvre avec votre formation déjà sélectionnée. Vous pouvez envoyer votre dossier pendant votre recherche d’entreprise. Dès qu’un employeur vous propose des missions, communiquez-les au CFA.',
     links: [titres],
   },
   {
@@ -125,16 +125,32 @@ export function professionalTitleQuestions(anchorId: keyof typeof titleAdvice) {
   const name = upcomingCourseName(family, course);
   const detail = announcedCourseContent[anchorId];
   const advice = titleAdvice[anchorId];
-  return [
+  const curriculum = detail.curriculum!;
+  const questions = [
     {
       q: 'Que fait un ' + name.toLocaleLowerCase('fr') + ' au quotidien ?',
       a: advice.day,
       links: [{ href: path, label: 'Découvrir le métier et le programme' }],
     },
     {
+      q: 'Quelles compétences vais-je travailler en formation ?',
+      a: `Vous préparez deux certificats de compétences professionnelles. ${curriculum.units[0].title}. ${curriculum.units[1].title}. ${curriculum.tools}`,
+      links: [{ href: path + '#programme', label: 'Lire les compétences et les exercices de chaque bloc' }],
+    },
+    {
       q: 'Dans quelles structures chercher mon alternance pour ce titre ?',
       a: advice.placement,
       links: [{ href: path + '#admission', label: 'Préparer ma candidature' }],
+    },
+    {
+      q: 'Où auront lieu les cours et quel sera mon rythme d’alternance ?',
+      a: 'Les cours se déroulent à Puget-sur-Argens à partir de septembre 2027. La durée du parcours, le nombre d’heures au centre et le calendrier école/entreprise de cette promotion restent à confirmer. Vous pouvez demander le calendrier au service admissions.',
+      links: [{ href: path + '#dates-tarifs', label: 'Voir les modalités de la rentrée' }],
+    },
+    {
+      q: 'Puis-je candidater avant de trouver mon employeur ?',
+      a: 'Oui. Vous pouvez déposer votre dossier pour septembre 2027 et poursuivre vos recherches. Si les sessions ne sont pas encore datées, votre candidature peut être étudiée avant la confirmation de votre place.',
+      links: [{ href: path + '#admission', label: 'Candidater à ce titre' }],
     },
     {
       q: 'Quel niveau vais-je obtenir et où vérifier la certification ?',
@@ -143,8 +159,13 @@ export function professionalTitleQuestions(anchorId: keyof typeof titleAdvice) {
     },
     {
       q: 'Comment se passe l’examen du titre « ' + name + ' » ?',
-      a: advice.exam + ' Comptez ' + detail.exam.metric + ' pour l’ensemble des épreuves du titre complet.',
+      a: `${advice.exam} La durée totale est de ${curriculum.duration}. ${curriculum.exam.map(([label, duration]) => `${label} (${duration})`).join(', ')}.`,
       links: [{ href: path + '#examen', label: 'Voir les épreuves du titre' }],
     },
   ];
+  if (anchorId === 'tp-operateur-videoprotection-telesurveillance') {
+    const requirement = detail.admission.find(([label]) => label === 'Les démarches CNAPS');
+    if (requirement) questions.push({ q: 'Quelle démarche faire auprès du CNAPS avant la formation ?', a: requirement[1], links: [{ href: path + '#admission', label: 'Vérifier mes conditions d’entrée' }] });
+  }
+  return questions;
 }
