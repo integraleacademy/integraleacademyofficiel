@@ -58,12 +58,17 @@ export function Fireworks({ className }: { className: string }) {
         if (r.y <= r.target) { burst(r.x, r.y, r.color); rockets.splice(i, 1); }
       }
       for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i], ox = s.x, oy = s.y;
+        const s = sparks[i];
         s.x += s.vx * dt; s.y += s.vy * dt;
         s.vx *= 1 - .75 * dt; s.vy = s.vy * (1 - .7 * dt) + 52 * dt; s.life -= dt;
         if (s.life <= 0) { sparks.splice(i, 1); continue; }
-        ctx.globalAlpha = Math.min(1, s.life); ctx.strokeStyle = s.color; ctx.lineWidth = 1.9;
-        ctx.beginPath(); ctx.moveTo(ox - s.vx * .028, oy - s.vy * .028); ctx.lineTo(s.x, s.y); ctx.stroke();
+        const tail = Math.min(.24, s.life * .26);
+        const tx = s.x - s.vx * tail, ty = s.y - s.vy * tail;
+        const trail = ctx.createLinearGradient(tx, ty, s.x, s.y);
+        trail.addColorStop(0, s.color + '00'); trail.addColorStop(.7, s.color + 'a8'); trail.addColorStop(1, s.color);
+        ctx.globalAlpha = Math.min(1, s.life * 1.5); ctx.strokeStyle = trail; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(s.x, s.y); ctx.stroke();
+        ctx.fillStyle = s.color; ctx.fillRect(s.x - 1, s.y - 1, 2, 2);
       }
       ctx.globalAlpha = 1;
       frame = requestAnimationFrame(draw);
