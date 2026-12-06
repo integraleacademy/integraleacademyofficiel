@@ -1,3 +1,5 @@
+/* Finish each jump before the router moves focus to the selected programme. */
+:global(html):has(.catalogue) { scroll-behavior: auto; }
 .catalogue {
   background: rgb(var(--surface));
   scroll-margin-top: var(--site-header-height);
