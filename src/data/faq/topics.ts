@@ -24,6 +24,11 @@ export const faqTopics = [
   { id: 'bts-pi', label: 'BTS PI · Professions immobilières', family: 'BTS en alternance', path: '/bts/professions-immobilieres' },
   { id: 'bts-gpme', label: 'BTS GPME · Gestion de la PME', family: 'BTS en alternance', path: '/bts/gpme' },
   { id: 'bts-cg', label: 'BTS CG · Comptabilité et gestion', family: 'BTS en alternance', path: '/bts/comptabilite-gestion' },
+  { id: 'tp-gestionnaire-de-paie', label: 'Gestionnaire de paie', family: 'Titres professionnels', path: '/titres-professionnels/gestionnaire-de-paie' },
+  { id: 'tp-assistant-ressources-humaines', label: 'Assistant ressources humaines', family: 'Titres professionnels', path: '/titres-professionnels/assistant-ressources-humaines' },
+  { id: 'tp-secretaire-assistant-medico-administratif', label: 'Secrétaire assistant médico-administratif', family: 'Titres professionnels', path: '/titres-professionnels/secretaire-assistant-medico-administratif' },
+  { id: 'tp-charge-accueil-gestion-administrative', label: 'Chargé d’accueil et de gestion administrative', family: 'Titres professionnels', path: '/titres-professionnels/charge-accueil-gestion-administrative' },
+  { id: 'tp-operateur-videoprotection-telesurveillance', label: 'Opérateur en vidéoprotection et en télésurveillance', family: 'Titres professionnels', path: '/titres-professionnels/operateur-videoprotection-telesurveillance' },
   { id: 'cpiaa', label: 'CPIAA · Chef de produit IA et automatisation', family: 'Projets de certification', path: '/certifications/cpiaa' },
   { id: 'eiag', label: 'EIAG · Ingénierie de l’IA générative', family: 'Projets de certification', path: '/certifications/eiag' },
 ] as const;

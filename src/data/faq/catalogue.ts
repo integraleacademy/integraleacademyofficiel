@@ -9,9 +9,16 @@ import { cpiaaFaq, eiagFaq } from './certifications';
 import { apsCourseFaq, cpspFaq, despChoiceFaq, ssiapOverviewFaq, ssiap1Faq, sstFaq } from './security';
 import { btsMosFaq, btsMcoFaq, btsNdrcFaq, btsCiFaq, btsPiFaq, btsCgFaq, btsGpmeFaq } from './bts';
 import { businessFaq, fundingFaq, vtcFaq } from './practical';
+import { upcomingCoursePages } from '../upcoming-trainings';
+import { professionalTitleQuestions } from '../professional-title-faq';
 import type { FaqTopic } from './topics';
 
 export type CatalogueQuestion = { q: string; a: string; links?: readonly { href: string; label: string }[] };
+
+function questionsForTitle(id: Extract<FaqTopic, `tp-${string}`>) {
+  const entry = upcomingCoursePages.find(({ course }) => course.anchorId === id)!;
+  return professionalTitleQuestions(entry.family, entry.course);
+}
 
 export const questionsByTopic: Record<FaqTopic, readonly CatalogueQuestion[]> = {
   general: globalFaq,
@@ -39,6 +46,11 @@ export const questionsByTopic: Record<FaqTopic, readonly CatalogueQuestion[]> = 
   'bts-pi': btsPiFaq,
   'bts-cg': btsCgFaq,
   'bts-gpme': btsGpmeFaq,
+  'tp-gestionnaire-de-paie': questionsForTitle('tp-gestionnaire-de-paie'),
+  'tp-assistant-ressources-humaines': questionsForTitle('tp-assistant-ressources-humaines'),
+  'tp-secretaire-assistant-medico-administratif': questionsForTitle('tp-secretaire-assistant-medico-administratif'),
+  'tp-charge-accueil-gestion-administrative': questionsForTitle('tp-charge-accueil-gestion-administrative'),
+  'tp-operateur-videoprotection-telesurveillance': questionsForTitle('tp-operateur-videoprotection-telesurveillance'),
   cpiaa: cpiaaFaq,
   eiag: eiagFaq,
 };
