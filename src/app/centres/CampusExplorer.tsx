@@ -83,7 +83,7 @@ export function CampusExplorer() {
         <p>Retrouvez les formations, les dates et les informations d’accès de chaque centre. Notre école principale se situe à Puget-sur-Argens. Le DESP et les deux mastères en intelligence artificielle sont proposés à Paris et à Puget-sur-Argens.</p>
         <fieldset ref={choices} className={styles.choices} aria-label="Choisir un centre sur la carte">
           {locations.map(({ id }) => <label key={id}>
-            <input id={`campus-map-${id}`} type="radio" name="campus-map" value={id} aria-controls="apercu-centre" onChange={() => setSelected(id)} />
+            <input id={`campus-map-${id}`} type="radio" name="campus-map" value={id} aria-label={stops[id].label} aria-controls="apercu-centre" onChange={() => setSelected(id)} />
             <span>{stops[id].label}</span>
           </label>)}
         </fieldset>
