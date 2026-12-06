@@ -1,7 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
+import styles from './FinancingSimulator.module.css';
+import { vtcCourse } from '@/data/vtc';
 
 const paymentOptions = [
   { label: 'Paiement comptant', installments: 1 },
@@ -12,11 +14,12 @@ const paymentOptions = [
   { label: '10 fois', installments: 10 },
 ];
 const formationOptions = [
-  { label: 'APS', amount: 1650 },
+  { label: 'APS', amount: 1700 },
   { label: 'SSIAP 1', amount: 980 },
-  { label: 'VTC', amount: 1600 },
-  { label: 'BTS en alternance', amount: 0 },
-  { label: 'DESP / DSSP', amount: 4300 },
+  { label: 'A3P', amount: 4250 },
+  { label: 'DESP initial', amount: 4350 },
+  { label: 'DESP en VAE', amount: 3850 },
+  { label: vtcCourse.label, amount: vtcCourse.priceCents / 100 },
 ];
 
 function clampAmount(value: number, max: number) {
@@ -83,8 +86,125 @@ function SummaryRow({ label, value, highlight = false }: { label: string; value:
   </div>;
 }
 
-export default function FinancingSimulator() {
-  const [formation, setFormation] = useState('APS');
+function EditorialSimulator({
+  formation,
+  formationAmount,
+  cpfAmount,
+  installments,
+  remaining,
+  monthlyAmount,
+  onFormationChange,
+  onCpfChange,
+  onInstallmentsChange,
+}: {
+  formation: string;
+  formationAmount: number;
+  cpfAmount: number;
+  installments: number;
+  remaining: number;
+  monthlyAmount: number;
+  onFormationChange: (formation: string) => void;
+  onCpfChange: (amount: number) => void;
+  onInstallmentsChange: (installments: number) => void;
+}) {
+  const id = useId();
+
+  return <section id="simulateur" className={styles.simulator} aria-labelledby={`${id}-title`}>
+    <div className={styles.container}>
+      <header className={styles.header}>
+        <div>
+          <p className={styles.eyebrow}>02 / Votre estimation</p>
+          <h2 id={`${id}-title`}>Estimez votre <em>reste à charge</em></h2>
+        </div>
+        <p className={styles.introduction}>Votre formation, votre solde CPF. <br />Quelques chiffres pour y voir plus clair.</p>
+      </header>
+
+      <div className={styles.layout}>
+        <div className={styles.form}>
+          <div className={styles.field}>
+            <label htmlFor={`${id}-formation`}>Votre formation</label>
+            <select id={`${id}-formation`} value={formation} onChange={(event) => onFormationChange(event.target.value)} aria-describedby={`${id}-prices`}>
+              {formationOptions.map((option) => <option key={option.label}>{option.label}</option>)}
+            </select>
+          </div>
+
+          <div className={styles.cpfField}>
+            <div className={styles.amountHeading}>
+              <label htmlFor={`${id}-cpf`}>Montant CPF à mobiliser</label>
+              <div className={styles.amountInput}>
+                <input
+                  id={`${id}-cpf`}
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={formationAmount}
+                  value={cpfAmount}
+                  onChange={(event) => onCpfChange(clampAmount(Number(event.target.value), formationAmount))}
+                  aria-describedby={`${id}-cpf-help`}
+                />
+                <span aria-hidden="true">€</span>
+              </div>
+            </div>
+            <input
+              className={styles.range}
+              type="range"
+              min={0}
+              max={formationAmount}
+              value={cpfAmount}
+              onChange={(event) => onCpfChange(clampAmount(Number(event.target.value), formationAmount))}
+              aria-label="Ajuster le montant CPF en euros"
+              aria-valuetext={euros(cpfAmount)}
+            />
+            <div className={styles.rangeLimits} aria-hidden="true"><span>0 €</span><span>{euros(formationAmount)}</span></div>
+            <p id={`${id}-cpf-help`} className={styles.helper}>Indiquez le montant que vous souhaitez mobiliser, dans la limite du coût de la formation.</p>
+          </div>
+
+          <p id={`${id}-prices`} className={styles.priceNote}>Montants TTC. Tarifs 2027 pour les formations APS, A3P et DESP.</p>
+          <div className={styles.actions}>
+            <Link href="/contact" className={styles.primaryAction}>Étudier mon financement <span aria-hidden="true">↗</span></Link>
+            <Link href="tel:0422470768" className={styles.phoneAction}>Appeler un conseiller <span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
+
+        <div className={styles.result}>
+          <p className={styles.resultLabel} id={`${id}-result-label`}>Reste à charge estimé</p>
+          <output className={styles.remaining} aria-labelledby={`${id}-result-label`} aria-live="polite" aria-atomic="true">{euros(remaining)}</output>
+          <p className={styles.resultCaption}>Après déduction du montant CPF renseigné</p>
+
+          <dl className={styles.breakdown}>
+            <div><dt>Formation {formation}</dt><dd>{euros(formationAmount)}</dd></div>
+            <div><dt>Montant CPF mobilisé</dt><dd>− {euros(cpfAmount)}</dd></div>
+          </dl>
+
+          <fieldset className={styles.payment}>
+            <legend>Envisager un paiement en plusieurs fois</legend>
+            <div className={styles.paymentOptions}>
+              {paymentOptions.map((option) => <button
+                key={option.installments}
+                type="button"
+                onClick={() => onInstallmentsChange(option.installments)}
+                aria-label={option.label}
+                aria-pressed={installments === option.installments}
+              >{option.installments === 1 ? 'Comptant' : `${option.installments}×`}</button>)}
+            </div>
+          </fieldset>
+          <p className={styles.paymentSummary} aria-live="polite" aria-atomic="true">
+            {remaining === 0
+              ? 'Solde théorique nul, sous réserve de validation du dossier.'
+              : installments > 1
+                ? <>Environ <strong>{euros(monthlyAmount)} / mois</strong> sur {installments} mensualités.</>
+                : 'Un paiement unique, sans échelonnement.'}
+          </p>
+        </div>
+      </div>
+
+      <p className={styles.disclaimer}>Simulation indicative et simplifiée, sous réserve d’éligibilité, de validation des financeurs et du dossier administratif. Participation réglementaire éventuelle et autres aides non incluses. Échelonnement à confirmer avec un conseiller.</p>
+    </div>
+  </section>;
+}
+
+export default function FinancingSimulator({ variant = 'default', initialFormation = 'APS' }: { variant?: 'default' | 'editorial'; initialFormation?: string }) {
+  const [formation, setFormation] = useState(initialFormation);
   const [cpfAmount, setCpfAmount] = useState(0);
   const [installments, setInstallments] = useState(1);
 
@@ -100,12 +220,28 @@ export default function FinancingSimulator() {
     setCpfAmount((current) => clampAmount(current, formationAmount));
   }, [formationAmount]);
 
-  return <section className="bg-[#080f1f] px-4 py-14 text-white md:py-20">
-    <div className="page-container overflow-hidden rounded-[2.25rem] border border-white/10 bg-[radial-gradient(circle_at_8%_10%,rgba(244,196,90,.20),transparent_28%),linear-gradient(135deg,#0b1327,#050814_58%,#101827)] p-5 shadow-[0_34px_120px_rgba(0,0,0,.45)] md:p-8">
-      <div className="mb-8 max-w-3xl">
-        <p className="text-xs font-black uppercase tracking-[.28em] text-academy-gold">Financement</p>
-        <h2 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">Simulez votre reste à charge</h2>
-        <p className="mt-4 text-base leading-7 text-stone-300 md:text-lg">Estimez en quelques secondes le montant restant à financer selon votre CPF.</p>
+  if (variant === 'editorial') {
+    return <EditorialSimulator
+      formation={formation}
+      formationAmount={formationAmount}
+      cpfAmount={cappedCpf}
+      installments={installments}
+      remaining={remaining}
+      monthlyAmount={monthlyAmount}
+      onFormationChange={setFormation}
+      onCpfChange={setCpfAmount}
+      onInstallmentsChange={setInstallments}
+    />;
+  }
+
+  return <section id="simulateur" className="scroll-mt-24 bg-[#08111f] px-4 py-14 text-white md:py-24">
+    <div className="page-container overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_8%_10%,rgba(244,196,90,.17),transparent_28%),linear-gradient(135deg,#101b2e,#070d18_58%,#111b2c)] p-5 shadow-[0_34px_120px_rgba(0,0,0,.38)] md:p-9">
+      <div className="mb-9 grid gap-5 lg:grid-cols-[1fr_.48fr] lg:items-end">
+        <div className="max-w-3xl">
+          <p className="text-xs font-black uppercase tracking-[.28em] text-academy-gold">Simulateur de financement</p>
+          <h2 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">Calculez une première estimation de votre reste à charge</h2>
+        </div>
+        <p className="text-sm leading-7 text-stone-300 md:text-base">Choisissez votre formation, indiquez le montant disponible sur votre CPF, puis testez un échéancier.</p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1.05fr_.95fr]">
@@ -121,9 +257,9 @@ export default function FinancingSimulator() {
             <div className="rounded-3xl border border-white/10 bg-white/[.06] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.06)]">
               <p className="text-sm font-black text-white">Montant total de la formation</p>
               <div className="mt-3 rounded-2xl border border-academy-gold/25 bg-black/25 px-4 py-3">
-                <p className="text-right text-2xl font-black text-academy-gold">{euros(formationAmount)}</p>
+                <p className="text-right text-2xl font-black text-academy-gold">{euros(formationAmount)} TTC</p>
               </div>
-              <p className="mt-2 text-xs font-semibold leading-5 text-stone-400">Montant automatiquement réglé selon la formation choisie, non modifiable dans cette simulation.</p>
+              <p className="mt-2 text-xs font-semibold leading-5 text-stone-400">Tarifs 2027 pour les formations APS, A3P et DESP. Montants exprimés TTC, automatiquement réglés selon la formation choisie.</p>
             </div>
             <AmountControl id="cpf-amount" label="Montant disponible sur votre CPF" value={cappedCpf} max={formationAmount} onChange={setCpfAmount} />
           </div>
@@ -153,7 +289,7 @@ export default function FinancingSimulator() {
           </div>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <Link href="/contact" className="inline-flex items-center justify-center rounded-full bg-academy-gold px-5 py-3 text-sm font-black text-academy-gold-text transition hover:-translate-y-0.5 hover:brightness-105">Demander une étude de financement</Link>
-            <Link href="tel:0422470768" className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/10 px-5 py-3 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-white/15">Être rappelé</Link>
+            <Link href="tel:0422470768" className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/10 px-5 py-3 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-white/15">Appeler un conseiller</Link>
           </div>
         </aside>
       </div>

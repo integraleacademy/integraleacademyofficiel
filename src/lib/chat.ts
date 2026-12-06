@@ -72,7 +72,7 @@ function detectTraining(question: string): TrainingKey {
 }
 
 
-const VTC_PRICE_ANSWER = `La formation Chauffeur VTC coûte 1600 € tout inclus.
+const VTC_PRICE_ANSWER = `La formation Chauffeur VTC coûte 1 500 € tout inclus.
 
 Ce tarif comprend :
 - la formation théorique en ligne à distance ;
@@ -115,7 +115,7 @@ function buildKnownStructuredAnswer(question: string): StructuredChatAnswer | nu
 
   if (training === 'desp') {
     if (intent === 'tarif') return {
-      answerText: 'La formation DESP est à 4 300 € en parcours initial.\n\nLa VAE DESP est à 3 800 €.\n\nLe parcours initial dure environ 7 semaines, soit 245 heures. Des financements peuvent être possibles selon votre situation : CPF, France Travail ou paiement en plusieurs fois.\n\nVous voulez que l’on vérifie rapidement votre financement ?',
+      answerText: 'Pour 2027, la formation DESP est à 4 350 € TTC en parcours initial.\n\nLa VAE DESP est à 3 850 € TTC.\n\nLe parcours initial dure environ 7 semaines, soit 245 heures. Des financements peuvent être possibles selon votre situation : CPF, France Travail ou paiement en plusieurs fois.\n\nVous voulez que l’on vérifie rapidement votre financement ?',
       quickActions: [action('Voir le programme DESP', 'Voir le programme DESP'), action('Vérifier mon financement', 'Vérifier mon financement DESP'), action('Être rappelé', 'Être rappelé pour le DESP'), action('M’inscrire', 'Je veux m’inscrire en DESP')],
       showCallbackForm: false,
       suggestedNextStep: 'Vérifier mon financement',
@@ -161,7 +161,7 @@ function buildKnownStructuredAnswer(question: string): StructuredChatAnswer | nu
   };
 
   if (/frais.*examen|examen.*inclus/.test(q)) return {
-    answerText: `Oui, les frais d’examen VTC de 221 € sont inclus dans le tarif de la formation Chauffeur VTC à 1600 € tout inclus.
+    answerText: `Oui, les frais d’examen VTC de 221 € sont inclus dans le tarif de la formation Chauffeur VTC à 1 500 € tout inclus.
 
 Le tarif comprend aussi la théorie en e-learning, la pratique, le livre officiel VTC, le prêt du véhicule à doubles-commandes le jour de l’examen, l’essence et les péages.
 
@@ -288,6 +288,8 @@ Format recommandé :
 - un appel à l’action clair
 
 Règles strictes :
+- Intégrale Academy est une école : utilise toujours ce terme pour désigner nos locaux et notre établissement.
+- Toutes nos sessions sont limitées à 12 participants au maximum. Pour les disponibilités, utilise exclusivement le nombre fourni dans les données de session, sans jamais dépasser cette capacité.
 - Réponds en français.
 - N’invente jamais de dates, tarifs, conditions, agréments, modalités ou places disponibles.
 - Pour une question simple, vise environ 120 à 220 mots maximum.
@@ -297,6 +299,7 @@ Règles strictes :
 - Ne commence jamais par "Pour Formation".
 - Ne copie jamais une phrase brute de la base de données : reformule proprement.
 - Pour un tarif, donne le prix en premier. Pour une durée, donne la durée en premier.
+- Distingue les tarifs de référence 2027 des tarifs des sessions démarrant en 2026. Pour une demande de tarif 2027, ne reprends jamais le prix d’une session 2026.
 - Termine par une question simple ou une action claire.
 ${reliableFacts ? `\n${reliableFacts}\nUtilise cette information uniquement comme repère fiable, puis reformule la réponse finale de manière naturelle et commerciale.` : ''}
 
@@ -352,6 +355,11 @@ function formatTrainingName(value?: string) {
 function buildLocalDynamicAnswer(question: string, dynamicContext: string) {
   if (!dynamicContext) return '';
   const q = question.toLowerCase();
+  const vtcDeadline = lineValue(dynamicContext, 'Échéance VTC');
+  if (vtcDeadline && /vtc|chauffeur/.test(q) && /quand|prochaine|date|début|examen|inscri/.test(q)) {
+    const practical = lineValue(dynamicContext, 'Examen pratique');
+    return [vtcDeadline, practical && 'Examen pratique · ' + practical + '.', 'Votre convocation précise le jour et l’heure de passage.'].filter(Boolean).join(' ');
+  }
   const training = formatTrainingName(lineValue(dynamicContext, 'Formation'));
   const price = lineValue(dynamicContext, 'Tarif')?.replace(/\s*\(\d+ centimes\)/, '');
   const dates = lineValue(dynamicContext, 'Dates');

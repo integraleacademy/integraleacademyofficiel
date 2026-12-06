@@ -1,0 +1,141 @@
+.page {
+  composes: editorialCourse from '../../components/TrainingReferenceLayout.module.css';
+  --accent:#7c3aed;
+}
+.page [data-session-overview] h2 { margin-top: 0; font-size: clamp(1.25rem, 2vw, 1.9rem); line-height: 1.15; }
+.page [data-session-overview] > p { font-size: 1rem; line-height: 1.55; }
+.mobileExamDates { display: none; }
+@media (max-width: 767px) {
+  .page .mobileExamDates { display: grid; gap: .15rem; margin-top: .85rem; padding-inline-start: .8rem; border-inline-start: 3px solid var(--course-pale); color: white; font-size: .94rem; line-height: 1.4; }
+  .page .mobileExamDates > span { color: var(--course-pale); }
+  .page [data-page-hero]:has(.mobileExamDates) [data-session-overview] { display: none; }
+}
+.immersionIcon { background: #ead8ff; color: #48246c; box-shadow: none; }
+.programLink { margin-bottom: 1.5rem; }
+.driving { background: #f2ecf8; }
+.audience { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem 2rem; margin-top: 1.5rem; padding: clamp(1.3rem, 3vw, 2rem); border: 1px solid #ddd2e7; border-radius: 1.5rem; background: white; }
+.audience h3 { font-size: 1.45rem; font-weight: 750; }
+.audience p { color: #536174; line-height: 1.65; }
+.previewBar { justify-content: flex-start; }
+.previewBar > span:last-child { color: #463059; font-size: .8rem; letter-spacing: 0; }
+
+.label, .accreditations dt {
+  display: block;
+  color: var(--course-accent);
+  font-size: .72rem;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.textLink, .calendarNote a {
+  color: var(--course-accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.textLink { display: inline-block; margin-top: 1rem; }
+
+.checklist, .examSkills { display: grid; gap: .55rem; }
+.checklist { margin: 1.25rem 0; }
+.checklist li, .examSkills li { display: flex; align-items: baseline; gap: .65rem; line-height: 1.65; }
+.checklist li::before, .examSkills li::before { content: '✓'; color: var(--accent); font-weight: 800; }
+.examSkills { margin-top: 1rem; font-size: .9rem; }
+.examSkills li::before { color: var(--course-pale); }
+
+.quiz { padding: clamp(1rem, 2.5vw, 2rem); color: #292432; }
+.quiz legend { padding: .8rem 0; font-size: 1.15rem; font-weight: 750; line-height: 1.4; }
+.quiz label { display: flex; align-items: center; gap: .7rem; min-height: 44px; margin: .4rem 0; padding: .6rem .9rem; border: 1px solid #d9ccdf; border-radius: .65rem; cursor: pointer; }
+.quiz input { flex: none; accent-color: var(--course-accent); }
+.quiz label:has(input:checked), .feedback:not(:empty) { background: #f4edf9; }
+.checkAnswer { min-height: 44px; margin-top: .75rem; padding: .65rem 1.2rem; border-radius: 99px; background: var(--course-accent); color: white; font-weight: 700; }
+.feedback:not(:empty) { margin-top: 1rem; padding: 1rem; border-inline-start: 3px solid var(--course-accent); }
+.feedback p { margin-top: .35rem; line-height: 1.55; }
+
+.offerSummary, .outcome {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  border: 1px solid #ded7e1;
+  border-radius: 1.8rem;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  background: #fffcf6;
+  color: #192331;
+}
+.included, .accreditations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2rem; }
+.included > div, .outcome li, .accreditations > div { padding-top: .8rem; border-top: 1px solid #d9d2df; }
+.included dt, .outcome h4 { font-weight: 800; line-height: 1.35; }
+.included dd, .outcome p, .accreditations dd { margin-top: .4rem; color: #536174; font-size: .95rem; line-height: 1.7; }
+
+.examExtras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.examExtras { margin-top: 1.5rem; }
+.examExtras p { padding: 1rem 0; border-top: 1px solid #ffffff40; color: #c8d0df; }
+.examExtras strong { display: block; color: #fff; }
+
+
+.practiceBooking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: 1.2rem; margin-top: 1.8rem; border-radius: 1.5rem; padding: clamp(1.2rem, 2.5vw, 2rem); background: #272237; color: #fff; }
+.practiceBooking .label { color: #d8b4fe; }
+.practiceBooking h3, .offerSummary h3, .outcome h3 { margin-top: .45rem; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.15; letter-spacing: -.025em; font-weight: 800; }
+.offerSummary, .outcome { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.offerSummary { margin-top: 2rem; }
+.offerSummary strong { display: block; font-size: 2rem; }
+.outcome ol { display: grid; gap: .8rem; counter-reset: stages; }
+.outcome li { display: grid; grid-template-columns: 2rem 1fr; gap: 0 .5rem; }
+.outcome li::before { grid-row: span 2; counter-increment: stages; content: counter(stages, decimal-leading-zero); color: var(--course-accent); font-weight: 800; font-size: .85rem; }
+.outcome > div > a { margin-top: 1.3rem; }
+
+@media (max-width: 700px) {
+  .audience, .outcome, .offerSummary, .practiceBooking { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .page [data-page-hero] h1 { font-size:clamp(2.45rem,12vw,47px); }
+  .included, .accreditations, .examExtras { grid-template-columns: minmax(0, 1fr); }
+}
+
+.wrap { width: var(--site-content-width); margin-inline: auto; }
+.reviewStrip { padding: clamp(1.4rem, 3vw, 2.4rem) 0; background: #f1ebf5; color: #291b39; }
+.reviewStrip header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; }
+.reviewStrip h2 { font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 750; }
+.reviewStrip a { color: #563374; text-decoration: underline; text-underline-offset: .2em; }
+.featuredReviews { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.25rem 2.8rem; margin-top: 1.1rem; }
+.featuredReviews figure { padding-inline-start: 1rem; border-inline-start: 3px solid #a583b9; }
+.featuredReviews blockquote { color: #362740; line-height: 1.55; }
+.featuredReviews figcaption { margin-top: .4rem; font-size: .875rem; }
+.sample, .workshop { scroll-margin-top: 6rem; padding-block: clamp(2.3rem, 5vw, 4.8rem); background: #fffdfa; color: #241f2b; }
+.workshop { background: #f4edf7; }
+.sectionIntro { max-width: 50rem; margin-bottom: 1.65rem; }
+.sectionIntro h2 { font-size: clamp(1.85rem, 4vw, 3.3rem); font-weight: 800; letter-spacing: -.042em; line-height: 1.05; margin: .45rem 0 .7rem; }
+.sectionIntro > p:last-child, .workInputs p { color: #53485b; line-height: 1.65; }
+.sampleGrid, .workGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(1.3rem, 4vw, 3.5rem); }
+.lessonPlayer { position: relative; }
+.lessonFilm video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #201827; border-radius: 1rem; }
+.lessonFilm figcaption { display: grid; gap: .2rem; margin-top: .7rem; }
+.lessonFilm figcaption span { color: #64566d; font-size: .9rem; }
+.sampleQuestion fieldset, .workInputs { min-width: 0; }
+.sampleQuestion legend { margin-bottom: .65rem; font-weight: 650; line-height: 1.5; }
+.sampleQuestion legend span { margin-bottom: .6rem; }
+.sampleQuestion label { display: flex; align-items: baseline; gap: .7rem; padding: .6rem .85rem; margin-top: .4rem; min-height: 44px; border: 1px solid #d8cedd; border-radius: .65rem; line-height: 1.45; cursor: pointer; }
+.sampleQuestion label:has(input:checked) { background: #f2eaf7; border-color: #734795; }
+.sampleQuestion input { accent-color: #654081; flex: none; }
+.workInputs legend { font-size: 1.2rem; font-weight: 750; }
+.workInputs p { font-size: .95rem; margin-block: .35rem 1rem; }
+.workInputs > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem 1rem; }
+.workInputs label { display: flex; flex-direction: column; justify-content: space-between; gap: .35rem; font-size: .95rem; font-weight: 650; }
+.workInputs input { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #b7a8be; border-radius: .65rem; padding: .55rem .75rem; background: white; color: #25162c; font: inherit; }
+.fareResult { border-radius: 1.2rem; background: #30223c; color: #fff; padding: clamp(1.2rem,3vw,2.3rem); }
+.fareResult > p { font-weight: 700; }.fareResult output { display: block; font-size: clamp(2.3rem,5vw,3.7rem); font-weight: 780; line-height: 1.25; overflow-wrap: anywhere; }
+.fareResult dl { margin: 1.2rem 0; border-top: 1px solid #786481; }.fareResult dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; padding: .55rem 0; border-bottom: 1px solid #665470; }
+.fareResult dd { font-weight: 700; white-space: nowrap; }.fareResult small { display: block; color: #e8dceb; margin-top: .7rem; line-height: 1.55; }
+.downloads { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+.downloads a { display: grid; gap: .15rem; padding: .65rem 1rem; border: 1px solid #cab8d4; border-radius: .7rem; background: #fff; color: #503467; font-weight: 750; }
+.downloads a:hover, .downloads a:focus-visible { background: #f8f3fa; border-color: #764997; } .downloads span { color: #64576b; font-size: .83rem; font-weight: 500; }
+@media(max-width: 760px) { .sampleGrid,.workGrid,.featuredReviews { grid-template-columns: minmax(0,1fr); } }
+@media(max-width: 390px) { .workInputs > div { grid-template-columns: minmax(0,1fr); } }
+
+.workshopDisclosure, .offerDetails { margin-top: 1.5rem; border-top: 1px solid currentColor; }
+.workshopDisclosure > summary, .offerDetails > summary { cursor: pointer; padding-block: 1rem; font-weight: 700; }
+.workshopDisclosure .workshop { padding: 1.25rem 0; border-radius: 1rem; }
+.workshopDisclosure { scroll-margin-top: 7rem; }
+.offerDetails .included { margin-top: .5rem; }

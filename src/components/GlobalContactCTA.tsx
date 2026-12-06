@@ -1,6 +1,13 @@
 'use client';
 
-import Link from 'next/link';
+import { isBtsCoursePath } from '@/lib/bts-paths';
+
+import { isUpcomingCoursePath } from '@/data/upcoming-trainings';
+import { TrainingActionLink } from '@/components/TrainingActionLink';
+import { isCertificationProjectPath } from '@/lib/certification-project-paths';
+
+import { TeamPortrait } from '@/components/TeamPortrait';
+import { HomeContactCTA } from '@/components/HomeContactCTA';
 import { usePathname } from 'next/navigation';
 import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from 'react';
 import { appointmentFormUrl } from '@/components/ui';
@@ -10,6 +17,10 @@ const hiddenPathPrefixes = ['/admin', '/login', '/connexion', '/espace', '/mon-c
 
 function CalendarIcon() {
   return <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true"><path d="M7 3v3M17 3v3M4.5 9.2h15M6.5 5h11A2.5 2.5 0 0 1 20 7.5v10A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-10A2.5 2.5 0 0 1 6.5 5Z" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="3"/></svg>;
+}
+
+function EmailIcon() {
+  return <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true"><path d="M4 6.5h16v11H4z" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="2"/><path d="m5 8 7 5 7-5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"/></svg>;
 }
 
 function PhoneIcon({ className = 'h-5 w-5 shrink-0' }: { className?: string }) {
@@ -26,9 +37,20 @@ function SparkleIcon() {
 
 export function GlobalContactCTA() {
   const pathname = usePathname();
+  const isFinancingPage = pathname?.replace(/\/+$/, '') === '/financements';
+  const isBts = pathname?.startsWith('/bts');
+  const contactName = isBts ? 'Aurélie BAYARD-CHAUSSEZ, Responsable des BTS' : 'Cassandre MENARD, Responsable commerciale';
+  const contactFullName = isBts ? 'Aurélie BAYARD-CHAUSSEZ' : 'Cassandre MENARD';
+  const contactRole = isBts
+    ? 'Chargée des relations clients — Responsable des BTS'
+    : 'Responsable commerciale — Intégrale Academy';
+  const directPhoneHref = isBts ? 'tel:+33487830615' : 'tel:+33422470768';
+  const directPhoneLabel = isBts ? '04 87 83 06 15' : '04 22 47 07 68';
+  const primaryContactHref = isBts ? 'mailto:aurelie@integraleacademy.com?subject=Question%20sur%20un%20BTS' : appointmentFormUrl;
   const shellRef = useRef<HTMLDivElement | null>(null);
   const frameRef = useRef<number | null>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [visiblePathname, setVisiblePathname] = useState<string | null>(null);
+  const isVisible = pathname !== null && visiblePathname === pathname;
 
   useEffect(() => {
     const node = shellRef.current;
@@ -36,14 +58,14 @@ export function GlobalContactCTA() {
 
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
-        setIsVisible(true);
+        setVisiblePathname(pathname);
         observer.disconnect();
       }
     }, { threshold: 0.24 });
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   function updateSpotlight(event: MouseEvent<HTMLDivElement>) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(max-width: 1023px)').matches) {
@@ -65,9 +87,11 @@ export function GlobalContactCTA() {
     });
   }
 
-  if (hiddenPathPrefixes.some((prefix) => pathname?.startsWith(prefix))) {
+  if (isUpcomingCoursePath(pathname) || isCertificationProjectPath(pathname) || ['/bts', '/centres', '/club-partenaires', '/dossiersbts', '/dossiersfc', '/despvaeouinitial', '/parcoursalternance', '/vtc', '/formations-securite/ssiap-1', '/formations-securite/ssiap-2', '/formations-securite/ssiap-3', '/formations-securite/aps', '/formations-securite/a3p-apr', '/formations-securite/sst', '/formations-securite/desp-initial', '/formations-securite/desp-vae', '/dirigeant', '/vaedirigeant'].includes(pathname?.replace(/\/+$/, '') || '') || isBtsCoursePath(pathname) || pathname === '/ecole' || pathname === '/entreprises' || pathname === '/contact' || pathname === '/faq' || pathname === '/planning' || isFinancingPage || hiddenPathPrefixes.some((prefix) => pathname?.startsWith(prefix))) {
     return null;
   }
+
+  if (pathname === '/') return <HomeContactCTA />;
 
   return (
     <section className="px-4 py-10 sm:py-12 md:py-16" aria-labelledby="global-contact-cta-title">
@@ -84,47 +108,56 @@ export function GlobalContactCTA() {
                   Une question sur votre projet ?
                 </span>
                 <h2 id="global-contact-cta-title" className={`${styles.title} ${styles.revealItem}`} style={{ '--delay': '180ms' } as CSSProperties}>
-                  Faites le <span className={styles.highlight}>premier pas</span> vers votre futur métier.
+                  Faites le <span key={`${pathname}-${isVisible ? 'active' : 'idle'}`} className={styles.highlight} data-contact-zoom={isVisible ? 'active' : undefined}>premier pas</span> vers votre futur métier
                 </h2>
                 <p className={`${styles.revealItem} mt-5 max-w-2xl text-base font-medium leading-8 text-academy-muted sm:text-lg`} style={{ '--delay': '280ms' } as CSSProperties}>
-                  Notre équipe vous accompagne pour choisir la formation adaptée à votre projet et vous aider à concrétiser votre avenir professionnel.
+                  {isBts
+                    ? 'Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, vous accompagne pour choisir votre BTS, préparer votre candidature et comprendre toutes les étapes de l’alternance.'
+                    : 'Notre équipe vous accompagne pour choisir la formation adaptée à votre projet et vous aider à concrétiser votre avenir professionnel.'}
                 </p>
+                <div className={styles.supportPills}><span>Choisir son parcours</span><span>Préparer son dossier</span><span>Étudier son financement</span></div>
+                <a href="/ecole#equipe" className={styles.teamLink}>Rencontrer les personnes qui vous accompagnent <span aria-hidden="true">↗︎</span></a>
               </div>
 
               <div className={`${styles.contactCard} ${styles.revealItem}`} style={{ '--delay': '380ms' } as CSSProperties}>
                 <div className="grid gap-5 sm:grid-cols-[auto_1fr] sm:items-start">
                   <div className={styles.memojiWrap}>
-                    <img
-                      src="/images/cassandre-memoji.png"
-                      alt="Memoji détouré de Cassandre, responsable commerciale d’Intégrale Academy"
+                    <TeamPortrait
+                      person={isBts ? 'aurelie' : 'cassandre'}
+                      alt={contactName}
                       className={styles.memoji}
-                      width="190"
-                      height="190"
-                      loading="lazy"
+                      size={190}
+                      sizes="(max-width: 640px) 136px, 168px"
                     />
                   </div>
 
                   <div className="min-w-0 pt-1 sm:pt-2">
-                    <p className="text-xs font-black uppercase tracking-[.18em] text-academy-gold-strong">Contactez Cassandre</p>
-                    <h3 className="mt-2 text-3xl font-black leading-tight text-academy-ink">Cassandre</h3>
-                    <p className="mt-2 max-w-xs text-sm font-bold leading-6 text-academy-muted">Responsable commerciale — Intégrale Academy</p>
-                    <a href="tel:+33422470768" className={`${styles.phoneLink} mt-4`}>
+                    <p className="text-xs font-black uppercase tracking-[.18em] text-academy-gold-strong">Votre interlocutrice</p>
+                    <h3 className="mt-2 text-3xl font-black leading-tight text-academy-ink">{contactFullName}</h3>
+                    <p className="mt-2 max-w-xs text-sm font-bold leading-6 text-academy-muted">{contactRole}</p>
+                    <a href={directPhoneHref} className={`${styles.phoneLink} mt-4`}>
                       <PhoneIcon className="h-4 w-4 shrink-0 text-academy-gold-strong" />
-                      04 22 47 07 68
+                      {directPhoneLabel}
                     </a>
+                    {isBts && (
+                      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-bold text-academy-muted">
+                        <a href="tel:+33769390457" className="hover:text-academy-ink">Portable : 07 69 39 04 57</a>
+                        <a href="mailto:aurelie@integraleacademy.com" className="hover:text-academy-ink">aurelie@integraleacademy.com</a>
+                      </div>
+                    )}
                   </div>
                 </div>
 
                 <div className={`${styles.revealItem} mt-6 grid gap-3 xl:grid-cols-[1.18fr_.82fr]`} style={{ '--delay': '480ms' } as CSSProperties}>
-                  <Link href={appointmentFormUrl} className={`${styles.primaryButton} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-gold`}>
-                    <CalendarIcon />
-                    <span className={styles.longLabel}>Réserver un rendez-vous téléphonique</span>
-                    <span className={styles.shortLabel}>Réserver un rendez-vous</span>
+                  <TrainingActionLink href={primaryContactHref} className={`${styles.primaryButton} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-gold`}>
+                    {isBts ? <EmailIcon /> : <CalendarIcon />}
+                    <span className={styles.longLabel}>{isBts ? 'Écrire à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS' : 'Réserver un rendez-vous téléphonique'}</span>
+                    <span className={styles.shortLabel}>{isBts ? 'Écrire à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS' : 'Réserver un rendez-vous téléphonique'}</span>
                     <span className={styles.arrow} aria-hidden="true">→</span>
-                  </Link>
-                  <a href="tel:+33422470768" className={`${styles.secondaryButton} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-gold`}>
+                  </TrainingActionLink>
+                  <a href={directPhoneHref} className={`${styles.secondaryButton} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-gold`}>
                     <PhoneIcon />
-                    Appeler Cassandre
+                    Appeler {contactName}
                   </a>
                 </div>
 

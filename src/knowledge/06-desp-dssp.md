@@ -9,15 +9,15 @@ La formation Dirigeant d’Entreprise de Sécurité Privée, aussi appelée DSSP
 
 Durée : initial 7 semaines, soit 245 heures. Parcours VAE : environ 1 mois.
 
-Modalités et lieux : distanciel avec présentiel à Paris, Puget-sur-Argens ou Aurillac selon les sessions. VAE possible en visioconférence.
+Modalités et lieux : distanciel avec présentiel à Paris ou Puget-sur-Argens selon les sessions. VAE possible en visioconférence.
 
-Tarifs indiqués : 4300 € en parcours initial, 3800 € en VAE.
+Tarifs indiqués : pour 2027, 4 350 € TTC en parcours initial, 3 850 € TTC en VAE.
 
 Certification : DESP, RNCP n°40385, agrément dirigeant CNAPS.
 
 Public : futurs dirigeants, créateurs, repreneurs ou managers en sécurité privée.
 
-Prérequis : niveau 4 ou expérience sécurité privée ; 3 ans minimum dans la sécurité privée.
+Prérequis : niveau 4 (Bac) ou expérience sécurité privée ; 3 ans minimum dans la sécurité privée.
 
 Objectifs : obtenir l’agrément dirigeant CNAPS, piloter juridiquement, financièrement et commercialement une structure, manager les moyens humains et opérationnels.
 
@@ -30,8 +30,8 @@ Financement : CPF, France Travail, paiement en plusieurs fois selon dossier.
 ## Informations commerciales à utiliser
 
 - Dirigeant d’une entreprise de sécurité privée.
-- Tarif parcours initial : 4 300 €.
-- Tarif VAE : 3 800 €.
+- Tarif parcours initial : 4 350 € TTC.
+- Tarif VAE : 3 850 € TTC.
 - Durée parcours initial : environ 7 semaines / 245 heures.
 - Durée VAE : environ 1 mois selon dossier.
 - Financements possibles : CPF, France Travail, paiement en plusieurs fois selon dossier.

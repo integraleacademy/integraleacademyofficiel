@@ -1,0 +1,53 @@
+export const INFORMATION_REQUEST_URL = 'https://assistance-alw9.onrender.com/demande-informations-formations';
+
+type SearchParams = Record<string, string | string[] | undefined>;
+
+const formationCodes: Record<string, string> = {
+  aps: 'APS',
+  a3p: 'A3P',
+  'a3p-apr': 'A3P',
+  'aps-a3p': 'A3P',
+  vtc: 'VTC',
+  desp: 'DESP_INIT',
+  'desp-dssp': 'DESP_INIT',
+  'desp-initial': 'DESP_INIT',
+  desp_init: 'DESP_INIT',
+  desp_initial: 'DESP_INIT',
+  'desp-vae': 'DESP_VAE',
+  desp_vae: 'DESP_VAE',
+  ssiap: 'SSIAP',
+  'ssiap-1': 'SSIAP',
+  'ssiap-2': 'SSIAP2',
+  'ssiap-3': 'SSIAP3',
+};
+
+export function hasSessionRegistration(formation?: string) {
+  const code = formationCodes[(formation || '').toLowerCase()];
+  return Boolean(code && code !== 'DESP_VAE');
+}
+
+const campaignKeys = [
+  'gclid', 'wbraid', 'gbraid', 'gad_source', 'gad_campaignid',
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+];
+
+/** Keep the selected training and campaign when continuing to the existing CRM form. */
+export function informationRequestHref(params: SearchParams = {}): string {
+  const first = (value: SearchParams[string]) => Array.isArray(value) ? value[0] : value;
+  const target = new URL(INFORMATION_REQUEST_URL);
+  const formation = formationCodes[(first(params.formation) || '').toLowerCase()];
+  if (formation) target.searchParams.set('formation', formation);
+  const session = first(params.session) || '';
+  if (hasSessionRegistration(first(params.formation)) && /^[\w-]{1,128}$/.test(session)) target.searchParams.set('session', session);
+  if (formation === 'SSIAP') {
+    const period = first(params.periode) || '';
+    const formula = first(params.formule);
+    if (/^Du \d{2}\/\d{2}\/\d{4} au \d{2}\/\d{2}\/\d{4}$/.test(period)) target.searchParams.set('periode', period);
+    if (formula === 'ssiap-1' || formula === 'ssiap-1-sst') target.searchParams.set('formule', formula);
+  }
+  for (const key of campaignKeys) {
+    const value = first(params[key]);
+    if (value) target.searchParams.set(key, value);
+  }
+  return target.href;
+}

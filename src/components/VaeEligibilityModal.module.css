@@ -1,0 +1,51 @@
+.trigger {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: .7rem 1.25rem;
+  border-radius: 100vw;
+  background: #ac4b23;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 1.3rem;
+  background: #fffaf3;
+  color: #17212b;
+  box-shadow: 0 1.75rem 5rem #08121e50;
+}
+
+.dialog::backdrop { background: #091421c9; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .6rem 1rem .6rem 1.5rem; background: #17212b; color: #fffaf3; }
+.top p { font-size: .9375rem; font-weight: 700; }
+.close { width: 2.75rem; height: 2.75rem; flex-shrink: 0; border-radius: 50%; font-size: 1.75rem; line-height: 1; }
+.close:hover { background: #31404e; }
+.body { padding: clamp(1.25rem, 3vw, 2rem); }
+.body progress { display: block; width: 100%; height: .4rem; overflow: hidden; border: 0; border-radius: .5rem; background: #e9ddd3; color: #ac4b23; }
+.body progress::-webkit-progress-bar { background: #e9ddd3; }
+.body progress::-webkit-progress-value { background: #ac4b23; }
+.body progress::-moz-progress-bar { background: #ac4b23; }
+.step { margin: 1.5rem 0 .45rem; color: #8d401e; font-size: .875rem; font-weight: 740; }
+.body h2 { font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 740; letter-spacing: -.035em; line-height: 1.2; }
+.body h2:focus { outline: none; }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.6rem; }
+.answers button { min-height: 3.2rem; border: 1px solid #aa9786; border-radius: .8rem; background: #fff; font-size: 1.05rem; font-weight: 720; }
+.answers button:hover, .answers button[aria-pressed='true'] { border-color: #9c441e; background: #fae7d8; }
+.previous { display: block; min-height: 2.75rem; margin-top: .6rem; color: #6b4c39; font-size: .9375rem; text-decoration: underline; text-underline-offset: .2em; }
+.result, .note { margin-top: 1rem; line-height: 1.55; }
+.note { margin-bottom: 1.4rem; color: #52606a; font-size: .9375rem; }
+.trigger:hover { background: #8d3c1b; }
+.dialog :is(button, a):focus-visible, .trigger:focus-visible { outline: 3px solid #a34a24; outline-offset: 3px; }
+.top .close:focus-visible { outline-color: #ffd0ad; }

@@ -1,0 +1,2 @@
+.scope { --section-nav-height: 56px; }
+.scope.scope :is(section, div, details, button)[id] { scroll-margin-top: calc(var(--site-header-height, 80px) + var(--site-section-nav-height, 0px) + 24px); }

@@ -10,10 +10,58 @@ type DbHealth = { ok: boolean; hasDatabaseUrl: boolean; canConnectToDatabase: bo
 
 const displayDate = (value: any) => value ? new Date(value).toLocaleDateString('fr-FR') : '';
 const inputDate = (value: any) => value ? new Date(value).toISOString().slice(0, 10) : '';
-const emptySession = (training?: TrainingRow) => ({ trainingId: training?.id || '', title: '', startDate: '', endDate: '', examDate: '', remoteStartDate: '', remoteEndDate: '', onsiteStartDate: '', onsiteEndDate: '', priceCents: '', priceLabel: '', location: '', status: 'OPEN', seatsTotal: '', seatsLeft: '', registrationUrl: '', fundingNotes: '', publicNotes: '', internalNotes: '', sortOrder: 0, isHighlighted: false });
+const emptySession = (training?: TrainingRow) => ({
+  trainingId: training?.id || '',
+  title: '',
+  startDate: '',
+  endDate: '',
+  inPersonStartDate: '',
+  inPersonEndDate: '',
+  inPersonFirstEndDate: '',
+  inPersonResumeDate: '',
+  remoteStartDate: '',
+  remoteEndDate: '',
+  examDate: '',
+  priceCents: '',
+  priceLabel: '',
+  location: '',
+  status: 'OPEN',
+  seatsTotal: 12,
+  seatsLeft: '',
+  registrationUrl: '',
+  fundingNotes: '',
+  publicNotes: '',
+  internalNotes: '',
+  sortOrder: 0,
+  isHighlighted: false,
+});
 
 function serialize(row: SessionRow) {
-  return { trainingId: row.trainingId, title: row.title, startDate: inputDate(row.startDate) || row.startDate, endDate: inputDate(row.endDate) || row.endDate, examDate: inputDate(row.examDate) || row.examDate, remoteStartDate: inputDate(row.remoteStartDate), remoteEndDate: inputDate(row.remoteEndDate), onsiteStartDate: inputDate(row.onsiteStartDate), onsiteEndDate: inputDate(row.onsiteEndDate), priceCents: row.priceCents, priceLabel: row.priceLabel, location: row.location || '', status: row.status, seatsTotal: row.seatsTotal ?? '', seatsLeft: row.seatsLeft ?? '', registrationUrl: row.registrationUrl || '', fundingNotes: row.fundingNotes || '', publicNotes: row.publicNotes || '', internalNotes: row.internalNotes || '', sortOrder: row.sortOrder || 0, isHighlighted: !!row.isHighlighted };
+  return {
+    trainingId: row.trainingId,
+    title: row.title,
+    startDate: inputDate(row.startDate) || row.startDate,
+    endDate: inputDate(row.endDate) || row.endDate,
+    inPersonStartDate: inputDate(row.inPersonStartDate) || row.inPersonStartDate || '',
+    inPersonEndDate: inputDate(row.inPersonEndDate) || row.inPersonEndDate || '',
+    inPersonFirstEndDate: inputDate(row.inPersonFirstEndDate),
+    inPersonResumeDate: inputDate(row.inPersonResumeDate),
+    remoteStartDate: inputDate(row.remoteStartDate) || row.remoteStartDate || '',
+    remoteEndDate: inputDate(row.remoteEndDate) || row.remoteEndDate || '',
+    examDate: inputDate(row.examDate) || row.examDate,
+    priceCents: row.priceCents,
+    priceLabel: row.priceLabel,
+    location: row.location || '',
+    status: row.status,
+    seatsTotal: row.seatsTotal ?? '',
+    seatsLeft: row.seatsLeft ?? '',
+    registrationUrl: row.registrationUrl || '',
+    fundingNotes: row.fundingNotes || '',
+    publicNotes: row.publicNotes || '',
+    internalNotes: row.internalNotes || '',
+    sortOrder: row.sortOrder || 0,
+    isHighlighted: !!row.isHighlighted,
+  };
 }
 
 export function SessionsClient({ initialRows }: { initialRows: SessionRow[] }) {
@@ -130,26 +178,36 @@ export function SessionsClient({ initialRows }: { initialRows: SessionRow[] }) {
     return health.error || 'Base de données indisponible côté serveur. Vérifiez DATABASE_URL, Prisma et les migrations Render.';
   }, [health]);
 
-  const fields = (row: SessionRow, onChange: (patch: Record<string, any>) => void, disabled: boolean) => <>
-    <label className="text-sm font-semibold">Formation<select value={row.trainingId || ''} onChange={event => onChange({ trainingId: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}>{sortedTrainings.map(training => <option key={training.id} value={training.id}>{training.name}</option>)}</select></label>
-    <label className="text-sm font-semibold">Titre<input value={row.title || ''} onChange={event => onChange({ title: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-    <label className="text-sm font-semibold">Début<input type="date" value={inputDate(row.startDate) || row.startDate || ''} onChange={event => onChange({ startDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-    <label className="text-sm font-semibold">Fin<input type="date" value={inputDate(row.endDate) || row.endDate || ''} onChange={event => onChange({ endDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-    <label className="text-sm font-semibold">Examen<input type="date" value={inputDate(row.examDate) || row.examDate || ''} onChange={event => onChange({ examDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-    <label className="text-sm font-semibold">Début distanciel<input type="date" value={inputDate(row.remoteStartDate)} onChange={event => onChange({ remoteStartDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-    <label className="text-sm font-semibold">Fin distanciel<input type="date" value={inputDate(row.remoteEndDate)} onChange={event => onChange({ remoteEndDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-    <label className="text-sm font-semibold">Début présentiel<input type="date" value={inputDate(row.onsiteStartDate)} onChange={event => onChange({ onsiteStartDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-    <label className="text-sm font-semibold">Fin présentiel<input type="date" value={inputDate(row.onsiteEndDate)} onChange={event => onChange({ onsiteEndDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-    <label className="text-sm font-semibold">Statut<select value={row.status} onChange={event => onChange({ status: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}>{sessionStatuses.map(status => <option key={status} value={status}>{status}</option>)}</select></label>
-    <label className="text-sm font-semibold">Tarif centimes<input type="number" min="0" value={row.priceCents ?? ''} onChange={event => onChange({ priceCents: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-    <label className="text-sm font-semibold">Libellé tarif<input value={row.priceLabel || ''} onChange={event => onChange({ priceLabel: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-    <label className="text-sm font-semibold">Lieu<input value={row.location || ''} onChange={event => onChange({ location: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-    <label className="text-sm font-semibold">Places totales<input type="number" min="0" value={row.seatsTotal ?? ''} onChange={event => onChange({ seatsTotal: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-    <label className="text-sm font-semibold">Places restantes<input type="number" min="0" value={row.seatsLeft ?? ''} onChange={event => onChange({ seatsLeft: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-    <label className="text-sm font-semibold">Lien inscription<input value={row.registrationUrl || ''} onChange={event => onChange({ registrationUrl: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-    <label className="text-sm font-semibold md:col-span-2">Notes publiques<textarea value={row.publicNotes || ''} onChange={event => onChange({ publicNotes: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-    <label className="text-sm font-semibold md:col-span-2">Notes internes<textarea value={row.internalNotes || ''} onChange={event => onChange({ internalNotes: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
-  </>;
+  const fields = (row: SessionRow, onChange: (patch: Record<string, any>) => void, disabled: boolean) => {
+    const training = sortedTrainings.find(item => item.id === row.trainingId) || row.training;
+    const isVtc = training?.slug === 'vtc';
+    const hasDeliveryPeriods = training?.slug === 'aps' || String(training?.slug || '').startsWith('desp-');
+
+    return <>
+      <label className="text-sm font-semibold">Formation<select value={row.trainingId || ''} onChange={event => onChange({ trainingId: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}>{sortedTrainings.map(trainingOption => <option key={trainingOption.id} value={trainingOption.id}>{trainingOption.name}</option>)}</select></label>
+      <label className="text-sm font-semibold">Titre<input value={row.title || ''} onChange={event => onChange({ title: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+      <label className="text-sm font-semibold">{isVtc ? 'Date limite d’inscription VTC' : 'Date de début'}<input type="date" value={inputDate(row.startDate) || row.startDate || ''} onChange={event => onChange({ startDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+      <label className="text-sm font-semibold">{isVtc ? 'Examen théorique VTC' : 'Date de fin'}<input type="date" value={inputDate(row.endDate) || row.endDate || ''} onChange={event => onChange({ endDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+      {hasDeliveryPeriods ? <>
+        <label className="text-sm font-semibold">Date de début présentiel<input type="date" value={inputDate(row.inPersonStartDate) || row.inPersonStartDate || ''} onChange={event => onChange({ inPersonStartDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+        <label className="text-sm font-semibold">Date de fin présentiel<input type="date" value={inputDate(row.inPersonEndDate) || row.inPersonEndDate || ''} onChange={event => onChange({ inPersonEndDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+        <label className="text-sm font-semibold">Fin de la première période de présentiel (si coupure)<input type="date" value={inputDate(row.inPersonFirstEndDate) || row.inPersonFirstEndDate || ''} onChange={event => onChange({ inPersonFirstEndDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+        <label className="text-sm font-semibold">Reprise du présentiel (si coupure)<input type="date" value={inputDate(row.inPersonResumeDate) || row.inPersonResumeDate || ''} onChange={event => onChange({ inPersonResumeDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+        <label className="text-sm font-semibold">Date de début distanciel<input type="date" value={inputDate(row.remoteStartDate) || row.remoteStartDate || ''} onChange={event => onChange({ remoteStartDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+        <label className="text-sm font-semibold">Date de fin distanciel<input type="date" value={inputDate(row.remoteEndDate) || row.remoteEndDate || ''} onChange={event => onChange({ remoteEndDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+      </> : null}
+      <label className="text-sm font-semibold">{isVtc ? 'Examen pratique VTC' : 'Examen'}<input type="date" value={inputDate(row.examDate) || row.examDate || ''} onChange={event => onChange({ examDate: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+      <label className="text-sm font-semibold">Statut<select value={row.status} onChange={event => onChange({ status: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}>{sessionStatuses.map(status => <option key={status} value={status}>{status}</option>)}</select></label>
+      <label className="text-sm font-semibold">Tarif centimes<input type="number" min="0" value={row.priceCents ?? ''} onChange={event => onChange({ priceCents: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+      <label className="text-sm font-semibold">Libellé tarif<input value={row.priceLabel || ''} onChange={event => onChange({ priceLabel: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+      <label className="text-sm font-semibold">Lieu<input value={row.location || ''} onChange={event => onChange({ location: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+      <label className="text-sm font-semibold">Places totales (12 maximum)<input type="number" min="1" max="12" step="1" value={row.seatsTotal ?? ''} onChange={event => onChange({ seatsTotal: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+      <label className="text-sm font-semibold">Places restantes<input type="number" min="0" max="12" step="1" value={row.seatsLeft ?? ''} onChange={event => onChange({ seatsLeft: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+      <label className="text-sm font-semibold">Lien inscription<input value={row.registrationUrl || ''} onChange={event => onChange({ registrationUrl: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+      <label className="text-sm font-semibold md:col-span-2">Notes publiques<textarea value={row.publicNotes || ''} onChange={event => onChange({ publicNotes: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+      <label className="text-sm font-semibold md:col-span-2">Notes internes<textarea value={row.internalNotes || ''} onChange={event => onChange({ internalNotes: event.target.value })} className="mt-1 w-full rounded-xl border p-3" disabled={disabled}/></label>
+    </>;
+  };
 
   return <>
     <div className={`mt-4 rounded-xl border p-3 text-sm ${canEdit ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`}>{healthMessage}</div>
@@ -178,3 +236,4 @@ export function SessionsClient({ initialRows }: { initialRows: SessionRow[] }) {
     <div className="mt-6 space-y-4">{visibleRows.length === 0 ? <div className="rounded-2xl border border-dashed bg-white p-6 text-center text-stone-600"><p className="font-semibold">Aucune session pour ce filtre.</p><button type="button" onClick={() => addSession()} disabled={!canEdit} className="mt-3 rounded-xl bg-academy-gold px-4 py-3 font-bold disabled:opacity-50">Ajouter la première session</button></div> : null}{visibleRows.map(row => <form key={row.id} onSubmit={(event) => { event.preventDefault(); save(row); }} className="rounded-2xl bg-white p-5 shadow"><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-academy-gold">{row.training?.name}</p><input value={row.title} onChange={event => updateLocal(row.id, { title: event.target.value })} className="mt-2 w-full rounded-xl border p-3 text-lg font-bold" disabled={!canEdit}/></div><div className="flex flex-wrap gap-2"><button disabled={!canEdit} className="rounded-xl bg-academy-ink px-4 py-3 font-bold text-white disabled:cursor-not-allowed disabled:opacity-50">Enregistrer</button><button type="button" onClick={() => duplicate(row)} disabled={!canEdit} className="rounded-xl border px-4 py-3 font-bold disabled:opacity-50">Dupliquer</button><button type="button" onClick={() => remove(row)} disabled={!canEdit} className="rounded-xl border border-red-200 px-4 py-3 font-bold text-red-700 disabled:opacity-50">Supprimer</button></div></div><div className="mt-4 grid gap-4 md:grid-cols-4">{fields(row, patch => updateLocal(row.id, patch), !canEdit)}</div><div className="mt-4 flex flex-wrap gap-2"><button type="button" onClick={() => save(row, { status: 'FULL' })} disabled={!canEdit} className="rounded-xl border px-3 py-2 font-bold disabled:opacity-50">Mettre complet</button><button type="button" onClick={() => save(row, { status: 'OPEN' })} disabled={!canEdit} className="rounded-xl border px-3 py-2 font-bold disabled:opacity-50">Mettre ouvert</button><button type="button" onClick={() => save(row, { status: 'HIDDEN' })} disabled={!canEdit} className="rounded-xl border px-3 py-2 font-bold disabled:opacity-50">Masquer</button></div><p className="mt-3 text-xs text-stone-500">Affichage public actuel : du {displayDate(row.startDate)} au {displayDate(row.endDate)} · examen {displayDate(row.examDate) || 'non précisé'} · {row.priceLabel} · {row.seatsLeft ?? '—'} places restantes.</p></form>)}</div>
   </>;
 }
+

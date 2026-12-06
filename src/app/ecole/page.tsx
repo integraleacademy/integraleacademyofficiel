@@ -1,115 +1,187 @@
-import { Button, Hero, SectionTitle } from '@/components/ui';
-import { contact, legalRefs } from '@/data/site';
+import { TeamPortrait } from '@/components/TeamPortrait';
+import Image from 'next/image';
+import Link from 'next/link';
+import { createPageMetadata } from '@/lib/seo';
+import { contact } from '@/data/site';
+import styles from './ecole.module.css';
+import navigation from '@/components/PageSectionNavigation.module.css';
+import experience from './school-experience.module.css';
+import { SchoolNavigation, SchoolCampuses, SchoolPedagogy, SchoolVisitButton, SchoolVisitAdviser } from './SchoolExperience';
+import { SchoolCommitments } from './SchoolCommitments';
+import { GoogleReviewsSection } from '@/components/GoogleReviewsSection';
+import { listPublicGoogleReviews } from '@/lib/google-reviews-data';
 
-export const metadata = {
-  title: 'Notre école | Intégrale Academy',
-  description: 'Découvrez Intégrale Academy, centre de formation fondé en 2018, son histoire, son dirigeant Clément VAILLANT, son approche terrain et ses parcours orientés emploi.',
-};
+import { upcomingFamilies } from '@/data/upcoming-trainings';
 
-const appointmentFormUrl = 'https://assistance-alw9.onrender.com/demande-informations-formations';
-const linkedInUrl = 'https://fr.linkedin.com/in/vaillantclement';
-
-const heroBadges = ['Fondée en 2018', 'Approche terrain', 'Formations réglementées', 'Accompagnement individualisé'];
-
-const approachCards = [
-  { title: 'Exigence', text: 'Des parcours encadrés, structurés et alignés avec les obligations des métiers préparés.' },
-  { title: 'Terrain', text: 'Une pédagogie pensée à partir des réalités professionnelles, pas uniquement de la théorie.' },
-  { title: 'Accompagnement', text: 'Un suivi humain, administratif et pédagogique pour sécuriser chaque étape du parcours.' },
-  { title: 'Employabilité', text: 'Une priorité donnée à la reconversion, à l’alternance, à l’insertion et à l’évolution professionnelle.' },
-];
-
-const directorTags = ['Sécurité privée', 'Formation professionnelle', 'Communication', 'Management', 'Stratégie d’image', 'Développement'];
-
-const certifications = [
-  { title: 'Qualiopi', detail: 'Certification qualité n°03169 du 21/10/2024.' },
-  { title: 'NDA DREETS', detail: 'Déclaration d’activité organisme de formation n°93830600283.' },
-  { title: 'UAI', detail: 'Références UAI Côte d’Azur 0831774C et Paris 0756548K.' },
-  { title: 'CNAPS', detail: 'Autorisation formation sécurité privée FOR-083-2027-02-08-20200755135.' },
-  { title: 'ADEF', detail: 'Agréments APS 8320032701, A3P 8320111201 et CPSP 8325091511.' },
-  { title: 'SSIAP', detail: 'Référence sécurité incendie SSIAP n°8323.' },
-  { title: 'INRS', detail: 'Habilitation SST INRS H34836/2020/SST-1/O/07.' },
-  { title: 'VTC', detail: 'Agrément préfectoral VTC-26-001.' },
-];
-
-const qualityIndicators = [
-  { title: 'Nombre d’apprenants formés', value: 'Indicateur suivi par formation' },
-  { title: 'Taux de réussite', value: 'Indicateur suivi par parcours' },
-  { title: 'Taux de satisfaction', value: 'Indicateur suivi auprès des apprenants' },
-  { title: 'Taux d’insertion ou poursuite de parcours', value: 'Communiqué selon les formations concernées' },
-];
+export const metadata = createPageMetadata('/ecole');
+export const dynamic = 'force-dynamic';
 
 const team = [
-  { name: 'Cassandre MENARD', role: 'Responsable commerciale', initials: 'CM' },
-  { name: 'Aurélie CHAUSSEZ', role: 'Chargée des relations clients', initials: 'AC' },
-  { name: 'Elsa DUQUESNE', role: 'Assistante de direction', initials: 'ED' },
-  { name: 'Yannice LIBAULT', role: 'Coordinateur pédagogique · Azzera Academy', initials: 'YL' },
+  { portrait: 'cassandre' as const, name: 'Cassandre MENARD', role: 'Responsable commerciale', mission: 'Votre interlocutrice pour choisir votre formation, préparer votre admission et trouver le financement adapté.', specialty: 'Pour choisir votre formation' },
+  { portrait: 'aurelie' as const, name: 'Aurélie BAYARD-CHAUSSEZ', role: 'Responsable des BTS · Relations clients', mission: 'Le lien entre les apprenants, les entreprises et l’école, pour un parcours bien accompagné.', specialty: 'Pour votre BTS et votre alternance' },
+  { portrait: 'elsa' as const, name: 'Elsa DUQUESNE', role: 'Assistante de direction', mission: 'Un suivi administratif attentif et une organisation quotidienne au service de votre formation.', specialty: 'Pour préparer et suivre votre dossier' },
+  { portrait: 'yannice' as const, name: 'Yannice LIBAULT', role: 'Coordinateur pédagogique · Azzera Academy', mission: 'La coordination des programmes et des intervenants, avec une attention portée au suivi pédagogique.', specialty: 'Pour votre suivi pédagogique' },
 ];
-
-function PremiumCard({ title, children }: { title: string; children: React.ReactNode }) {
-  return <article className="reveal rounded-[1.75rem] border border-academy-line bg-white p-6 shadow-soft transition hover:-translate-y-1 hover:border-academy-gold/70">
-    <h3 className="text-lg font-black text-academy-ink">{title}</h3>
-    <div className="mt-4 text-sm leading-7 text-stone-600">{children}</div>
-  </article>;
+function Arrow({ diagonal = false }: { diagonal?: boolean }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={diagonal ? 'M6 18 18 6M6 6h12v12' : 'M4 12h16m-6-6 6 6-6 6'} /></svg>;
 }
 
-function DirectorCard({ compact = false }: { compact?: boolean }) {
-  return <article className={`reveal overflow-hidden rounded-[2.25rem] border border-academy-gold/40 bg-gradient-to-br from-white via-academy-surface to-academy-gold/10 p-6 shadow-soft ${compact ? '' : 'md:p-10'}`}>
-    <div className={`grid gap-7 ${compact ? '' : 'lg:grid-cols-[auto_1fr] lg:items-start'}`}>
-      <div className="team-avatar team-avatar-director mx-auto grid h-28 w-28 shrink-0 place-items-center rounded-[2rem] bg-gradient-to-br from-academy-ink to-stone-800 text-3xl font-black text-academy-gold shadow-gold ring-4 ring-academy-gold/20 lg:mx-0"><span>CV</span></div>
-      <div>
-        <p className="text-xs font-black uppercase tracking-[.2em] text-academy-gold-strong">Direction</p>
-        <h3 className="mt-3 text-3xl font-black text-academy-ink">Clément VAILLANT</h3>
-        <p className="mt-2 text-sm font-black text-academy-gold-strong">Fondateur et directeur général d’Intégrale Academy</p>
-        <div className="mt-6 space-y-4 text-sm leading-7 text-stone-700 md:text-base md:leading-8">
-          <p>Entrepreneur et dirigeant engagé dans la formation professionnelle et le développement des compétences, Clément VAILLANT a construit son parcours à partir du terrain, au croisement de la sécurité privée, de la gestion de dispositifs à forte affluence, de la communication et de la formation.</p>
-          {!compact && <>
-            <p>Très tôt impliqué dans l’organisation de manifestations sportives et culturelles d’envergure, il a évolué de fonctions opérationnelles vers des rôles de coordination, de supervision puis de direction, en pilotant des équipes, des flux, des périmètres de sécurité et des projets complexes dans des environnements exigeants et réglementés.</p>
-            <p>Titulaire d’un Master 2 en communication et stratégies d’image, il combine aujourd’hui vision stratégique, culture opérationnelle et approche pragmatique de la formation, du management et du développement.</p>
-          </>}
+export default async function Page() {
+  const googleReviews = await listPublicGoogleReviews();
+
+  return <div className={`${experience.guidedPage} ${navigation.scope}`}>
+    <div className={styles.page}>
+    <section className={`${styles.hero} ${experience.guidedHero}`} data-page-hero aria-labelledby="school-title">
+      <div className={`${styles.container} ${styles.heroGrid}`}>
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}><span className={styles.smallLine} /> Notre école · Depuis 2018</p>
+          <h1 id="school-title">Un lieu pour<br /> apprendre,<br /><em>une équipe<br /> pour avancer</em></h1>
+          <p className={styles.intro}>Des métiers concrets. Des personnes engagées. À Puget-sur-Argens et à Paris, Intégrale Academy vous accompagne dans la suite de votre parcours professionnel.</p>
+          <div className={styles.heroActions}>
+            <a href="#campus" className={styles.button}>Explorer l’école <Arrow /></a>
+            <a href="#equipe" className={styles.textLink}>Rencontrer l’équipe <Arrow diagonal /></a>
+          </div>
+          <p className={styles.heroTrust}><span aria-hidden="true">✦</span> Formation professionnelle & alternance</p>
         </div>
-        <div className="mt-6 flex flex-wrap gap-2">{directorTags.map((tag, index) => <span key={tag} className="animated-chip rounded-full bg-academy-ink px-3 py-1 text-xs font-black text-academy-gold" style={{ animationDelay: `${index * 90}ms` }}>{tag}</span>)}</div>
-        <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center justify-center rounded-full bg-academy-gold px-5 py-3 text-sm font-black text-academy-gold-text shadow-gold transition hover:-translate-y-0.5 hover:brightness-95">Voir le profil LinkedIn</a>
-      </div>
-    </div>
-  </article>;
-}
-
-function TeamGrid() {
-  return <div className="grid gap-4 md:grid-cols-3">{team.map(member => <article key={member.name} className="reveal rounded-[1.5rem] border border-academy-line bg-white p-5 shadow-soft"><div className="flex items-center gap-4"><div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-academy-ink font-black text-academy-gold">{member.initials}</div><div><h4 className="font-black text-academy-ink">{member.name}</h4><p className="text-sm font-semibold leading-6 text-stone-600">{member.role}</p></div></div></article>)}</div>;
-}
-
-export default function Page() {
-  return <>
-    <Hero
-      badge="Notre école"
-      title="Intégrale Academy, une école fondée sur le terrain, l’exigence et l’accompagnement"
-      subtitle="Depuis 2018, Intégrale Academy accompagne les apprenants, alternants et professionnels dans des parcours de formation concrets, encadrés et orientés vers l’emploi."
-      actions={<><Button href="#histoire">Découvrir notre histoire</Button><Button href="#direction" variant="secondary">Rencontrer la direction</Button><Button href={appointmentFormUrl} variant="ghost">Prendre rendez-vous</Button></>}
-      visual={<div className="reveal rounded-[2rem] border border-academy-line bg-white/90 p-5 shadow-soft backdrop-blur"><div className="rounded-[1.5rem] bg-academy-ink p-6 text-white"><p className="text-xs font-black uppercase tracking-[.2em] text-academy-gold">Repères</p><div className="mt-5 grid gap-3 sm:grid-cols-2">{heroBadges.map(item => <div key={item} className="rounded-2xl border border-white/10 bg-white/10 p-4 text-sm font-black">{item}</div>)}</div></div></div>}
-    />
-
-    <section id="histoire" className="page-container scroll-mt-28 py-16">
-      <div className="grid gap-8 lg:grid-cols-[1fr_.78fr] lg:items-center">
-        <div className="reveal"><p className="text-xs font-black uppercase tracking-[.2em] text-academy-gold-strong">Notre histoire</p><h2 className="mt-4 text-3xl font-black tracking-tight md:text-5xl">Une école fondée en 2018, née du terrain</h2><div className="mt-6 space-y-5 text-base leading-8 text-stone-600"><p>Fondée en 2018, Intégrale Academy est née d’une volonté claire : proposer des formations professionnelles sérieuses, encadrées et réellement utiles. L’école s’est construite à partir d’une expérience terrain dans la sécurité privée, la gestion de dispositifs à forte affluence, la communication et la formation professionnelle.</p><p>Depuis sa création, Intégrale Academy développe des parcours pensés pour l’emploi, la reconversion et la montée en compétences, avec une attention particulière portée à l’accompagnement humain, à la conformité réglementaire et aux besoins concrets des entreprises.</p></div></div>
-        <blockquote className="reveal rounded-[2rem] bg-academy-ink p-8 text-2xl font-black leading-tight text-white shadow-soft"><span className="text-academy-gold">“</span>Former, ce n’est pas seulement transmettre un programme. C’est préparer une personne à exercer un métier, à comprendre un cadre professionnel et à construire son avenir.<span className="text-academy-gold">”</span></blockquote>
+        <figure className={styles.heroPhoto}>
+          <Image src="/images/campus/campus-accueil.jpg" alt="L’accueil d’Intégrale Academy à Puget-sur-Argens, ses sièges jaunes et l’entrée des salles de formation" fill priority sizes="(max-width: 800px) 100vw, 52vw" />
+          <span className={styles.photoLabel}>Bienvenue chez vous.</span>
+          <figcaption><span>INTÉGRALE ACADEMY</span><span>Puget-sur-Argens · Côte d’Azur <Arrow diagonal /></span></figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="direction" className="bg-academy-surface/70 px-4 py-16 scroll-mt-28"><div className="page-container"><SectionTitle eyebrow="Direction" title="Une direction issue du terrain" /> <DirectorCard /></div></section>
+    </div>
 
-    <section className="page-container py-16"><SectionTitle eyebrow="Équipe" title="Équipe administrative, commerciale et pédagogique">Aux côtés de la direction, l’équipe sécurise chaque étape du parcours : information, relation client, suivi administratif et coordination pédagogique.</SectionTitle><TeamGrid /></section>
+    <SchoolNavigation />
 
-    <section className="page-container py-16"><SectionTitle eyebrow="Approche pédagogique" title="Une approche exigeante, humaine et orientée emploi">Intégrale Academy défend une vision de la formation à la fois sérieuse, humaine et opérationnelle. Chaque parcours doit être clair, encadré et utile, avec un accompagnement adapté aux candidats, aux alternants, aux professionnels en reconversion et aux entreprises.</SectionTitle><div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{approachCards.map(card => <PremiumCard key={card.title} title={card.title}><p>{card.text}</p></PremiumCard>)}</div></section>
+    <div className={styles.page}>
+    <section className={styles.stats} aria-label="L’école en quelques repères">
+      <div className={`${styles.container} ${styles.statsGrid}`}>
+        <div><strong>2018</strong><span>Le début de l’aventure</span></div><div><strong>400 <small>m²</small></strong><span>Pour apprendre à Puget-sur-Argens</span></div><div><strong>4 <small>salles</small></strong><span>Théorie & mise en pratique</span></div><div><strong>2 <small>implantations</small></strong><span>Côte d’Azur et Paris</span></div>
+      </div>
+    </section>
 
-    <section className="bg-academy-ink px-4 py-16 text-white"><div className="page-container"><SectionTitle eyebrow="Parcours" title="Nos grands domaines de formation">Sur cette page, nous rappelons uniquement les grands domaines portés par l’école : sécurité privée, sécurité incendie, VTC et BTS en alternance. Le détail des parcours est présenté sur les pages formations dédiées.</SectionTitle><div className="flex flex-wrap justify-center gap-3"><Button href="/formations-securite" variant="secondary">Formations sécurité</Button><Button href="/bts" variant="ghost">BTS en alternance</Button><Button href="/vtc" variant="ghost">Formation VTC</Button></div></div></section>
+    <SchoolCampuses>
+      <div className={styles.campusFacilities}>
+        <p className={styles.eyebrow}>À Puget-sur-Argens · 400 m² pour apprendre et pratiquer</p>
+        <div className={`${styles.facilities} ${styles.facilitiesRow}`}>
+          <div><span>01</span><div><h3>Apprendre & pratiquer</h3><p>Quatre salles de cours et des espaces de mise en situation pour relier la théorie aux réalités du métier.</p></div></div>
+          <div><span>02</span><div><h3>Travailler & progresser</h3><p>Une salle informatique équipée Mac / PC pour les enseignements et les travaux numériques.</p></div></div>
+          <div><span>03</span><div><h3>Se retrouver & échanger</h3><p>Un espace détente pour partager une pause et créer des liens tout au long de la formation.</p></div></div>
+        </div>
+      </div>
+    </SchoolCampuses>
 
-    <section className="page-container py-16"><SectionTitle eyebrow="Centres" title="Nos lieux de formation">Intégrale Academy s’appuie sur plusieurs lieux de formation et modalités pédagogiques afin de proposer des parcours adaptés aux besoins des apprenants et aux spécificités des formations.</SectionTitle><div className="grid gap-5 md:grid-cols-3">{contact.locations.map(location => <PremiumCard key={location.name} title={location.name}><p className="font-semibold text-academy-ink">{location.address}</p><p className="mt-3">{location.detail}</p><Button href="/contact" variant="ghost">Nous contacter</Button></PremiumCard>)}</div><div className="mt-5 rounded-[1.5rem] bg-white p-5 text-sm leading-7 text-stone-600 shadow-soft ring-1 ring-academy-line"><b className="text-academy-ink">BTS à distance : </b>certaines modalités peuvent être proposées à distance selon les parcours, les prérequis et l’organisation validée avec l’équipe admissions.</div></section>
+    <section id="equipe" className={styles.section} aria-labelledby="team-title">
+      <div className={styles.container}>
+        <div className={styles.sectionHeading}>
+          <div><p className={styles.eyebrow}>02 / Les personnes derrière l’école</p><h2 id="team-title">On avance mieux<br /><em>bien entouré</em></h2></div>
+          <p>Avant, pendant et après la formation, des interlocuteurs identifiés vous accompagnent. Voici les personnes à qui vous pouvez vous adresser.</p>
+        </div>
+        <div className={styles.teamLayout}>
+          <div className={experience.teamLead}>
+            <article id="equipe-clement" className={experience.directorCard}>
+              <p className={experience.directorLabel}>La direction de l’école</p>
+              <div className={experience.directorIdentity}>
+                <div aria-hidden="true"><TeamPortrait person="clement" size={92} /></div>
+                <div><h3>Clément VAILLANT</h3><p>Fondateur & directeur général</p></div>
+              </div>
+              <p className={experience.directorMission}>Il pilote le développement de l’école avec l’équipe, en portant une même exigence : la qualité des parcours et la proximité avec chaque apprenant.</p>
+              <a href="#clement-vaillant" className={styles.textLink}>Découvrir son parcours <Arrow diagonal /></a>
+            </article>
+            <figure className={styles.teamIllustration}>
+              <Image src="/images/formation-scenes-manuel/aps-arrivee.webp" alt="Illustration de l’accueil et de l’accompagnement d’apprenants à leur arrivée en formation APS" width={1536} height={1024} sizes="(max-width: 800px) 100vw, 42vw" />
+              <figcaption>Un accompagnement dès votre arrivée.</figcaption>
+            </figure>
+          </div>
+          <div className={`${styles.teamGrid} ${experience.teamCards}`}>
+            {team.map(person => <article id={`equipe-${person.portrait}`} className={`${styles.person} ${experience.teamCard}`} key={person.name}>
+              <div className={styles.personAvatar} aria-hidden="true"><TeamPortrait person={person.portrait} size={92} /></div>
+              <p className={experience.helpLabel}>{person.specialty}</p><h3>{person.name}</h3><p className={styles.role}>{person.role}</p><p className={styles.mission}>{person.mission}</p>
+            </article>)}
+          </div>
+        </div>
+        <div className={styles.teamBottom}><p>À leurs côtés, des formateurs, évaluateurs et professionnels du terrain interviennent selon les parcours.</p><Link href="/contact#demande" className={styles.textLink}>Échanger avec l’équipe <Arrow diagonal /></Link></div>
+      </div>
+    </section>
 
-    <section id="agrements" className="bg-academy-surface/70 px-4 py-16"><div className="page-container"><SectionTitle eyebrow="Agréments & certifications" title="Un cadre réglementaire lisible et rassurant">Les agréments et certifications sont conservés dans une présentation compacte afin d’identifier rapidement le cadre qualité, administratif et réglementaire de l’école.</SectionTitle><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{certifications.map(item => <PremiumCard key={item.title} title={item.title}><p>{item.detail}</p></PremiumCard>)}</div><details className="mt-6 rounded-[1.5rem] bg-white p-5 text-sm leading-7 text-stone-600 shadow-soft ring-1 ring-academy-line"><summary className="cursor-pointer font-black text-academy-ink">Références complètes</summary><p className="mt-3">{legalRefs.join(' · ')} · ADEF CPSP 8325091511.</p></details></div></section>
+    <section id="pedagogie" className={styles.section} aria-labelledby="approach-title">
+      <div className={styles.container}>
+        <div className={styles.sectionHeading}>
+          <div><p className={styles.eyebrow}>03 / Notre manière de former</p><h2 id="approach-title">Du concret, de l’exigence<br /><em>et de l’attention</em></h2></div>
+          <p>Choisissez une étape pour découvrir comment nous vous accompagnons, du premier échange à la mise en pratique.</p>
+        </div>
+        <SchoolPedagogy />
+      </div>
+      <div className={`${styles.container} ${styles.domains}`}>
+        <p className={styles.eyebrow}>Plusieurs voies, la même exigence</p>
+        <div className={styles.domainGrid}>
+          {[
+            ['Sécurité privée', '/formations-securite', '/images/formation-scenes-manuel/aps-atelier-radio.webp', 'Illustration d’un atelier de communication radio en formation à la sécurité privée'],
+            ['Sécurité incendie', '/formations-securite/ssiap', '/images/formation-scenes-manuel/ssiap-1-galerie-ssi.webp', 'Illustration d’un exercice sur un système de sécurité incendie en formation SSIAP'],
+            ['Chauffeur VTC', '/vtc', '/images/formation-scenes-manuel/vtc-parcours.webp', 'Illustration du parcours de formation au métier de chauffeur VTC'],
+            ['BTS en alternance', '/bts', '/images/formation-scenes-manuel/bts-campus-mixte.webp?v=manuel-aps-4', 'Une étudiante et un étudiant en BTS travaillent ensemble sur leur projet'],
+            ['Parcours sécurité en alternance', '/parcoursalternance', '/images/illustrations-2026/parcours-pratique.webp', 'Des apprentis en sécurité étudient un site avec leur formateur.'],
+            ...upcomingFamilies.map(family => [family.label, `/#${family.id}`, family.items[0].imageSrc, family.items[0].imageAlt]),
+          ].map(([label, href, image, alt]) => <Link key={label} href={href} className={styles.domainCard}>
+            <Image src={image} alt={alt} width={1536} height={1024} sizes="(max-width: 480px) 100vw, (max-width: 800px) 50vw, 25vw" />
+            <span className={styles.domainCardBody}><span>{label}</span><Arrow diagonal /></span>
+          </Link>)}
+        </div>
+      </div>
+    </section>
 
-    <section className="page-container py-16"><div className="rounded-[2rem] bg-academy-ink p-6 text-white shadow-soft md:p-10"><div className="grid gap-8 lg:grid-cols-[.9fr_1.1fr]"><div><span className="rounded-full bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[.18em] text-academy-gold">Indicateurs qualité</span><h2 className="mt-5 text-3xl font-black md:text-5xl">Suivi qualité par formation</h2><p className="mt-4 text-sm leading-7 text-stone-200 md:text-base">Les indicateurs qualité sont suivis par formation et mis à jour selon les données consolidées par l’équipe administrative.</p></div><div className="grid gap-3 sm:grid-cols-2">{qualityIndicators.map(item => <div key={item.title} className="rounded-2xl border border-white/10 bg-white/10 p-4"><h3 className="font-black text-academy-gold">{item.title}</h3><p className="mt-2 text-sm font-semibold leading-6 text-stone-100">{item.value}</p></div>)}</div></div></div></section>
+    <section id="clement-vaillant" className={`${styles.section} ${styles.founderSection}`} aria-labelledby="founder-title">
+      <div className={`${styles.container} ${styles.founderGrid} ${experience.founderWelcome}`}>
+        <div className={styles.founderCopy}>
+          <p className={styles.eyebrow}>04 / Notre histoire · Depuis 2018</p>
+          <h2 id="founder-title">Le terrain comme point de départ.<br /><em>L’humain comme fil conducteur</em></h2>
+          <div className={experience.founderSignature}><TeamPortrait person="clement" size={72} /><div><p>Clément VAILLANT</p><span>Fondateur & directeur général</span></div></div>
+          <details className={experience.biography}><summary>Découvrir le parcours du fondateur <span className={styles.plus} aria-hidden="true">+</span></summary>
+          <p>Entrepreneur et dirigeant engagé dans la formation professionnelle et le développement des compétences, Clément VAILLANT a construit son parcours à partir du terrain, au croisement de la sécurité privée, de la gestion de dispositifs à forte affluence, de la communication et de la formation.</p>
+          <p>Très tôt impliqué dans l’organisation de manifestations sportives et culturelles d’envergure, il a évolué de fonctions opérationnelles vers des rôles de coordination, de supervision puis de direction, en pilotant des équipes, des flux, des périmètres de sécurité et des projets complexes, dans des environnements exigeants et réglementés.</p>
+          <p>Titulaire d’un Master 2 en communication et stratégies d’image, il associe culture du terrain, pilotage d’entreprise et amélioration continue des parcours proposés par Intégrale Academy. Sa conviction : faire grandir l’école en conservant l’exigence, la proximité et un cadre clair pour chaque apprenant.</p>
+            <a href="https://fr.linkedin.com/in/vaillantclement" target="_blank" rel="noopener noreferrer" className={styles.textLink}>Découvrir son parcours sur LinkedIn <Arrow diagonal /></a>
+          </details>
+        </div>
+        <article id="mot-du-directeur" className={experience.welcomeLetter} aria-labelledby="welcome-title">
+          <h3 id="welcome-title" className="sr-only">Le mot du directeur</h3>
+          <Image src="/images/welcome-pack/mot-du-directeur.svg" alt="La page de bienvenue du carnet, manuscrite et signée par Clément VAILLANT." width={1092} height={1531} unoptimized className={experience.letterPage} />
+          <details className={experience.letterTranscript}>
+            <summary>Lire la transcription</summary>
+            <blockquote>
+              <p>Bienvenue !</p>
+              <p>Je vous souhaite une très belle formation au sein d’Intégrale Academy, riche en découvertes, en échanges et en réussites.</p>
+              <p>Osez poser vos questions, essayer et progresser. Toute l’équipe est à vos côtés pour vous accompagner.</p>
+              <p>Que ce carnet accueille vos idées et garde la trace de vos progrès.</p>
+              <p>Clément VAILLANT<br />Directeur Intégrale Academy</p>
+            </blockquote>
+          </details>
+        </article>
+      </div>
+      <div id="histoire" className={`${styles.container} ${experience.history}`}>
+        <p className={styles.eyebrow}>Une école qui grandit, une conviction qui reste</p>
+        <ol className={styles.timeline}>
+          <li><span>2018</span><h3>Le début de l’aventure</h3><p>La création d’une école de formation professionnelle issue du terrain.</p></li><li><span>Au fil des années</span><h3>De nouvelles perspectives</h3><p>Aux formations en sécurité et en VTC s’ajoutent les BTS, les bachelors, les mastères, les titres professionnels et le parcours sécurité en alternance.</p></li><li><span>Aujourd’hui</span><h3>La même proximité</h3><p>L’école vous accueille à Puget-sur-Argens et à Paris.</p></li>
+        </ol>
+      </div>
+    </section>
 
+    </div>
 
-    <section className="page-container py-16"><div className="reveal rounded-[2rem] bg-academy-gold p-8 text-academy-gold-text shadow-gold md:p-12"><div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center"><div><h2 className="text-3xl font-black md:text-5xl">Une école à taille humaine, avec une ambition forte</h2><p className="mt-4 max-w-3xl text-base leading-8">Intégrale Academy continue de se développer avec une ambition claire : proposer des parcours sérieux, lisibles et utiles, accompagner les apprenants avec exigence et humanité, et construire des passerelles concrètes vers l’emploi, la reconversion et la réussite professionnelle.</p></div><div className="flex flex-wrap gap-3 lg:justify-end"><Button href={appointmentFormUrl}>Prendre rendez-vous</Button><Button href="/contact" variant="ghost">Nous contacter</Button><Button href="/formations-securite" variant="ghost">Voir les formations</Button></div></div></div></section>
-  </>;
+    {/* Keep the shared reviews outside the school's typography overrides. */}
+    <GoogleReviewsSection reviews={googleReviews} />
+
+    <div className={styles.page}>
+    <SchoolCommitments />
+
+    <section id="visite" className={styles.visit} aria-labelledby="visit-title">
+      <div className={`${styles.container} ${styles.visitGrid}`}>
+        <div><p className={styles.eyebrow}>La prochaine étape se fait ensemble</p><h2 id="visit-title">Poussez la porte.<br /><em>Parlons de la suite</em></h2><p>Découvrez les lieux, rencontrez l’équipe et échangez sur votre projet. Nous vous aidons à préparer votre venue.</p></div>
+        <div className={styles.visitActions}><SchoolVisitAdviser /><SchoolVisitButton className={styles.button} /><a href="tel:+33422470768" className={styles.visitPhone}>{contact.phone}</a><p>Un premier échange gratuit et sans engagement.</p><Link href="/planning" className={styles.textLink}>Voir le planning des formations <Arrow diagonal /></Link></div>
+      </div>
+    </section>
+    </div>
+  </div>;
 }

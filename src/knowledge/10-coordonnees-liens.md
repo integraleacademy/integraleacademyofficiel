@@ -2,21 +2,22 @@
 title: Coordonnées et liens utiles
 category: contact
 tags: contact, téléphone, adresse, horaires, liens
-updated: 2026-06-19
+updated: 2026-11-25
 ---
 
 Téléphone : 04 22 47 07 68.
 
 Email : contact par formulaire.
 
-Horaires : lundi-vendredi 08h00-19h00 ; samedi 08h00-12h00.
+Horaires : du lundi au vendredi de 9 h à 17 h.
 
-Campus principal : Puget-sur-Argens / Côte d’Azur, 54 chemin du Carreou - ZI du Carreou, 83480 Puget-sur-Argens.
+École principale : Puget-sur-Argens / Côte d’Azur, 54 chemin du Carreou - ZI du Carreou, 83480 Puget-sur-Argens.
 
-Détail campus : 400 m² dédiés aux enseignements pratiques et théoriques, à 500 m de l’A8, stationnement gratuit, bus ligne 4 arrêt Général de Gaulle.
+Détail de l’école : 400 m² dédiés aux enseignements pratiques et théoriques, à 500 m de l’A8, stationnement gratuit, bus ligne 4 arrêt Général de Gaulle.
 
-Centre Paris : 142 rue de Rivoli, 75001 Paris, mobilisé notamment pour les sessions dirigeant DESP selon le planning.
+Au 34 rue Poissonnière, 75002 Paris, à 50 mètres du Grand Rex, le centre accueille les sessions en présentiel du DESP. La prochaine rentrée des deux mastères est prévue en septembre 2027 : Chef de produit en intelligence artificielle et automatisation, et Expert en ingénierie de l’IA générative. Les deux mastères sont également proposés au centre de Puget-sur-Argens. L’APS et l’A3P se suivent à Puget-sur-Argens.
 
-Centre Aurillac / Centre France : Village d’entreprises - 14 avenue du Garric, 15000 Aurillac, mobilisé selon les sessions DESP.
 
-Liens utiles internes : /formations-securite, /bts, /vtc, /financements, /planning, /contact.
+Liens utiles internes : /formations-securite, /vtc, /bts, /#bachelors, /#masteres, /#titres-professionnels, /parcoursalternance, /financements, /planning, /contact.
+
+Candidatures BTS, bachelors, mastères, titres professionnels et parcours sécurité en alternance : https://admissions.integraleconnect.com/.

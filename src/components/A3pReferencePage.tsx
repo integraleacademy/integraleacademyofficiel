@@ -1,44 +1,421 @@
-import Image from 'next/image';
-import { SecurityCredentialsBanner } from '@/components/SecurityCredentialsBanner';
+import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
+import { EnrollmentContact } from './EnrollmentContact';
+import { CourseBrochureCard } from '@/components/CourseBrochureCard';
+import { TrainingCourseSections, TrainingReferencePage, TrainingReferenceHero, TrainingReferenceSection as Section, TrainingReferenceMissions, TrainingReferenceCampus, TrainingReferenceContact, TrainingReferenceMobileBar } from '@/components/TrainingReferenceLayout';
+import { TrainingCourseTestimonials } from '@/components/TrainingCourseTestimonials';
+
+import { originalArtwork } from '@/data/originalArtwork';
+import { CourseJourney } from '@/components/CourseJourney';
+import { serializeCourseJsonLd } from '@/lib/seo';
+import { informationRequestHref } from '@/lib/contact-request';
 import Link from 'next/link';
-import { PublicTrainingSessions } from '@/components/PublicTrainingSessions';
-import { OrientationAssistant } from '@/components/OrientationAssistant';
-import { FormationHero } from '@/components/FormationHero';
-import { PremiumFAQSection } from '@/components/ui';
-import { a3pConfig, a3pContact, a3pFaq, a3pInfoCards, a3pPrerequisites, a3pProgram } from '@/data/a3p';
+import { TrainingHeroSessionCard } from '@/components/TrainingHero';
+import { TrainingAdmission, TrainingExamExperience, TrainingOfficialReferences } from './ApsExperienceSections';
+import { TrainingFundingOptions } from './TrainingFundingOptions';
+import reference from './ApsReferencePage.module.css';
+import Image from 'next/image';
+import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
+import { CourseFilm } from '@/components/CourseFilm';
+import { TrainingSectionNavigation } from '@/components/TrainingSectionNavigation';
+import { TrainingDatesPricingSection } from '@/components/TrainingDatesPricingSection';
+import styles from './A3pReferencePage.module.css';
+import experience from './ApsExperience.module.css';
+import editorial from './ApsEditorial.module.css';
+import { TrainingProgramDownload } from '@/components/TrainingProgramDownload';
+import { TrainingProgramExplorer } from '@/components/TrainingProgramExplorer';
+import { IntegraleWelcomePack } from '@/components/IntegraleWelcomePack';
+import { ManualArtwork } from '@/components/ManualArtwork';
+import { a3pArtwork } from '@/data/manualIllustrations';
+import { a3pConfig, a3pContact, a3pEmployerSectors, a3pEnrollmentSteps, a3pInsertionStats, a3pPrerequisites, a3pProgram, a3pWorkConditions } from '@/data/a3p';
 
-function CTA({href,children,variant='dark'}:{href:string;children:React.ReactNode;variant?:'dark'|'gold'|'light'}){const c=variant==='gold'?'bg-academy-gold text-academy-gold-text shadow-gold':variant==='light'?'bg-white text-academy-ink ring-1 ring-white/60':'bg-academy-ink text-white shadow-soft';return <Link href={href} className={`inline-flex min-h-12 items-center justify-center rounded-full px-5 py-3 text-sm font-black transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-academy-gold ${c}`}>{children}</Link>}
-function Label({children}:{children:React.ReactNode}){return <p className="text-xs font-black uppercase tracking-[.24em] text-academy-gold">{children}</p>}
-function Section({label,title,intro,children,dark=false}:{label?:string;title:React.ReactNode;intro?:React.ReactNode;children:React.ReactNode;dark?:boolean}){return <section className={dark?'bg-[#0B1019] px-4 py-14 text-white sm:py-20':'page-container py-12 sm:py-16'}><div className={dark?'page-container':''}><div className="mb-8 max-w-4xl reveal">{label&&<Label>{label}</Label>}<h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">{title}</h2>{intro&&<div className={`mt-4 text-base leading-8 sm:text-lg ${dark?'text-white/76':'text-academy-muted'}`}>{intro}</div>}</div>{children}</div></section>}
-function Card({title,children}:{title:string;children:React.ReactNode}){return <article className="reveal rounded-[1.5rem] border border-academy-line bg-academy-elevated p-5 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-card"><h3 className="text-xl font-black text-academy-ink">{title}</h3><div className="mt-3 text-sm font-semibold leading-7 text-academy-muted">{children}</div></article>}
-function Accordions({items}:{items:{title:string;body?:string[];note?:string;description?:string;items?:string[]}[]}){return <div className="space-y-3">{items.map((item,index)=><details key={item.title} className="group reveal overflow-hidden rounded-[1.35rem] border border-academy-line bg-white/90 shadow-soft transition hover:border-academy-gold/50" open={index===0}><summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-black text-academy-ink"><span>{item.title}</span><span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-academy-gold text-academy-gold-text transition group-open:rotate-45">+</span></summary><div className="px-5 pb-5 text-sm font-semibold leading-7 text-academy-muted">{item.description&&<p className="mb-3 text-base text-academy-ink/80">{item.description}</p>}{item.body?.map(p=><p key={p} className="mb-3">{p}</p>)}{item.items&&<ul className="grid gap-2 sm:grid-cols-2">{item.items.map(x=><li key={x} className="rounded-2xl bg-academy-bg px-4 py-3">✓ {x}</li>)}</ul>}{item.note&&<p className="mt-4 rounded-2xl border border-academy-gold/35 bg-academy-gold/12 p-4 font-black text-academy-ink">{item.note}</p>}</div></details>)}</div>}
+type CTAStyle = 'dark' | 'green' | 'light' | 'outline';
 
-function a3pHeroSeatsBadge(seats:any){if(seats===null||seats===undefined||seats==='')return null;const value=Number(seats);if(Number.isNaN(value))return null;if(value<=1)return {label:`${value} place restante`,className:'border-rose-300 bg-rose-100 text-rose-800 shadow-[0_0_24px_rgba(244,63,94,.18)]'};if(value===2)return {label:'Plus que 2 places',className:'border-rose-300 bg-rose-100 text-rose-800 shadow-[0_0_24px_rgba(244,63,94,.18)]'};if(value===4)return {label:'4 places restantes',className:'border-orange-300 bg-orange-100 text-orange-800 shadow-[0_0_22px_rgba(249,115,22,.16)]'};if(value===5)return {label:'5 places restantes',className:'border-amber-300 bg-amber-100 text-amber-800'};if(value===6)return {label:'6 places restantes',className:'border-emerald-300 bg-emerald-100 text-emerald-800 shadow-[0_0_22px_rgba(16,185,129,.14)]'};return {label:`${value} places restantes`,className:'border-amber-300 bg-amber-100 text-amber-800'}}
-function A3pHeroSessionCard({sessions}:{sessions:any[]}){const next=sessions[0];if(!next)return null;const format=(value:any)=>new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',day:'numeric',month:'short',year:'numeric'}).format(new Date(value));const badge=a3pHeroSeatsBadge(next.seatsLeft);return <aside className="reveal mt-6 overflow-hidden rounded-[2rem] border border-emerald-300/45 bg-white text-academy-ink shadow-[0_30px_90px_rgba(0,0,0,.34)]"><div className="grid sm:grid-cols-[1fr_auto] sm:items-stretch"><div className="bg-gradient-to-br from-emerald-400 to-[#B8F7D0] px-4 py-3.5 sm:px-5 sm:py-4"><div className="flex flex-wrap items-center gap-2"><p className="rounded-full bg-academy-ink px-3 py-1 text-[0.68rem] font-black uppercase tracking-[.14em] text-emerald-300">Prochaine session A3P</p>{badge?<span className={`rounded-full border px-3 py-1 text-[0.68rem] font-black ${badge.className}`}>{badge.label}</span>:null}{next.status==='FULL'?<span className="rounded-full bg-stone-200 px-3 py-1 text-[0.68rem] font-black uppercase tracking-[.14em] text-stone-700">Complet</span>:null}</div><div className="mt-2 flex flex-col gap-0.5 lg:flex-row lg:items-baseline lg:gap-4"><h2 className="text-xl font-black sm:text-2xl">{format(next.startDate)} → {format(next.endDate)}</h2><p className="text-sm font-extrabold text-emerald-950/80 sm:text-base">{next.examDate ? `Examen le ${format(next.examDate)}` : 'Examen à confirmer'}</p></div></div><div className="flex items-center p-3.5 sm:p-4"><CTA href={`/contact?formation=a3p-apr&session=${next.id}`} variant="dark">Réserver ma place</CTA></div></div></aside>}
-const skills=['Analyser une mission','Préparer un dispositif de protection','Effectuer des reconnaissances','Protéger une personne en déplacement','Gérer les situations conflictuelles','Maîtriser les dispositifs embarqués','Communiquer en équipe','Réagir face à une urgence','Préserver la confidentialité','Agir dans le cadre légal'];
-const skillText=['Recueillir les informations utiles, identifier les vulnérabilités et évaluer les menaces.','Définir les moyens humains, matériels et organisationnels nécessaires.','Étudier les lieux, itinéraires, zones d’arrivée et solutions de repli.','Adopter les positionnements appropriés à pied ou en véhicule.','Prévenir l’escalade et réagir de manière pertinente et proportionnée.','Comprendre l’organisation d’un déplacement sécurisé et les équipements associés.','Transmettre les consignes, rendre compte et coordonner les intervenants.','Appliquer les gestes de premiers secours et principes de secourisme tactique.','Protéger les informations, habitudes et la vie privée de la personne accompagnée.','Connaître les droits, obligations et limites d’intervention.'];
-export function A3pReferencePage({sessions}:{sessions:any[]}){const hasProof=a3pConfig.indicators.length||a3pConfig.testimonials.length;return <main className="relative overflow-hidden pb-24 lg:pb-0"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({ '@context':'https://schema.org', '@graph':[{'@type':'Course',name:'Formation A3P : devenez agent de protection rapprochée',description:'Formation officielle TFP A3P à Puget-sur-Argens, 327 heures, RNCP niveau 4.',provider:{'@type':'Organization',name:'Intégrale Academy',telephone:a3pConfig.advisor.phone}}, {'@type':'FAQPage',mainEntity:a3pFaq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))}, {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Accueil',item:'/'},{'@type':'ListItem',position:2,name:'Formations sécurité',item:'/formations-securite'},{'@type':'ListItem',position:3,name:'A3P APR',item:a3pConfig.pageUrl}]}, {'@type':'Organization',name:'Intégrale Academy',url:'https://www.integraleacademy.com'}]})}} />
-<FormationHero formation="a3p" sessions={sessions}/><SecurityCredentialsBanner/>
-<Section label="LE MÉTIER" title="À quoi prépare la formation A3P ?" intro={<><p>L’agent de protection physique des personnes, également appelé agent de protection rapprochée, APR ou garde du corps, assure la sécurité et contribue au respect de la vie privée de la personne placée sous sa protection.</p><p className="mt-3">Il peut intervenir auprès de dirigeants, personnalités politiques, médiatiques ou sportives, artistes, diplomates, hauts fonctionnaires ou toute personne exposée à une menace particulière.</p><p className="mt-3">Son travail consiste à analyser les risques, anticiper les incidents, préparer les déplacements, reconnaître les lieux, coordonner les intervenants et adapter le dispositif. Selon les missions et ses qualifications, il peut aussi exercer comme conducteur de sécurité.</p></>}><div className="grid gap-4 md:grid-cols-3"><Card title="Anticiper les risques">Identifier les menaces, étudier l’environnement et préparer un dispositif adapté.</Card><Card title="Sécuriser les déplacements">Organiser itinéraires, arrivées, départs et déplacements à pied ou en véhicule.</Card><Card title="Protéger avec discrétion">Assurer la sécurité physique et préserver la vie privée sans perturber les activités.</Card></div></Section>
-<Section label="POUR QUI ?" title="À qui s’adresse la formation ?" intro="Cette formation s’adresse aux personnes souhaitant exercer dans la protection physique des personnes et obtenir une qualification professionnelle reconnue dans le secteur de la sécurité privée."><div className="grid gap-5 lg:grid-cols-[1fr_.7fr]"><ul className="grid gap-3 sm:grid-cols-2">{['Personnes en reconversion professionnelle','Professionnels de la sécurité souhaitant se spécialiser','Agents de sécurité souhaitant obtenir une nouvelle carte professionnelle','Anciens militaires, policiers ou gendarmes souhaitant exercer dans le secteur privé','Chauffeurs souhaitant évoluer vers la conduite de sécurité','Candidats souhaitant exercer comme agent de protection rapprochée en France'].map(x=><li key={x} className="rounded-2xl bg-academy-elevated p-4 font-bold text-academy-muted shadow-soft">✓ {x}</li>)}</ul><div className="rounded-[2rem] bg-academy-gold-soft p-6 shadow-soft"><h3 className="text-xl font-black">Candidature étudiée individuellement</h3><p className="mt-3 font-semibold leading-7 text-academy-muted">Une expérience militaire ou policière peut constituer un atout, mais elle n’est pas obligatoire pour intégrer la formation.</p></div></div></Section>
-<Section label="ADMISSION" title="Quels sont les prérequis pour entrer en formation A3P ?" intro="L’activité de protection physique des personnes est une activité réglementée. Avant l’entrée en formation, plusieurs conditions administratives et pédagogiques doivent être vérifiées."><Accordions items={a3pPrerequisites}/><div className="mt-6"><CTA href={a3pContact('Vérification de mes prérequis pour la formation A3P')}>Faire vérifier mes prérequis</CTA></div></Section>
-<Section title="Découvrez la formation A3P en immersion" intro="Entraînements, déplacements, préparation de mission et mises en situation : découvrez prochainement les conditions réelles dans lesquelles nos stagiaires se préparent au métier d’agent de protection rapprochée."><div className="relative aspect-video overflow-hidden rounded-[2rem] shadow-card"><Image src={a3pConfig.gallery[0]} alt="Mises en situation de protection rapprochée pendant la formation A3P" fill className="object-cover"/><div className="absolute inset-0 bg-black/35"/><div className="absolute inset-0 grid place-items-center"><span className="grid h-20 w-20 place-items-center rounded-full bg-white/92 text-academy-ink shadow-soft"><span className="ml-1 h-0 w-0 border-y-[12px] border-l-[20px] border-y-transparent border-l-current"/></span></div>{a3pConfig.videoUrl&&<video src={a3pConfig.videoUrl} controls className="absolute inset-0 h-full w-full object-cover"/>}</div></Section>
-<Section label="OBJECTIFS" title="Les compétences que vous allez développer" intro="La formation vise à permettre au candidat d’intervenir avec professionnalisme, discrétion et proportionnalité dans le cadre légal applicable."><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{skills.map((s,i)=><Card key={s} title={s}>{skillText[i]}</Card>)}</div></Section>
-<Section label="PROGRAMME" title="Le programme de la formation A3P" intro={<><p>La formation TFP A3P d’Intégrale Academy vous prépare aux réalités de la protection rapprochée en France grâce à un enseignement réglementaire, des entraînements pratiques et des mises en situation professionnelles.</p><p className="mt-3">La formation comprend 327 heures d’enseignement conformes au parcours réglementaire applicable à la protection physique des personnes.</p><p>Les enseignements alternent apports théoriques, exercices pratiques, entraînements, travaux en groupe et mises en situation professionnelles.</p></>}><Accordions items={a3pProgram}/><p className="mt-5 rounded-2xl bg-academy-bg p-4 font-semibold text-academy-muted">Le contenu précis, la répartition des heures et les modalités pédagogiques sont définis par le référentiel en vigueur. Un programme détaillé peut être remis au candidat sur demande.</p><div className="mt-5"><CTA href={a3pConfig.programPdfUrl}>Télécharger le programme détaillé</CTA></div></Section>
-<Section label="LE TERRAIN" title="Un environnement adapté aux mises en situation" intro={<><p>La formation se déroule à Puget-sur-Argens, dans le Var, au cœur d’un territoire offrant de nombreuses configurations d’entraînement.</p><p className="mt-3">La proximité de zones urbaines, d’axes routiers, de lieux touristiques et d’environnements variés permet d’organiser des exercices réalistes.</p></>}><div className="grid gap-5 lg:grid-cols-[1.15fr_.85fr]"><div className="relative min-h-[360px] overflow-hidden rounded-[2rem]"><Image src={a3pConfig.gallery[2]} alt="Campus de Puget-sur-Argens utilisé pour les exercices et briefings A3P" fill className="object-cover"/></div><div className="grid gap-3 sm:grid-cols-2">{['Exercices de préparation de mission','Déplacements pédestres et véhiculés','Reconnaissance de sites','Briefings et débriefings','Travail individuel et en équipe','Scénarios professionnels progressifs'].map(x=><div key={x} className="rounded-2xl bg-academy-elevated p-4 font-black text-academy-muted shadow-soft">{x}</div>)}</div></div></Section>
-<Section label="PÉDAGOGIE" title="Comment se déroule la formation ?" intro="La formation alterne enseignements réglementaires et applications pratiques afin de permettre une montée en compétences progressive."><div className="grid gap-4 md:grid-cols-3">{['Apports théoriques|Cours, études de cas, supports pédagogiques et questionnaires.','Démonstrations|Présentation et explication des procédures avant leur mise en œuvre.','Entraînements pratiques|Exercices individuels et collectifs sur déplacements, positionnements et coordination.','Scénarios professionnels|Mises en situation réalistes et progressives.','Évaluations régulières|Contrôles, observations pratiques, corrections et débriefings.','Préparation à l’examen|Accompagnement méthodologique et entraînements devant jury.'].map(r=>{const [t,b]=r.split('|');return <Card key={t} title={t}>{b}</Card>})}</div></Section>
-<Section label="CERTIFICATION" title="Comment se déroule l’examen final ?" intro="L’évaluation vérifie que le candidat maîtrise les connaissances réglementaires et qu’il est capable de préparer et d’exécuter une mission de protection physique des personnes."><div className="grid gap-4 md:grid-cols-4">{['Évaluations théoriques|Questionnaires contextualisés sur le cadre légal, la gestion des risques et les compétences professionnelles.','Préparation de mission|Analyse du contexte, des risques, déplacements, sites concernés et moyens nécessaires.','Mise en situation professionnelle|Exécution d’une mission complète évaluant décisions, positionnements, communication et protection.','Soutenance devant le jury|Présentation du dossier de mission et échanges sur les décisions prises.'].map((r,i)=>{const [t,b]=r.split('|');return <Card key={t} title={`${i+1}. ${t}`}>{b}</Card>})}</div><p className="mt-5 rounded-2xl border border-academy-gold/35 bg-academy-gold/12 p-5 font-black text-academy-ink">La présence à l’ensemble des séquences obligatoires, la réussite aux évaluations et le respect des conditions réglementaires sont nécessaires pour obtenir la certification.</p></Section>
-<Section title="À l’issue de la formation" intro={<p>Sous réserve de la réussite aux épreuves et du respect des conditions réglementaires, le candidat obtient le <strong>TFP Agent de protection physique des personnes — niveau 4</strong>. Cette certification permet de justifier de l’aptitude professionnelle nécessaire pour demander auprès du CNAPS la carte professionnelle correspondante.</p>}><div className="grid gap-4 md:grid-cols-4">{['Réussir la formation et l’examen','Recevoir la certification','Demander la carte professionnelle','Exercer dans une entreprise autorisée'].map((x,i)=><Card key={x} title={`${i+1}. ${x}`}>{i===2?'Le diplômé effectue sa demande de carte professionnelle auprès du CNAPS.':i===3?'Après délivrance de la carte professionnelle, l’agent peut exercer dans le respect de la réglementation.':'Validation progressive du parcours et des compétences professionnelles.'}</Card>)}</div><div className="mt-5 rounded-[2rem] bg-academy-bg p-5"><h3 className="font-black">Documents complémentaires administrables</h3><p className="mt-2 text-sm font-semibold text-academy-muted">Les attestations réellement délivrées par le centre peuvent être affichées ici lorsqu’elles sont confirmées : secourisme tactique, conduite ou dispositifs embarqués, fin de formation.</p></div></Section>
-<PublicTrainingSessions sessions={sessions} title="Prochaines formations A3P" intro="Dates de début, fin, examen, lieu, places, tarif, statut, inscription et hébergement proviennent du planning administrable." displayLimit={0} emptyHref="/contact?formation=a3p-apr&type=alerte-planning"/>
-<Section label="FINANCEMENT" title="Tarif de la formation A3P" intro="Plusieurs solutions peuvent être étudiées en fonction de votre situation professionnelle, de vos droits et de l’acceptation de votre dossier par l’organisme financeur."><div className="grid gap-5 lg:grid-cols-[.7fr_1.3fr]"><div className="rounded-[2rem] bg-academy-ink p-6 text-white shadow-card"><p className="text-sm font-black uppercase text-academy-gold">Tarif</p><p className="mt-2 text-5xl font-black">{a3pConfig.priceLabel}</p><p className="mt-2 text-white/70">Formation complète de {a3pConfig.durationHours}</p><CTA href={a3pContact('financement')} variant="gold">Étudier le financement de ma formation</CTA></div><div className="grid gap-4 md:grid-cols-2">{['Compte personnel de formation|Financement possible avec les droits CPF lorsque la session et l’offre sont éligibles, sans acceptation automatique.','France Travail|Demande à présenter au conseiller ; décision selon projet, parcours et règles applicables.','Employeur ou OPCO|Financement possible via plan de développement des compétences ou OPCO.','Financement personnel|Facilités de paiement possibles après étude du dossier.'].map(r=>{const [t,b]=r.split('|');return <Card key={t} title={t}>{b}</Card>})}</div></div><div className="mt-5 rounded-[2rem] bg-academy-gold-soft p-6"><h3 className="text-xl font-black">Nous étudions votre situation avec vous</h3><p className="mt-2 font-semibold leading-7 text-academy-muted">Droits disponibles, situation professionnelle, délais, pièces nécessaires, reste à charge et paiement échelonné sont vérifiés avant inscription.</p></div></Section>
-<Section label="HÉBERGEMENT" title="Une solution d’hébergement pendant la formation" intro="Pour les stagiaires venant d’une autre région, Intégrale Academy peut proposer un hébergement collectif directement sur place, sous réserve de disponibilité."><div className="grid gap-5 lg:grid-cols-[1fr_.8fr]"><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{['Dortoir collectif','Salle de bain et douche','Cuisine équipée','Machine à laver','Sèche-linge','Espaces communs'].map(x=><div key={x} className="rounded-2xl bg-academy-elevated p-4 font-black text-academy-muted shadow-soft">✓ {x}</div>)}</div><div className="rounded-[2rem] border border-academy-gold/35 bg-white p-6 shadow-card"><p className="text-sm font-black uppercase text-academy-gold">Participation</p><p className="mt-2 text-4xl font-black">{a3pConfig.accommodationPriceLabel}</p><p className="mt-3 text-sm font-semibold leading-7 text-academy-muted">{a3pConfig.accommodationNote} L’hébergement est collectif et doit être réservé à l’avance ; il ne s’agit pas d’un hébergement hôtelier.</p><div className="mt-5"><CTA href={a3pContact('hebergement')}>Vérifier les disponibilités d’hébergement</CTA></div></div></div></Section>
-<Section label="INSCRIPTION" title="Comment s’inscrire à la formation A3P ?" dark><div className="grid gap-4 md:grid-cols-5">{['Échange avec un conseiller|Nous faisons le point sur votre projet professionnel, votre situation et vos disponibilités.','Vérification des prérequis|Nous vérifions votre situation CNAPS, votre niveau de français et les conditions nécessaires.','Préinscription et démarche CNAPS|Nous remettons les éléments permettant de demander l’autorisation préalable si nécessaire.','Financement et dossier administratif|Nous étudions les solutions et accompagnons la constitution du dossier.','Validation de l’inscription|Vous recevez votre confirmation et les informations pratiques relatives à votre rentrée.'].map((r,i)=>{const [t,b]=r.split('|');return <article key={t} className="rounded-[1.5rem] border border-white/10 bg-white/8 p-5"><span className="grid h-10 w-10 place-items-center rounded-full bg-academy-gold font-black text-academy-gold-text">{i+1}</span><h3 className="mt-4 text-lg font-black">{t}</h3><p className="mt-3 text-sm leading-7 text-white/72">{b}</p></article>})}</div><div className="mt-8"><CTA href={a3pContact('inscription')} variant="gold">Commencer mon inscription</CTA></div></Section>
-<Section label="DÉBOUCHÉS" title="Quels métiers exercer après la formation ?" intro="Après obtention de la certification puis de la carte professionnelle délivrée par le CNAPS, le diplômé peut rechercher des missions dans le secteur."><div className="grid gap-4 md:grid-cols-5">{['Agent de protection rapprochée','Agent de protection physique des personnes','Garde du corps','Conducteur de sécurité','Agent privé de protection'].map(x=><Card key={x} title={x}>Missions de protection, accompagnement ou conduite sécurisée dans le respect de la réglementation et des compétences demandées.</Card>)}</div><p className="mt-5 rounded-2xl bg-academy-bg p-5 font-semibold text-academy-muted">L’obtention du diplôme ne garantit pas un emploi immédiat. Le recrutement dépend de l’expérience, du réseau, de la disponibilité, de la mobilité, des langues, de la présentation et des compétences complémentaires.</p></Section>
-<Section title="Quel est le salaire d’un agent de protection rapprochée ?" intro="La rémunération varie fortement selon le type de mission, la durée du contrat, le niveau de responsabilité et le profil de la personne protégée. Dans ce secteur, l’expérience, le comportement professionnel, la discrétion et les recommandations jouent un rôle aussi important que la certification."><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{['niveau de risque','durée de l’intervention','horaires','déplacements','expérience','réputation','conduite','langues parlées','passé professionnel','rôle dans l’équipe'].map(x=><div key={x} className="rounded-2xl bg-academy-elevated p-4 font-bold text-academy-muted shadow-soft">{x}</div>)}</div></Section>
-<Section label="PARCOURS RECOMMANDÉ" title="Renforcez votre employabilité avec la double compétence APS + A3P" dark intro="La carte professionnelle liée à la protection physique des personnes ne permet pas automatiquement d’exercer toutes les missions relevant de la surveillance humaine et du gardiennage."><div className="grid gap-5 lg:grid-cols-[1fr_.65fr]"><div className="grid gap-4 md:grid-cols-3">{['Davantage de missions accessibles','Une meilleure intégration professionnelle','Un profil plus polyvalent'].map(x=><article key={x} className="rounded-[1.5rem] bg-white/8 p-5"><h3 className="font-black text-academy-gold">{x}</h3><p className="mt-3 text-sm leading-7 text-white/72">La double qualification peut élargir les possibilités de recrutement dans le respect des activités figurant sur la carte professionnelle.</p></article>)}</div><div className="rounded-[2rem] bg-white p-6 text-academy-ink"><p className="font-black">Formation APS + formation A3P</p><p className="mt-2 text-4xl font-black">{a3pConfig.apsA3pOffer.priceLabel}</p><p className="font-bold text-academy-muted">au lieu de {a3pConfig.apsA3pOffer.oldPriceLabel}, soit {a3pConfig.apsA3pOffer.discountLabel} — offre à vérifier par l’équipe.</p><div className="mt-5"><CTA href={a3pConfig.apsA3pOffer.href}>Découvrir le parcours APS + A3P</CTA></div></div></div></Section>
-<Section label="INTÉGRALE ACADEMY" title="Pourquoi choisir notre formation A3P ?"><div className="grid gap-4 md:grid-cols-3">{['Centre agréé|Intégrale Academy est agréée pour préparer les candidats au TFP Agent de protection physique des personnes. Agrément ADEF A3P n°'+a3pConfig.adefApproval,'Formation intensive|Un parcours de 327 heures associant connaissances réglementaires, techniques professionnelles et mises en situation.','Environnement d’entraînement varié|Un centre situé dans le Var, entre Cannes et Saint-Tropez.','Accompagnement administratif|Une équipe disponible pour vérifier les prérequis, expliquer les démarches CNAPS et étudier les financements.','Hébergement possible|Une solution collective peut être proposée sous réserve de disponibilité.','Formateurs expérimentés|Des intervenants disposant d’une expérience professionnelle en lien avec les compétences enseignées.'].map(r=>{const [t,b]=r.split('|');return <Card key={t} title={t}>{b}</Card>})}</div></Section>
-{hasProof?<Section label="INDICATEURS" title="Témoignages et résultats"><div/></Section>:null}
-<PremiumFAQSection badge="FAQ A3P" title="Tout savoir avant de vous inscrire" description="Retrouvez ici les réponses aux questions les plus fréquentes sur la formation A3P, les prérequis, le financement, l’hébergement et l’examen." items={a3pFaq} contactHref={a3pContact('question-faq-a3p')} />
-<section className="page-container py-12"><div className="grid items-center gap-6 overflow-hidden rounded-[2rem] bg-academy-gold-soft p-6 shadow-card md:grid-cols-[1fr_auto]"><div><p className="text-xs font-black uppercase tracking-[.22em] text-academy-gold-strong">Une question sur votre projet ?</p><h2 className="mt-3 text-4xl font-black">Faites le premier pas vers votre futur métier.</h2><p className="mt-4 max-w-3xl font-semibold leading-8 text-academy-muted">Cassandre vous accompagne pour vérifier vos prérequis, vous présenter les prochaines dates et étudier les solutions de financement adaptées à votre situation.</p><p className="mt-4 font-black">Cassandre<br/><span className="font-semibold text-academy-muted">{a3pConfig.advisor.role}<br/>{a3pConfig.advisor.phone}</span></p><div className="mt-6 flex flex-wrap gap-3"><CTA href={a3pContact('rdv-telephonique')}>Réserver un rendez-vous téléphonique</CTA><CTA href={a3pConfig.advisor.phoneHref} variant="gold">Appeler Cassandre</CTA><CTA href={a3pContact('dossier-a3p')} variant="light">Recevoir le dossier A3P</CTA></div></div><Image src="/images/cassandre-memoji.png" alt="Cassandre, responsable commerciale Intégrale Academy" width={220} height={220} className="mx-auto h-40 w-40 object-contain sm:h-52 sm:w-52"/></div></section>
-<div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/70 bg-white/92 p-3 shadow-[0_-18px_40px_rgba(17,17,17,.12)] backdrop-blur lg:hidden"><div className="mx-auto flex max-w-md gap-2"><CTA href={a3pConfig.advisor.phoneHref}>Appeler</CTA><CTA href={a3pContact('mobile-informations')} variant="gold">Recevoir les informations</CTA></div></div>
-</main>}
+function CTA({ href, children, variant = 'green', className = '' }: { href: string; children: React.ReactNode; variant?: CTAStyle; className?: string }) {
+  const styles: Record<CTAStyle, string> = {
+    dark: 'bg-[#11100D] text-white shadow-soft hover:bg-black',
+    green: 'bg-emerald-700 text-white shadow-[0_16px_34px_rgba(5,150,105,.22)] hover:bg-emerald-800',
+    light: 'border border-academy-line bg-white text-academy-ink hover:border-emerald-400',
+    outline: 'border border-white/25 bg-white/[.06] text-white hover:bg-white/12',
+  };
+
+  return <Link href={href} className={`inline-flex min-h-12 items-center justify-center rounded-full px-5 py-3 text-center text-sm font-black transition hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-emerald-300/55 ${styles[variant]} ${className}`}>{children}</Link>;
+}
+
+function Label({ children }: { children: React.ReactNode }) {
+  return <p className="text-[.66rem] font-black uppercase tracking-[.24em] text-emerald-700">{children}</p>;
+}
+
+function sessionRegistrationHref(session: any) {
+  if (!session?.id) return a3pContact('prochaine-session');
+  return `/contact?formation=a3p-apr&session=${encodeURIComponent(String(session.id))}`;
+}
+
+const audiences = [
+  'Reconversion professionnelle',
+  'Agents de sécurité',
+  'Anciens militaires',
+  'Policiers ou gendarmes',
+  'Chauffeurs de sécurité',
+  'Candidats à la protection rapprochée',
+];
+
+const skills = [
+  { title: 'Évaluer les risques', text: 'Identifier ce qui peut exposer le client à un danger et expliquer les priorités retenues.' },
+  { title: 'Préparer une mission', text: 'Organiser le travail de l’équipe à partir de la demande du client et des moyens disponibles.' },
+  { title: 'Reconnaître les lieux', text: 'Vérifier sur place les informations dont l’équipe aura besoin le jour de la mission.' },
+  { title: 'Sécuriser un déplacement', text: 'Assurer la continuité de l’accompagnement du client, à pied comme en véhicule.' },
+  { title: 'Réagir à une urgence', text: 'Désamorcer un conflit ou, en cas d’accident, donner l’alerte et porter secours.' },
+  { title: 'Agir dans le cadre légal', text: 'Respecter les limites de son intervention et rendre compte de ses décisions.' },
+];
+
+const programPhases = [
+  ['01', 'Socle de base — 41 h', 'SST, environnement juridique, gestion des conflits et transmission des consignes communes aux métiers de la sécurité privée.'],
+  ['02', 'Spécialité A3P — 287 h', 'Risques terroristes, préparation de mission, protection, déplacements, techniques professionnelles, gestion des risques et secourisme tactique.'],
+  ['03', 'Pratique — 92 h 50', 'Exercices techniques, déplacements, scénarios, secours, missions complètes, briefings et débriefings.'],
+  ['04', 'Certification hors durée', 'QCU contextualisés, évaluations pratiques, dossier de mission complète et soutenance devant le jury.'],
+];
+
+const exerciseSteps = [
+  ['Briefing', 'Le formateur présente le rendez-vous fictif et précise ce qu’il observera pendant la séance.'],
+  ['Découverte du lieu', 'Avec le groupe, vous découvrez l’espace dans lequel vous allez jouer la scène.'],
+  ['Répartition des rôles', 'Un participant joue le client. Les autres prennent leur place dans l’équipe qui l’accompagne.'],
+  ['Mise en situation', 'Le client arrive à son rendez-vous. Le groupe joue la scène sous le regard du formateur.'],
+  ['Débriefing', 'Le participant qui jouait le client partage son ressenti. Avec le formateur, vous revenez sur vos choix et identifiez un point à retravailler.'],
+];
+
+const examSteps = [
+  ['QCU contextualisés', 'Les connaissances de chaque UV sont vérifiées dans des situations proches du métier.'],
+  ['Épreuves pratiques', 'Des grilles déclarent le candidat apte ou inapte, avec une épreuve commune aux UV6 et UV7 et une évaluation de l’anglais professionnel.'],
+  ['Mission complète', 'Au moins une mission est préparée et exécutée en conditions réelles ; le candidat constitue le dossier présenté au jury.'],
+  ['Soutenance devant jury', 'Le candidat expose sa préparation, justifie ses décisions et répond aux questions portant sur la mission et le métier.'],
+];
+
+const jobs = ['Agent de protection rapprochée', 'Agent de protection physique des personnes', 'Garde du corps', 'Conducteur de sécurité', 'Agent privé de protection'];
+const salaryFactors = ['Niveau de risque', 'Durée', 'Horaires', 'Mobilité', 'Conduite', 'Langues', 'Expérience', 'Réputation'];
+const registrationFormUrl = informationRequestHref({ formation: a3pConfig.slug });
+const a3pNavigationItems = [
+  { label: 'Métier', href: '#metier' },
+  { label: 'Immersion', href: '#pratique' },
+  { label: 'Programme', href: '#programme' },
+  { label: 'Examen', href: '#examen' },
+  { label: 'Dates & tarifs', href: '#dates-tarifs' },
+  { label: 'Inscriptions', href: '#inscription-financement' },
+  { label: 'Débouchés', href: '#debouches' },
+  { label: 'FAQ', href: '#faq-a3p' },
+] as const;
+
+export function A3pReferencePage({ sessions }: { sessions: any[] }) {
+  return <TrainingReferencePage theme="green" className={styles.course}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeCourseJsonLd({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'Course', name: 'Formation A3P : devenez agent de protection rapprochée', description: `Formation officielle TFP A3P à Puget-sur-Argens, ${a3pConfig.durationHours}, RNCP niveau 4 (Bac).`, provider: { '@type': 'Organization', name: 'Intégrale Academy', telephone: a3pConfig.advisor.phone } },
+        { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: '/' }, { '@type': 'ListItem', position: 2, name: 'Formations sécurité', item: '/formations-securite' }, { '@type': 'ListItem', position: 3, name: 'A3P APR', item: a3pConfig.pageUrl }] },
+      ],
+    }, "/formations-securite/a3p-apr") }} />
+
+    <TrainingReferenceHero
+      id="a3p" badge="Formation TFP A3P"
+      heading="Devenez agent de" accent="protection rapprochée"
+      title="Formation agent de protection rapprochée"
+      tagline="Apprenez le métier sur le terrain"
+      description={<p>Préparez, organisez et sécurisez les déplacements de personnes exposées. Une formation réglementée, intensive et résolument tournée vers les réalités du terrain.</p>}
+      illustration={a3pArtwork.protection} caption="Anticiper, sécuriser et protéger"
+      primaryAction={{ href: a3pContact('dossier-a3p'), label: 'Recevoir le dossier A3P →' }}
+    >
+      <TrainingHeroSessionCard
+        session={sessions[0]} sessionCount={sessions.length} theme="green" defaultPrice={a3pConfig.priceLabel}
+        defaultLocation={a3pConfig.location} assistantKey="a3p"
+        registrationHref={registrationFormUrl} examLabel="Examen final le"
+        approval={`Agrément ADEF n° ${a3pConfig.adefApproval}`}
+        facts={[
+          { label: 'Certification', value: 'TFP A3P', details: ['Titre à finalité professionnelle', `${a3pConfig.level} · ${a3pConfig.rncp}`] },
+          { label: 'Durée et format', value: a3pConfig.durationHours, details: [a3pConfig.modality, a3pConfig.practiceHours] },
+          { label: 'Hébergement', value: a3pConfig.accommodationLabel, details: ['Sur réservation'] },
+        ]}
+      />
+    </TrainingReferenceHero>
+
+    <TrainingSectionNavigation
+      mark="A3P"
+      title="TFP A3P"
+      items={a3pNavigationItems}
+      registrationHref="#dates-tarifs"
+      theme="green"
+    />
+
+
+    <CourseFilm film="a3p" followPageSound title="Se former à la protection rapprochée"
+      description="Découvrez la formation A3P d’Intégrale Academy à Puget-sur-Argens, sur la Côte d’Azur." />
+
+    <CourseJourney course="a3p">
+      <Section id="metier" label="01 — Le métier" title={<>Des exemples de missions <em>auprès du client</em></>} intro="La mission de l’agent de protection rapprochée est d’assurer la sécurité physique de son client. Dans chacune de ses interventions, il fait preuve de discrétion et respecte la vie privée de la personne qu’il accompagne."
+        fullWidthFooter={
+          <CourseFilm film="neo" followPageSound title="C’est quoi, le métier" titleAccent="de garde du corps ?"
+            description="Après vingt ans en protection rapprochée, Véronique forme les futurs gardes du corps chez Intégrale Academy. Au micro de Néo, elle raconte son métier." />
+        }>
+        <TrainingReferenceMissions items={[
+          {
+            title: 'Accompagner un dirigeant',
+            description: 'Un chef d’entreprise visite plusieurs sites dans la journée. L’agent l’accompagne d’un rendez-vous à l’autre et reste à ses côtés pendant les visites.',
+            illustration: a3pArtwork.deplacement, landscapeFocus: '50% 34%',
+          },
+          {
+            title: 'Protéger une personnalité',
+            description: 'Une artiste participe à un vernissage. L’agent veille sur elle pendant qu’elle rencontre les visiteurs et répond aux journalistes.',
+            illustration: originalArtwork['a3p-mission-ensemble'],
+          },
+          {
+            title: 'Veiller sur un particulier',
+            description: 'Un particulier peut demander la présence d’un agent à son domicile ou lors d’une sortie en famille, par exemple pour visiter une exposition.',
+            illustration: originalArtwork['a3p-mission-relation'],
+          },
+          {
+            title: 'Conduire le véhicule du client',
+            description: 'Lorsque le contrat prévoit la conduite, l’agent assure aussi le rôle de chauffeur de sécurité, par exemple entre l’aéroport et l’hôtel de son client.',
+            illustration: a3pArtwork.vehicule, landscapeFocus: '50% 46%',
+          },
+        ]} />
+        <article className={`${reference.liftCard} mt-8 grid gap-5 rounded-[2rem] border border-academy-line bg-white p-6 shadow-soft lg:grid-cols-[.7fr_1.3fr] lg:p-8`}>
+          <div><Label>À qui s’adresse la formation ?</Label><h3 className="mt-3 text-3xl font-black">Un parcours ouvert à plusieurs profils</h3></div>
+          <ul className="grid gap-3 sm:grid-cols-2">{audiences.map(audience => <li key={audience} className="flex items-center gap-3 rounded-2xl bg-academy-bg p-4 font-bold">
+            <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-emerald-100 text-xs font-black text-emerald-800">✓</span>{audience}
+          </li>)}</ul>
+        </article>
+      </Section>
+    </CourseJourney>
+
+    <TrainingCourseSections
+      admission={
+        <Section id="admission" label="02 — Admission" title={<>Votre dossier est-il prêt pour l’A3P&nbsp;?</>}
+          intro="L’activité est réglementée. L’autorisation ou la carte CNAPS, l’honorabilité, le niveau B1 et, le cas échéant, la situation administrative sont vérifiés avant la rentrée." tone="stone">
+          <TrainingAdmission course="a3p" action={a3pContact('etude-profil')} actionLabel="Faire le point"
+            lead={<><h3>Votre projet.<br />Votre dossier.<br /><em>On s’en occupe ensemble</em></h3>
+              <p className={experience.admissionSupport}><strong>Êtes-vous éligible à la formation A3P ?</strong></p>
+              <p><strong>Candidature personnalisée · Votre profil est étudié individuellement</strong></p>
+              <p>Une expérience militaire ou policière est un atout, mais elle n’est pas obligatoire. Nous vérifions votre projet avant l’inscription.</p></>}
+            points={a3pPrerequisites.map(item => ({ title: item.title, content: <div className={styles.requirementCopy}>
+              {item.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}{item.note && <p><strong>{item.note}</strong></p>}
+            </div> }))}
+            afterPoints={<CTA href={a3pContact('verification-prerequis')} className="mt-6">Vérifier mes prérequis →</CTA>}
+          />
+        </Section>
+      }
+      immersion={
+        <TrainingImmersionSection anchor="pedagogie" intro="Sur la Côte d’Azur, les stagiaires alternent les rôles de client et de professionnel pendant les exercices encadrés."
+          examples={[
+            { title: 'Préparer un rendez-vous', text: 'En équipe, reprenez le programme du client et convenez des horaires et des responsabilités de chacun.', illustration: originalArtwork['a3p-mission-preparation'] },
+            { title: 'Accueillir un client', text: 'Un stagiaire joue le client. Présentez-vous, écoutez ses demandes et reformulez les consignes utiles à son accompagnement.', illustration: a3pArtwork.discretion, focus: '50% 34%' },
+            { title: 'Accompagner un déplacement', text: 'Accompagnez le client à son rendez-vous puis échangez avec le formateur sur la communication de l’équipe.', illustration: originalArtwork['a3p-competence-proteger'] },
+          ]} detailLabel="Voir le déroulement d’un exercice complet">
+          <article className={styles.exercise}>
+            <div>
+              <h3>Accompagner un client à un rendez-vous</h3>
+              <ManualArtwork illustration={originalArtwork['a3p-mission-trajets']} className={styles.exerciseArtwork} natural sizes="(max-width: 799px) 92vw, 46vw" />
+            </div>
+            <ol className={styles.exerciseSteps}>
+              {exerciseSteps.map(([title, description]) => <li key={title}><strong>{title}</strong><p>{description}</p></li>)}
+            </ol>
+          </article>
+        </TrainingImmersionSection>
+      }
+      campus={<TrainingReferenceCampus editorialId="ecole-a3p" groupLabel="Par session A3P" />}
+      brochure={<CourseBrochureCard course="a3p-apr" />}
+      program={
+        <Section id="programme" label="05 — Programme" title={<>328 heures pour devenir <em>opérationnel</em></>} intro="Les neuf unités de valeur comprennent 41 h de socle de base et 287 h de spécialité A3P. Sur ces 328 heures hors examen, 92 h 50 sont consacrées à la pratique.">
+          <section id="competences" className={styles.programSkills} aria-labelledby="a3p-competences-titre">
+            <h3 id="a3p-competences-titre">Ce que vous saurez faire en fin de formation</h3>
+            <ul>
+              {skills.map(({ title, text }) => <li key={title}><h4>{title}</h4><p>{text}</p></li>)}
+            </ul>
+          </section>
+          <TrainingProgramDownload href={a3pConfig.programPdfUrl} course="A3P" theme="green" detailLabel="(PDF) ↗" className="mb-6 w-full sm:w-auto" />
+          <TrainingProgramExplorer idPrefix="a3p-uv" hours="328" overview="9 unités de valeur"
+            subtitle="Formation réglementée · 100 % en présentiel · hors examen"
+            facts={[[ 'Socle de base', '41 h' ], [ 'Spécialité A3P', '287 h' ], [ 'Pratique au total', '92 h 50' ]]}
+            menuTitle="Explorez les 9 UV" tabListLabel="Les 9 UV du programme A3P"
+            nextLabel="UV suivante" restartLabel="Revenir à la première UV"
+            units={a3pProgram.map(item => ({
+              number: item.code, title: item.title, duration: item.duration, delivery: item.practice,
+              description: item.description, items: item.items,
+            }))} />
+            <ol className={styles.phases}>
+              {programPhases.map(([number, title, body]) => <li key={number}>
+                <span>{number}</span><h3>{title}</h3><p>{body}</p>
+              </li>)}
+            </ol>
+
+        </Section>
+      }
+      pack={<IntegraleWelcomePack course="a3p" />}
+      exam={
+        <div id="certification">
+          <Section id="examen" label="06 — Examen" title={<>Un examen qui valide <em>vos décisions</em></>} intro="L’évaluation vérifie les connaissances réglementaires et votre capacité à préparer puis exécuter une mission de protection physique des personnes." tone="dark">
+            <TrainingExamExperience metric="9" suffix=" UV" label="Unités de valeur" description="À valider pour le TFP A3P"
+              theory={<><p className={experience.kicker}>01 · Les connaissances</p><h3>QCU<span>{examSteps[0][0]}</span></h3>
+                <p>{examSteps[0][1]}</p><ul>{[
+                  ['Note ≥ 12/20', 'Unité de valeur acquise'],
+                  ['8/20 ≤ note < 12/20', 'Candidat ajourné, nouvelle session d’examen possible'],
+                  ['Note < 8/20', 'Module de formation à suivre de nouveau'],
+                ].map(([score, result]) => <li key={score}><span><strong>{score}</strong><br />{result}</span></li>)}</ul></>}
+              practice={<><Image {...originalArtwork['a3p-competence-preparer']} width={1536} height={1024} sizes="(max-width: 800px) 92vw, 740px" />
+                <div><p className={experience.kicker}>02 · La pratique</p><h3>{examSteps[1][0]}</h3>
+                  <div className={experience.examSituations}><p><strong>{examSteps[2][0]}</strong><span>{examSteps[2][1]}</span></p><p><strong>Évaluation en situation</strong><span>{examSteps[1][1]}</span></p></div>
+                </div></>}
+              validation={<><div><p className={experience.kicker}>03 · {examSteps[3][0]}</p><p>{examSteps[3][1]}</p></div><strong>TFP A3P<small>{a3pConfig.level} · {a3pConfig.rncp}</small></strong></>}>
+              <details className={experience.examMore}><summary>Les modalités de l’examen et la suite du parcours <span className={experience.plus} aria-hidden="true">+</span></summary>
+                <div className={experience.examMoreGrid}>
+                  <article><h4>Validation des épreuves</h4><p>Les évaluations pratiques utilisent une grille de critères et conduisent à un résultat « apte » ou « inapte ». La certification est constituée d’un bloc unique : toutes les exigences du métier réglementé doivent être validées.</p>
+                    <figure className="mt-4 max-w-xs">
+                      <Image src="/images/formation-scenes-manuel/desp-vae-jury.webp" alt="Une candidate présente son dossier devant un jury professionnel." width={1536} height={1024} sizes="(max-width: 360px) 80vw, 320px" className="h-auto w-full rounded-xl" />
+                      <figcaption className="mt-2 text-sm text-white/75">{examSteps[3][0]}</figcaption>
+                    </figure>
+                  </article>
+                  <article><h4>Après réussite</h4><p><strong>TFP A3P → Demande CNAPS → Carte professionnelle → Exercer</strong></p>
+                    <p>La certification permet de justifier l’aptitude professionnelle nécessaire à la demande de carte. La délivrance de la carte reste une décision du CNAPS.</p></article>
+                </div><a href={a3pConfig.rncpUrl} target="_blank" rel="noopener noreferrer">Consulter la fiche officielle du TFP A3P ↗</a>
+              </details>
+            </TrainingExamExperience>
+          </Section>
+        </div>
+      }
+      dates={
+        <TrainingDatesPricingSection
+          compact showDeliveryPeriods deliveryMode="in-person" initialSessionLimit={2}
+          showSessionTitle showSessionPrice={false} underlineDisclosure={false}
+          inPersonPeriodFallback="328 h à l’école · dates de présence à confirmer"
+          priceYear={2027}
+          id="dates-tarifs"
+          eyebrow="07 — Dates & tarifs"
+          sessions={sessions}
+          theme="green"
+          seatCapacity={12}
+          defaultPrice={a3pConfig.priceLabel}
+          defaultLocation={a3pConfig.location}
+          priceDescription={`Formation complète de ${a3pConfig.durationHours} · examen final`}
+          registrationHref={sessionRegistrationHref}
+          priceAction={{ href: a3pContact('financement-a3p'), label: 'Étudier mon financement →' }}
+          emptyAction={{ href: a3pContact('alerte-session'), label: 'Recevoir les prochaines dates →' }}
+        />
+      }
+      enrollment={
+        <>
+          <section id="inscription-financement" className={editorial.enrollment}>
+            <div id="inscription" className={editorial.wrap}>
+              <p className={editorial.kicker}>08 — Inscription &amp; financement</p>
+              <header className={editorial.intro}><div>
+                <h2><span>Du premier appel à votre entrée en formation.</span><span>Nous vous accompagnons de A à Z</span></h2>
+                <p><strong>Un parcours vérifié avant la rentrée</strong><br />L’admission tient compte des délais de financement et d’instruction CNAPS. Il est recommandé d’engager les démarches dès que votre projet est confirmé.</p>
+              </div><CTA href={registrationFormUrl}>Commencer mon inscription →</CTA></header>
+              <ol className={editorial.steps}>{a3pEnrollmentSteps.map(([number, title, body]) => (
+                <li key={number}><span className={editorial.stepNumber}>{number.padStart(2, '0')}</span><div><h3>{title}</h3><p>{body}</p>
+                  {number === '1' && <EnrollmentContact />}
+                  {number === '3' && <a href={a3pContact('financement-a3p')}>Étudier mon financement →</a>}
+                </div></li>
+              ))}</ol>
+              <article className={editorial.funding}>
+                <div className={editorial.fundingTitle}><p className={editorial.kicker}>Votre financement</p><h3>Préparez votre financement</h3><p className="mt-3 text-sm text-white/80">Simulez votre reste à charge. Estimez le montant restant après vos aides et votre CPF.</p></div>
+                <div className={editorial.identity}><p>Vous envisagez d’utiliser votre CPF ?</p><p>Pour valider votre inscription sur Mon Compte Formation, préparez votre accès FranceConnect+.</p>
+                  <a href="https://www.moncompteformation.gouv.fr/espace-public/france-connect-comment-vous-inscrire-votre-formation" target="_blank" rel="noopener noreferrer">Consulter les démarches sur Mon Compte Formation →</a></div>
+                <div className={editorial.fundingActions}><CTA href={a3pContact('financement-a3p')}>Faire étudier mon financement</CTA><CTA href="/financements#simulateur" variant="light">Ouvrir le simulateur →</CTA></div>
+              </article>
+              <TrainingFundingOptions options={[
+                ['CPF', 'Selon éligibilité, mobilisez les droits disponibles sur votre compte.'],
+                ['France Travail', 'Votre conseiller étudie votre demande de prise en charge selon votre projet.'],
+                ['Employeur ou OPCO', 'Présentez votre projet de formation à votre employeur pour étudier le financement.'],
+                ['Financement personnel', 'Paiement échelonné selon votre dossier. L’équipe vous présente les modalités.'],
+              ]} />
+              <aside className={styles.accessibility}><div><Label>Accessibilité et handicap</Label><h3>Anticipez vos besoins d’aménagement</h3>
+                <p>Signalez votre situation avant l’inscription. L’équipe étudie avec vous les adaptations possibles au regard des objectifs, des exercices pratiques et des exigences de certification ; si nécessaire, elle vous oriente vers une solution adaptée.</p>
+              </div><CTA href={a3pContact('accessibilite-handicap')} variant="light">Étudier mes besoins →</CTA></aside>
+            </div>
+          </section>
+          <Section id="hebergement" label="Hébergement" title="Restez sur place pendant votre formation" intro="Une solution collective peut être proposée à l’école, sous réserve de disponibilité et de réservation préalable." tone="paper">
+            <div className={styles.lodging}>
+              <div>
+                <strong>{a3pConfig.accommodationPriceLabel}</strong><p>{a3pConfig.accommodationNote}</p>
+                <CTA href={a3pContact('hebergement-a3p')}>Vérifier les disponibilités →</CTA>
+              </div>
+              <ul>{['Dortoir collectif', 'Cuisine équipée', 'Salle de bain & douche', 'Machine à laver', 'Sèche-linge', 'Espaces communs'].map(item => <li key={item}>{item}</li>)}</ul>
+            </div>
+          </Section>
+        </>
+      }
+      outcomes={
+        <Section id="debouches" label="09 — Débouchés & emploi" title="Après le TFP A3P" intro="La certification ne garantit pas un emploi. Le recrutement dépend aussi de l’expérience, du réseau, de la mobilité et des compétences complémentaires." tone="paper">
+          <div className="mb-8 grid gap-4 md:grid-cols-3">{[
+            ['Les employeurs', 'Travailler en agence', 'Les agences de protection rapprochée et les entreprises de sécurité privée font partie des employeurs du secteur.', 'border-emerald-200 bg-emerald-50'],
+            ['Les missions', 'Accompagner différents clients', 'Dirigeants, personnalités et clients privés peuvent solliciter un accompagnement lors de leurs déplacements.', 'border-sky-200 bg-sky-50'],
+            ['Votre parcours', 'Élargir vos possibilités', 'La double compétence permet aussi de candidater à des missions de prévention et de surveillance.', 'border-yellow-300 bg-yellow-50'],
+          ].map(([label, title, body, color]) => <article key={title} className={`${reference.outcomeCard} rounded-[1.7rem] border p-6 ${color}`}><Label>{label}</Label><h3 className="mt-3 text-2xl font-black">{title}</h3><p className="mt-3 leading-7 text-academy-muted">{body}</p></article>)}</div>
+          <ol className="grid gap-4 md:grid-cols-4">{[
+            ['Réussir le TFP A3P', 'Valider les épreuves'], ['Recevoir le titre de niveau 4 (Bac)', 'Obtenir la certification'],
+            ['Demander la carte CNAPS', 'Constituer le dossier'], ['Commencer à exercer', 'Après délivrance de la carte'],
+          ].map(([title, body], index) => <li key={title} className={`${reference.examCard} rounded-[1.7rem] border border-academy-line bg-white p-5 text-center`}>
+            <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-academy-gold font-black">0{index + 1}</span><h3 className="mt-6 text-lg font-black">{title}</h3><p className="mt-2 text-sm text-academy-muted">{body}</p>
+          </li>)}</ol>
+          <div className="mt-5 rounded-[1.4rem] border border-yellow-300 bg-yellow-50 p-4 font-bold text-yellow-900">La délivrance de la carte professionnelle relève du CNAPS.</div>
+          <div className="mt-8 grid gap-5 lg:grid-cols-2">
+            <article className="rounded-[2rem] border border-academy-line bg-white p-6"><Label>Débouchés</Label><h3 className="mt-3 text-3xl font-black">Les métiers accessibles</h3>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">{jobs.map((job, index) => <li key={job} className={reference.jobCard}><span className={reference.jobIcon} aria-hidden="true">{['◎', '◉', '◇', '⇄', '⌖'][index]}</span><span className="text-sm font-black leading-5">{job}</span></li>)}</ul>
+            </article>
+            <article id="double-competence" className={reference.dualSkill}>
+              <Label>Parcours recommandé</Label><h3>Double compétence <span className={styles.dualTitle}>A3P + APS</span></h3>
+              <p className={reference.dualIntro}>Élargissez les missions accessibles et renforcez votre polyvalence.</p>
+              <div className={reference.dualPanels}>
+                <div className={styles.dualProtection}><span className={reference.dualLabel}>TFP A3P</span>
+                  <ManualArtwork illustration={{ src: '/images/planning-metiers/a3p.webp', alt: 'Un agent accompagne une cliente lors de son déplacement.' }} className={styles.dualImage} />
+                  <h4>Protéger une personne</h4><p>Accompagner un client dans ses déplacements privés ou professionnels.</p></div>
+                <span aria-hidden="true" className={reference.dualPlus}>+</span>
+                <div className={reference.dualSecurity}><span className={reference.dualLabel}>TFP APS</span>
+                  <ManualArtwork illustration={originalArtwork['aps-metier-site']} className={styles.dualImage} />
+                  <h4>Prévenir &amp; surveiller</h4><p>Rondes, contrôle d’accès, protection des personnes et des biens.</p>
+                  <Link href="/formations-securite/aps" className="mt-2 inline-block text-xs font-bold text-blue-800 underline underline-offset-4">Voir la formation APS ↗</Link></div>
+              </div>
+              <div className={reference.dualFooter}><div className={styles.offerPrice}><strong>{a3pConfig.apsA3pOffer.priceLabel}</strong> TTC <del>{a3pConfig.apsA3pOffer.oldPriceLabel}</del></div>
+                <p>Tarifs individuels 2027 : {a3pConfig.apsA3pOffer.oldPriceLabel} · {a3pConfig.apsA3pOffer.discountLabel}</p>
+                <CTA href={a3pConfig.apsA3pOffer.href} className="mt-4 w-full">Découvrir le parcours →</CTA></div>
+            </article>
+          </div>
+          <article className={experience.workplaces}>
+            <div><Label>Employeurs et secteurs</Label><h2 className={styles.subheading}>Des contextes d’exercice variés</h2></div>
+            <ul>{a3pEmployerSectors.map(sector => <li key={sector}>{sector}</li>)}</ul>
+          </article>
+          <article className={experience.workplaces}>
+            <div><Label>Rémunération</Label><h2 className={styles.subheading}>Un niveau variable selon les missions</h2><p>Le type de mission, la durée, le niveau de risque et l’expérience influencent fortement la rémunération.</p></div>
+            <ul>{salaryFactors.map(factor => <li key={factor}>{factor}</li>)}</ul>
+          </article>
+        </Section>
+      }
+      references={
+        <TrainingOfficialReferences course="a3p" number="10" alias="references-rncp"
+          title={<>Un titre reconnu.<br /><em>Des repères concrets</em></>}
+          intro="Certification, conditions d’exercice et données d’insertion"
+          certificateLabel="Identification" qualification="TFP A3P" level={a3pConfig.level} name="Agent de protection physique des personnes"
+          registryCode={a3pConfig.rncp} url={a3pConfig.rncpUrl}
+          facts={[['Répertoire', a3pConfig.rncp], ['Certificateurs', 'CPNE / ADEF'], ['Code ROME', 'K2503'], ['Code NSF', '344'], ['Formacode', '42812'], ['Échéance RNCP', a3pConfig.rncpExpiry]]}
+          conditionsLabel="Réalités du métier" profession="Des conditions qui varient selon la mission" conditions={a3pWorkConditions}
+          professionNote="Ces informations complètent la présentation commerciale avec les repères figurant dans la fiche RNCP38002 fournie."
+          statsTitle="Données historiques de la certification" statsNote="Statistiques nationales France compétences figurant dans la fiche de certification. Elles concernent la certification, pas les résultats propres à Intégrale Academy."
+          stats={a3pInsertionStats.map(row => [row.year, row.certified, row.global, row.targetJob, row.targetJobTwoYears])}
+          caption="Promotions 2020 à 2022 — source : fiche RNCP38002" detailsTitle="Autres informations de la fiche RNCP"
+          details={<><p><strong>Voies d’accès recensées</strong><br />Apprentissage, formation continue, contrat de professionnalisation, candidature individuelle et VAE.</p>
+            <p><strong>Blocs et correspondances</strong><br />{a3pConfig.certificationStructure}. Aucune correspondance déclarée avec une autre certification.</p>
+            <p><strong>Historique</strong><br />La certification RNCP38002 remplace la certification antérieure RNCP35098.</p>
+            <p>Ces voies sont celles de la certification nationale ; leur disponibilité chez Intégrale Academy doit être confirmée avec l’équipe admissions.</p></>}
+        />
+      }
+    />
+
+    <div id="course-reviews-title"><TrainingCourseTestimonials category="A3P" layout="home" /></div>
+
+    <div id="faq-a3p"><FaqDirectoryLink embedded theme="green" /></div>
+
+    <TrainingReferenceContact
+      schoolStyle
+      description="Cassandre MENARD, Responsable commerciale, vérifie vos prérequis, vous présente les prochaines dates et étudie les solutions de financement adaptées à votre situation."
+      href={a3pContact('rdv-telephonique')}
+    />
+    <TrainingReferenceMobileBar href={a3pContact('mobile-dossier-a3p')} label="Recevoir le dossier" />
+  </TrainingReferencePage>;
+}
