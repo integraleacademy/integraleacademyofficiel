@@ -7,7 +7,7 @@ import { CatalogueHero } from '@/components/CatalogueHero';
 import { CourseJourney } from '@/components/CourseJourney';
 import { PlanningIcon } from '@/components/PlanningIcon';
 import { TrainingReferenceCampus } from '@/components/TrainingReferenceLayout';
-import { ADMISSIONS_URL } from '@/data/admissions';
+import { btsApplicationUrl } from '@/data/admissions';
 import { btsHighlights } from '@/data/bts-highlights';
 import { btsExpandedCourses } from '@/data/btsExpanded';
 import { btsArtwork } from '@/data/btsIllustrations';
@@ -26,7 +26,7 @@ export default function BtsPage() {
       title={<>Choisissez votre BTS <em>en alternance</em></>}
       description="De la sécurité au commerce, de l’immobilier à la gestion de PME, préparez un diplôme d’État de niveau bac +2 en deux ans. Suivez les cours à Puget-sur-Argens ou en visioconférence selon le parcours."
       artwork={originalArtwork['bts-ndrc-parcours']}
-      actions={[{ label: 'Découvrir les sept BTS', href: '#formations-bts' }, { label: 'Déposer ma candidature', href: ADMISSIONS_URL }]}
+      actions={[{ label: 'Découvrir les sept BTS', href: '#formations-bts' }, { label: 'Candidater', href: btsApplicationUrl() }]}
     />
     <section id="formations-bts" aria-labelledby="catalogue-bts-title" className={styles.catalogue} tabIndex={-1}>
       <div className={`page-container ${styles.directory}`}>
@@ -89,7 +89,7 @@ export default function BtsPage() {
           <div className={styles.rhythms}>
             <article><h3>BTS MOS</h3><p>{btsRhythms.MOS.description}</p></article>
             <article><h3>BTS MCO, NDRC, CI, PI, CG et GPME</h3><p>{btsRhythms.MCO.description}</p></article>
-            <article><h3>Votre candidature</h3><p>L’équipe admissions étudie votre dossier et vous accompagne dans la recherche d’une entreprise et la préparation du contrat.</p><Link href={ADMISSIONS_URL}>Commencer mon dossier <span aria-hidden="true">→</span></Link></article>
+            <article><h3>Votre candidature</h3><p>Vous pouvez candidater même si vous cherchez encore une entreprise. Si l’école accepte votre dossier, vous recevrez un e-mail pour confirmer votre place.</p><Link href={btsApplicationUrl()}>Je candidate <span aria-hidden="true">→</span></Link></article>
           </div>
           <Link className={styles.funding} href="/financements#alternance">Financer mon BTS <span aria-hidden="true">→</span></Link>
         </div>

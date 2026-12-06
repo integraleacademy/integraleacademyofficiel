@@ -34,12 +34,12 @@ export function ParcoursupLogo() {
   return <Image src="/images/parcoursup-logo.png" alt="Parcoursup" width={1000} height={150} className={styles.parcoursupLogo} />;
 }
 
-export function DirectAdmissionsCard({ label, description, note = 'L’équipe admissions vous accompagne pour la suite.' }: {
-  label: string; description: string; note?: string;
+export function DirectAdmissionsCard({ label, description, note = 'L’équipe admissions vous accompagne pour la suite.', applicationUrl }: {
+  label: string; description: string; note?: string; applicationUrl?: string;
 }) {
   return <article className={styles.applicationCard}>
     <p className={styles.eyebrow}>{label}</p>
-    <h3>Votre dossier<br />de pré-inscription en ligne</h3>
-    <p>{description}</p><Apply href={ADMISSIONS_URL}>S’inscrire en ligne</Apply><p className={styles.small}>{note}</p>
+    <h3>Votre dossier<br />de {applicationUrl ? 'candidature' : 'pré-inscription'} en ligne</h3>
+    <p>{description}</p><Apply href={applicationUrl ?? ADMISSIONS_URL}>{applicationUrl ? 'Candidater' : 'S’inscrire en ligne'}</Apply><p className={styles.small}>{note}</p>
   </article>;
 }

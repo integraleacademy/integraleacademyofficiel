@@ -33,7 +33,7 @@ export function Confirmation({ programme, applicationUrl }: { programme: string;
       <p className={styles.kicker}>{programme} · Brochure 2027</p>
       <h1 id="brochure-thanks" tabIndex={-1} ref={title}>Vous allez bientôt recevoir <em>par mail</em> toutes les informations concernant notre formation.</h1>
       <div className={styles.actions}>
-        <a href={applicationUrl} className={styles.button}>Compléter mon dossier de préinscription <span aria-hidden="true">→</span></a>
+        <a href={applicationUrl} className={styles.button}>Compléter mon dossier de candidature <span aria-hidden="true">→</span></a>
         <a href="/dossiersbts" className={styles.gallery}>Accéder aux brochures</a>
       </div>
     </div>

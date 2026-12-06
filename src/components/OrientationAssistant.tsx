@@ -385,7 +385,7 @@ function FormationAssistantResult({ formation, sessions, hideInfoAction, showDat
     </details>}
     <div className={styles.actions}>
       <TrainingActionLink href={enrollment} onNavigate={onNavigate} className={styles.primaryAction}>
-        {enrollment === ADMISSIONS_URL ? ADMISSIONS_LINK_LABEL : 'Préparer mon inscription'}<AssistantIcon name="arrow" />
+        {key === 'bts' ? 'Candidater' : enrollment === ADMISSIONS_URL ? ADMISSIONS_LINK_LABEL : 'Préparer mon inscription'}<AssistantIcon name="arrow" />
       </TrainingActionLink>
       {!hideInfoAction && <Link href={formation.infoUrl} onNavigate={onNavigate} className={styles.secondaryAction}>{family ? `Découvrir les ${family.label.toLocaleLowerCase('fr')}` : key === 'bts' ? 'Découvrir les BTS' : 'Découvrir la formation'}</Link>}
     </div>

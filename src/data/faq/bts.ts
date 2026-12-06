@@ -1,23 +1,23 @@
 export const btsMosFaq = [
   {
-    q: 'Puis-je m’inscrire juste après le bac ?',
+    q: 'Puis-je candidater juste après le bac ?',
     a: 'Oui. Vous pouvez candidater après un bac général, technologique ou professionnel, ou avec un titre équivalent. L’école examine votre dossier et votre projet d’alternance. Le BTS MOS prépare notamment à organiser le travail d’une équipe et à suivre une prestation pour un client.\n\n' +
       'Précisez dans votre candidature le diplôme que vous préparez ou avez obtenu, ainsi que votre situation concernant la carte professionnelle du CNAPS. Cela permet à l’école d’identifier les démarches éventuelles avant le début de votre parcours en sécurité privée.',
   },
   {
-    q: 'Puis-je m’inscrire sans avoir trouvé d’entreprise ?',
-    a: 'Oui. Vous pouvez déposer votre dossier de pré-inscription en BTS MOS et commencer la recherche d’entreprise en parallèle. L’équipe peut vous aider à préparer votre candidature et à expliquer à un employeur comment se déroule l’apprentissage.\n\n' +
+    q: 'Puis-je candidater sans avoir trouvé d’entreprise ?',
+    a: 'Oui. Vous pouvez déposer votre dossier de candidature en BTS MOS et commencer la recherche d’entreprise en parallèle. L’équipe peut vous aider à préparer votre candidature et à expliquer à un employeur comment se déroule l’apprentissage.\n\n' +
       'Vous pouvez cibler une entreprise de sécurité privée ou un service interne de sécurité. Présentez le rythme de 15 jours à l’école et 15 jours en entreprise et demandez quelles missions vous seront confiées. Le suivi d’une prestation, la préparation des plannings ou les échanges avec le client permettent de développer les compétences du BTS.',
   },
   {
-    q: 'Comment m’inscrire en BTS MOS ?',
-    a: 'Deux voies sont possibles. Vous pouvez remplir le dossier de pré-inscription accessible depuis la fiche BTS MOS ou formuler un vœu sur Parcoursup pendant la période de candidature. Sur Parcoursup, choisissez la fiche du campus de Puget-sur-Argens pour les cours en salle ou celle du parcours à distance pour les cours en direct sur Zoom.\n\n' +
+    q: 'Comment candidater en BTS MOS ?',
+    a: 'Deux voies sont possibles. Vous pouvez remplir le dossier de candidature accessible depuis la fiche BTS MOS ou formuler un vœu sur Parcoursup pendant la période de candidature. Sur Parcoursup, choisissez la fiche du campus de Puget-sur-Argens pour les cours en salle ou celle du parcours à distance pour les cours en direct sur Zoom.\n\n' +
       'Pour une candidature en cours d’année, utilisez le dossier en ligne. Indiquez où en sont votre recherche d’entreprise et vos démarches de carte professionnelle du CNAPS afin qu’Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, puisse examiner avec vous les prochaines étapes.',
   },
   {
     q: 'Faut-il une carte professionnelle CNAPS pour intégrer le BTS MOS ?',
     a: 'Pour le parcours MOS en alternance d’Intégrale Academy, la carte professionnelle du CNAPS couvrant la surveillance humaine et le gardiennage doit être valide avant l’entrée en formation. Si vous avez déjà cette carte, vous pouvez en communiquer les références à l’école. Si vous avez obtenu le bac pro Métiers de la sécurité, ce diplôme vous permet de demander la carte au CNAPS sans refaire la formation APS.\n\n' +
-      'Si vous n’avez ni la carte ni un diplôme ouvrant droit à la demande, l’école vérifie votre situation et peut vous orienter vers une session APS. Le tarif annoncé pour les futurs étudiants MOS est de 950 € pour cette formation préalable, distincte du BTS et à votre charge. C’est le CNAPS qui instruit votre dossier et délivre la carte. Vous pouvez préparer ces démarches dès la pré-inscription.',
+      'Si vous n’avez ni la carte ni un diplôme ouvrant droit à la demande, l’école vérifie votre situation et peut vous orienter vers une session APS. Le tarif annoncé pour les futurs étudiants MOS est de 950 € pour cette formation préalable, distincte du BTS et à votre charge. C’est le CNAPS qui instruit votre dossier et délivre la carte. Vous pouvez préparer ces démarches dès votre candidature.',
   },
   {
     q: 'Combien coûte le BTS en alternance ?',
@@ -40,12 +40,12 @@ export const btsMosFaq = [
   {
     q: 'Quand l’iPad est-il remis et le voyage organisé ?',
     a: 'L’école offre l’iPad dès la signature de votre contrat d’apprentissage. Le voyage à Londres est organisé en deuxième année et pris en charge intégralement par Intégrale Academy. Les deux avantages concernent les étudiants qui ont signé leur contrat d’apprentissage.\n\n' +
-      'Si vous avez déposé une pré-inscription et cherchez encore une entreprise, l’étape qui déclenche la remise de l’iPad est donc la signature avec l’employeur. Pour préparer le déplacement en deuxième année, demandez à l’école les dates et l’organisation prévues pour votre promotion.',
+      'Si vous avez déposé une candidature et cherchez encore une entreprise, l’étape qui déclenche la remise de l’iPad est donc la signature avec l’employeur. Pour préparer le déplacement en deuxième année, demandez à l’école les dates et l’organisation prévues pour votre promotion.',
   },
   {
     q: 'Que se passe-t-il après ma candidature ?',
-    a: 'L’équipe commence par étudier votre parcours et votre projet. Pour un vœu Parcoursup, l’école indique que l’étude intervient dans les dix jours suivant sa réception. En cas d’admission, elle vous adresse par e-mail le dossier d’inscription à compléter et à retourner par courrier.\n\n' +
-      'Lorsque le dossier est complet, l’école vous confirme l’inscription et vous adresse votre carte étudiante et votre certificat de scolarité. En parallèle, si vous cherchez encore un employeur ou attendez votre carte professionnelle du CNAPS, précisez à l’équipe où en sont ces démarches.',
+    a: 'L’école étudie votre dossier. Si vous passez par Parcoursup, elle examine votre vœu dans les dix jours suivant sa réception. Si votre candidature est acceptée, vous recevez un e-mail avec un lien pour confirmer votre place.\n\n' +
+      'Une fois votre place confirmée, vous avez accès à votre espace étudiant. Vous recevez votre carte étudiante et votre certificat de scolarité par courrier. Si vous cherchez encore une entreprise ou si vous attendez votre carte professionnelle du CNAPS, indiquez-le à Aurélie pour qu’elle puisse vous guider.',
   },
 ];
 

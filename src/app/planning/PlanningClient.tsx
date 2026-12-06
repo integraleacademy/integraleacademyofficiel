@@ -11,7 +11,7 @@ import { formatSessionDate, formatSessionPeriod, formatSplitInPersonPeriod, hasD
 import { getSessionSeatAvailability, resolveSessionSeatCapacity } from '@/lib/session-seat-availability';
 import { directorPlanningLocations, sessionLocationFilters, sessionMatchesLocation, type DirectorLocationFilterKey, type SessionLocationFilterKey } from '@/lib/session-location-filter';
 import { formatTrainingPrice } from '@/lib/training-price';
-import { planningFormationHref } from '@/lib/planning-data';
+import { isBtsTraining, planningFormationHref } from '@/lib/planning-data';
 import { planningSsiapCourse, ssiapPlanningCourses, ssiapPlanningGroups, ssiapPlanningContactHref, type SsiapPlanningCourse } from '@/lib/planning-ssiap';
 import { SsiapCourseChoices } from './SsiapCourseChoices';
 import { DirectorLocationChoices } from './DirectorLocationChoices';
@@ -413,7 +413,9 @@ function SessionDetails({ session, onClose, onRequest }: { session: Session; onC
     <dl className={styles.dialogFacts}><div><dt>Tarif</dt><dd>{displayPrice(session)}</dd></div><div><dt>Durée</dt><dd>{displayDuration(session)}</dd></div></dl>
     <SessionCalendarLink session={session} />
     <div className={styles.dialogActions}>{session.scheduleKind === 'admissions' ? <a href={session.scheduleKind === 'employeur' ? '/entreprises#contact-entreprises' : ADMISSIONS_URL}>{session.scheduleKind === 'employeur' ? 'Parler de mon recrutement' : 'Déposer ma candidature'}</a> : <button type="button" onClick={onRequest}>Parler de cette session <Icon name="arrow" /></button>}<Link href={planningFormationHref(session)}>Découvrir le programme <Icon name="arrow" /></Link></div>
-    <p className={styles.dialogFootnote}>Votre choix est repris dans la demande. L’équipe vous accompagne pour les prérequis, le financement et l’inscription.</p>
+    <p className={styles.dialogFootnote}>{isBtsTraining(session.training?.slug, session.training?.category)
+      ? 'Vous pouvez déposer votre dossier de candidature même si vous cherchez encore une entreprise.'
+      : 'Votre choix est repris dans la demande. L’équipe vous accompagne pour les prérequis, le financement et l’inscription.'}</p>
   </dialog>;
 }
 
