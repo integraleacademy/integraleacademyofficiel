@@ -150,7 +150,7 @@ export default async function DespInitialPage(){
               { title: 'Quelles conditions faut-il remplir pour obtenir l’agrément dirigeant ?', content: <><p>Le CNAPS vérifie notamment :</p><BulletList items={cnaps} /></> },
             ]}
             note="La réussite au titre DESP ne garantit pas automatiquement la délivrance de l’agrément. La décision appartient au CNAPS après enquête administrative."
-            steps={<>Entretien avec un conseiller <span>→</span> Étude du profil <span>→</span> Choix de la session</>} />
+            steps={<>RDV téléphonique avec un conseiller formation Intégrale Academy <span>→</span> Étude du profil <span>→</span> Choix de la session</>} />
         </TrainingReferenceSection>
       }
       immersion={
@@ -210,7 +210,7 @@ export default async function DespInitialPage(){
       }
       enrollment={<>
         <TrainingEnrollmentSection number="08" title="Étapes d’inscription" steps={despEnrollmentSteps}
-          intro="Préparez votre entrée en DESP initial avec un conseiller."
+          intro="Préparez votre entrée en DESP initial avec un conseiller formation Intégrale Academy."
           registration={{href: informationRequestHref({ formation: 'desp-initial' }), label: 'Commencer mon inscription'}}
           optionsHeading="Financements possibles" fundingTitle="Simulez votre reste à charge" fundingNote={<><p>Estimez le montant restant après vos aides et votre CPF.</p><p>Chaque solution est étudiée selon votre situation, l’offre active et les règles du financeur. Aucun financement n’est automatique.</p></>} options={despFinancingCards}
           funding={{href: contactHref + '&objet=financement', label: 'Étudier le financement de mon DESP'}} />

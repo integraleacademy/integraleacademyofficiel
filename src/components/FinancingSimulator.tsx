@@ -162,7 +162,7 @@ function EditorialSimulator({
           <p id={`${id}-prices`} className={styles.priceNote}>Montants TTC. Tarifs 2027 pour les formations APS, A3P et DESP.</p>
           <div className={styles.actions}>
             <Link href="/contact" className={styles.primaryAction}>Étudier mon financement <span aria-hidden="true">↗</span></Link>
-            <Link href="tel:0422470768" className={styles.phoneAction}>Appeler un conseiller <span aria-hidden="true">↗</span></Link>
+            <Link href="tel:0422470768" className={styles.phoneAction}>Appeler un conseiller formation Intégrale Academy <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
 
@@ -198,7 +198,7 @@ function EditorialSimulator({
         </div>
       </div>
 
-      <p className={styles.disclaimer}>Simulation indicative et simplifiée, sous réserve d’éligibilité, de validation des financeurs et du dossier administratif. Participation réglementaire éventuelle et autres aides non incluses. Échelonnement à confirmer avec un conseiller.</p>
+      <p className={styles.disclaimer}>Simulation indicative et simplifiée, sous réserve d’éligibilité, de validation des financeurs et du dossier administratif. Participation réglementaire éventuelle et autres aides non incluses. Échelonnement à confirmer avec un conseiller formation Intégrale Academy.</p>
     </div>
   </section>;
 }
@@ -289,7 +289,7 @@ export default function FinancingSimulator({ variant = 'default', initialFormati
           </div>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <Link href="/contact" className="inline-flex items-center justify-center rounded-full bg-academy-gold px-5 py-3 text-sm font-black text-academy-gold-text transition hover:-translate-y-0.5 hover:brightness-105">Demander une étude de financement</Link>
-            <Link href="tel:0422470768" className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/10 px-5 py-3 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-white/15">Appeler un conseiller</Link>
+            <Link href="tel:0422470768" className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/10 px-5 py-3 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-white/15">Appeler un conseiller formation Intégrale Academy</Link>
           </div>
         </aside>
       </div>

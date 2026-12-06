@@ -101,7 +101,7 @@ export const financeQuestions = [
   },
   {
     q: 'Comment obtenir un devis pour mon employeur ou France Travail ?',
-    a: 'Indiquez à l’école la formation, la session, le lieu et l’organisme qui étudie votre demande. Nous pouvons établir le devis accompagné du programme. Pour une aide individuelle à la formation, vous devrez ensuite relire et valider le devis dans votre espace France Travail afin que votre conseiller puisse l’étudier.',
+    a: 'Indiquez à l’école la formation, la session, le lieu et l’organisme qui étudie votre demande. Nous pouvons établir le devis accompagné du programme. Pour une aide individuelle à la formation, vous devrez ensuite relire et valider le devis dans votre espace personnel afin que votre conseiller France Travail puisse l’étudier.',
     links: [devis, aif], featured: true,
   },
   {

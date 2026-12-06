@@ -76,7 +76,7 @@ const domains = ['cadrage d’un projet de création ou de reprise', 'conformit�
 const steps = [
   {
     title: 'Diagnostic du parcours',
-    description: 'Un conseiller analyse les fonctions exercées, les responsabilités, la durée et la nature des expériences ainsi que les preuves disponibles.',
+    description: 'Un conseiller formation Intégrale Academy analyse les fonctions exercées, les responsabilités, la durée et la nature des expériences ainsi que les preuves disponibles.',
     scenes: [{ kind: 'profile-review', description: 'Animation d’un parcours professionnel analysé au regard du référentiel DESP' }],
   },
   {
@@ -236,7 +236,7 @@ export default async function DespVaePage(){
           optionsHeading="Financements" fundingTitle="Simulez votre reste à charge" fundingNote={<><p>Estimez le montant restant après vos aides et votre CPF.</p><p>Le financement porte sur les prestations prévues au devis. Il ne signifie pas que la recevabilité ou la réussite devant le jury est garantie.</p></>}
           options={despVaeAdmin.financing.map((text, index) => [fundingLabels[index], text])}
           funding={{href:'/contact', label:'Recevoir un devis VAE personnalisé'}} />
-        <TextBlock title="Accessibilité"><p>Intégrale Academy étudie les besoins d’adaptation de chaque candidat, notamment pour les rendez-vous téléphoniques, les outils numériques et la préparation du jury.</p><p>Référent handicap : {despVaeAdmin.accessibilityReferent.name} · {despVaeAdmin.accessibilityReferent.email} · {despVaeAdmin.accessibilityReferent.phone}</p></TextBlock>
+        <TextBlock title="Accessibilité"><p>Intégrale Academy étudie les besoins d’adaptation de chaque candidat, notamment pour les RDV téléphoniques, les outils numériques et la préparation du jury.</p><p>Référent handicap : {despVaeAdmin.accessibilityReferent.name} · {despVaeAdmin.accessibilityReferent.email} · {despVaeAdmin.accessibilityReferent.phone}</p></TextBlock>
         <ConversionStrip theme="orange" />
       </>}
       outcomes={<>

@@ -75,7 +75,7 @@ type TrainingDatesPricingSectionProps = {
 
 type TrainingTheme = 'blue' | 'green' | 'violet' | 'orange' | 'red' | 'gold';
 
-const defaultBenefits = ['CPF', 'France Travail', 'Paiement x3 / x4 / x10', 'Conseiller dédié'];
+const defaultBenefits = ['CPF', 'France Travail', 'Paiement x3 / x4 / x10', 'Conseiller formation Intégrale Academy'];
 const fundingOptions = [
   ['CPF', 'selon éligibilité'],
   ['France Travail', 'selon accord'],
