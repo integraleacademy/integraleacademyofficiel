@@ -254,7 +254,7 @@
   .sectionNav > div { gap: 22px; }
   .solutionCard { padding: 22px; }.solutionCard h3 { font-size: 25px; min-height: 3.6em; }
   .detailHero { gap: 40px; }.qualificationGrid { gap: 12px; }.qualificationGrid article { padding: 17px; }
-  .sessionNote { flex-wrap: wrap; }.sessionNote p { flex: 1; }.sessionNote a { width: 100%; margin-left: 38px; justify-content: flex-start; }
+  .sessionNote { flex-wrap: wrap; }.sessionNote p { flex: 1; }.sessionNote a { width: 100%; margin-left: 0; padding-left: 38px; justify-content: flex-start; }
   .faqLayout { gap: 45px; }.diagnosticCard { padding: 30px; }
   .costPanel .btsCostFigure { font-size: 45px; }
 }
@@ -304,7 +304,7 @@
   .timelineHeading { margin-top: 33px; }.timelineHeading h3 { font-size: 31px; }
   .timeline { grid-template-columns: 1fr; gap: 22px; margin-top: 25px; }.timeline li { display: flex; gap: 18px; align-items: flex-start; }.timeline li > div { margin-top: 0; }.timeline li:not(:last-child)::after { top: 44px; left: 19px; width: 1px; height: calc(100% - 26px); }.timelineDot { flex-shrink: 0; }.timeline strong { font-size: 16px; }.timeline small,.timeline p { font-size: 13px; }
   .alternanceStats { grid-template-columns: 1fr; gap: 18px; padding: 22px 0; }.alternanceStats div { padding: 0; text-align: left; }.alternanceStats div + div { border: 0; }.alternanceStats strong { font-size: 36px; }.alternanceStats span { font-size: 12px; }
-  .sessionNote { align-items: flex-start; gap: 12px; }.sessionNote > svg { margin-top: 3px; }.sessionNote p { font-size: 12px; }.sessionNote a { margin-left: 0; font-size: 13px; }
+  .sessionNote { align-items: flex-start; gap: 12px; }.sessionNote > svg { margin-top: 3px; }.sessionNote p { font-size: 12px; }.sessionNote a { padding-left: 0; font-size: 13px; }
   .employerJourney { border-left: 0; padding: 0; }.employerJourney li { font-size: 14px; }.employerJourney ul { gap: 15px; }
   .poeiMetrics,.btsMetrics { grid-template-columns: 1fr 1fr; gap: 26px 0; padding: 25px 0; margin-top: 30px; }.poeiMetrics div,.btsMetrics div { padding: 0 10px; }.poeiMetrics div:nth-child(3),.btsMetrics div:nth-child(3) { border-left: 0; }.poeiMetrics strong,.btsMetrics strong { font-size: 33px; }.poeiMetrics span,.btsMetrics span { font-size: 11px; }
   .programBlock > summary { padding: 19px 17px; gap: 8px; }.programBlock summary > span { gap: 10px; }.programBlock summary strong { font-size: 14px; }.programBlock summary small { font-size: 11px; }.programBlock summary > b { width: 28px; height: 28px; }.programBlock summary svg { width: 20px; height: 20px; }.programContent { padding: 20px 16px; }
