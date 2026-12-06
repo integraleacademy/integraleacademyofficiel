@@ -1,7 +1,7 @@
 import { CompactGoogleRating } from '@/components/GoogleRatingBadge';
 import { createPageMetadata } from '@/lib/seo';
 import Link from 'next/link';
-import { HomeHeroIllustrations } from '@/components/HomeHeroIllustrations';
+import { HomeHeroComposition, HomeHeroFamilyLinks, HomeHeroIllustrations } from '@/components/HomeHeroIllustrations';
 import { AcademyJourney } from '@/components/AcademyExperience';
 import { BtsTrainingGrid } from '@/components/BtsTrainingGrid';
 import { BtsTrainingComparisonModal } from '@/components/BtsTrainingComparisonModal';
@@ -45,7 +45,7 @@ export default async function Home() {
       <HomePageAnimations />
       <section className={heroStyles.hero} data-page-hero aria-labelledby="home-hero-title">
         <div className={heroStyles.container}>
-          <div className={heroStyles.heroComposition}>
+          <HomeHeroComposition>
             <div className={heroStyles.heroCopy}>
               <nav className={heroStyles.heroCentres} aria-label="Nos centres de formation" data-home-hero-item>
                 {locations.map(centre => (
@@ -55,12 +55,7 @@ export default async function Home() {
               <h1 id="home-hero-title" data-home-hero-item>Votre futur métier mérite une formation <em>à la hauteur</em></h1>
               <p data-home-hero-item>Formez-vous aux métiers de la sécurité ou du VTC, ou préparez un BTS, un bachelor, un mastère ou un titre professionnel avec notre équipe.</p>
               <CompactGoogleRating href="#avis-google" />
-              <nav className={heroStyles.heroActions} aria-label="Accès direct aux formations" data-home-hero-item>
-                <Link href="/formations-securite" className={heroStyles.primaryButton}>Sécurité</Link>
-                <Link href="/vtc" className={heroStyles.secondaryButton}>Chauffeur VTC</Link>
-                <Link href="/bts" className={heroStyles.secondaryButton}>BTS en alternance</Link>
-                {upcomingFamilies.map(family => <Link key={family.id} href={`#${family.id}`} className={heroStyles.secondaryButton}>{family.label}</Link>)}
-              </nav>
+              <HomeHeroFamilyLinks />
               <div className={heroStyles.heroProofs} data-home-hero-item aria-label="Points forts d’Intégrale Academy">
                 <span>Formations réglementées</span>
                 <span>Financements possibles</span>
@@ -68,7 +63,7 @@ export default async function Home() {
               </div>
             </div>
             <HomeHeroIllustrations />
-          </div>
+          </HomeHeroComposition>
         </div>
       </section>
 

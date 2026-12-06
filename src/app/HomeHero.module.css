@@ -45,14 +45,16 @@
   max-width: 42rem;
   margin-top: clamp(1.375rem, 2.5vw, 2.5rem);
 }
-.primaryButton, .secondaryButton {
+.familyLink {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 3.125rem;
   padding: .65rem .875rem;
-  border: 1px solid rgb(var(--text-main));
+  border: 1px solid rgb(var(--border));
   border-radius: 999px;
+  background: transparent;
+  color: rgb(var(--text-main));
   font-size: .9375rem;
   font-weight: 750;
   line-height: 1.35;
@@ -60,10 +62,9 @@
   text-decoration: none;
   transition: color .2s, background .2s, border-color .2s;
 }
-.primaryButton { background: rgb(var(--text-main)); color: rgb(var(--background)); }
-.secondaryButton { border-color: rgb(var(--border)); background: transparent; color: rgb(var(--text-main)); }
-.primaryButton:hover { border-color: rgb(var(--accent-strong)); background: rgb(var(--accent-strong)); color: rgb(var(--background)); }
-.secondaryButton:hover { border-color: rgb(var(--accent-strong)); background: rgb(var(--surface)); }
+.familyLink:hover { border-color: rgb(var(--accent-strong)); background: rgb(var(--surface)); }
+.familyLink[aria-current='true'] { border-color: rgb(var(--text-main)); background: rgb(var(--text-main)); color: rgb(var(--background)); }
+.familyLink[aria-current='true']:hover { border-color: rgb(var(--accent-strong)); background: rgb(var(--accent-strong)); }
 .heroProofs {
   display: flex;
   flex-wrap: wrap;
@@ -81,7 +82,7 @@
   .heroActions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .875rem; }
 }
 @media (max-width: 599px) {
-  .primaryButton, .secondaryButton { padding-inline: .5rem; font-size: .875rem; }
+  .familyLink { padding-inline: .5rem; font-size: .875rem; }
 }
 @media (min-width: 1024px) {
   .heroComposition { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(2.25rem, 4vw, 4.75rem); }
