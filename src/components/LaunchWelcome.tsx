@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LaunchFireworks, type FireworkControls } from './LaunchFireworks';
-import { LandingCover, LaunchFlight } from './LaunchFlight';
+import { flightTimingStyle, LandingCover, LaunchFlight } from './LaunchFlight';
 import { LaunchSky } from './LaunchSky';
 import styles from './LaunchWelcome.module.css';
 
@@ -60,7 +60,7 @@ function WelcomeDialog({ onDismiss }: { onDismiss: () => void }) {
   }
 
   return createPortal(
-    <dialog ref={dialog} className={styles.dialog} data-leaving={leaving || undefined}
+    <dialog ref={dialog} className={styles.dialog} style={flightTimingStyle} data-leaving={leaving || undefined}
       aria-labelledby="launch-welcome-title" onCancel={event => { event.preventDefault(); dismiss(); }}>
       <div className={styles.sky}>
         <LaunchSky />
@@ -71,7 +71,7 @@ function WelcomeDialog({ onDismiss }: { onDismiss: () => void }) {
         <div className={styles.masthead}>
           <div className={styles.brand} ref={brand}>
             <Image className={styles.logo} src="/images/logo.png" width={5906} height={1772}
-              sizes="(max-width: 600px) 140px, 190px" loading="eager" alt="Intégrale Academy" />
+              sizes="(max-height: 510px) 152px, (max-width: 600px) clamp(160px, 43.5vw, 176px), clamp(168px, 17.5vw, 260px)" loading="eager" alt="Intégrale Academy" />
             <LandingCover />
           </div>
           <button type="button" className={styles.skip} onClick={() => dismiss()} aria-label="Passer l’introduction">

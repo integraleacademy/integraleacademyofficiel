@@ -1,8 +1,23 @@
 'use client';
 
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useRef, type CSSProperties, type RefObject } from 'react';
 import { birdContours, birdCrop } from './launch-bird';
 import styles from './LaunchWelcome.module.css';
+
+const drawMs = 1350;
+const holdMs = 1200;
+const glideMs = 1600;
+const dockMs = 240;
+const takeoffMs = drawMs + holdMs;
+const arrivalMs = takeoffMs + glideMs;
+
+// Share the bird's cues with the title reveal and the logo crossfade.
+export const flightTimingStyle = {
+  '--bird-takeoff': `${takeoffMs}ms`,
+  '--bird-glide': `${glideMs}ms`,
+  '--bird-landing': `${arrivalMs}ms`,
+  '--bird-dock': `${dockMs}ms`,
+} as CSSProperties;
 
 export function LandingCover() {
   const { x, y, width, imageWidth, imageHeight } = birdCrop;
@@ -59,8 +74,9 @@ export function LaunchFlight({ brand, word, openedAt }: FlightProps) {
       if (!svg || !figure || !route || !nib || !motes) return;
       const start = typeof landing?.startTime === 'number' ? landing.startTime : openedAt.current;
       const ms = Math.max(0, now - start);
-      if (ms > 1950 || preference.matches || document.hidden) { svg.style.opacity = '0'; return; }
-      const traced = clamp(ms / 820) * total;
+      if (ms > arrivalMs + dockMs || preference.matches || document.hidden) { svg.style.opacity = '0'; return; }
+      const trace = clamp(ms / drawMs);
+      const traced = trace * total;
       let consumed = 0;
       for (let i = 0; i < outline.length; i++) {
         const part = clamp((traced - consumed) / lengths[i]);
@@ -71,13 +87,13 @@ export function LaunchFlight({ brand, word, openedAt }: FlightProps) {
         }
         consumed += lengths[i];
       }
-      const t = clamp((ms - 820) / 960);
+      const t = clamp((ms - takeoffMs) / glideMs);
       const flight = t * t * (3 - 2 * t);
       const pos = route.getPointAtLength(distance * flight);
       const size = startSize + (endSize - startSize) * flight;
       figure.setAttribute('transform', `translate(${pos.x} ${pos.y}) rotate(${-23 * Math.sin(Math.PI * flight)}) scale(${size}) translate(-50 -${50 * cropHeight / cropWidth})`);
-      figure.setAttribute('fill-opacity', String(clamp((ms - 460) / 340)));
-      nib.style.opacity = String(clamp(ms / 55) * (1 - clamp((ms - 790) / 100)));
+      figure.setAttribute('fill-opacity', String(clamp((trace - .55) / .4)));
+      nib.style.opacity = String(clamp(ms / 85) * (1 - clamp((ms - (drawMs - 65)) / 140)));
       const tail = Math.min(flight, .19 * Math.sin(Math.PI * t));
       route.style.strokeDasharray = `${tail} 1`;
       route.style.strokeDashoffset = String(tail - flight);
@@ -89,7 +105,7 @@ export function LaunchFlight({ brand, word, openedAt }: FlightProps) {
         star.setAttribute('cy', String(p.y + Math.cos(i * 3) * scatter));
       });
       if (dust.current) dust.current.style.opacity = String(clamp(tail * 7));
-      svg.style.opacity = String(1 - clamp((ms - 1770) / 180));
+      svg.style.opacity = String(1 - clamp((ms - arrivalMs) / dockMs));
       frame = requestAnimationFrame(draw);
     }
     function resume() {
