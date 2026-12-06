@@ -9,8 +9,7 @@ import styles from './PresentationDossiers.module.css';
 
 function DossierCard({ dossier }: { dossier: PresentationDossier }) {
   const { id, label, title, description, image, href, btsCode } = dossier;
-  return <a id={id} data-dossier-card data-bts={btsCode} className={`${styles.card} ${btsCode ? identity.identity : ''}`}
-    href={brochureSpreadHref(href)} target="_blank" rel="noopener noreferrer" aria-label={`Consulter la brochure ${label}, ${title} (PDF, nouvel onglet)`}>
+  return <article id={id} data-dossier-card data-bts={btsCode} className={`${styles.card} ${btsCode ? identity.identity : ''}`}>
     <div className={styles.coverWell}>
       <Image src={image} alt="" width={560} height={795} loading="lazy" sizes="(max-width: 520px) 76px, 138px" className={styles.cover} />
     </div>
@@ -20,9 +19,17 @@ function DossierCard({ dossier }: { dossier: PresentationDossier }) {
         <h3>{title}</h3>
       </div>
       <p className={styles.summary}>{description}</p>
-      <span className={styles.cardAction}>Consulter la brochure <PlanningIcon name="arrow" className={styles.external} /></span>
+      <div className={styles.cardLinks}>
+        <a className={styles.cardAction} href={brochureSpreadHref(href)} target="_blank" rel="noopener noreferrer"
+          aria-label={`Consulter la brochure ${label}, ${title} en doubles pages (PDF, nouvel onglet)`}>
+          Consulter la brochure <PlanningIcon name="arrow" className={styles.external} />
+        </a>
+        {btsCode && <a className={styles.download} href={href} download aria-label={`Télécharger le PDF original du ${label}`}>
+          Télécharger le PDF original
+        </a>}
+      </div>
     </div>
-  </a>;
+  </article>;
 }
 
 function searchable(text: string) {

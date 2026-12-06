@@ -44,7 +44,8 @@ test('la galerie est accessible, responsive et ouvre les documents dans un nouve
   assert.match(styles, /@media \(max-width: 960px\)[\s\S]*?\.grid\s*\{ grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(gallery, /target="_blank"/);
   assert.match(gallery, /rel="noopener noreferrer"/);
-  assert.match(gallery, /<a id=\{id\} data-dossier-card[\s\S]*?href=\{brochureSpreadHref\(href\)\} target="_blank"/);
+  assert.match(gallery, /<a [^>]*href=\{brochureSpreadHref\(href\)\} target="_blank"/);
+  assert.match(gallery, /btsCode && <a [^>]*href=\{href\} download\b/);
   assert.match(gallery, /Consulter la brochure/);
   assert.match(gallery, /loading="lazy"/);
   assert.match(component, /<BtsQuestionsPanel/);
