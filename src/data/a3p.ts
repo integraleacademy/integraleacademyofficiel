@@ -262,7 +262,7 @@ export const a3pFaq = [
   },
   {
     q: 'France Travail peut-il financer la formation ?',
-    a: 'Si vous êtes inscrit à France Travail, vous pouvez présenter un projet de formation A3P à votre conseiller. Une demande de prise en charge individuelle ou de complément peut être examinée selon votre situation, vos droits et la cohérence du parcours avec votre retour à l’emploi.\n\n' +
+    a: 'Si vous êtes inscrit à France Travail, vous pouvez présenter un projet de formation A3P à votre conseiller France Travail. Une demande de prise en charge individuelle ou de complément peut être examinée selon votre situation, vos droits et la cohérence du parcours avec votre retour à l’emploi.\n\n' +
       'Avant la session, demandez le programme, les dates et un devis au centre. Décrivez le poste que vous visez et, si vous en avez, les pistes de recrutement repérées. France Travail examine ces éléments et décide du montant éventuellement accordé. Attendez sa réponse pour arrêter votre budget.',
   },
   {

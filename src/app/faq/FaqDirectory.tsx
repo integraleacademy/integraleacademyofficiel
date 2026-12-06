@@ -139,7 +139,7 @@ export function FaqDirectory({ initialFormation, initialQuery, questions }: Prop
         <div className={styles.art}>
           <div className={styles.artFrame}>
             <Image src="/images/illustrations-2026/campus-accompagnement.webp" width={1536} height={1024}
-              alt="Une conseillère échange avec deux candidats autour de leur projet de formation." sizes="(max-width: 760px) 92vw, (max-width: 1440px) 40vw, 555px" priority />
+              alt="Une conseillère formation Intégrale Academy échange avec deux candidats autour de leur projet de formation." sizes="(max-width: 760px) 92vw, (max-width: 1440px) 40vw, 555px" priority />
           </div>
           <a className={styles.artLink} href="/contact#coordonnees"><span className={styles.onlineIcon}><PlanningIcon name="people" /></span>Parler à l’équipe<span aria-hidden="true">↗︎</span></a>
         </div>

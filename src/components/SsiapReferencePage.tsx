@@ -59,11 +59,11 @@ const prerequisites = [
 ];
 
 const enrollment = [
-  { title: 'Échange avec un conseiller' },
+  { title: 'Échange avec un conseiller formation Intégrale Academy' },
   { title: 'Vérification du secourisme', description: 'Préparez votre justificatif de secourisme pour que l’équipe puisse vérifier sa validité.',
     action: <a href="#admission">Consulter les prérequis</a> },
   { title: 'Test de rédaction', description: 'Vous retranscrivez une anomalie sur une main courante.' },
-  { title: 'Dossier médical et financement', description: 'Faites compléter le certificat médical et étudiez votre financement avec votre conseiller.',
+  { title: 'Dossier médical et financement', description: 'Faites compléter le certificat médical et étudiez votre financement avec votre conseiller formation Intégrale Academy.',
     action: <a href="/documents/certificat-medical-ssiap.pdf" target="_blank" rel="noopener noreferrer">Télécharger le certificat médical (PDF)</a> },
   { title: 'Confirmation de l’inscription', description: 'L’équipe vous confirme votre inscription à la session choisie.' },
 ];
@@ -226,7 +226,7 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
         </article>
         <TrainingFundingOptions options={[
           ['CPF', 'Selon éligibilité, mobilisez les droits disponibles sur votre compte.'],
-          ['France Travail', 'Votre conseiller étudie la demande de prise en charge selon votre projet.'],
+          ['France Travail', 'Votre conseiller France Travail étudie la demande de prise en charge selon votre projet.'],
           ['Employeur ou OPCO', 'Votre employeur peut étudier votre demande de financement.'],
           ['Financement personnel', 'Paiement personnel. Facilités étudiées selon votre dossier (paiement x3 / x4 / x10).'],
         ]} />

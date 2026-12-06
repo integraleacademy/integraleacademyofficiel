@@ -8,7 +8,7 @@ function scene(name: string, alt: string): ManualIllustration {
 export const homeEditorialArtwork = {
   security: scene('accueil-securite', 'Une agente de sécurité privée, un agent de sécurité incendie et une responsable coordonnent leurs missions dans un établissement.'),
   practice: scene('parcours-pratique', 'Un formateur accompagne deux apprenants dans l’analyse d’un site à l’aide d’une maquette.'),
-  campus: scene('campus-accompagnement', 'Une conseillère accompagne deux apprenants dans la préparation de leur projet de formation.'),
+  campus: scene('campus-accompagnement', 'Une conseillère formation Intégrale Academy accompagne deux apprenants dans la préparation de leur projet de formation.'),
 };
 
 export const ssiapEditorialArtwork = {

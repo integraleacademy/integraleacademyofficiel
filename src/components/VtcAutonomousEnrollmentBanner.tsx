@@ -64,10 +64,10 @@ export function VtcAutonomousEnrollmentBanner() {
 
         <div className={styles.advisor}>
           <div className={styles.advisorCopy}>
-            <h3>Vous préférez vous inscrire avec un de nos conseillers ?</h3>
+            <h3>Vous préférez vous inscrire avec un conseiller formation Intégrale Academy ?</h3>
             <p>Pour un financement personnel ou France Travail, <a href="/contact?formation=vtc"><u>contactez notre équipe VTC</u></a>.</p>
           </div>
-          <a className={styles.advisorPhone} href="tel:+33422470768" aria-label="Appeler un conseiller au 04 22 47 07 68">
+          <a className={styles.advisorPhone} href="tel:+33422470768" aria-label="Appeler un conseiller formation Intégrale Academy au 04 22 47 07 68">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M7 3H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3l-5-2-2 2a13 13 0 0 1-7-7l2-2-2-5Z" />
             </svg>

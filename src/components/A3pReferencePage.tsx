@@ -320,7 +320,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
               </article>
               <TrainingFundingOptions options={[
                 ['CPF', 'Selon éligibilité, mobilisez les droits disponibles sur votre compte.'],
-                ['France Travail', 'Votre conseiller étudie votre demande de prise en charge selon votre projet.'],
+                ['France Travail', 'Votre conseiller France Travail étudie votre demande de prise en charge selon votre projet.'],
                 ['Employeur ou OPCO', 'Présentez votre projet de formation à votre employeur pour étudier le financement.'],
                 ['Financement personnel', 'Paiement échelonné selon votre dossier. L’équipe vous présente les modalités.'],
               ]} />

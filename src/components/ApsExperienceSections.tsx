@@ -23,7 +23,7 @@ export function TrainingAdmission({ course, points, lead, action, actionLabel = 
         <summary><span>{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><span className={styles.plus} aria-hidden="true">+</span></summary>
         {content}
       </details>)}
-      <p className={styles.admissionSteps}>{steps ?? <>Échange conseiller <span>→</span> Vérification du dossier <span>→</span> Demande CNAPS (ministère de l’Intérieur) <span>→</span> Admission confirmée</>}</p>
+      <p className={styles.admissionSteps}>{steps ?? <>Échange avec un conseiller formation Intégrale Academy <span>→</span> Vérification du dossier <span>→</span> Demande CNAPS (ministère de l’Intérieur) <span>→</span> Admission confirmée</>}</p>
       {afterPoints}
     </div>
   </div>;

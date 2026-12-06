@@ -135,7 +135,7 @@ export const despVaeFaq = [
   {
     q: 'France Travail peut-il financer la VAE ?',
     a: 'Si vous êtes inscrit comme demandeur d’emploi, vous pouvez demander à votre conseiller France Travail d’étudier le financement de votre VAE DESP. Présentez le lien entre le titre de dirigeant et votre projet professionnel, par exemple une création d’activité ou une évolution vers la direction d’agence.\n\n' +
-      'Demandez un devis détaillé, préparez les justificatifs de votre parcours et transmettez la décision de recevabilité lorsqu’elle est demandée. Votre conseiller vous indiquera les frais susceptibles d’être couverts et les autres financements mobilisables. Attendez la décision de prise en charge avant d’engager les dépenses concernées.',
+      'Demandez un devis détaillé, préparez les justificatifs de votre parcours et transmettez la décision de recevabilité lorsqu’elle est demandée. Votre conseiller France Travail vous indiquera les frais susceptibles d’être couverts et les autres financements mobilisables. Attendez la décision de prise en charge avant d’engager les dépenses concernées.',
   },
   {
     q: 'L’accompagnement garantit-il la réussite ?',

@@ -39,7 +39,7 @@ const financingChapters = [
 
 const fundingOptions: { id: string; icon: IconName; audience: string; title: string; description: string; href: string; cta: string; logo?: { src: string; alt: string } }[] = [
   { id: 'cpf', icon: 'cpf', logo: { src: '/images/mon-compte-formation.svg', alt: 'Mon Compte Formation (CPF)' }, audience: 'Vos droits à la formation', title: 'Le CPF', description: 'Consultez vos droits sur Mon Compte Formation. Pour une formation éligible, notre équipe vous aide à vérifier le montant mobilisable, le reste à charge et les démarches d’identité numérique avant de valider votre dossier.', href: '#identity-title', cta: 'Préparer ma connexion' },
-  { id: 'france-travail', icon: 'briefcase', logo: { src: '/images/financements/france-travail.svg', alt: 'France Travail' }, audience: 'Demandeurs d’emploi', title: 'France Travail', description: 'Parlez de votre projet à votre conseiller avant l’inscription. Nous vous fournissons le programme et le devis de la session choisie. France Travail étudie la demande et vous communique sa décision.', href: '#contact-financement', cta: 'Demander un devis' },
+  { id: 'france-travail', icon: 'briefcase', logo: { src: '/images/financements/france-travail.svg', alt: 'France Travail' }, audience: 'Demandeurs d’emploi', title: 'France Travail', description: 'Parlez de votre projet à votre conseiller France Travail avant l’inscription. Nous vous fournissons le programme et le devis de la session choisie. France Travail étudie la demande et vous communique sa décision.', href: '#contact-financement', cta: 'Demander un devis' },
   { id: 'alternance', icon: 'school', audience: 'Études et emploi', title: 'L’alternance', description: 'Choisissez votre BTS et déposez votre candidature. Une fois l’entreprise d’accueil trouvée, le CFA vous accompagne dans la préparation du contrat et du dossier de prise en charge auprès de l’OPCO.', href: '/bts#formations-bts', cta: 'Choisir mon BTS' },
   { id: 'entreprise-opco', icon: 'building', logo: { src: '/images/financements/akto.svg', alt: 'AKTO, opérateur de compétences' }, audience: 'Salariés et employeurs', title: 'Entreprise et OPCO', description: 'Demandez un devis pour la formation souhaitée. Votre employeur peut financer le parcours ou solliciter son OPCO, dont AKTO selon la branche. La prise en charge dépend des critères de l’organisme.', href: '#contact-financement', cta: 'Préparer le dossier entreprise' },
 ];
@@ -55,7 +55,7 @@ export default async function FinancementsPage({ searchParams }: { searchParams:
           <div className={styles.heroCopy}>
             <span className={styles.eyebrow}><span aria-hidden="true" /> Votre projet commence ici</span>
             <h1 id="financements-title">Trouvez comment <em>financer votre formation</em></h1>
-            <p>À chaque parcours, ses possibilités. Identifiez les vôtres et avancez avec un conseiller à vos côtés.</p>
+            <p>À chaque parcours, ses possibilités. Identifiez les vôtres et avancez avec un conseiller formation Intégrale Academy à vos côtés.</p>
             <div className={styles.heroActions}>
               <Link href="#simulateur" className={styles.primaryButton}>Estimer mon reste à charge <Icon name="arrow" /></Link>
               <Link href="#solutions" className={styles.textLink}>Voir les financements <span aria-hidden="true">↓</span></Link>

@@ -151,7 +151,7 @@ export const btsProgrammeIllustrations = {
     common.langues,
     common.economie,
     scene('programmes-metiers/ndrc/unite-4', 'Une commerciale présente une proposition au responsable d’une entreprise cliente.'),
-    scene('programmes-metiers/ndrc/unite-5', 'Une conseillère traite les demandes clients par téléphone et messagerie à son poste.'),
+    scene('programmes-metiers/ndrc/unite-5', 'Une conseillère clientèle traite les demandes clients par téléphone et messagerie à son poste.'),
     scene('programmes-metiers/ndrc/unite-6', 'Une chargée de réseau échange avec des distributeurs sur leurs points de vente.'),
     scene('programmes-metiers/ndrc/unite-7', 'Un étudiant prépare son dossier professionnel avec une tutrice commerciale.'),
   ],

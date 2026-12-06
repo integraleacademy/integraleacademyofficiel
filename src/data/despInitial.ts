@@ -9,17 +9,17 @@ export const despInitialAdminData = {
 
 export const despFinancingCards = [
   ['CPF', 'Mobilisable lorsque l’offre active publiée est éligible et que vos droits disponibles couvrent tout ou partie du parcours.'],
-  ['France Travail', 'Un financement peut être étudié après échange et accord de votre conseiller, selon votre projet et les règles applicables à votre dossier.'],
+  ['France Travail', 'Un financement peut être étudié après échange et accord de votre conseiller France Travail, selon votre projet et les règles applicables à votre dossier.'],
   ['Employeur ou OPCO', 'Pour les salariés ou projets portés par une entreprise, une demande de prise en charge peut être préparée auprès de l’employeur ou de l’OPCO.'],
   ['Financement personnel', 'Le candidat peut financer directement son parcours lorsque les autres dispositifs ne sont pas mobilisables ou seulement partiellement.'],
   ['Paiement échelonné', 'Des facilités de paiement peuvent être étudiées selon les solutions réellement proposées au moment de l’inscription.'],
 ];
 
 export const despEnrollmentSteps = [
-  { title: 'Entretien avec un conseiller' },
-  { title: 'Vérification des prérequis', description: 'Votre conseiller examine avec vous les conditions d’entrée et les justificatifs à fournir.' },
+  { title: 'RDV téléphonique avec un conseiller formation Intégrale Academy' },
+  { title: 'Vérification des prérequis', description: 'Votre conseiller formation Intégrale Academy examine avec vous les conditions d’entrée et les justificatifs à fournir.' },
   { title: 'Étude du projet de création, reprise ou évolution', description: 'Vous présentez l’entreprise que vous souhaitez créer ou reprendre, ou les responsabilités que vous visez.' },
-  { title: 'Validation du financement', description: 'Vous faites le point avec votre conseiller sur la prise en charge ou le règlement de la formation.' },
+  { title: 'Validation du financement', description: 'Vous faites le point avec votre conseiller formation Intégrale Academy sur la prise en charge ou le règlement de la formation.' },
   { title: 'Confirmation de l’inscription et accès à la plateforme', description: 'Une fois votre inscription confirmée, vous accédez aux cours à distance.' },
 ];
 
@@ -119,7 +119,7 @@ export const despInitialFaq = [
   },
   {
     q: 'Comment s’inscrire ?',
-    a: 'Remplissez le formulaire de demande d’informations en précisant « DESP initial », votre projet et, si vous le savez, la session de Paris ou de Puget-sur-Argens qui vous intéresse. Un premier entretien permet d’examiner votre candidature et vos possibilités de financement.\n\n' +
+    a: 'Remplissez le formulaire de demande d’informations en précisant « DESP initial », votre projet et, si vous le savez, la session de Paris ou de Puget-sur-Argens qui vous intéresse. Un premier RDV téléphonique permet d’examiner votre candidature et vos possibilités de financement.\n\n' +
       'Préparez votre CV, les diplômes ou l’expérience qui appuient votre candidature, ainsi que vos disponibilités pour les 175 heures à distance et les 70 heures au centre de formation. Après vérification des prérequis et du financement, l’école confirme l’inscription et vous communique les modalités d’accès à la plateforme.',
   },
   {

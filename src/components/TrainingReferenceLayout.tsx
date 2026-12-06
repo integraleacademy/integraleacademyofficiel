@@ -59,7 +59,7 @@ export function TrainingReferenceAction({ href, children, outline = false, newTa
   return <TrainingActionLink href={href} className={className}>{children}</TrainingActionLink>;
 }
 
-export function TrainingReferenceHero({ id, badge, heading, accent, title, tagline, description, illustration, caption, primaryAction, secondaryAction = { href: 'tel:0422470768', label: 'Parler à un conseiller' }, additionalAction, highlights = [], facts = [], children, extendedCopy = false, className = '' }: {
+export function TrainingReferenceHero({ id, badge, heading, accent, title, tagline, description, illustration, caption, primaryAction, secondaryAction = { href: 'tel:0422470768', label: 'Parler à un conseiller formation Intégrale Academy' }, additionalAction, highlights = [], facts = [], children, extendedCopy = false, className = '' }: {
   id: string; badge: string; heading: string; accent: string; title: string;
   tagline: string; description: ReactNode; illustration: ManualIllustration; caption: string;
   primaryAction: Action; secondaryAction?: Action; additionalAction?: ReactNode; highlights?: readonly string[];
@@ -161,7 +161,7 @@ export function TrainingReferenceCampus({
 type CourseAdviser = { person: TeamMemberId; name: string; role: string; phone: string; phoneHref: string };
 const defaultAdviser: CourseAdviser = { person: 'cassandre', name: 'Cassandre MENARD', role: 'Responsable commerciale', phone: '04 22 47 07 68', phoneHref: 'tel:0422470768' };
 
-export function TrainingReferenceContact({ description, title, href, headingEnd = 'vers votre futur métier', appointmentLabel = 'Réserver un rendez-vous téléphonique →', additionalActions, assurances = [], portraitMedallion = false, schoolStyle = false, adviser = defaultAdviser }: { description: ReactNode; title?: string; href: string; headingEnd?: string; appointmentLabel?: string; additionalActions?: ReactNode; assurances?: readonly string[]; portraitMedallion?: boolean; schoolStyle?: boolean; adviser?: CourseAdviser }) {
+export function TrainingReferenceContact({ description, title, href, headingEnd = 'vers votre futur métier', appointmentLabel = 'Réserver un RDV téléphonique →', additionalActions, assurances = [], portraitMedallion = false, schoolStyle = false, adviser = defaultAdviser }: { description: ReactNode; title?: string; href: string; headingEnd?: string; appointmentLabel?: string; additionalActions?: ReactNode; assurances?: readonly string[]; portraitMedallion?: boolean; schoolStyle?: boolean; adviser?: CourseAdviser }) {
   const heading = <>
     <p className={schoolStyle ? editorial.schoolLabel : reference.eyebrow}>Une question sur votre projet ?</p>
     <h2 id="course-contact-title" className={schoolStyle ? editorial.schoolTitle : reference.sectionTitle}>

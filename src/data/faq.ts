@@ -49,7 +49,7 @@ export const globalFaq = [
   },
   {
     q: 'Comment financer ma formation ?',
-    a: 'Si vous êtes salarié, vérifiez vos droits CPF et les possibilités de prise en charge par votre employeur. Si vous êtes inscrit à France Travail, parlez de votre projet à votre conseiller avant le début des cours. En apprentissage, vous avez 0 € de frais de scolarité pour le parcours couvert par le contrat. Pour un financement personnel, demandez un devis pour la session souhaitée.',
+    a: 'Si vous êtes salarié, vérifiez vos droits CPF et les possibilités de prise en charge par votre employeur. Si vous êtes inscrit à France Travail, parlez de votre projet à votre conseiller France Travail avant le début des cours. En apprentissage, vous avez 0 € de frais de scolarité pour le parcours couvert par le contrat. Pour un financement personnel, demandez un devis pour la session souhaitée.',
     links: [{ href: '/financements', label: 'Voir les solutions selon ma situation' }],
   },
   {

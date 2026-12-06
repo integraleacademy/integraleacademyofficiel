@@ -58,6 +58,6 @@ test('les masters et bachelors en projet sont présentés sans garantie de certi
 test('l’assistant conserve ses actions et clarifie son parcours', () => {
   const assistant = read('src/components/OrientationAssistant.tsx');
   assert.match(assistant, /Voir dates et tarifs/);
-  assert.match(assistant, /Réserver un rendez-vous téléphonique/);
+  assert.match(assistant, /Réserver un RDV téléphonique/);
   assert.match(assistant, /INFORMATION_REQUEST_URL|quoteRequestUrl/);
 });
