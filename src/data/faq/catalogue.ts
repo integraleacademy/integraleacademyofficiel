@@ -8,15 +8,26 @@ import { ssiap2Config, ssiap3Config, ssiapMaintenanceConfig } from '../ssiap-cat
 import { cpiaaFaq, eiagFaq } from './certifications';
 import { apsCourseFaq, cpspFaq, despChoiceFaq, ssiapOverviewFaq, ssiap1Faq, sstFaq } from './security';
 import { btsMosFaq, btsMcoFaq, btsNdrcFaq, btsCiFaq, btsPiFaq, btsCgFaq, btsGpmeFaq } from './bts';
-import { businessFaq, fundingFaq, vtcFaq } from './practical';
+import { businessFaq, employerQuestions, fundingFaq, vtcFaq, vtcOptions } from './practical';
+import {
+  accessibilityQuestions, applicationQuestions, apprenticeshipQuestions, campusQuestions,
+  cnapsQuestions, examQuestions, financeQuestions,
+} from './demarches';
+import { dmsQuestions, eircQuestions, mastersQuestions, professionalTitleQuestions, titleQuestions } from './etudes';
 import type { FaqTopic } from './topics';
 
-export type CatalogueQuestion = { q: string; a: string; links?: readonly { href: string; label: string }[] };
+export type CatalogueQuestion = { q: string; a: string; featured?: boolean; links?: readonly { href: string; label: string }[] };
 
 export const questionsByTopic: Record<FaqTopic, readonly CatalogueQuestion[]> = {
   general: globalFaq,
-  financements: fundingFaq,
-  entreprises: businessFaq,
+  candidature: applicationQuestions,
+  apprentissage: apprenticeshipQuestions,
+  campus: campusQuestions,
+  accessibilite: accessibilityQuestions,
+  examens: examQuestions,
+  cnaps: cnapsQuestions,
+  financements: [...financeQuestions, ...fundingFaq],
+  entreprises: [...employerQuestions, ...businessFaq],
   'parcours-alternance': alternanceFaq,
   aps: apsCourseFaq,
   a3p: a3pFaq,
@@ -30,7 +41,7 @@ export const questionsByTopic: Record<FaqTopic, readonly CatalogueQuestion[]> = 
   'ssiap-3': ssiap3Config.faq,
   'recyclage-remise-a-niveau-ssiap': ssiapMaintenanceConfig.faq,
   sst: sstFaq,
-  vtc: vtcFaq,
+  vtc: [...vtcFaq, ...vtcOptions],
   bts: commonBtsFaq,
   'bts-mos': btsMosFaq,
   'bts-mco': btsMcoFaq,
@@ -39,6 +50,14 @@ export const questionsByTopic: Record<FaqTopic, readonly CatalogueQuestion[]> = 
   'bts-pi': btsPiFaq,
   'bts-cg': btsCgFaq,
   'bts-gpme': btsGpmeFaq,
-  cpiaa: cpiaaFaq,
-  eiag: eiagFaq,
+  'bachelor-dms': dmsQuestions,
+  'bachelor-eirc': eircQuestions,
+  'titres-professionnels': titleQuestions,
+  'tp-paie': professionalTitleQuestions('tp-gestionnaire-de-paie'),
+  'tp-rh': professionalTitleQuestions('tp-assistant-ressources-humaines'),
+  'tp-sama': professionalTitleQuestions('tp-secretaire-assistant-medico-administratif'),
+  'tp-caga': professionalTitleQuestions('tp-charge-accueil-gestion-administrative'),
+  'tp-ovt': professionalTitleQuestions('tp-operateur-videoprotection-telesurveillance'),
+  cpiaa: [...mastersQuestions, ...cpiaaFaq],
+  eiag: [...mastersQuestions, ...eiagFaq],
 };

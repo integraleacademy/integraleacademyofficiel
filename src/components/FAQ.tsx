@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import type { CatalogueQuestion } from '@/data/faq/catalogue';
 import layout from './FAQ.module.css';
@@ -15,32 +16,25 @@ export const premiumFaqThemes: Record<FAQTheme, { shell:string; glow:string; bad
 };
 
 
-/** Numbered accordion cards from the APS page. Native details retain keyboard support. */
 export function FAQ({ items, theme = 'gold' }: { items: readonly CatalogueQuestion[]; theme?: FAQTheme }) {
-  const styles = premiumFaqThemes[theme];
-  return <div className={`${layout.list} grid gap-3 md:grid-cols-2 lg:gap-4`} data-faq-list data-faq-theme={theme}>
-    {items.map((item, index) => <details key={item.q} data-faq-item className={`${layout.item} group overflow-hidden rounded-[1.35rem] border bg-white/92 shadow-[0_14px_42px_rgba(54,43,24,.075)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_60px_rgba(54,43,24,.11)] open:shadow-[0_24px_70px_rgba(54,43,24,.14)] md:open:col-span-2 ${styles.item}`}>
-      <summary className={`${layout.summary} relative flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-[0.95rem] font-black leading-6 text-academy-ink transition sm:px-5 sm:py-4 sm:text-base`}>
-        <span className={`absolute inset-y-4 left-0 w-1 rounded-r-full opacity-0 transition group-open:opacity-100 ${styles.bar}`} aria-hidden="true" />
-        <span className="flex items-start gap-3">
-          <span className={`hidden min-w-8 rounded-full px-2.5 py-1 text-center text-[0.68rem] font-black sm:inline-block ${styles.number}`} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+  const listId = useId();
+  return <div className={layout.list} data-faq-list data-faq-theme={theme}>
+    {items.map((item, index) => {
+      const questionId = listId + '-question-' + String(index + 1).padStart(2, '0');
+      return <details key={item.q} className={layout.item} data-faq-item>
+        <summary id={questionId} className={layout.summary}>
           <span>{item.q}</span>
-        </span>
-        <span className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full text-lg font-black transition duration-300 group-open:rotate-180 ${styles.toggle}`} aria-hidden="true">
-          <span className="transition group-open:opacity-0">+</span>
-          <span className="absolute opacity-0 transition group-open:opacity-100">−</span>
-        </span>
-      </summary>
-      <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-out group-open:grid-rows-[1fr]">
-        <div className="overflow-hidden"><div className="px-4 pb-5 sm:px-5">
-          <div className={`${layout.answer} border-t border-academy-line/80 text-academy-muted`}>
-            {item.a.split('\n\n').map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-          </div>
-          {item.links?.length ? <ul className={layout.answerLinks} aria-label="Pour en savoir plus">
-            {item.links.map(link => <li key={link.href}><TrainingActionLink href={link.href}>{link.label}<span aria-hidden="true">→</span></TrainingActionLink></li>)}
-          </ul> : null}
-        </div></div>
-      </div>
-    </details>)}
+          <span className={layout.toggle} aria-hidden="true" />
+        </summary>
+        <div className={layout.answer} role="group" aria-labelledby={questionId}>
+          {item.a.split('\n\n').map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          {!!item.links?.length && <ul className={layout.answerLinks} aria-label="Liens utiles pour cette réponse">
+            {item.links.map(link => <li key={link.href}><TrainingActionLink href={link.href} prefetch={false}>
+              {link.label} <span aria-hidden="true">↗︎</span>
+            </TrainingActionLink></li>)}
+          </ul>}
+        </div>
+      </details>;
+    })}
   </div>;
 }

@@ -7,6 +7,7 @@ import {
   alternanceFaq,
   applicationSteps,
   applicationUrl,
+  parcoursAgeLimit,
   brochureUrl,
   calendar,
   commitments,
@@ -47,7 +48,7 @@ export default function ParcoursSecuriteAlternance() {
             <em>Construis ton avenir.</em>
           </h1>
           <p className="intro">
-            Tu as moins de 26 ans ? Prépare{' '}
+            Tu as moins de {parcoursAgeLimit} ans ? Prépare{' '}
             <strong>3 qualifications reconnues aux métiers de la sécurité en 1 an</strong>, gagne de l’expérience et
             touche un salaire pendant ton alternance.
           </p>
@@ -255,6 +256,10 @@ export default function ParcoursSecuriteAlternance() {
                     le plus favorable
                   </td>
                 </tr>
+                <tr>
+                  <th scope="row">26 ans et plus</th>
+                  <td><strong>100 %</strong> du SMIC ou le minimum conventionnel du poste si celui-ci est plus élevé</td>
+                </tr>
               </tbody>
             </table>
             <p className="salary-note">
@@ -434,7 +439,7 @@ export default function ParcoursSecuriteAlternance() {
             </p>
           </div>
           <p className="fineprint">
-            Moins de 26 ans : il s’agit du public de cette session. L’apprentissage est généralement accessible
+            Cette session s’adresse aux candidats de moins de {parcoursAgeLimit} ans. L’apprentissage est généralement accessible
             jusqu’à 29 ans révolus, avec des dérogations. L’admission reste soumise à l’étude du dossier, aux
             prérequis, aux autorisations nécessaires et à la mise en place du contrat.
           </p>
