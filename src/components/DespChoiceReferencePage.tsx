@@ -85,8 +85,8 @@ export function DespChoiceReferencePage() {
         actions={<a href="#desp-comparatif">Comparer les deux parcours ↓</a>}>
         <div className={filmStyles.stage}>
           <ViewportVideo className={filmStyles.localVideo} controls preload="none" aria-labelledby="presentation-video-titre"
-            poster="/videos/desp/initiale-ou-vae.webp" src="/videos/desp/initiale-ou-vae.mp4">
-            <a href="/videos/desp/initiale-ou-vae.mp4">Ouvrir la vidéo de présentation du DESP</a>
+            poster="/videos/desp/initiale-ou-vae.webp" src="/videos/desp/initiale-ou-vae.mp4?v=2">
+            <a href="/videos/desp/initiale-ou-vae.mp4?v=2">Ouvrir la vidéo de présentation du DESP</a>
           </ViewportVideo>
         </div>
       </CourseFilmSection>

@@ -54,7 +54,7 @@ test('La page de choix DESP compare les deux parcours et mène aux fiches et au 
   }
   assert.match(page, /href="#presentation-video"/);
   assert.match(page, /<CourseFilmSection film="desp"/);
-  assert.match(page, /src="\/videos\/desp\/initiale-ou-vae\.mp4"/);
+  assert.match(page, /src="\/videos\/desp\/initiale-ou-vae\.mp4\?v=2"/);
   assert.doesNotMatch(page, /CourseBrochureCard|TrainingDatesPricingSection|FaqDirectoryLink/);
 });
 

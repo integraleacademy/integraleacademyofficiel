@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type RefObject } from 'react';
+import { courseFilmSound } from '@/lib/course-film-sound';
 
-type Props = ComponentPropsWithoutRef<'video'> & { videoRef?: RefObject<HTMLVideoElement | null>; defer?: boolean };
+type Props = ComponentPropsWithoutRef<'video'> & { videoRef?: RefObject<HTMLVideoElement | null>; defer?: boolean; followPageSound?: boolean };
 
 /** Play visible films with sound when allowed and respect the viewer's pause and mute controls. */
-export function ViewportVideo({ videoRef, defer = false, poster, children, ...props }: Props) {
+export function ViewportVideo({ videoRef, defer = false, followPageSound = false, poster, children, ...props }: Props) {
   const localRef = useRef<HTMLVideoElement>(null);
   const ref = videoRef ?? localRef;
   const [approaching, setApproaching] = useState(false);
@@ -31,6 +32,9 @@ export function ViewportVideo({ videoRef, defer = false, poster, children, ...pr
     const video = ref.current;
     if (!video) return;
     const element = video;
+    const preference = followPageSound ? courseFilmSound(element) : undefined;
+    const page = followPageSound ? element.closest('[data-course-design]') : null;
+    if (preference?.muted) element.muted = true;
     let visible = false;
     let manualPause = false;
     let waitingForSound = false;
@@ -67,7 +71,7 @@ export function ViewportVideo({ videoRef, defer = false, poster, children, ...pr
     }
 
     function retrySound(event: Event) {
-      if (!waitingForSound || manualPause || document.hidden || !event.isTrusted) return;
+      if (!waitingForSound || preference?.muted || manualPause || document.hidden || !event.isTrusted) return;
       if (event.target instanceof Element && event.target.closest('video, [data-film-control]')) return;
       if (event instanceof KeyboardEvent && (event.repeat || !['Enter', ' '].includes(event.key))) return;
       waitingForSound = false;
@@ -77,6 +81,7 @@ export function ViewportVideo({ videoRef, defer = false, poster, children, ...pr
 
     function onVolumeChange() {
       if (!element.muted || element.volume === 0) waitingForSound = false;
+      if (preference && !waitingForSound) preference.muted = element.muted || element.volume === 0;
     }
 
     function onPause() {
@@ -89,6 +94,12 @@ export function ViewportVideo({ videoRef, defer = false, poster, children, ...pr
     function onPlay() {
       manualPause = false;
       if (!visible || document.hidden) sync();
+      else if (page) element.dispatchEvent(new Event('course-film-playing', { bubbles: true }));
+    }
+    function pauseForOtherFilm(event: Event) {
+      if (event.target === element || element.paused) return;
+      stoppedByViewport = true;
+      element.pause();
     }
     function measure() {
       const rect = element.getBoundingClientRect();
@@ -97,10 +108,12 @@ export function ViewportVideo({ videoRef, defer = false, poster, children, ...pr
     }
 
     const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
+      if (!visible && entry.isIntersecting && preference && (preference.muted || !waitingForSound)) element.muted = preference.muted;
       visible = entry.isIntersecting;
       sync();
     }, { threshold: 0 });
     observer?.observe(element);
+    page?.addEventListener('course-film-playing', pauseForOtherFilm);
     if (!observer) window.addEventListener('scroll', measure, { passive: true });
     element.addEventListener('pause', onPause);
     element.addEventListener('play', onPlay);
@@ -115,6 +128,7 @@ export function ViewportVideo({ videoRef, defer = false, poster, children, ...pr
     return () => {
       disposed = true;
       observer?.disconnect();
+      page?.removeEventListener('course-film-playing', pauseForOtherFilm);
       window.removeEventListener('scroll', measure);
       window.removeEventListener('pageshow', measure);
       document.removeEventListener('visibilitychange', sync);
@@ -127,7 +141,7 @@ export function ViewportVideo({ videoRef, defer = false, poster, children, ...pr
       element.removeEventListener('play', onPlay);
       element.pause();
     };
-  }, [ref]);
+  }, [ref, followPageSound]);
 
   // Keep the sources in the initial markup. With preload="none", play() starts
   // the request on visibility without racing a second render or a later load().

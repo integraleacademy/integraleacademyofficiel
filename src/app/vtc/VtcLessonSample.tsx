@@ -21,10 +21,10 @@ export function VtcLessonSample() {
       <div className={styles.sampleGrid}>
         <figure className={styles.lessonFilm}>
           <ViewportVideo defer controls preload="none" poster="/videos/vtc/preparer-un-itineraire.webp" aria-label="Extrait du cours Préparer un itinéraire">
-            <source src="/videos/vtc/preparer-un-itineraire.mp4" type="video/mp4" />
+            <source src="/videos/vtc/preparer-un-itineraire.mp4?v=2" type="video/mp4" />
             <track kind="captions" src="/videos/vtc/preparer-un-itineraire.vtt" srcLang="fr" label="Français" default />
           </ViewportVideo>
-          <noscript><a href="/videos/vtc/preparer-un-itineraire.mp4">Ouvrir l’extrait vidéo</a></noscript>
+          <noscript><a href="/videos/vtc/preparer-un-itineraire.mp4?v=2">Ouvrir l’extrait vidéo</a></noscript>
           <figcaption><strong>Préparer un itinéraire</strong><span>Module H · Vidéo du cours · 45 secondes</span></figcaption>
           <a href="#formation" className={styles.textLink}>Visiter l’espace stagiaire</a>
         </figure>

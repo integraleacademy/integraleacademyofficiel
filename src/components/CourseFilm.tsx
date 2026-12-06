@@ -3,7 +3,9 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { loadYouTubePlayer, type YouTubePlayer } from '@/lib/youtube-player';
+import { courseFilmSound } from '@/lib/course-film-sound';
 import { CourseFilmSection } from './CourseFilmSection';
+import { LocalCourseFilm } from './LocalCourseFilm';
 import styles from './CourseFilm.module.css';
 import reportage from './NeoReportage.module.css';
 
@@ -15,8 +17,6 @@ const videos = {
 } as const;
 
 type Props = { film: keyof typeof videos; title: string; titleAccent?: string; description?: string; followPageSound?: boolean };
-// Both films in a course share a visitor's choice for the lifetime of that page.
-const pageSound = new WeakMap<Element, { muted: boolean }>();
 let activePlayer: YouTubePlayer | null = null;
 
 function claimPlayer(player: YouTubePlayer) {
@@ -29,7 +29,20 @@ function enableSound(player: YouTubePlayer) {
   player.unMute();
 }
 
-export function CourseFilm({ film, title, titleAccent, description, followPageSound = true }: Props) {
+export function CourseFilm(props: Props) {
+  const { film, title, description, followPageSound = true } = props;
+  const [unavailable, setUnavailable] = useState<Props['film'] | null>(null);
+  if (film === 'neo' || unavailable === film) return <YouTubeCourseFilm {...props} />;
+
+  const video = film === 'desp' ? '/videos/desp/initiale-ou-vae.mp4?v=2' : `/videos/${film}/presentation.mp4?v=1`;
+  return <LocalCourseFilm film={film} label={film.toUpperCase()} title={title} duration={videos[film].duration}
+    description={description} assetVersion={1} followPageSound={followPageSound}
+    singleSource={{ video, poster: `/images/course-videos/${film}.webp` }}
+    action={{ href: video, label: 'Ouvrir le film en grand', newTab: true }}
+    onMediaError={() => setUnavailable(film)} />;
+}
+
+function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSound = true }: Props) {
   const video = videos[film];
   const portrait = film === 'neo';
   const fullTitle = titleAccent ? `${title} ${titleAccent}` : title;
@@ -47,8 +60,7 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
     const host = mount.current;
     const screen = stage.current;
     const page = screen.closest('[data-course-design]') ?? screen;
-    const preference = (followPageSound && pageSound.get(page)) || { muted: false };
-    if (followPageSound) pageSound.set(page, preference);
+    const preference = followPageSound ? courseFilmSound(page) : { muted: false };
     let waitingForSound = false;
     let wasAudible = false;
     let frame: HTMLIFrameElement | undefined;
@@ -154,6 +166,7 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
                   return;
                 }
                 claimPlayer(target);
+                if (followPageSound) screen.dispatchEvent(new Event('course-film-playing', { bubbles: true }));
                 manual = false;
                 pausedOffscreen = false;
                 resume = true;
@@ -244,6 +257,11 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
       visibleRatio = bounds.height > 0 && bounds.bottom > 0 && bounds.top < innerHeight ? 1 : 0;
       sync();
     }
+    function pauseForOtherFilm(event: Event) {
+      if (event.target === screen || !ready || !player || ![1, 3].includes(player.getPlayerState())) return;
+      pausedOffscreen = true;
+      player.pauseVideo();
+    }
     observer?.observe(screen);
     if (!observer) {
       window.addEventListener('scroll', measure, { passive: true });
@@ -251,6 +269,7 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
     }
     document.addEventListener('visibilitychange', sync);
     if (followPageSound) {
+      page.addEventListener('course-film-playing', pauseForOtherFilm);
       document.addEventListener('click', retrySound);
       document.addEventListener('keydown', retrySound);
     }
@@ -261,6 +280,7 @@ export function CourseFilm({ film, title, titleAccent, description, followPageSo
       stopWatchingVolume();
       observer?.disconnect();
       window.removeEventListener('scroll', measure);
+      page.removeEventListener('course-film-playing', pauseForOtherFilm);
       document.removeEventListener('visibilitychange', sync);
       document.removeEventListener('click', retrySound);
       document.removeEventListener('keydown', retrySound);

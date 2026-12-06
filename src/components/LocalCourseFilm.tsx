@@ -13,17 +13,23 @@ type Props = {
   title: string;
   duration: string;
   assetVersion: number;
-  transcriptId: string;
-  action?: { href: string; label: string };
-  children: ReactNode;
+  transcriptId?: string;
+  action?: { href: string; label: string; newTab?: boolean };
+  description?: string;
+  singleSource?: { video: string; poster: string };
+  onMediaError?: () => void;
+  followPageSound?: boolean;
+  children?: ReactNode;
 };
 
-const sessionAction = { href: '#dates-tarifs', label: 'Voir les prochaines sessions' };
+const sessionAction: NonNullable<Props['action']> = { href: '#dates-tarifs', label: 'Voir les prochaines sessions' };
 
-export function LocalCourseFilm({ film, label, title, duration, assetVersion, transcriptId, action = sessionAction, children }: Props) {
+export function LocalCourseFilm({ film, label, title, duration, assetVersion, transcriptId, action = sessionAction, description, singleSource, onMediaError, followPageSound, children }: Props) {
   const asset = (filename: string) => `/videos/${film}/${filename}?v=${assetVersion}`;
-  const wide = asset('paysage.mp4');
-  const portrait = asset('portrait.mp4');
+  const wide = singleSource?.video ?? asset('paysage.mp4');
+  const portrait = singleSource?.video ?? asset('portrait.mp4');
+  const widePoster = singleSource?.poster ?? asset('paysage.webp');
+  const portraitPoster = singleSource?.poster ?? asset('portrait.webp');
   const openLabel = `Ouvrir le film ${label} (MP4)`;
   const ref = useRef<HTMLVideoElement>(null);
   const [file, setFile] = useState(wide);
@@ -33,6 +39,11 @@ export function LocalCourseFilm({ film, label, title, duration, assetVersion, tr
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
+    if (wide === portrait) {
+      setFile(wide);
+      setFailed(false);
+      return;
+    }
     const video = element;
     const viewport = window.matchMedia(mobile);
     let savedTime = 0;
@@ -77,36 +88,36 @@ export function LocalCourseFilm({ film, label, title, duration, assetVersion, tr
   }
 
   return (
-    <CourseFilmSection film={film} title={title} credit={`Intégrale Academy · ${label}`} duration={duration}
+    <CourseFilmSection film={film} title={title} description={description} credit={`Intégrale Academy · ${label}`} duration={duration}
       actions={<>
         {!failed && (
           <button type="button" data-film-control="sound" className={styles.soundButton} aria-pressed={!muted} onClick={toggleSound}>
             {muted ? 'Activer le son' : 'Couper le son'}
           </button>
         )}
-        <a href={action.href}>{action.label} <span aria-hidden="true">↓</span></a>
+        <a href={action.href} target={action.newTab ? '_blank' : undefined} rel={action.newTab ? 'noopener noreferrer' : undefined}>{action.label} <span aria-hidden="true">{action.newTab ? '↗' : '↓'}</span></a>
       </>}>
-      <div className={`${styles.stage} ${styles.localStage}`}>
-        <ViewportVideo defer videoRef={ref} controls loop tabIndex={failed ? -1 : 0} poster={asset(file === portrait ? 'portrait.webp' : 'paysage.webp')} preload="none" aria-label={title} aria-describedby={transcriptId}
-          className={styles.localVideo} onError={() => setFailed(true)}
+      <div className={singleSource ? styles.stage : `${styles.stage} ${styles.localStage}`}>
+        <ViewportVideo defer videoRef={ref} src={singleSource?.video} followPageSound={followPageSound} controls loop={!singleSource} tabIndex={failed ? -1 : 0} poster={file === portrait ? portraitPoster : widePoster} preload="none" aria-label={title} aria-describedby={transcriptId}
+          className={styles.localVideo} onError={() => { setFailed(true); onMediaError?.(); }}
           onVolumeChange={event => setMuted(event.currentTarget.muted || event.currentTarget.volume === 0)}>
-          <source media={mobile} src={portrait} type="video/mp4" />
-          <source src={wide} type="video/mp4" />
+          {!singleSource && <source media={mobile} src={portrait} type="video/mp4" />}
+          {!singleSource && <source src={wide} type="video/mp4" />}
           <a href={wide}>{openLabel}</a>
         </ViewportVideo>
         <noscript><a className={styles.poster} href={wide}>{openLabel}</a></noscript>
         {failed && (
           <a className={styles.poster} href={file} aria-label={openLabel}>
             <picture>
-              <source media={mobile} srcSet={asset('portrait.webp')} />
-              <img src={asset('paysage.webp')} width="1280" height="720" alt="" loading="lazy" decoding="async" />
+              {!singleSource && <source media={mobile} srcSet={portraitPoster} />}
+              <img src={widePoster} width="1280" height="720" alt="" loading="lazy" decoding="async" />
             </picture>
             <span className={styles.play}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3.5v13L16 10z" /></svg>
               Ouvrir le film (MP4)
             </span>
           </a>
         )}
-        <p id={transcriptId} className="sr-only">{children}</p>
+        {children && <p id={transcriptId} className="sr-only">{children}</p>}
       </div>
     </CourseFilmSection>
   );
