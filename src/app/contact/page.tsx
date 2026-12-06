@@ -12,7 +12,8 @@ import { PARIS_LANDMARK } from '@/data/locations';
 import { schoolVisitCampuses } from '@/lib/school-visit';
 import { ContactExperience, type ContactInterest } from '@/components/ContactExperience';
 import { ContactMotion } from '@/components/ContactMotion';
-import { CampusPhotoCarousel } from './CampusPhotoCarousel';
+import { TeamPortrait } from '@/components/TeamPortrait';
+import { CampusPhotoCarousel, ContactCampusGallery } from './CampusPhotoCarousel';
 import school from '../ecole/ecole.module.css';
 import styles from './contact.module.css';
 
@@ -137,20 +138,28 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     <ContactMotion className={`${school.page} ${styles.page} ${navigation.scope}`}>
       <section className={`${school.hero} ${styles.hero}`} data-page-hero aria-labelledby="contact-title">
         <div className={`${school.container} ${school.heroGrid} ${styles.heroGrid}`}>
-          <div className={school.heroCopy} data-contact-reveal>
+          <div className={styles.heroCopy} data-contact-reveal>
             <p className={school.eyebrow}><span className={school.smallLine} /> Contact & admissions</p>
             <h1 id="contact-title">Contactez<br /><em>notre équipe</em></h1>
-            <p className={school.intro}>Notre équipe vous renseigne sur les formations de Puget-sur-Argens et de Paris, les financements et les inscriptions.</p>
-            <div className={school.heroActions}>
+            <p className={school.intro}>Notre équipe vous accompagne dans toutes vos démarches : du financement à l&apos;inscription !</p>
+            <div className={styles.heroActions}>
               <HeroLink href={ssiapChoice ? '#demande' : heroAction.href} className={school.button}>{heroAction.label} <Arrow /></HeroLink>
-              <a href={phoneHref} className={school.textLink}>{contact.phone} <Arrow diagonal /></a>
+              <a href={phoneHref} className={styles.heroPhone}>
+                <ContactIcon name="phone" />
+                <span><strong>{contact.phone}</strong><small>{contact.hours}</small></span>
+              </a>
             </div>
+            <a href="#demande" className={styles.heroTeam}>
+              <span className={styles.teamPortraits} aria-hidden="true">
+                <TeamPortrait person="cassandre" size={44} />
+                <TeamPortrait person="aurelie" size={44} />
+              </span>
+              <span><strong>Cassandre et Aurélie</strong><span>Qui contacter pour ma formation ?</span></span>
+              <Arrow />
+            </a>
           </div>
-          <div className={styles.heroCenters} data-contact-reveal>
-            {contact.locations.map(({ id }) => <CampusPhotoCarousel key={id} campus={id} hero />)}
-          </div>
+          <ContactCampusGallery />
         </div>
-
       </section>
 
       <PageSectionNavigation actionLabel="Mon projet" actionId="demande" chapters={contactChapters} label="Contact" ariaLabel="Les rubriques de la page Contact" />
