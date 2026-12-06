@@ -11,6 +11,14 @@ export type PresentationDossier = {
   btsCode?: Lowercase<BtsCode>;
 };
 
+// The catalogue keeps source page numbers, including links into a specific chapter.
+export function brochureSpreadHref(source: PresentationDossier['href']): string {
+  const [file, fragment] = source.split('#page=');
+  const readingFile = file.replace('/documents/', '/documents/doubles-pages/');
+  const page = fragment ? `page=${Math.floor(Number(fragment) / 2) + 1}&` : '';
+  return `${readingFile}#${page}view=Fit`;
+}
+
 export const professionalPresentationDossiers = [
   {
     id: 'a3p', label: 'A3P / APR · Protection rapprochée',

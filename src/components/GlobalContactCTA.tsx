@@ -38,7 +38,7 @@ function SparkleIcon() {
 export function GlobalContactCTA() {
   const pathname = usePathname();
   const isFinancingPage = pathname?.replace(/\/+$/, '') === '/financements';
-  const isBts = pathname?.startsWith('/bts') || pathname === '/dossiersbts';
+  const isBts = pathname?.startsWith('/bts');
   const contactName = isBts ? 'Aurélie BAYARD-CHAUSSEZ, Responsable des BTS' : 'Cassandre MENARD, Responsable commerciale';
   const contactFullName = isBts ? 'Aurélie BAYARD-CHAUSSEZ' : 'Cassandre MENARD';
   const contactRole = isBts
@@ -87,7 +87,7 @@ export function GlobalContactCTA() {
     });
   }
 
-  if (isUpcomingCoursePath(pathname) || isCertificationProjectPath(pathname) || ['/centres', '/club-partenaires', '/despvaeouinitial', '/parcoursalternance', '/vtc', '/formations-securite/ssiap-1', '/formations-securite/ssiap-2', '/formations-securite/ssiap-3', '/formations-securite/aps', '/formations-securite/a3p-apr', '/formations-securite/sst', '/formations-securite/desp-initial', '/formations-securite/desp-vae', '/dirigeant', '/vaedirigeant'].includes(pathname?.replace(/\/+$/, '') || '') || isBtsCoursePath(pathname) || pathname === '/ecole' || pathname === '/entreprises' || pathname === '/contact' || pathname === '/faq' || pathname === '/planning' || isFinancingPage || hiddenPathPrefixes.some((prefix) => pathname?.startsWith(prefix))) {
+  if (isUpcomingCoursePath(pathname) || isCertificationProjectPath(pathname) || ['/centres', '/club-partenaires', '/dossiersbts', '/dossiersfc', '/despvaeouinitial', '/parcoursalternance', '/vtc', '/formations-securite/ssiap-1', '/formations-securite/ssiap-2', '/formations-securite/ssiap-3', '/formations-securite/aps', '/formations-securite/a3p-apr', '/formations-securite/sst', '/formations-securite/desp-initial', '/formations-securite/desp-vae', '/dirigeant', '/vaedirigeant'].includes(pathname?.replace(/\/+$/, '') || '') || isBtsCoursePath(pathname) || pathname === '/ecole' || pathname === '/entreprises' || pathname === '/contact' || pathname === '/faq' || pathname === '/planning' || isFinancingPage || hiddenPathPrefixes.some((prefix) => pathname?.startsWith(prefix))) {
     return null;
   }
 

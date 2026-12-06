@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { PDFDocument } from 'pdf-lib';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
@@ -42,10 +44,13 @@ test('la galerie est accessible, responsive et ouvre les documents dans un nouve
   assert.match(styles, /@media \(max-width: 960px\)[\s\S]*?\.grid\s*\{ grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(gallery, /target="_blank"/);
   assert.match(gallery, /rel="noopener noreferrer"/);
-  assert.match(gallery, /<a id=\{id\} data-dossier-card[\s\S]*?href=\{href\} target="_blank"/);
+  assert.match(gallery, /<a id=\{id\} data-dossier-card[\s\S]*?href=\{brochureSpreadHref\(href\)\} target="_blank"/);
   assert.match(gallery, /Consulter la brochure/);
   assert.match(gallery, /loading="lazy"/);
-  assert.match(component, /https:\/\/admissions\.integraleconnect\.com\//);
+  assert.match(component, /<BtsQuestionsPanel/);
+  assert.match(component, /<AdviserContactPanel audience="professional">/);
+  assert.doesNotMatch(component, /Brochures pro|Consultez les brochures de nos BTS|Retrouvez les programmes, les prérequis et les financements/);
+  assert.match(component, /!isBts && <Link[^>]+href="\/dossiersbts"/);
 });
 
 test('les boutons brochure ouvrent le formulaire CRM et les dossiers sont retirés du pied de page', () => {
@@ -55,5 +60,28 @@ test('les boutons brochure ouvrent le formulaire CRM et les dossiers sont retir�
   const contact = readFileSync('src/lib/contact-request.ts', 'utf8');
   assert.ok(contact.includes("INFORMATION_REQUEST_URL = 'https://assistance-alw9.onrender.com/demande-informations-formations'"));
   assert.match(brochureCard, /<a href=\{INFORMATION_REQUEST_URL\}/);
-  assert.match(contactCta, /pathname === '\/dossiersbts'/);
+  for (const route of ['/dossiersbts', '/dossiersfc']) assert.ok(contactCta.includes(`'${route}'`));
+});
+
+test('les doubles pages réunissent les pages intérieures, avec les couvertures et les liens d’origine', async () => {
+  execFileSync(process.execPath, ['--import', 'tsx', 'scripts/build-brochure-spreads.ts']);
+  const files = [
+    ...['mos', 'mco', 'ndrc', 'ci', 'pi', 'cg', 'gpme'].map(code => `bts/bts-${code}-2027.pdf`),
+    ...['a3p', 'ssiap-1', 'aps', 'desp', 'vtc'].map(code => `brochure-${code}-2027.pdf`),
+  ];
+  for (const file of files) {
+    const source = await PDFDocument.load(readFileSync(`public/documents/${file}`));
+    const reading = await PDFDocument.load(readFileSync(`public/documents/doubles-pages/${file}`));
+    const pages = source.getPages();
+    const sheets = reading.getPages();
+    assert.equal(sheets.length, pages.length / 2 + 1, file);
+    for (const [index, sheet] of sheets.entries()) {
+      const pair = index === 0 ? pages.slice(0, 1) : pages.slice(2 * index - 1, 2 * index + 1);
+      const width = pair.reduce((total, page) => total + page.getCropBox().width, 0);
+      assert.ok(Math.abs(sheet.getWidth() - width) < 0.01, file);
+      assert.ok(Math.abs(sheet.getHeight() - pair[0].getCropBox().height) < 0.01, file);
+      const links = pair.reduce((count, page) => count + (page.node.Annots()?.size() ?? 0), 0);
+      assert.equal(sheet.node.Annots()?.size() ?? 0, links, file);
+    }
+  }
 });
