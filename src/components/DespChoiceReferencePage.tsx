@@ -22,7 +22,7 @@ const paths = [
     icon: 'book',
     price: despInitialAdminData.priceLabel,
     focus: 'Acquérir les compétences de direction',
-    format: `7 semaines (${despInitialAdminData.duration.total}). 5 semaines à distance, puis 2 en centre à Paris ou à Puget-sur-Argens (Côte d’Azur).`,
+    format: `7 semaines (${despInitialAdminData.duration.total}). 5 semaines à distance, puis 2 au centre de formation à Paris ou à Puget-sur-Argens (Côte d’Azur).`,
     work: 'Des études de cas et un projet de création ou de reprise d’entreprise.',
     assessment: 'Des épreuves écrites, des mises en situation et votre projet à présenter au jury.',
   },

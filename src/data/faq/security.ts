@@ -6,12 +6,12 @@ export const apsCourseFaq = [
   },
   {
     q: 'La formation APS est-elle entièrement à distance ?',
-    a: 'Le parcours combine 51 heures à distance et 124 heures au centre de Puget-sur-Argens, pour un total de 175 heures. Vous étudiez en ligne une partie de la théorie. Vous retrouvez ensuite vos formateurs et votre groupe pour les cours en salle et les exercices professionnels.\n\n' +
-      'L’examen se passe également en présentiel. Dans le planning APS, chaque session distingue les dates à distance, les dates au centre et la date d’examen. Pensez à inclure cette dernière lorsque vous organisez votre déplacement ou demandez un congé.',
+    a: 'Le parcours combine 51 heures à distance et 124 heures au centre de formation de Puget-sur-Argens, pour un total de 175 heures. Vous étudiez en ligne une partie de la théorie. Vous retrouvez ensuite vos formateurs et votre groupe pour les cours en salle et les exercices professionnels.\n\n' +
+      'L’examen se passe également en présentiel. Dans le planning APS, chaque session distingue les dates à distance, les dates au centre de formation et la date d’examen. Pensez à inclure cette dernière lorsque vous organisez votre déplacement ou demandez un congé.',
   },
   {
     q: 'Quelle est la part de pratique ?',
-    a: 'Vous consacrez 63 heures et 30 minutes aux exercices pratiques. Ils font partie des 124 heures organisées au centre, avec 60 heures et 30 minutes d’enseignements théoriques en salle. Les 51 heures à distance complètent ces deux séquences.\n\n' +
+    a: 'Vous consacrez 63 heures et 30 minutes aux exercices pratiques. Ils font partie des 124 heures organisées au centre de formation, avec 60 heures et 30 minutes d’enseignements théoriques en salle. Les 51 heures à distance complètent ces deux séquences.\n\n' +
       'Vous vous entraînez par exemple à accueillir une personne à un accès, à tenir une main courante et à rendre compte d’un événement à votre responsable. Le secourisme fait aussi l’objet d’exercices. Ces situations préparent aux épreuves individuelles de fin de parcours.',
   },
   {
@@ -21,7 +21,7 @@ export const apsCourseFaq = [
   },
   {
     q: 'Comment se déroule l’examen APS ?',
-    a: 'L’examen se déroule au centre. Pour la partie théorique, vous répondez sur support électronique à des questions à choix unique (QCU). Chaque question décrit un contexte professionnel et vous demande de choisir la réponse adaptée.\n\n' +
+    a: 'L’examen se déroule au centre de formation. Pour la partie théorique, vous répondez sur support électronique à des questions à choix unique (QCU). Chaque question décrit un contexte professionnel et vous demande de choisir la réponse adaptée.\n\n' +
       'Le volet pratique comporte deux mises en situation individuelles. L’une porte sur une ronde et le compte rendu des observations. L’autre se déroule au poste de contrôle face à un événement. Le jury évalue votre comportement professionnel et la clarté des informations transmises.',
     links: [
       { href: 'https://www.francecompetences.fr/recherche/rncp/36648/', label: 'Consulter la certification APS' },
@@ -55,7 +55,7 @@ export const apsCourseFaq = [
   {
     q: 'Une expérience dans la sécurité est-elle obligatoire ?',
     a: 'La formation APS est ouverte aux débutants et aux personnes en reconversion. Vous pouvez candidater sans avoir déjà été agent. Le parcours vous fait découvrir le cadre du métier, la relation avec le public, le travail au poste de sécurité et les écrits professionnels.\n\n' +
-      'L’admission comprend la vérification de votre situation auprès du CNAPS et d’un niveau de français suffisant pour comprendre des consignes et rédiger un compte rendu. Lors de votre premier échange avec l’école, précisez le poste qui vous intéresse et vos disponibilités pour les 51 heures en ligne et les 124 heures au centre.',
+      'L’admission comprend la vérification de votre situation auprès du CNAPS et d’un niveau de français suffisant pour comprendre des consignes et rédiger un compte rendu. Lors de votre premier échange avec l’école, précisez le poste qui vous intéresse et vos disponibilités pour les 51 heures en ligne et les 124 heures au centre de formation.',
   },
 ];
 
@@ -202,7 +202,7 @@ export const cpspFaq = [
   },
   {
     q: 'Où se déroulent les formations ?',
-    a: 'Le CPSP est organisé au centre Côte d’Azur d’Intégrale Academy, au 54 chemin du Carreou, 83480 Puget-sur-Argens, dans le Var. Le travail en présentiel permet de s’exercer à répartir les tâches, transmettre des consignes et rendre compte à la hiérarchie ou au client.\n\n' +
+    a: 'Le CPSP est organisé au centre de formation Côte d’Azur d’Intégrale Academy, au 54 chemin du Carreou, 83480 Puget-sur-Argens, dans le Var. Le travail en présentiel permet de s’exercer à répartir les tâches, transmettre des consignes et rendre compte à la hiérarchie ou au client.\n\n' +
       'Le centre dispose d’un stationnement gratuit. Si vous venez de loin ou devez aménager votre planning de travail, demandez les dates de cours et d’évaluation de votre session pour prévoir votre déplacement et vos absences.',
   },
   {

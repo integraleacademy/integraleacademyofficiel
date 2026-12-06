@@ -100,7 +100,7 @@ export const apsSessions2026 = [
 export const apsFaq = [
   { q: 'La formation APS est-elle 100 % à distance ?', a: 'Non. Sur les 175 heures, 51 heures sont réalisées à distance et 124 heures se déroulent en présentiel à Puget-sur-Argens. L’examen final est organisé en présentiel.' },
   { q: 'Combien d’heures se font à distance ?', a: 'Le parcours comprend 51 heures à distance, soit 29 % de la formation. Les dates sont précisées dans le calendrier de chaque session.' },
-  { q: 'Combien d’heures se font en présentiel ?', a: '124 heures, soit 71 % du parcours, se déroulent au centre Intégrale Academy à Puget-sur-Argens : 63,5 heures de pratique et 60,5 heures de théorie en présentiel.' },
+  { q: 'Combien d’heures se font en présentiel ?', a: '124 heures, soit 71 % du parcours, se déroulent au centre de formation Intégrale Academy à Puget-sur-Argens : 63,5 heures de pratique et 60,5 heures de théorie en présentiel.' },
   { q: 'Comment accéder au e-learning ?', a: 'Lorsque la session comprend des séquences à distance, l’équipe pédagogique communique les accès et le calendrier. Elle explique comment se connecter, suivre les modules et valider l’avancement.' },
   { q: 'Que trouve-t-on sur la plateforme e-learning ?', a: 'La plateforme comprend des vidéos, des supports explicatifs, des exercices, des tests et un suivi d’avancement. Elle permet de travailler une partie des contenus théoriques à distance.' },
   { q: 'Le e-learning est-il obligatoire ?', a: 'Oui lorsqu’il est prévu au calendrier de la session. Les séquences programmées à distance font partie du parcours et doivent être suivies et validées ; elles représentent 51 heures.' },

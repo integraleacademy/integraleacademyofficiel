@@ -65,7 +65,7 @@ export const professionalCurricula = {
   medical: {
     heading: 'De l’accueil du patient au suivi de son dossier',
     tools: 'Vous travaillez sur des agendas de consultation, des dossiers patients fictifs, des courriers et des comptes rendus à transcrire.',
-    company: 'En cabinet, en centre de santé ou en établissement de soins, vous pouvez organiser des rendez-vous et préparer des transmissions pour le secrétariat.',
+    company: 'Dans un cabinet, un centre de santé ou un établissement de soins, vous pouvez organiser des rendez-vous et préparer des transmissions pour le secrétariat.',
     profile: 'Vous souhaitez accueillir des patients, écrire avec précision et travailler avec des soignants. Présentez ce qui vous attire dans ce rôle administratif et confidentiel.',
     units: [
       { number: 'CCP 1', shortTitle: 'Accueil patient', title: 'Accueillir les patients et organiser les consultations', delivery: 'Secrétariat d’une structure médicale',
@@ -112,7 +112,7 @@ export const professionalCurricula = {
   monitoring: {
     heading: 'De la ronde vidéo au traitement d’une alarme',
     tools: 'Au poste central de sécurité de Puget-sur-Argens, les écrans de vidéoprotection, l’alarme intrusion, la radio et la main courante électronique permettent de travailler l’observation et les transmissions.',
-    company: 'En poste de sécurité, en centre de supervision ou en station de télésurveillance, vous découvrez comment les opérateurs priorisent les alertes et transmettent les consignes à la relève.',
+    company: 'Dans un poste de sécurité, un centre de supervision ou une station de télésurveillance, vous découvrez comment les opérateurs priorisent les alertes et transmettent les consignes à la relève.',
     profile: 'Le métier demande de rester attentif devant des écrans, de décrire des faits avec précision et de communiquer calmement. Expliquez si votre projet vous oriente vers la vidéoprotection, la télésurveillance ou les deux.',
     units: [
       { number: 'CCP 1', shortTitle: 'Vidéo', title: 'Surveiller un site par vidéoprotection', delivery: 'Poste de vidéoprotection',

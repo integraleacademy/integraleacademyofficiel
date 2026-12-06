@@ -2,7 +2,7 @@ import { BachelorReferencePage } from './BachelorReferencePage';
 import { TrainingPresentationFilm } from './TrainingPresentationFilm';
 import Image from 'next/image';
 import Link from 'next/link';
-import { SEPTEMBER_INTAKE, titleAdmissionsContact, titleAdmissionsEmail } from '@/data/admissions';
+import { SEPTEMBER_INTAKE, titleAdmissionsContact } from '@/data/admissions';
 import { contactInfo, MASTER_CAMPUSES, PARIS_ADDRESS, PARIS_LANDMARK, PUGET_ADDRESS } from '@/data/locations';
 import { upcomingCourseName, upcomingCourseSlug, type UpcomingCourse, type UpcomingFamily } from '@/data/upcoming-trainings';
 import { announcedCourseContent, type CourseContent } from '@/data/announced-course-content';
@@ -163,11 +163,8 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
       references={references} />
     <GoogleReviewsSection reviews={reviews} copy={academicReviews} />
     <FaqDirectoryLink embedded id="questions-frequentes" theme={detail.theme === 'violet' ? 'violet' : 'blue'} />
-    <div id="contact-formation">{tp
-      ? <TrainingReferenceContact schoolStyle adviser={titleAdmissionsContact} href={titleAdmissionsEmail(`Mon projet – ${name}`)} appointmentLabel="Écrire au service admissions"
-          description={<p>Une question sur le titre {name}, votre dossier ou votre recherche d’entreprise ? Aurélie BAYARD-CHAUSSEZ, du service admissions, vous répond par téléphone ou par e-mail.</p>} />
-      : <TrainingReferenceContact schoolStyle href={INFORMATION_REQUEST_URL} appointmentLabel="Parlons de votre projet"
-          description={<p>Appelez l’équipe au {contactInfo.phone} pour échanger sur les conditions d’entrée et les prochaines étapes du parcours {name}.</p>} />}</div>
+    {!tp && <div id="contact-formation"><TrainingReferenceContact schoolStyle href={INFORMATION_REQUEST_URL} appointmentLabel="Parlons de votre projet"
+      description={<p>Appelez l’équipe au {contactInfo.phone} pour échanger sur les conditions d’entrée et les prochaines étapes du parcours {name}.</p>} /></div>}
     <TrainingReferenceMobileBar href="#admission" label="Candidater" phoneHref={tp ? titleAdmissionsContact.phoneHref : contactInfo.phoneHref} phoneLabel={tp ? "Appeler les admissions" : "Appeler l’école"} />
   </TrainingReferencePage>;
 }
