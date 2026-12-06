@@ -61,19 +61,21 @@
 .sessionOverview, .sessionDetails, .sessionActions { min-width: 0; }
 .cardArtwork { overflow: hidden; border-radius: 1.1rem; }
 
-.skillsGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-.skillCard { min-width: 0; overflow: hidden; border: 1px solid rgb(var(--border)); border-radius: 1.5rem; background: #fffdf8; color: #17150f; }
-.skillArtwork { align-self: start; overflow: hidden; }
-.skillCopy { min-width: 0; padding: 1.25rem; }
-.skillCopy h3 { font-size: 1.125rem; font-weight: 900; line-height: 1.3; letter-spacing: -.035em; text-wrap: balance; }
-.skillCopy p { margin-top: .65rem; color: #5e5749; font-size: .875rem; font-weight: 600; line-height: 1.75; }
-
-@media (min-width: 640px) {
-  .skillsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.programSkills { margin-bottom: 1.5rem; }
+.programSkills h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 750; line-height: 1.25; }
+.programSkills ul {
+  display: grid;
+  gap: .85rem 2rem;
+  margin-top: 1rem;
+  padding-inline-start: 1.15rem;
+  list-style: disc;
 }
+.programSkills li::marker { color: var(--course-accent); }
+.programSkills h4 { font-weight: 700; line-height: 1.4; }
+.programSkills p { margin-top: .15rem; color: #526157; font-size: .9rem; line-height: 1.5; }
 
-@media (min-width: 1024px) {
-  .skillsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 700px) {
+  .programSkills ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 1024px) {
@@ -300,14 +302,4 @@
 @media (max-width:700px) {
   .accessibility { grid-template-columns:minmax(0,1fr); }
   .accessibility a { justify-self:start; }
-}
-
-/* These three manual illustrations are portrait pages. */
-.course :global(#pratique) [data-visual],
-.course :global(#pratique) [data-visual] > div {
-  aspect-ratio: 4 / 5;
-}
-.course :global(#pratique) [data-visual] img {
-  object-fit: contain;
-  background: #f2f5f6;
 }

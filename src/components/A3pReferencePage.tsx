@@ -59,13 +59,13 @@ const audiences = [
   'Candidats à la protection rapprochée',
 ];
 
-const skillPillars = [
-  { title: 'Évaluer les risques', text: 'Identifier ce qui peut exposer le client à un danger et expliquer les priorités retenues.', illustration: originalArtwork['a3p-galerie-risques'] },
-  { title: 'Préparer une mission', text: 'Organiser le travail de l’équipe à partir de la demande du client et des moyens disponibles.', illustration: originalArtwork['a3p-mission-preparation'] },
-  { title: 'Reconnaître les lieux', text: 'Vérifier sur place les informations dont l’équipe aura besoin le jour de la mission.', illustration: originalArtwork['a3p-competence-preparer'] },
-  { title: 'Sécuriser un déplacement', text: 'Assurer la continuité de l’accompagnement du client, à pied comme en véhicule.', illustration: originalArtwork['a3p-competence-proteger'] },
-  { title: 'Réagir à une urgence', text: 'Désamorcer un conflit ou, en cas d’accident, donner l’alerte et porter secours.', illustration: originalArtwork['a3p-competence-secours'] },
-  { title: 'Agir dans le cadre légal', text: 'Respecter les limites de son intervention et rendre compte de ses décisions.', illustration: originalArtwork['a3p-competence-cadre'] },
+const skills = [
+  { title: 'Évaluer les risques', text: 'Identifier ce qui peut exposer le client à un danger et expliquer les priorités retenues.' },
+  { title: 'Préparer une mission', text: 'Organiser le travail de l’équipe à partir de la demande du client et des moyens disponibles.' },
+  { title: 'Reconnaître les lieux', text: 'Vérifier sur place les informations dont l’équipe aura besoin le jour de la mission.' },
+  { title: 'Sécuriser un déplacement', text: 'Assurer la continuité de l’accompagnement du client, à pied comme en véhicule.' },
+  { title: 'Réagir à une urgence', text: 'Désamorcer un conflit ou, en cas d’accident, donner l’alerte et porter secours.' },
+  { title: 'Agir dans le cadre légal', text: 'Respecter les limites de son intervention et rendre compte de ses décisions.' },
 ];
 
 const programPhases = [
@@ -154,19 +154,19 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
           <CourseFilm film="neo" followPageSound title="C’est quoi, le métier" titleAccent="de garde du corps ?"
             description="Après vingt ans en protection rapprochée, Véronique forme les futurs gardes du corps chez Intégrale Academy. Au micro de Néo, elle raconte son métier." />
         }>
-        <TrainingReferenceMissions label="Exemple de mission" items={[
+        <TrainingReferenceMissions items={[
           {
-            title: 'Accompagner un dirigeant en déplacement professionnel',
+            title: 'Accompagner un dirigeant',
             description: 'Un chef d’entreprise visite plusieurs sites dans la journée. L’agent l’accompagne d’un rendez-vous à l’autre et reste à ses côtés pendant les visites.',
-            illustration: a3pArtwork.discretion, landscapeFocus: '50% 36%',
+            illustration: a3pArtwork.deplacement, landscapeFocus: '50% 34%',
           },
           {
-            title: 'Protéger une personnalité lors d’un événement public',
+            title: 'Protéger une personnalité',
             description: 'Une artiste participe à un vernissage. L’agent veille sur elle pendant qu’elle rencontre les visiteurs et répond aux journalistes.',
             illustration: originalArtwork['a3p-mission-ensemble'],
           },
           {
-            title: 'Veiller sur un client dans sa vie privée',
+            title: 'Veiller sur un particulier',
             description: 'Un particulier peut demander la présence d’un agent à son domicile ou lors d’une sortie en famille, par exemple pour visiter une exposition.',
             illustration: originalArtwork['a3p-mission-relation'],
           },
@@ -202,44 +202,33 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
         </Section>
       }
       immersion={
-        <>
-          <Section id="competences" label="Compétences du métier" title={<>Ce que vous saurez faire <em>en fin de formation</em></>}>
-            <div className={styles.skillsGrid}>
-              {skillPillars.map(skill => (
-                <article key={skill.title} className={styles.skillCard}>
-                  <div className={styles.skillArtwork}>
-                    <ManualArtwork illustration={skill.illustration} natural sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 33vw" />
-                  </div>
-                  <div className={styles.skillCopy}>
-                    <h3>{skill.title}</h3>
-                    <p>{skill.text}</p>
-                  </div>
-                </article>
-              ))}
+        <TrainingImmersionSection anchor="pedagogie" intro="Sur la Côte d’Azur, les stagiaires alternent les rôles de client et de professionnel pendant les exercices encadrés."
+          examples={[
+            { title: 'Préparer un rendez-vous', text: 'En équipe, reprenez le programme du client et convenez des horaires et des responsabilités de chacun.', illustration: originalArtwork['a3p-mission-preparation'] },
+            { title: 'Accueillir un client', text: 'Un stagiaire joue le client. Présentez-vous, écoutez ses demandes et reformulez les consignes utiles à son accompagnement.', illustration: a3pArtwork.discretion, focus: '50% 34%' },
+            { title: 'Accompagner un déplacement', text: 'Accompagnez le client à son rendez-vous puis échangez avec le formateur sur la communication de l’équipe.', illustration: originalArtwork['a3p-competence-proteger'] },
+          ]} detailLabel="Voir le déroulement d’un exercice complet">
+          <article className={styles.exercise}>
+            <div>
+              <h3>Accompagner un client à un rendez-vous</h3>
+              <ManualArtwork illustration={originalArtwork['a3p-mission-trajets']} className={styles.exerciseArtwork} natural sizes="(max-width: 799px) 92vw, 46vw" />
             </div>
-          </Section>
-          <TrainingImmersionSection anchor="pedagogie" intro="Sur la Côte d’Azur, les stagiaires alternent les rôles de client et de professionnel pendant les exercices encadrés."
-            examples={[
-              { title: 'Préparer un rendez-vous', text: 'En équipe, reprenez le programme du client et convenez des horaires et des responsabilités de chacun.', illustration: a3pArtwork.briefing },
-              { title: 'Accueillir un client', text: 'Un stagiaire joue le client. Présentez-vous, écoutez ses demandes et reformulez les consignes utiles à son accompagnement.', illustration: a3pArtwork.discretion },
-              { title: 'Accompagner un déplacement', text: 'Accompagnez le client à son rendez-vous puis échangez avec le formateur sur la communication de l’équipe.', illustration: a3pArtwork.deplacement },
-            ]} detailLabel="Voir le déroulement d’un exercice complet">
-            <article className={styles.exercise}>
-              <div>
-                <h3>Accompagner un client à un rendez-vous</h3>
-                <ManualArtwork illustration={originalArtwork['a3p-mission-trajets']} className={styles.exerciseArtwork} natural sizes="(max-width: 799px) 92vw, 46vw" />
-              </div>
-              <ol className={styles.exerciseSteps}>
-                {exerciseSteps.map(([title, description]) => <li key={title}><strong>{title}</strong><p>{description}</p></li>)}
-              </ol>
-            </article>
-          </TrainingImmersionSection>
-        </>
+            <ol className={styles.exerciseSteps}>
+              {exerciseSteps.map(([title, description]) => <li key={title}><strong>{title}</strong><p>{description}</p></li>)}
+            </ol>
+          </article>
+        </TrainingImmersionSection>
       }
       campus={<TrainingReferenceCampus editorialId="ecole-a3p" groupLabel="Par session A3P" />}
       brochure={<CourseBrochureCard course="a3p-apr" />}
       program={
         <Section id="programme" label="05 — Programme" title={<>328 heures pour devenir <em>opérationnel</em></>} intro="Les neuf unités de valeur comprennent 41 h de socle de base et 287 h de spécialité A3P. Sur ces 328 heures hors examen, 92 h 50 sont consacrées à la pratique.">
+          <section id="competences" className={styles.programSkills} aria-labelledby="a3p-competences-titre">
+            <h3 id="a3p-competences-titre">Ce que vous saurez faire en fin de formation</h3>
+            <ul>
+              {skills.map(({ title, text }) => <li key={title}><h4>{title}</h4><p>{text}</p></li>)}
+            </ul>
+          </section>
           <TrainingProgramDownload href={a3pConfig.programPdfUrl} course="A3P" theme="green" detailLabel="(PDF) ↗" className="mb-6 w-full sm:w-auto" />
           <TrainingProgramExplorer idPrefix="a3p-uv" hours="328" overview="9 unités de valeur"
             subtitle="Formation réglementée · 100 % en présentiel · hors examen"
@@ -269,14 +258,19 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
                   ['8/20 ≤ note < 12/20', 'Candidat ajourné, nouvelle session d’examen possible'],
                   ['Note < 8/20', 'Module de formation à suivre de nouveau'],
                 ].map(([score, result]) => <li key={score}><span><strong>{score}</strong><br />{result}</span></li>)}</ul></>}
-              practice={<><Image src="/images/formation-scenes-manuel/desp-vae-jury.webp" alt="Une candidate présente son dossier devant un jury professionnel." width={1536} height={1024} sizes="(max-width: 800px) 92vw, 740px" />
+              practice={<><Image {...originalArtwork['a3p-competence-preparer']} width={1536} height={1024} sizes="(max-width: 800px) 92vw, 740px" />
                 <div><p className={experience.kicker}>02 · La pratique</p><h3>{examSteps[1][0]}</h3>
                   <div className={experience.examSituations}><p><strong>{examSteps[2][0]}</strong><span>{examSteps[2][1]}</span></p><p><strong>Évaluation en situation</strong><span>{examSteps[1][1]}</span></p></div>
                 </div></>}
               validation={<><div><p className={experience.kicker}>03 · {examSteps[3][0]}</p><p>{examSteps[3][1]}</p></div><strong>TFP A3P<small>{a3pConfig.level} · {a3pConfig.rncp}</small></strong></>}>
               <details className={experience.examMore}><summary>Les modalités de l’examen et la suite du parcours <span className={experience.plus} aria-hidden="true">+</span></summary>
                 <div className={experience.examMoreGrid}>
-                  <article><h4>Validation des épreuves</h4><p>Les évaluations pratiques utilisent une grille de critères et conduisent à un résultat « apte » ou « inapte ». La certification est constituée d’un bloc unique : toutes les exigences du métier réglementé doivent être validées.</p></article>
+                  <article><h4>Validation des épreuves</h4><p>Les évaluations pratiques utilisent une grille de critères et conduisent à un résultat « apte » ou « inapte ». La certification est constituée d’un bloc unique : toutes les exigences du métier réglementé doivent être validées.</p>
+                    <figure className="mt-4 max-w-xs">
+                      <Image src="/images/formation-scenes-manuel/desp-vae-jury.webp" alt="Une candidate présente son dossier devant un jury professionnel." width={1536} height={1024} sizes="(max-width: 360px) 80vw, 320px" className="h-auto w-full rounded-xl" />
+                      <figcaption className="mt-2 text-sm text-white/75">{examSteps[3][0]}</figcaption>
+                    </figure>
+                  </article>
                   <article><h4>Après réussite</h4><p><strong>TFP A3P → Demande CNAPS → Carte professionnelle → Exercer</strong></p>
                     <p>La certification permet de justifier l’aptitude professionnelle nécessaire à la demande de carte. La délivrance de la carte reste une décision du CNAPS.</p></article>
                 </div><a href={a3pConfig.rncpUrl} target="_blank" rel="noopener noreferrer">Consulter la fiche officielle du TFP A3P ↗</a>
