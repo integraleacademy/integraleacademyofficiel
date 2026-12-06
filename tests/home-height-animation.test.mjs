@@ -1,52 +1,62 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import postcss from 'postcss';
 
 const home = readFileSync('src/app/page.tsx', 'utf8');
-const layout = readFileSync('src/app/layout.tsx', 'utf8');
-const css = readFileSync('src/app/home-height-animation.css', 'utf8');
+const welcome = readFileSync('src/components/LaunchWelcome.tsx', 'utf8');
+const sheet = postcss.parse(readFileSync('src/app/HomeHero.module.css', 'utf8'));
+const title = '.heroCopy h1 em';
 
-test('le texte du hero reste strictement inchangé', () => {
-  assert.match(
-    home,
-    /Votre futur métier mérite une formation <em>à la hauteur\.<\/em>/,
-  );
+function styles(container, selector) {
+  const rule = container.nodes.find(node => node.type === 'rule' && node.selector === selector);
+  assert.ok(rule, `Règle manquante pour ${selector}`);
+  return Object.fromEntries(rule.nodes.map(decl => [decl.prop, decl.value]));
+}
+
+const desktop = styles(sheet, title);
+const keyframes = sheet.nodes.find(node => node.name === 'keyframes' && node.params === 'homeHeightZoom');
+
+test('le zoom cible les mots « à la hauteur » du titre de l’accueil', () => {
+  assert.match(home, /Votre futur métier mérite une formation <em>à la hauteur<\/em>/);
+  assert.match(home, /import heroStyles from '\.\/HomeHero\.module\.css'/);
+  assert.match(desktop.animation, /\bhomeHeightZoom\b/);
 });
 
-test('la feuille du zoom est chargée et ne cible que le hero de la page accueil', () => {
-  assert.match(layout, /import '\.\/home-height-animation\.css';/);
-  assert.match(css, /\[data-home-page\] h1 em \{/);
+test('la vérification et l’affichage de l’introduction désactivent le zoom jusqu’à la fermeture', () => {
+  assert.match(welcome, /data-home-welcome-pending=\{view !== 'ready' \|\| undefined\}/);
+  const pending = styles(sheet, '.heroCopy:has([data-home-welcome-pending]) h1 em');
+  assert.equal(pending.animation, 'none');
 });
 
-test('à la hauteur fait un gros zoom unique puis revient exactement à sa taille normale', () => {
-  assert.match(css, /animation: homeHeightZoom 1\.6s \.72s both;/);
-  assert.match(css, /@keyframes homeHeightZoom/);
-  assert.match(css, /42% \{[\s\S]*?scale\(2\.05\)/);
-  assert.match(css, /100% \{[\s\S]*?scale\(1\)/);
-  assert.doesNotMatch(css, /\binfinite\b/);
+test('le zoom se joue une fois, marque une pause au sommet et revient à la taille initiale', () => {
+  assert.ok(Number(desktop['--home-height-zoom']) > 1);
+  assert.doesNotMatch(desktop.animation, /\binfinite\b/);
+  assert.equal(styles(keyframes, '0%').transform, 'scale(1)');
+  assert.equal(styles(keyframes, '100%').transform, 'scale(1)');
+  const peak = keyframes.nodes.find(rule => rule.nodes.some(decl =>
+    decl.prop === 'transform' && decl.value === 'scale(var(--home-height-zoom))'
+  ));
+  assert.ok(peak && peak.selectors.length >= 2, 'deux étapes doivent garder la même échelle');
 });
 
-test('le zoom est net, sans rebond, flou ni déplacement parasite', () => {
-  assert.doesNotMatch(css, /blur\(|drop-shadow\(|translate[XYZ]?\(/);
-  assert.doesNotMatch(css, /scale\(1\.(?:0[1-9]|1[0-9]|2[0-9]|3[0-9]|4[0-9])\)/);
+test('le zoom utilise uniquement la mise à l’échelle, sans déplacement ni changement de mise en page', () => {
+  keyframes.walkDecls(decl => {
+    if (decl.prop === 'animation-timing-function') return;
+    assert.equal(decl.prop, 'transform');
+    assert.match(decl.value, /^scale\((?:1|var\(--home-height-zoom\))\)$/);
+  });
 });
 
-test('le mobile garde un gros zoom adapté à la largeur disponible', () => {
-  assert.match(css, /@media \(max-width: 700px\)/);
-  assert.match(css, /animation-name: homeHeightZoomMobile/);
-  assert.match(css, /animation-duration: 1\.45s/);
-  assert.match(css, /@keyframes homeHeightZoomMobile/);
-  assert.match(css, /42% \{[\s\S]*?scale\(1\.6\)/);
-  assert.match(css, /100% \{[\s\S]*?scale\(1\)/);
+test('le zoom sur mobile reste visible avec une amplitude plus faible', () => {
+  const mobile = sheet.nodes.find(node => node.name === 'media' && node.params === '(max-width: 700px)');
+  const factor = Number(styles(mobile, title)['--home-height-zoom']);
+  assert.ok(factor > 1 && factor < Number(desktop['--home-height-zoom']));
 });
 
-test('le zoom ne provoque pas de reflow par des propriétés de layout', () => {
-  assert.doesNotMatch(css, /^\s*(?:width|height|margin|padding|font-size|line-height|letter-spacing)\s*:/m);
-});
-
-test('prefers-reduced-motion neutralise complètement le zoom', () => {
-  const reducedMotion = css.match(/@media \(prefers-reduced-motion: reduce\) \{[\s\S]*\n\}/)?.[0] ?? '';
-  assert.ok(reducedMotion, 'le bloc prefers-reduced-motion doit exister');
-  assert.match(reducedMotion, /animation: none !important/);
-  assert.match(reducedMotion, /transform: none !important/);
+test('le réglage de réduction des animations laisse le titre fixe', () => {
+  const reduced = sheet.nodes.find(node => node.name === 'media' && node.params === '(prefers-reduced-motion: reduce)');
+  const fallback = styles(reduced, title);
+  assert.equal(fallback.animation, 'none');
+  assert.equal(fallback.transform, 'none');
 });
