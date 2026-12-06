@@ -25,7 +25,6 @@
 .book img { width: 100%; height: auto; display: block; }
 .caption { margin: 0; font-size: 1.65rem; font-weight: 760; letter-spacing: -.04em; }
 .body { padding: clamp(32px,4vw,48px) clamp(24px,3vw,40px) 25px; }
-.kicker { margin: 0 22px 12px 0; color: #3d5f80; font-size: .73rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .body h2 { margin: 0; color: #14283e; font-size: clamp(1.95rem,3.8vw,2.7rem); line-height: 1; letter-spacing: -.055em; font-weight: 750; }
 .body em { color: #32657a; font: italic 1.04em/1 Georgia,serif; }
 .intro { margin: 14px 0 20px; font-size: .94rem; line-height: 1.55; color: #455668; }
@@ -50,9 +49,11 @@
   .caption { font-size: 1.3rem; }
   .body { padding: 21px; }
   .body h2 { font-size: 2rem; }
-  .kicker { margin-bottom: 8px; }
   .intro { margin: 10px 0 14px; }
   .fields { gap: 10px; }
   .submit { margin-top: 14px; }
 }
-@media (max-height: 600px) and (max-width: 640px) { .editorial { display: none; } }
+@media (max-height: 600px) and (max-width: 640px) {
+  .editorial { display: none; }
+  .body h2 { padding-right: 40px; }
+}

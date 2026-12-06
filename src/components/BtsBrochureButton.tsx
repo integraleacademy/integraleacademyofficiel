@@ -94,7 +94,6 @@ export function BtsBrochureButton({ code, title, className, children, gallery = 
           <p className={styles.caption}>{name}</p>
         </div>
         <div className={styles.body}>
-          <p className={styles.kicker}>{name}</p>
           <h2 id={heading}>Recevoir <em>la brochure</em></h2>
           <p className={styles.intro}>Retrouvez le programme du BTS {title}, le rythme d’alternance et les débouchés dans votre boîte mail.</p>
           <form onSubmit={submit} aria-busy={sending}>
