@@ -13,7 +13,7 @@ export function Apply({ children = 'Je m’inscris', className = '', href = '#ad
 export function List({ items }: { items: readonly string[] }) {
   return <ul className={styles.list}>{items.map(item => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul>;
 }
-export function Disclosure({ title, children, id }: { title: string; children: ReactNode; id?: string }) {
+export function Disclosure({ title, children, id }: { title: ReactNode; children: ReactNode; id?: string }) {
   return <details id={id} className={styles.disclosure}><summary>{title}<span aria-hidden="true">+</span></summary><div className={styles.disclosureBody}>{children}</div></details>;
 }
 export function Heading({ label, title, text }: { label: string; title: ReactNode; text?: string }) {
