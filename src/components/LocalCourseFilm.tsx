@@ -33,7 +33,7 @@ export function LocalCourseFilm({ film, label, title, duration, assetVersion, tr
   const openLabel = `Ouvrir le film ${label} (MP4)`;
   const ref = useRef<HTMLVideoElement>(null);
   const [file, setFile] = useState(wide);
-  const [muted, setMuted] = useState(false);
+  const [muted, setMuted] = useState(true);
   const [failed, setFailed] = useState(false);
   const [blocked, setBlocked] = useState(false);
 

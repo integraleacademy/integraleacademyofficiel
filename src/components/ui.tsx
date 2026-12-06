@@ -1,3 +1,4 @@
+import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { HeaderContactAction } from './HeaderContactAction';
 import { FooterFundingLink } from './FooterFundingLink';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
@@ -200,7 +201,7 @@ export function Hero({badge,title,subtitle,actions,visual,theme='gold',fillViewp
   };
   return <section className={`${compactHeroStyles.hero} relative isolate grid-soft overflow-hidden px-4 py-16 md:py-24 ${glows[theme]}`} data-page-hero={fillViewport || undefined}><div className={`${compactHeroStyles.layout} page-container grid gap-10 lg:grid-cols-[1.15fr_.85fr] lg:items-center`}><div className="reveal">{badge&&<Badge tone={theme}>{badge}</Badge>}<h1 className="mt-5 text-4xl font-black tracking-tight md:text-6xl">{title}</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-stone-600">{subtitle}</p>{actions&&<div className="mt-8 flex flex-wrap gap-3">{actions}</div>}</div>{visual ?? <div className="relative rounded-[2rem] bg-white/90 p-6 shadow-soft ring-1 ring-academy-line backdrop-blur reveal"><div className="rounded-[1.5rem] bg-academy-bg p-6"><p className="text-sm font-bold text-stone-500">Centres & modalités</p><div className="mt-5 grid gap-3">{contact.locations.map(l=><div key={l.name} className="rounded-2xl bg-white p-4"><b>{l.name}</b><p className="text-sm text-stone-600">{l.address}</p></div>)}</div></div></div>}</div></section>;
 }
-export const appointmentFormUrl = 'https://assistance-alw9.onrender.com/demande-informations-formations';
+export const appointmentFormUrl = INFORMATION_REQUEST_URL;
 
 function BrandSigle({ placement }: { placement: 'header' | 'footer' }){
   const size = placement === 'header'
@@ -242,10 +243,10 @@ export function Footer(){
         </nav>
 
         <aside className={footerStyles.contact} aria-labelledby="footer-contact-title">
-          <h2 id="footer-contact-title" className={footerStyles.heading}>Parlons de votre projet</h2>
+          <h2 id="footer-contact-title" className={footerStyles.heading}><TrainingActionLink href={INFORMATION_REQUEST_URL}>Parlons de votre projet</TrainingActionLink></h2>
           <a href="tel:0422470768" className={footerStyles.phone}>{contact.phone}</a>
           <p className={footerStyles.hours}>Standard téléphonique · {contact.hours}</p>
-          <Link href="/contact" className={footerStyles.contactLink}>Nous contacter <span aria-hidden="true">↗</span></Link>
+          <TrainingActionLink href={INFORMATION_REQUEST_URL} className={footerStyles.contactLink}>Nous contacter <span aria-hidden="true">↗</span></TrainingActionLink>
         </aside>
       </div>
 

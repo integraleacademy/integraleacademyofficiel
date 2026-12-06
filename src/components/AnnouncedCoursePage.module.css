@@ -7,29 +7,13 @@
   --experience-tint: rgba(var(--course-rgb),.08);
 }
 .course h1 { overflow-wrap: break-word; hyphens: auto; }
-.course .summary {
-  grid-template-columns: minmax(10rem,.76fr) minmax(18rem,1.65fr) minmax(10rem,.8fr);
-  background: #fffdf8;
-  color: #17212b;
-}
-.kicker, .summaryAction > p {
+.kicker {
   color: var(--course-accent);
   font-size: .75rem;
   font-weight: 800;
   letter-spacing: .13em;
   text-transform: uppercase;
 }
-.intake h2, .summaryAction > strong {
-  display: block;
-  font-size: clamp(1.4rem, 2.7vw, 2.25rem);
-  font-weight: 850;
-  line-height: 1.16;
-  letter-spacing: -.045em;
-}
-.intake h2 { margin: .55rem 0; text-wrap: balance; }
-.intake > p:last-child:not(:first-child) { color: #52657a; }
-.summaryAction { display: grid; gap: .65rem; text-align: center; }
-.summaryAction > a { justify-self: stretch; }
 .course .instruction {
   padding: .8rem 1rem;
   border-left: .2rem solid var(--course-pale);
@@ -84,13 +68,8 @@
 .calendar li { display: grid; grid-template-columns: minmax(11rem,1fr) minmax(10rem,.9fr) minmax(8rem,1.1fr); gap: .75rem; padding: .75rem 0; border-top: 1px solid #e5dccc; line-height: 1.4; }
 .calendar li span { color: #384b5b; }
 .calendar li small { font-size: .88rem; }
-@media (max-width: 850px) {
-  .course .summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .summaryAction { grid-column: 1/-1; justify-content: start; text-align: left; }
-}
 @media (max-width: 650px) {
-  .course .summary, .campuses, .outcomes, .calendar li { grid-template-columns: minmax(0,1fr); }
-  .summaryAction { justify-content: stretch; }
+  .campuses, .outcomes, .calendar li { grid-template-columns: minmax(0,1fr); }
   .calendar li { gap: .2rem; }
   .campuses { gap: 1px; }
 }

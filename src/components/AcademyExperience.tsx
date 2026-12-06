@@ -10,11 +10,11 @@ import styles from './AcademyExperience.module.css';
 
 const filmUrl = '/videos/contact-integrale-academy-v2.mp4?v=2';
 const posterUrl = '/videos/contact-integrale-academy-v2-poster.webp';
-const appointmentUrl = 'https://assistance-alw9.onrender.com/demande-informations-formations';
 
 export function AcademyFilm({ compact = false }: { compact?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
   const [blocked, setBlocked] = useState(false);
   const [progress, setProgress] = useState(0);
   const [failed, setFailed] = useState(false);
@@ -30,11 +30,12 @@ export function AcademyFilm({ compact = false }: { compact?: boolean }) {
   return <section className={`${styles.filmSection} ${compact ? styles.filmCompact : ''}`} aria-labelledby={titleId}>
     <div className={styles.container}>
       <div className={styles.cinema}>
-        <ViewportVideo onAutoplayBlockedChange={setBlocked} videoRef={videoRef} src={filmUrl} poster={posterUrl} loop preload="none" aria-label="Présentation animée d’Intégrale Academy" aria-describedby={`${titleId}-transcript`} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} onTimeUpdate={() => { const v = videoRef.current; if (v && Number.isFinite(v.duration) && v.duration > 0) setProgress(v.currentTime / v.duration * 100); }} />
+        <ViewportVideo onAutoplayBlockedChange={setBlocked} videoRef={videoRef} src={filmUrl} poster={posterUrl} loop preload="none" aria-label="Présentation animée d’Intégrale Academy" aria-describedby={`${titleId}-transcript`} onVolumeChange={event => setMuted(event.currentTarget.muted)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} onTimeUpdate={() => { const v = videoRef.current; if (v && Number.isFinite(v.duration) && v.duration > 0) setProgress(v.currentTime / v.duration * 100); }} />
         {!playing && !failed && !blocked && <button type="button" className={styles.bigPlay} onClick={togglePlayback} aria-label="Lire le film de présentation"><span aria-hidden="true">▶︎</span></button>}
         {failed && <div className={styles.filmFallback}><p>Découvrez notre école et nos formations.</p><Link href="/ecole">Visiter l’école <span aria-hidden="true">↗︎</span></Link></div>}
         <div className={styles.filmControls} data-film-control="playback">
           <button type="button" onClick={togglePlayback} aria-label={playing ? 'Mettre le film en pause' : 'Lire le film'} disabled={failed}>{playing ? 'Ⅱ' : '▶︎'}</button>
+          <button type="button" aria-pressed={!muted} disabled={failed} onClick={() => { if (videoRef.current) videoRef.current.muted = !videoRef.current.muted; }}>{muted ? 'Activer le son' : 'Couper le son'}</button>
           <input type="range" min="0" max="100" step=".1" value={progress} aria-label="Avancement du film" aria-valuetext={`${Math.round(progress * .3)} secondes sur 30`} onChange={e => { const v = videoRef.current; if (v && Number.isFinite(v.duration)) { v.currentTime = Number(e.target.value) / 100 * v.duration; setProgress(Number(e.target.value)); } }} />
           <span className={styles.filmTime} aria-hidden="true">0:{String(Math.floor(progress * .3)).padStart(2, '0')} / 0:30</span>
         </div>
@@ -80,7 +81,7 @@ export function AcademyJourney() {
       <div className={styles.journeyGrid}>
         <div className={styles.journeySteps}>
           {steps.map((step, index) => <button type="button" key={step.title} className={`${styles.step} ${active === index ? styles.activeStep : ''}`} aria-pressed={active === index} aria-controls={panelId} onClick={() => { setActive(index); setAutomatic(false); }}><span className={styles.stepIndex}>0{index + 1}<span aria-hidden="true">↗︎</span></span><span><strong>{step.title}</strong><span>{step.text}</span></span></button>)}
-          <div className={styles.journeyActions}><TrainingActionLink href={appointmentUrl} className={styles.darkButton}>Parlons de votre projet <span aria-hidden="true">↗︎</span></TrainingActionLink>{!reduced && <button className={styles.motionButton} type="button" onClick={() => setAutomatic(value => !value)} aria-pressed={automatic}>{automatic ? 'Ⅱ Pause' : '▶︎ Animer'}</button>}</div>
+          <div className={styles.journeyActions}><TrainingActionLink className={styles.darkButton}>Parlons de votre projet <span aria-hidden="true">↗︎</span></TrainingActionLink>{!reduced && <button className={styles.motionButton} type="button" onClick={() => setAutomatic(value => !value)} aria-pressed={automatic}>{automatic ? 'Ⅱ Pause' : '▶︎ Animer'}</button>}</div>
         </div>
         <div className={styles.phoneStage}>
           <div className={styles.phoneHalo} aria-hidden="true" />

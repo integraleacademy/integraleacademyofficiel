@@ -1,3 +1,5 @@
+import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
+
 export const globalFaq = [
   {
     q: 'Quelles formations propose Intégrale Academy ?',
@@ -122,7 +124,7 @@ export const globalFaq = [
       'Pour un avis sur votre situation, préparez votre objectif, votre expérience, la région où vous pouvez suivre les cours et vos disponibilités. Le premier échange est gratuit et sans engagement. Le standard au 04 22 47 07 68 vous oriente vers Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, ou Cassandre MENARD, Responsable commerciale, selon votre projet.',
     links: [
       { href: '/#formations', label: 'Découvrir les formations' },
-      { href: '/contact', label: 'Parler de mon projet avec un conseiller' },
+      { href: INFORMATION_REQUEST_URL, label: 'Parler de mon projet avec un conseiller' },
     ],
   },
 ];

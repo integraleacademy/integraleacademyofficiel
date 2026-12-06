@@ -62,9 +62,9 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
     const host = mount.current;
     const screen = stage.current;
     const page = screen.closest('[data-course-design]') ?? screen;
-    const preference = followPageSound ? courseFilmSound(page) : { muted: false };
+    const preference = followPageSound ? courseFilmSound(page) : { muted: true };
     let waitingForSound = false;
-    let wasAudible = false;
+    let retriedMuted = false;
     let frame: HTMLIFrameElement | undefined;
     let player: YouTubePlayer | undefined;
     let ready = false;
@@ -85,7 +85,6 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
       waitingForSound = true;
       needsPlayGesture = true;
       playRequested = false;
-      wasAudible = false;
       setBlocked(true);
       setSound(null);
       if ([1, 3].includes(target.getPlayerState())) target.pauseVideo();
@@ -95,18 +94,11 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
       if (!player || !ready || disposed || failed) return;
       const audible = !player.isMuted() && player.getVolume() > 0;
       if (player.getPlayerState() === 1) {
-        if (audible) {
-          waitingForSound = false;
-          setBlocked(false);
-          preference.muted = false;
-        } else if (wasAudible && !waitingForSound) {
-          // A visitor can mute the film with the iframe's own controls.
-          preference.muted = true;
-        } else if (!preference.muted) {
-          requireGesture(player);
-          return;
-        }
-        wasAudible = audible;
+        // The iframe can start muted even when an earlier film had sound.
+        preference.muted = !audible;
+        waitingForSound = false;
+        retriedMuted = false;
+        setBlocked(false);
       }
       if (!waitingForSound) setSound(!needsPlayGesture && audible ? 'on' : 'off');
     }
@@ -147,7 +139,7 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
         frame = document.createElement('iframe');
         const url = new URL(`https://www.youtube-nocookie.com/embed/${video.id}`);
         url.search = new URLSearchParams({
-          autoplay: '1', mute: preference.muted ? '1' : '0',
+          autoplay: '1', mute: '1',
           enablejsapi: '1', origin: window.location.origin, playsinline: '1', controls: '1', rel: '0', hl: 'fr',
         }).toString();
         frame.title = fullTitle;
@@ -191,7 +183,14 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
               }
             },
             onAutoplayBlocked: ({ target }) => {
-              if (disposed || failed) return;
+              if (disposed || failed || document.hidden || (visibleRatio === 0 && !manual)) return;
+              if (!retriedMuted) {
+                retriedMuted = true;
+                preference.muted = true;
+                target.mute();
+                requestPlayback(target);
+                return;
+              }
               requireGesture(target);
             },
             onError: () => {
@@ -216,25 +215,12 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
       }
     }
 
-    function retrySound(event: Event) {
-      if (!event.isTrusted || !waitingForSound || !ready || !player || disposed || failed || document.hidden) return;
-      if (event.target instanceof Element && event.target.closest('video, [data-film-control]')) return;
-      if (event instanceof KeyboardEvent && (event.repeat || !['Enter', ' '].includes(event.key))) return;
-      waitingForSound = false;
-      setBlocked(false);
-      if (visibleRatio <= 0) return;
-      if (!preference.muted) enableSound(player);
-      needsPlayGesture = false;
-      resume = true;
-      requestPlayback(player);
-    }
-
     changeSound.current = enable => {
       if (!player || !ready || failed) return;
       preference.muted = !enable;
       waitingForSound = false;
       setBlocked(false);
-      wasAudible = false;
+      retriedMuted = false;
       if (enable) {
         manual = visibleRatio === 0 && player.getPlayerState() !== 1;
         resume = true;
@@ -269,8 +255,6 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
     }
     document.addEventListener('visibilitychange', sync);
     if (followPageSound) page.addEventListener('course-film-playing', pauseForOtherFilm);
-    document.addEventListener('click', retrySound);
-    document.addEventListener('keydown', retrySound);
     return () => {
       disposed = true;
       startManually.current = null;
@@ -280,8 +264,6 @@ function YouTubeCourseFilm({ film, title, titleAccent, description, followPageSo
       window.removeEventListener('scroll', measure);
       page.removeEventListener('course-film-playing', pauseForOtherFilm);
       document.removeEventListener('visibilitychange', sync);
-      document.removeEventListener('click', retrySound);
-      document.removeEventListener('keydown', retrySound);
       if (activePlayer === player) activePlayer = null;
       player?.destroy();
       host.replaceChildren();
