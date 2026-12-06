@@ -2,7 +2,7 @@ export const faqTopics = [
   { id: 'general', label: 'Choisir ma formation', family: 'Informations pratiques', path: '/' },
   { id: 'candidature', label: 'Candidature et inscription', family: 'Informations pratiques', path: '/faq?formation=candidature' },
   { id: 'apprentissage', label: 'Contrat et recherche d’entreprise', family: 'Informations pratiques', path: '/faq?formation=apprentissage' },
-  { id: 'campus', label: 'Venir au centre et suivre les cours', family: 'Informations pratiques', path: '/faq?formation=campus' },
+  { id: 'campus', label: 'Venir au centre de formation et suivre les cours', family: 'Informations pratiques', path: '/faq?formation=campus' },
   { id: 'accessibilite', label: 'Handicap et aménagements', family: 'Informations pratiques', path: '/faq?formation=accessibilite' },
   { id: 'examens', label: 'Examens, résultats et attestations', family: 'Informations pratiques', path: '/faq?formation=examens' },
   { id: 'financements', label: 'Financements', family: 'Informations pratiques', path: '/financements' },

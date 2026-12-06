@@ -49,10 +49,10 @@ export function ProfessionalTitleExam({ curriculum, rncp, image }: Props & { ima
 export function ProfessionalTitleAlternance({ curriculum, name, security }: { curriculum: ProfessionalCurriculum; name: string; security: boolean }) {
   return <div className={styles.alternance}>
     <h3>Votre alternance au quotidien</h3>
-    <dl><div><dt>En centre</dt><dd>{curriculum.tools}{security && <figure className={styles.campusPhoto}><Image src="/images/aps/experience/pc-centre.webp" alt="Écrans et équipements du poste central de sécurité à Puget-sur-Argens" width={720} height={480} sizes="(max-width: 720px) 85vw, 450px" /><figcaption>Le poste central de sécurité du centre de Puget-sur-Argens</figcaption></figure>}</dd></div>
+    <dl><div><dt>Au centre de formation</dt><dd>{curriculum.tools}{security && <figure className={styles.campusPhoto}><Image src="/images/aps/experience/pc-centre.webp" alt="Écrans et équipements du poste central de sécurité à Puget-sur-Argens" width={720} height={480} sizes="(max-width: 720px) 85vw, 450px" /><figcaption>Le poste central de sécurité du centre de formation de Puget-sur-Argens</figcaption></figure>}</dd></div>
     <div><dt>En entreprise</dt><dd>{curriculum.company}</dd></div></dl>
     <h4>Calendrier de la promotion</h4>
-    <p>La rentrée est prévue à partir de septembre 2027. La durée du parcours, le nombre d’heures au centre et le rythme des semaines en entreprise seront communiqués avant votre engagement.</p>
+    <p>La rentrée est prévue à partir de septembre 2027. La durée du parcours, le nombre d’heures au centre de formation et le rythme des semaines en entreprise seront communiqués avant votre engagement.</p>
     <a href={titleAdmissionsEmail(`Calendrier de l’alternance – ${name}`)}>Demander le calendrier aux admissions →</a>
   </div>;
 }

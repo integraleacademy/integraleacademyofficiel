@@ -16,7 +16,7 @@ const practicalTopics: { id: FaqTopic; label: string; icon: PlanningIconName }[]
   { id: 'financements', label: 'Prix et financements', icon: 'briefcase' },
   { id: 'apprentissage', label: 'Mon alternance', icon: 'people' },
   { id: 'cnaps', label: 'Démarches CNAPS', icon: 'check' },
-  { id: 'campus', label: 'Vie au centre et à distance', icon: 'location' },
+  { id: 'campus', label: 'Vie au centre de formation et à distance', icon: 'location' },
   { id: 'accessibilite', label: 'Handicap et aménagements', icon: 'people' },
   { id: 'examens', label: 'Examens et attestations', icon: 'calendar' },
   { id: 'entreprises', label: 'Je suis une entreprise', icon: 'briefcase' },

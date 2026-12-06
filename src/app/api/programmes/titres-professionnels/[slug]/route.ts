@@ -83,7 +83,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   second.text('Votre alternance', 16, bold, navy);
   second.text(curriculum.company);
   second.gap(4);
-  second.text('Les frais de scolarité sont pris en charge en contrat d’apprentissage. Contactez les admissions pour la durée en centre et le calendrier école/entreprise de votre promotion.');
+  second.text('Les frais de scolarité sont pris en charge en contrat d’apprentissage. Contactez les admissions pour le nombre d’heures au centre de formation et le calendrier école/entreprise de votre promotion.');
   second.gap(11);
   second.text('Préparer votre candidature', 16, bold, navy);
   second.text('Vous pouvez déposer le dossier avant d’avoir trouvé une entreprise. Préparez votre pièce d’identité, une photo, votre carte Vitale, votre CV et votre lettre de motivation.');

@@ -120,7 +120,7 @@ export const financeQuestions = [
   },
   {
     q: 'Dois-je prévenir mon employeur si j’utilise mon CPF ?',
-    a: 'Si vous êtes salarié du privé et que les cours ont lieu entièrement en dehors de votre temps de travail, vous pouvez utiliser votre CPF sans demander l’accord de votre employeur. Si des heures de cours tombent sur votre temps de travail, demandez son accord pour vous absenter. Vérifiez aussi les dates de présence au centre et d’examen.',
+    a: 'Si vous êtes salarié du privé et que les cours ont lieu entièrement en dehors de votre temps de travail, vous pouvez utiliser votre CPF sans demander l’accord de votre employeur. Si des heures de cours tombent sur votre temps de travail, demandez son accord pour vous absenter. Vérifiez aussi les dates de présence au centre de formation et d’examen.',
     links: [{ href: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F14039', label: 'Vérifier les règles sur Service Public' }],
   },
   {
@@ -178,7 +178,7 @@ export const apprenticeshipQuestions = [
   },
   {
     q: 'Puis-je faire mon alternance dans une autre région ?',
-    a: 'Oui, selon le parcours. Pour un BTS proposé en visioconférence, vous pouvez suivre les cours en direct et travailler chez un employeur de votre région. Si votre parcours comporte des exercices au centre, vérifiez les déplacements à prévoir. Dans les deux cas, renseignez-vous aussi sur le lieu des examens.',
+    a: 'Oui, selon le parcours. Pour un BTS proposé en visioconférence, vous pouvez suivre les cours en direct et travailler chez un employeur de votre région. Si votre parcours comporte des exercices au centre de formation, vérifiez les déplacements à prévoir. Dans les deux cas, renseignez-vous aussi sur le lieu des examens.',
   },
   {
     q: 'À quoi sert le maître d’apprentissage ?',
@@ -199,7 +199,7 @@ export const apprenticeshipQuestions = [
 
 export const campusQuestions = [
   {
-    q: 'Comment venir au centre de Puget-sur-Argens ? Y a-t-il un parking ?',
+    q: 'Comment venir au centre de formation de Puget-sur-Argens ? Y a-t-il un parking ?',
     a: 'Le campus se trouve au ' + PUGET_ADDRESS + ', dans la zone du Carreou, à environ 500 mètres de l’A8. Le stationnement est gratuit. En bus, prenez la ligne 4 et descendez à l’arrêt Général de Gaulle. Vérifiez l’heure d’arrivée sur votre convocation.',
     links: [centres],
   },
@@ -234,7 +234,7 @@ export const campusQuestions = [
   },
   {
     q: 'Comment se passent les cours à distance ? Puis-je les suivre le soir ?',
-    a: 'Un cours en visioconférence se suit en direct avec le groupe, à l’heure prévue. Un module en e-learning se travaille en autonomie dans la période indiquée. En BTS à distance, vous devez être disponible aux horaires des cours. Pour l’APS ou le DESP initial, regardez aussi les dates de présence obligatoire au centre.',
+    a: 'Un cours en visioconférence se suit en direct avec le groupe, à l’heure prévue. Un module en e-learning se travaille en autonomie dans la période indiquée. En BTS à distance, vous devez être disponible aux horaires des cours. Pour l’APS ou le DESP initial, regardez aussi les dates de présence obligatoire au centre de formation.',
   },
   {
     q: 'Quel matériel me faut-il pour suivre les cours en ligne ?',
@@ -291,7 +291,7 @@ export const examQuestions = [
   },
   {
     q: 'Où sont publiés les résultats et quand vais-je les recevoir ?',
-    a: 'Le mode de publication dépend de l’examen. Pour un BTS, suivez les indications du service des examens de votre académie. Pour le VTC, consultez les messages et l’espace candidat de la chambre de métiers et de l’artisanat. Pour une session organisée au centre, l’équipe vous indique le mode de communication du jury.',
+    a: 'Le mode de publication dépend de l’examen. Pour un BTS, suivez les indications du service des examens de votre académie. Pour le VTC, consultez les messages et l’espace candidat de la chambre de métiers et de l’artisanat. Pour une session organisée au centre de formation, l’équipe vous indique le mode de communication du jury.',
   },
   {
     q: 'J’ai raté ou manqué une épreuve. Puis-je la repasser ?',

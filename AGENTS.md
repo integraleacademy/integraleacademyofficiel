@@ -1,3 +1,7 @@
+# Rédaction des formations
+
+Pour les cours suivis dans les locaux de l’école, employer « au centre de formation » dans les pages, les FAQ et les programmes téléchargeables.
+
 # Illustrations des formations
 
 L’accueil d’Intégrale Academy fixe le style des illustrations sur tout le site, du carrousel aux fiches de formation. Cette règle s’applique aussi aux nouvelles filières et aux futures pages.
