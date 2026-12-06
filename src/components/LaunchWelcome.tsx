@@ -110,8 +110,8 @@ export function LaunchWelcome({ endsAt }: { endsAt: number }) {
     target?.focus({ preventScroll: true });
   }, [endsAt]);
 
-  if (view === 'checking' || view === 'expired') return null;
-  return <>
+  if (view === 'expired') return null;
+  return <div hidden={view === 'checking'} data-home-welcome-pending={view !== 'ready' || undefined}>
     <button ref={replay} type="button" className={styles.replay} onClick={() => {
       openedByReplay.current = true;
       setView(Date.now() < endsAt ? 'open' : 'expired');
@@ -119,5 +119,5 @@ export function LaunchWelcome({ endsAt }: { endsAt: number }) {
       <span aria-hidden="true">✧</span> Revoir l’animation
     </button>
     {view === 'open' && <WelcomeDialog onDismiss={dismiss} />}
-  </>;
+  </div>;
 }
