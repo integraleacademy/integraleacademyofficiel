@@ -185,7 +185,7 @@ export function ContactExperience({ initialInterest = 'undecided', actions, hour
           </div>
         </div>
       </section>
-      {!isBts && <p className={styles.privacy}>Intégrale Academy utilise vos informations pour étudier votre projet et vous recontacter. Le formulaire dédié enregistre les réponses au fil de la saisie, avant validation. Retrouvez les destinataires, les durées de conservation et vos droits dans notre <Link href="/politique-confidentialite">politique de confidentialité</Link>.</p>}
+      {!isBts && <div className={school.container}><p className={styles.privacy}>Intégrale Academy utilise vos informations pour étudier votre projet et vous recontacter. Le formulaire dédié enregistre les réponses au fil de la saisie, avant validation. Retrouvez les destinataires, les durées de conservation et vos droits dans notre <Link href="/politique-confidentialite">politique de confidentialité</Link>.</p></div>}
     </div>
   </section>;
 }

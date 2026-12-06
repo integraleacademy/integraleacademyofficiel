@@ -79,7 +79,7 @@ export function GoogleReviewsSection({ reviews, audience = 'stagiaires', copy }:
 
   return <section id="avis-google" className="relative isolate scroll-mt-24 px-4 py-20">
     <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_18%_12%,rgba(230,176,58,.14),transparent_28%),linear-gradient(180deg,rgb(var(--surface-elevated)),rgb(var(--background))_76%)]" aria-hidden="true" />
-    <div className="page-container max-w-6xl"><div className="mx-auto max-w-3xl text-center">
+    <div className="page-container"><div className="mx-auto max-w-3xl text-center">
       <span className="inline-flex rounded-full bg-white/80 px-4 py-2 text-xs font-black uppercase tracking-[.2em] text-academy-gold-text shadow-sm dark:bg-white/5">★ Avis Google{copy && ` · ${copy.eyebrow}`}</span>
       <h2 id={copy?.headingId} className="mt-6 text-3xl font-black tracking-tight text-academy-ink md:text-5xl">{copy?.title ?? `Ce sont nos ${audience} qui en parlent le mieux`}</h2>
       <p className="mt-4 text-sm font-bold text-academy-muted">{publicReviews.length > 0 ? `${publicReviews.length} avis à découvrir` : copy?.empty ?? `Retrouvez les témoignages de nos ${audience} sur Google.`}</p>

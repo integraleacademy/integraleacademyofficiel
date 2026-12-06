@@ -1,7 +1,7 @@
 .simulator {
   --sim-gold: rgb(var(--accent));
   --sim-muted: #c1c9d1;
-  padding: 56px 32px 40px;
+  padding: 56px 0 40px;
   background: #081626;
   color: #fffaf0;
   font-family: inherit;
@@ -10,7 +10,7 @@
 }
 
 .container {
-  width: min(100%, 1120px);
+  width: var(--site-content-width);
   margin: 0 auto;
   container-type: inline-size;
 }
@@ -398,7 +398,7 @@
 
 @media (max-width: 640px) {
   .simulator {
-    padding: 42px 22px 32px;
+    padding: 42px 0 32px;
     scroll-margin-top: 85px;
   }
 }

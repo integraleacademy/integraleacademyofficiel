@@ -10,7 +10,7 @@
 }
 
 .inner {
-  width: min(var(--site-content-width), 71rem);
+  width: var(--site-content-width);
   margin-inline: auto;
 }
 

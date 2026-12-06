@@ -1,5 +1,5 @@
 .breadcrumb { background: #111c28; color: #d3dae0; font-size: .75rem; }
-.breadcrumb > div { width: min(1180px, calc(100% - 48px)); margin: auto; display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; padding: 1.15rem 0 0; }
+.breadcrumb > div { width: var(--site-content-width); margin: auto; display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; padding: 1.15rem 0 0; }
 .breadcrumb strong { color: white; }
 .breadcrumb a:hover, .contact a:hover, .inlineLink:hover { text-decoration: underline; }
 .levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.5rem); }
@@ -38,7 +38,6 @@
 }
 @media (max-width: 690px) {
   .levels, .programs, .maintenance { grid-template-columns: 1fr; }
-  .breadcrumb > div { width: calc(100% - 32px); }
   .body h3 span { min-height: 0; }
   .maintenance { padding: 0 0 1.3rem; }
   .maintenancePhoto { grid-row: auto; min-height: 0; aspect-ratio: 2.5; }

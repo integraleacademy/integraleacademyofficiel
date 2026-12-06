@@ -16,7 +16,7 @@
   grid-template-rows: 1fr auto auto 1fr;
   justify-content: center;
   column-gap: clamp(2.5rem, 6vw, 6.5rem);
-  width: min(var(--site-content-width), 62rem);
+  width: var(--site-content-width);
   margin-inline: auto;
   padding-block: clamp(2rem, 4vw, 4rem);
 }
@@ -110,7 +110,6 @@
     grid-template-areas: 'copy' 'video' 'controls';
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
-    max-width: 32rem;
   }
   .headline { margin-block-start: .85rem; font-size: clamp(2.15rem, 8.6vw, 3.2rem); }
   .description { margin-block-start: 1rem; }

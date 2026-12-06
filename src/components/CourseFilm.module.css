@@ -13,7 +13,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
   align-items: center;
   gap: clamp(1.5rem, 5vw, 4.5rem);
-  width: min(var(--site-content-width), 68rem);
+  width: var(--site-content-width);
   margin-inline: auto;
   padding-block: clamp(1.6rem, 3.4vw, 3rem);
 }
@@ -33,8 +33,7 @@
 .summary a { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; color: var(--film-accent); text-decoration: underline; text-underline-offset: .22em; font-size: .88rem; font-weight: 700; }
 .section a:focus-visible { outline: 3px solid #f5c967; outline-offset: 3px; }
 .stage { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; background: #101619; overflow: hidden; }
-.layout > .stage { justify-self: start; max-width: 32rem; border-radius: .65rem; box-shadow: 0 0 0 1px #ffffff26, 0 8px 22px #080f142b; }
-.section[data-film='aps'] .layout > .stage { max-width: none; min-height: 0; }
+.layout > .stage { justify-self: start; min-height: 0; border-radius: .65rem; box-shadow: 0 0 0 1px #ffffff26, 0 8px 22px #080f142b; }
 .player, .player iframe, .poster { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
 .player iframe { display: block; }
 .poster { display: grid; place-items: center; color: white; text-decoration: none; }
@@ -42,7 +41,7 @@
 .play { position: relative; display: inline-flex; gap: .5rem; align-items: center; padding: .75rem 1.15rem; border: 1px solid #ffffff7a; border-radius: 2rem; background: #101b22e8; color: white; font-size: .95rem; font-weight: 700; }
 .stage .poster:focus-visible { outline: 3px solid #f5c967; outline-offset: -4px; }
 @media (max-width: 760px) {
-  .layout { grid-template-columns: minmax(0, 1fr); gap: .8rem; max-width: 32rem; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
   .layout > .stage { justify-self: start; }
 }
 

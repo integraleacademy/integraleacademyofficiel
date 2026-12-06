@@ -245,7 +245,6 @@
 
 @media (min-width: 1600px) { .heroInner { gap: 70px; } }
 @media (max-width: 1100px) {
-  .container { width: calc(100% - 72px); }
   .heroInner { gap: 24px; padding-top: 58px; }
   .heroCopy h1 { font-size: 54px; }
   .heroVisual { min-height: 435px; }
@@ -260,7 +259,6 @@
   .costPanel .btsCostFigure { font-size: 45px; }
 }
 @media (max-width: 850px) {
-  .container { width: calc(100% - 48px); }
   .heroInner { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 10px; }
   .heroCopy h1 { font-size: 44px; }.heroCopy > p { font-size: 14px; }
   .heroVisual { min-height: 400px; }.visualLabel { font-size: 14px; }.lockImage { margin-left: 20px; width: 95%; }.visualCircle { top: 90px; }
@@ -279,7 +277,6 @@
   .btsMetrics strong { font-size: 29px; }
 }
 @media (max-width: 620px) {
-  .container { width: calc(100% - 40px); }
   .page { font-size: 15px; }
   .heroInner { grid-template-columns: 1fr; padding: 37px 0 32px; gap: 24px; }
   .eyebrow { font-size: 10px; letter-spacing: .08em; gap: 8px; }

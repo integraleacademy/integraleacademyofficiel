@@ -2,7 +2,7 @@
   position: absolute;
   inset: 100% 0 auto;
   z-index: 70;
-  width: min(74rem, calc(100% - 2rem));
+  width: var(--site-content-width);
   margin-inline: auto;
   padding-top: .5rem;
 }

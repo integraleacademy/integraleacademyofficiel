@@ -1,6 +1,6 @@
-/* The full badge fits beside the APS content above this width. */
+/* Keep the floating rating inside the shared page margin. */
 @media (min-width: 1024px) and (max-width: 1664px) {
-  a.inCourseMargin {
+  a.inPageMargin {
     right: .45rem;
     width: 3rem;
     min-height: 3rem;
@@ -10,7 +10,7 @@
     border-radius: .8rem;
   }
 
-  .inCourseMargin > span:first-child { width: 1.5rem; height: 1.5rem; box-shadow: none; }
-  .inCourseMargin strong { font-size: .95rem; }
-  .inCourseMargin .detail { display: none; }
+  .inPageMargin > span:first-child { width: 1.5rem; height: 1.5rem; box-shadow: none; }
+  .inPageMargin strong { font-size: .95rem; }
+  .inPageMargin .detail { display: none; }
 }
