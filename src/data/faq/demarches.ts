@@ -3,6 +3,7 @@ import { a3pConfig } from '../a3p';
 import { parcoursAgeLimit } from '../parcours-alternance';
 import { PARIS_ADDRESS, PUGET_ADDRESS, contactInfo } from '../locations';
 import { INFORMATION_REQUEST_URL } from '../../lib/contact-request';
+import { frejusStudentResidence } from './logement';
 
 const contact = { href: '/contact#demande', label: 'Écrire à l’équipe' };
 const dates = { href: '/planning', label: 'Voir les prochaines sessions' };
@@ -215,8 +216,9 @@ export const campusQuestions = [
   },
   {
     q: 'Puis-je dormir sur place pendant ma formation ?',
-    a: 'Pour l’A3P à Puget-sur-Argens, le dortoir collectif est proposé sur réservation, selon les places disponibles. Le tarif 2027 est de ' + a3pConfig.accommodationPriceLabel + ' pour toute la formation. Si vous suivez un autre parcours, précisez-le lors de votre demande d’hébergement avant de prévoir votre séjour.',
-    links: [{ href: a3pConfig.pageUrl, label: 'Voir les conditions d’hébergement en A3P' }], featured: true,
+    a: 'Pour l’A3P à Puget-sur-Argens, vous pouvez réserver une place dans le dortoir collectif du centre de formation, selon les disponibilités. Le tarif 2027 est de ' + a3pConfig.accommodationPriceLabel + ' pour toute la formation.\n\n' +
+      'Pour un BTS, le campus ne propose pas d’internat. Vous pouvez demander un logement à la Maison des Étudiants de Fréjus, y compris pour un court séjour. Pour un autre parcours, indiquez vos dates et votre centre à l’équipe afin de préparer votre séjour.',
+    links: [{ href: a3pConfig.pageUrl + '#hebergement', label: 'Voir les conditions d’hébergement en A3P' }, frejusStudentResidence], featured: true,
   },
   {
     q: 'Puis-je apporter mon repas au campus de Puget ?',
