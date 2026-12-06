@@ -14,7 +14,8 @@ export type PresentationDossier = {
 // The catalogue keeps source page numbers, including links into a specific chapter.
 export function brochureSpreadHref(source: PresentationDossier['href']): string {
   const [file, fragment] = source.split('#page=');
-  const readingFile = file.replace('/documents/', '/documents/doubles-pages/');
+  // Keep the existing reading URLs when the catalogue has its own original PDF.
+  const readingFile = file.replace(/^\/documents\/(?:originaux\/)?/, '/documents/doubles-pages/');
   const page = fragment ? `page=${Math.floor(Number(fragment) / 2) + 1}&` : '';
   return `${readingFile}#${page}view=Fit`;
 }
@@ -68,5 +69,5 @@ export const btsPresentationDossiers: PresentationDossier[] = btsHighlights.map(
   id: course.visual, btsCode: course.visual, label: course.shortTitle,
   title: course.title, description: course.description,
   image: `/images/dossiers/bts-${course.visual}-2027.webp`,
-  href: `/documents/bts/bts-${course.visual}-2027.pdf`,
+  href: `/documents/originaux/bts/bts-${course.visual}-2027.pdf`,
 }));
