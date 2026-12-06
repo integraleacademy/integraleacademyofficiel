@@ -53,7 +53,7 @@ export default async function Home() {
                 ))}
               </nav>
               <h1 id="home-hero-title" data-home-hero-item>Votre futur métier mérite une formation <em>à la hauteur</em></h1>
-              <p data-home-hero-item>Formez-vous aux métiers de la sécurité ou du VTC, ou préparez un BTS, un bachelor, un mastère ou un titre professionnel avec notre équipe.</p>
+              <p data-home-hero-item><strong>Faites le premier pas vers votre futur métier !</strong> Que vous souhaitiez apprendre un nouveau métier, préparer un diplôme en alternance ou mettre à jour vos connaissances, notre équipe vous accompagne dans toutes vos démarches.</p>
               <CompactGoogleRating href="#avis-google" />
               <HomeHeroFamilyLinks />
               <div className={heroStyles.heroProofs} data-home-hero-item aria-label="Points forts d’Intégrale Academy">
