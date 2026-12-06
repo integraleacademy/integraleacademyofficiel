@@ -4,12 +4,15 @@ import test from 'node:test';
 
 const data = readFileSync('src/data/presentation-dossiers.ts', 'utf8');
 const component = readFileSync('src/components/PresentationDossiersPage.tsx', 'utf8');
+const gallery = readFileSync('src/components/DossierGallery.tsx', 'utf8');
+const styles = readFileSync('src/components/PresentationDossiers.module.css', 'utf8');
 const fcPage = readFileSync('src/app/dossiersfc/page.tsx', 'utf8');
 const btsPage = readFileSync('src/app/dossiersbts/page.tsx', 'utf8');
 const footer = readFileSync('src/components/ui.tsx', 'utf8');
 const contactCta = readFileSync('src/components/GlobalContactCTA.tsx', 'utf8');
 
 test('les deux routes utilisent la galerie de dossiers adaptée', () => {
+  assert.match(component, /<DossierGallery dossiers=\{dossiers\}/);
   assert.match(fcPage, /variant="professional"/);
   assert.match(fcPage, /professionalPresentationDossiers/);
   assert.match(btsPage, /variant="bts"/);
@@ -27,17 +30,18 @@ test('les six dossiers professionnels ouvrent les PDF 2027 et la galerie propose
   for (const code of ['mos','mco','ndrc','ci','pi','cg','gpme']) {
     assert.ok(existsSync(`public/images/brochures-bts/${code}.webp`));
   }
-  assert.match(component, /<BtsBrochureButton gallery/);
+  assert.match(gallery, /<BtsBrochureButton gallery/);
   for (const match of data.matchAll(/image: '(\/images\/[^']+)'/g)) assert.ok(existsSync(`public${match[1]}`));
 });
 
 test('la galerie est accessible, responsive et ouvre les documents dans un nouvel onglet', () => {
-  assert.match(component, /sm:grid-cols-2 xl:grid-cols-3/);
-  assert.match(component, /target="_blank"/);
-  assert.match(component, /rel="noopener noreferrer"/);
-  assert.match(component, /Consulter le dossier de présentation/);
-  assert.match(component, /Consulter la fiche/);
-  assert.match(component, /loading="lazy"/);
+  assert.match(styles, /\.grid\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(styles, /@media \(max-width: 960px\)[\s\S]*?\.grid\s*\{ grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(gallery, /target="_blank"/);
+  assert.match(gallery, /rel="noopener noreferrer"/);
+  assert.match(gallery, /Consulter le dossier de présentation/);
+  assert.match(gallery, /Consulter la fiche/);
+  assert.match(gallery, /loading="lazy"/);
   assert.match(component, /https:\/\/admissions\.integraleconnect\.com\//);
 });
 
