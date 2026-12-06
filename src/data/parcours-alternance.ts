@@ -1,4 +1,6 @@
 export { ADMISSIONS_URL as applicationUrl } from './admissions';
+
+export const parcoursAgeLimit = 29;
 export const brochureUrl = 'https://www.integraleconnect.com/parcoursalternance/brochure';
 export const adviserPhone = 'tel:+33487830615';
 
@@ -87,7 +89,7 @@ export const partnerSupport = [
 
 export const entryConditions = [
   {
-    title: "Moins de 26 ans",
+    title: "Moins de " + parcoursAgeLimit + " ans",
     description: "Au moment de ta candidature à ce parcours.",
   },
   {

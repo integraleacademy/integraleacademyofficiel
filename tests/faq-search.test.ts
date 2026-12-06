@@ -22,3 +22,20 @@ test('les filtres se combinent, se partagent et acceptent zéro résultat', () =
   assert.equal(href.searchParams.get('formation'), 'aps');
   assert.equal(href.searchParams.get('q'), 'cpf & examen');
 });
+
+test('les formulations des visiteurs privilégient le prix, le logement et les démarches demandées', () => {
+  const first = (term: string) => findFaqGroups(questionsByTopic, undefined, term)[0];
+  assert.match(first('Combien coûte la formation APS ?').items[0].a, /1 700/);
+  assert.match(first('où est-ce que je peux me garer à Puget ?').items[0].q, /parking/i);
+  assert.match(first('logement').items[0].a, /dortoir/i);
+  assert.ok(findFaqGroups(questionsByTopic, 'candidature', 'candidater sans entreprise').length);
+  assert.deepEqual(findFaqGroups(questionsByTopic, 'financements', 'Pôle emploi'), findFaqGroups(questionsByTopic, 'financements', 'France Travail'));
+});
+
+test('la recherche conserve les contextes distincts et ne répète pas les réponses communes aux mastères', () => {
+  const results = findFaqGroups(questionsByTopic, undefined, 'quel mastère choisir').flatMap(group => group.items);
+  assert.equal(results.filter(item => item.q.startsWith('Quel mastère choisir')).length, 1);
+  for (const id of ['cpiaa', 'eiag'] as const) {
+    assert.ok(findFaqGroups(questionsByTopic, id, 'quel mastère choisir').flatMap(group => group.items).some(item => item.q.startsWith('Quel mastère choisir')));
+  }
+});

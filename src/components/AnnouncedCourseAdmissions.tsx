@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ADMISSIONS_URL, professionalTitleApplicationUrl, titleAdmissionsContact, titleAdmissionsEmail } from '@/data/admissions';
 import type { CourseContent } from '@/data/announced-course-content';
+import { homeEditorialArtwork } from '@/data/siteIllustrations';
 import { contactInfo } from '@/data/locations';
 import type { UpcomingCourse } from '@/data/upcoming-trainings';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
@@ -68,7 +69,8 @@ export function AnnouncedCourseAdmissions({ course, detail, name, children }: {
           <p className={styles.eyebrow}>Votre parcours</p><h3>Les conditions d’entrée</h3>{requirements}
         </article>}
       </div>
-      <AcademicAdmissionSteps steps={professionalTitle ? titleSteps : dms ? dmsSteps : apprenticeshipSteps} />
+      <AcademicAdmissionSteps steps={professionalTitle ? titleSteps : dms ? dmsSteps : apprenticeshipSteps}
+        timelineArtwork={professionalTitle ? homeEditorialArtwork.campus : undefined} />
       {professionalTitle && <p className={styles.small}>Pour préparer votre dossier, contactez Aurélie BAYARD-CHAUSSEZ, du service admissions, au <a className={styles.textLink} href={titleAdmissionsContact.phoneHref}>{titleAdmissionsContact.phone}</a> ou <a className={styles.textLink} href={titleAdmissionsEmail(`Candidature – ${name}`)}>par e-mail</a>.</p>}
       {dms && <Disclosure title="Les conditions d’admission et d’alternance">{detail.admission.map(([label, text]) => <div key={label}><h4>{label}</h4><p>{text}</p></div>)}</Disclosure>}
       {dms && <Disclosure title="Comment se détermine ma rémunération en apprentissage ?"><List items={['La rémunération minimale varie selon votre âge.', 'Un précédent contrat d’apprentissage peut entrer dans le calcul.', 'La convention collective peut prévoir un montant plus élevé.']} /></Disclosure>}

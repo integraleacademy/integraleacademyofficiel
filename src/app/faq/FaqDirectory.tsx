@@ -1,28 +1,85 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { FAQ } from '@/components/FAQ';
+import { PlanningIcon, type PlanningIconName } from '@/components/PlanningIcon';
 import { faqHref, faqTopics, findFaqTopic, type FaqTopic } from '@/data/faq/topics';
 import type { CatalogueQuestion } from '@/data/faq/catalogue';
-import { findFaqGroups } from '@/lib/faq-search';
+import { createFaqIndex, searchFaqIndex } from '@/lib/faq-search';
+import { serializeJsonLd } from '@/lib/seo';
 import styles from './faq.module.css';
 
-const families = [...new Set(faqTopics.map(topic => topic.family))];
+const practicalTopics: { id: FaqTopic; label: string; icon: PlanningIconName }[] = [
+  { id: 'general', label: 'Choisir ma formation', icon: 'book' },
+  { id: 'candidature', label: 'Candidature et inscription', icon: 'check' },
+  { id: 'financements', label: 'Prix et financements', icon: 'briefcase' },
+  { id: 'apprentissage', label: 'Mon alternance', icon: 'people' },
+  { id: 'cnaps', label: 'Démarches CNAPS', icon: 'check' },
+  { id: 'campus', label: 'Vie au centre et à distance', icon: 'location' },
+  { id: 'accessibilite', label: 'Handicap et aménagements', icon: 'people' },
+  { id: 'examens', label: 'Examens et attestations', icon: 'calendar' },
+  { id: 'entreprises', label: 'Je suis une entreprise', icon: 'briefcase' },
+];
+
+const courseFamilies: { family: (typeof faqTopics)[number]['family']; name: string; icon: PlanningIconName; color: string }[] = [
+  { family: 'Sécurité', name: 'Sécurité privée', icon: 'check', color: 'blue' },
+  { family: 'Incendie et secourisme', name: 'Incendie et secourisme', icon: 'people', color: 'clay' },
+  { family: 'Transport', name: 'Chauffeur VTC', icon: 'location', color: 'purple' },
+  { family: 'BTS en alternance', name: 'BTS en alternance', icon: 'book', color: 'green' },
+  { family: 'Bachelors et mastères', name: 'Bachelors et mastères', icon: 'screen', color: 'ochre' },
+  { family: 'Titres professionnels', name: 'Titres professionnels', icon: 'briefcase', color: 'teal' },
+];
+const shortcuts: { label: string; topic?: FaqTopic; query?: string }[] = [
+  { label: 'CPF', topic: 'financements', query: 'CPF' },
+  { label: 'Candidature BTS', topic: 'candidature', query: 'BTS' },
+  { label: 'Carte CNAPS', topic: 'cnaps' },
+  { label: 'Hébergement', topic: 'campus', query: 'hébergement' },
+];
 
 type Props = {
   initialFormation?: FaqTopic;
   initialQuery: string;
   questions: Record<FaqTopic, readonly CatalogueQuestion[]>;
 };
+type Browse = (event: MouseEvent<HTMLAnchorElement>, topic?: FaqTopic, search?: string) => void;
+
+function DirectoryCards({ browse }: { browse: Browse }) {
+  return <section id="par-formation" className={styles.courses} aria-labelledby="faq-courses-title">
+    <div className={styles.container}>
+      <h2 id="faq-courses-title">Les questions <em>par formation</em></h2>
+      <div className={styles.courseGrid}>{courseFamilies.map(({ family, name, icon, color }) => {
+        const topics = faqTopics.filter(topic => topic.family === family);
+        const heading = <><span className={styles.courseIcon}><PlanningIcon name={icon} /></span><span>{name}</span></>;
+        if (topics.length === 1) return <a className={styles.courseSingle} data-color={color} key={family}
+          href={faqHref(topics[0].id) + '#reponses'} onClick={event => browse(event, topics[0].id)}>
+          {heading}<PlanningIcon name="arrow" className={styles.courseArrow} />
+        </a>;
+        return <details key={family} className={styles.courseCard} data-color={color}>
+          <summary>{heading}<span className={styles.chevron} aria-hidden="true" /></summary>
+          <ul>{topics.map(topic => <li key={topic.id}><a href={faqHref(topic.id) + '#reponses'} onClick={event => browse(event, topic.id)}>
+            {topic.label}<span aria-hidden="true">↗︎</span>
+          </a></li>)}</ul>
+        </details>;
+      })}</div>
+    </div>
+  </section>;
+}
 
 export function FaqDirectory({ initialFormation, initialQuery, questions }: Props) {
   const [formation, setFormation] = useState(initialFormation);
   const [query, setQuery] = useState(initialQuery);
-  const groups = useMemo(() => findFaqGroups(questions, formation, query), [questions, formation, query]);
-  const total = groups.reduce((count, group) => count + group.items.length, 0);
-  const resultCount = total === 0 ? 'Aucun résultat' : `${total} résultat${total > 1 ? 's' : ''}`;
-  const selected = faqTopics.find(topic => topic.id === formation);
+  const results = useRef<HTMLElement>(null);
+  const index = useMemo(() => createFaqIndex(questions), [questions]);
   const searching = Boolean(query.trim());
+  const filtered = Boolean(formation || searching);
+  const groups = useMemo(() => filtered ? searchFaqIndex(index, formation, query) : [], [index, filtered, formation, query]);
+  const featured = useMemo(() => Object.values(questions).flat().filter(item => item.featured), [questions]);
+  const catalogueSize = useMemo(() => new Set(Object.values(questions).flat().map(item => JSON.stringify([item.q, item.a]))).size, [questions]);
+  const total = groups.reduce((count, group) => count + group.items.length, 0);
+  const selected = faqTopics.find(topic => topic.id === formation);
+  const countLabel = total === 1 ? '1 réponse' : total + ' réponses';
+  const heading = searching ? (total ? 'Résultats de recherche' : 'Aucune réponse trouvée') : selected?.label ?? 'Par où commencer ?';
 
   useEffect(() => {
     function restore() {
@@ -34,60 +91,109 @@ export function FaqDirectory({ initialFormation, initialQuery, questions }: Prop
     return () => window.removeEventListener('popstate', restore);
   }, []);
 
-  function update(nextFormation: FaqTopic | undefined, nextQuery: string, push = false) {
-    setFormation(nextFormation);
-    setQuery(nextQuery);
-    const href = faqHref(nextFormation, nextQuery);
-    if (href === window.location.pathname + window.location.search) return;
-    if (push) window.history.pushState(null, '', href);
-    else window.history.replaceState(null, '', href);
+  function update(topic: FaqTopic | undefined, text: string, push: boolean, jump: boolean) {
+    setFormation(topic);
+    setQuery(text);
+    const href = faqHref(topic, text) + (jump ? '#reponses' : '');
+    if (href !== window.location.pathname + window.location.search + window.location.hash) {
+      if (push) window.history.pushState(null, '', href);
+      else window.history.replaceState(null, '', href);
+    }
+    if (jump) requestAnimationFrame(() => {
+      results.current?.focus({ preventScroll: true });
+      results.current?.scrollIntoView({ block: 'start' });
+    });
   }
 
+  const browse: Browse = (event, topic, text = '') => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    update(topic, text, true, true);
+  };
+
+  const schemaItems = searching ? [] : selected ? questions[selected.id] : featured;
   return <>
+    {!!schemaItems.length && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: schemaItems.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+    }) }} />}
     <header className={styles.hero}>
       <div className={styles.heroInner}>
-        <h1>Questions <em>fréquentes</em></h1>
-        <p>Retrouvez une réponse sur votre inscription, votre financement ou votre formation.</p>
-        <form action="/faq" method="get" role="search" aria-label="Rechercher dans la FAQ" className={styles.filter}
-          onSubmit={event => { event.preventDefault(); update(formation, query); }}>
-          <div className={styles.field}>
-            <label htmlFor="faq-search">Rechercher dans les questions et les réponses</label>
-            <div className={styles.searchBox}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" strokeLinecap="round" /></svg>
-              <input type="search" id="faq-search" name="q" value={query} onChange={event => update(formation, event.target.value)}
-                placeholder="CPF, hébergement, examen…" autoComplete="off" />
-            </div>
+        <div className={styles.heroCopy}>
+          <nav className={styles.crumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span>Questions fréquentes</span></nav>
+          <h1>Vos questions,<br /><em>nos réponses.</em></h1>
+          <p>Retrouvez les démarches, les conditions d’entrée et les informations pratiques pour votre formation.</p>
+          <form action="/faq#reponses" method="get" role="search" aria-label="Rechercher dans la FAQ" className={styles.searchBox}
+            onSubmit={event => { event.preventDefault(); update(formation, query, false, true); }}>
+            {formation && <input type="hidden" name="formation" value={formation} />}
+            <label htmlFor="faq-search" className="sr-only">{selected ? 'Rechercher dans la rubrique ' + selected.label : 'Rechercher parmi les ' + catalogueSize + ' réponses'}</label>
+            <PlanningIcon name="search" className={styles.searchIcon} />
+            <input id="faq-search" type="search" name="q" value={query} autoComplete="off" placeholder="Écrivez votre question…" onChange={event => update(formation, event.target.value, !query, false)} />
+            <button type="submit" className={styles.searchButton}><span>Rechercher</span><PlanningIcon name="arrow" /></button>
+          </form>
+          {searching && <a className={styles.jumpSearch} href="#reponses"
+            onClick={event => browse(event, formation, query)}>{total ? 'Voir ' + (total === 1 ? 'la réponse' : 'les ' + total + ' réponses') : 'Aucun résultat · Voir les options'} <span aria-hidden="true">↓</span></a>}
+          <div className={styles.shortcuts} aria-label="Accès rapides">{shortcuts.map(({ label, topic, query: text }) =>
+            <a key={label} href={faqHref(topic, text) + '#reponses'} onClick={event => browse(event, topic, text)}>{label}</a>)}</div>
+        </div>
+        <div className={styles.art}>
+          <div className={styles.artFrame}>
+            <Image src="/images/illustrations-2026/campus-accompagnement.webp" width={1536} height={1024}
+              alt="Une conseillère échange avec deux candidats autour de leur projet de formation." sizes="(max-width: 760px) 92vw, (max-width: 1440px) 40vw, 555px" priority />
           </div>
-          <div className={styles.field}>
-            <label htmlFor="faq-formation">Filtrer par formation</label>
-            <select id="faq-formation" name="formation" value={formation ?? ''} onChange={event => update(findFaqTopic(event.target.value), query, true)}>
-              <option value="">Toutes les formations et thématiques</option>
-              {families.map(family => <optgroup label={family} key={family}>
-                {faqTopics.filter(topic => topic.family === family).map(topic => <option key={topic.id} value={topic.id}>{topic.label}</option>)}
-              </optgroup>)}
-            </select>
-          </div>
-          <noscript><button type="submit">Rechercher</button></noscript>
-        </form>
+          <a className={styles.artLink} href="/contact#coordonnees"><span className={styles.onlineIcon}><PlanningIcon name="people" /></span>Parler à l’équipe<span aria-hidden="true">↗︎</span></a>
+        </div>
       </div>
     </header>
-    <section className={styles.results} aria-label="Résultats de la FAQ">
-      <div className={styles.resultsHeader}>
-        <h2 aria-live="polite" aria-atomic="true">{searching
-          ? `${resultCount}${selected ? ` · ${selected.label}` : ''}`
-          : selected?.label ?? 'Toutes les questions'}</h2>
-        {(searching || selected) && <a href="/faq" onClick={event => {
-          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          event.preventDefault(); update(undefined, '', true);
-        }}>{searching ? 'Réinitialiser la recherche' : 'Effacer le filtre'} <span aria-hidden="true">×</span></a>}
-      </div>
-      {!groups.length && <p className={styles.empty}>Essayez un autre mot, comme « inscription » ou « financement ».{selected && ' Vous pouvez aussi choisir une autre formation.'}</p>}
-      {groups.map(({ topic, items }) => selected
-        ? <FAQ key={topic.id} theme="gold" items={items} />
-        : <details key={`${topic.id}-${searching ? 'search' : 'all'}`} className={styles.group} open={searching || topic.id === 'general'}>
-          <summary><span>{topic.label}</span><small>{items.length} question{items.length > 1 ? 's' : ''}</small><i aria-hidden="true" /></summary>
+
+    <div className={styles.directory}>
+      <aside className={styles.sidebar} aria-label="Parcourir la FAQ">
+        <h2>Par démarche</h2>
+        <nav className={styles.sideNav} aria-label="Questions par démarche">
+          {practicalTopics.map(({ id, label, icon }) => <a key={id} href={faqHref(id) + '#reponses'} onClick={event => browse(event, id)}
+            aria-current={formation === id ? 'page' : undefined}><PlanningIcon name={icon} /><span>{label}</span></a>)}
+        </nav>
+        <form action="/faq#reponses" method="get" className={styles.topicFilter} onSubmit={event => {
+          event.preventDefault();
+          const choice = new FormData(event.currentTarget).get('formation');
+          update(findFaqTopic(String(choice ?? '')), query, true, true);
+        }}>
+          {query && <input type="hidden" name="q" value={query} />}
+          <label htmlFor="faq-formation">Filtrer par rubrique</label>
+          <div><select id="faq-formation" name="formation" key={formation ?? 'all'} defaultValue={formation ?? ''}>
+            <option value="">Toutes les rubriques</option>
+            {[...new Set(faqTopics.map(topic => topic.family))].map(family => <optgroup key={family} label={family}>
+              {faqTopics.filter(topic => topic.family === family).map(topic => <option key={topic.id} value={topic.id}>{topic.label}</option>)}
+            </optgroup>)}
+          </select><button type="submit" aria-label="Afficher les réponses de la rubrique"><PlanningIcon name="arrow" /></button></div>
+        </form>
+        <a className={styles.byCourse} href="#par-formation"><PlanningIcon name="book" /> Questions par formation <span aria-hidden="true">↓</span></a>
+      </aside>
+
+      <section ref={results} id="reponses" tabIndex={-1} aria-labelledby="faq-results-title" className={styles.results}>
+        <div className={styles.resultsHead}>
+          <div><h2 id="faq-results-title">{heading}</h2>
+            <p className={styles.summaryText} aria-live="polite" aria-atomic="true">{filtered ?
+              countLabel + (searching ? ' pour « ' + query.trim() + ' »' + (selected ? ' · ' + selected.label : '') : '') :
+              'Une première sélection parmi nos ' + catalogueSize + ' réponses.'}</p>
+          </div>
+          {filtered && <a className={styles.reset} href="/faq#reponses" onClick={event => browse(event)}>Tout effacer <span aria-hidden="true">×</span></a>}
+        </div>
+
+        {!filtered && <FAQ theme="gold" items={featured} />}
+        {filtered && !total && <div className={styles.empty}>
+          <span className={styles.emptyIcon}><PlanningIcon name="search" /></span>
+          <p>Essayez un mot plus court, comme « devis », « logement » ou « examen ».</p>
+          {selected && <a href={faqHref(undefined, query) + '#reponses'} onClick={event => browse(event, undefined, query)}>Chercher dans toute la FAQ <span aria-hidden="true">→</span></a>}
+          <a href="/contact#demande">Poser ma question à l’équipe <span aria-hidden="true">↗︎</span></a>
+        </div>}
+        {groups.map(({ topic, items }) => <div key={topic.id} className={styles.matchGroup}>
+          {!selected && <h3>{topic.label}</h3>}
           <FAQ theme="gold" items={items} />
-        </details>)}
-    </section>
+        </div>)}
+        {!filtered && <a className={styles.textLink} href="#par-formation">Chercher dans ma formation <span aria-hidden="true">↓</span></a>}
+      </section>
+    </div>
+    <DirectoryCards browse={browse} />
   </>;
 }

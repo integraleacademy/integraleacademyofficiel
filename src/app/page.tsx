@@ -13,6 +13,7 @@ import { CampusSection } from '@/components/CampusSection';
 import { GoogleReviewsSection } from '@/components/GoogleReviewsSection';
 import { listPublicGoogleReviews } from '@/lib/google-reviews-data';
 import { HomePageAnimations } from '@/components/HomePageAnimations';
+import { LaunchWelcome } from '@/components/LaunchWelcome';
 import { SecurityTrainingComparisonModal } from '@/components/SecurityTrainingComparisonModal';
 import { SecurityTrainingGrid } from '@/components/SecurityTrainingGrid';
 import { VtcTrainingCard } from '@/components/VtcTrainingCard';
@@ -36,6 +37,8 @@ const proofItems = [
   ['2 centres', 'Côte d’Azur · Paris'],
 ] as const;
 
+const welcomeEndsAt = Date.parse('2027-01-01T00:00:00+01:00');
+
 export default async function Home() {
   const [sessions, googleReviews] = await Promise.all([listSessions(), listPublicGoogleReviews()]);
   const securityHighlights = createHomeSecurityHighlights(sessions);
@@ -52,7 +55,7 @@ export default async function Home() {
                   <a key={centre.id} href={`#centre-${centre.planningKey}`}>{centre.shortName}</a>
                 ))}
               </nav>
-              <h1 id="home-hero-title" data-home-hero-item>Votre futur métier mérite une formation <em>à la hauteur</em></h1>
+              <h1 id="home-hero-title" tabIndex={-1} data-home-hero-item>Votre futur métier mérite une formation <em>à la hauteur</em></h1>
               <p data-home-hero-item><strong>Faites le premier pas vers votre futur métier !</strong> Que vous souhaitiez apprendre un nouveau métier, préparer un diplôme en alternance ou mettre à jour vos connaissances, notre équipe vous accompagne dans toutes vos démarches.</p>
               <CompactGoogleRating href="#avis-google" />
               <HomeHeroFamilyLinks />
@@ -61,6 +64,7 @@ export default async function Home() {
                 <span>Financements possibles</span>
                 <span>École fondée en 2018</span>
               </div>
+              {Date.now() < welcomeEndsAt && <LaunchWelcome endsAt={welcomeEndsAt} />}
             </div>
             <HomeHeroIllustrations />
           </HomeHeroComposition>
