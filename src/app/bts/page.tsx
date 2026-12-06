@@ -28,7 +28,7 @@ export default function BtsPage() {
       artwork={originalArtwork['bts-ndrc-parcours']}
       actions={[{ label: 'Découvrir les sept BTS', href: '#formations-bts' }, { label: 'Déposer ma candidature', href: ADMISSIONS_URL }]}
     />
-    <section id="formations-bts" aria-labelledby="catalogue-bts-title" className={styles.catalogue}>
+    <section id="formations-bts" aria-labelledby="catalogue-bts-title" className={styles.catalogue} tabIndex={-1}>
       <div className={`page-container ${styles.directory}`}>
         <header className={styles.catalogueHeading}>
           <h2 id="catalogue-bts-title">Quel BTS <em>vous correspond&nbsp;?</em></h2>
@@ -39,10 +39,10 @@ export default function BtsPage() {
         </header>
         <nav className={styles.directoryLinks} aria-label="Accès aux BTS par domaine">
           {btsHighlights.map((bts) => (
-            <a key={bts.visual} href={`#bts-${bts.visual}`} className={identity.identity} data-bts={bts.visual}>
+            <Link key={bts.visual} href={`#bts-${bts.visual}`} className={identity.identity} data-bts={bts.visual}>
               <span className={styles.directoryCode}>{bts.shortTitle}<span aria-hidden="true">↓</span></span>
               <span className={styles.domain}>{bts.category}</span>
-            </a>
+            </Link>
           ))}
         </nav>
       </div>
@@ -70,7 +70,7 @@ export default function BtsPage() {
                   <Link href={bts.slug} className={styles.discover} data-academy-action="training">
                     Découvrir le {bts.shortTitle} <PlanningIcon name="arrow" />
                   </Link>
-                  <a href="#formations-bts" className={styles.back}>Tous les BTS <span aria-hidden="true">↑</span></a>
+                  <Link href="#formations-bts" className={styles.back}>Tous les BTS <span aria-hidden="true">↑</span></Link>
                 </div>
               </div>
               <Link href={bts.slug} className={styles.bandArt} aria-label={`Voir la fiche du ${bts.shortTitle}`}>

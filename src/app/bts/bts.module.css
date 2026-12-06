@@ -128,7 +128,8 @@
 .funding { display: inline-block; margin-top: 1.5rem; font-weight: 700; text-decoration: underline; text-underline-offset: .25rem; }
 .catalogue :is(a, button):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .catalogue :is(.discover, .compare):focus-visible { outline-color: var(--band-ink, rgb(var(--text-main))); }
-.band:focus-visible { outline: none; }
+.band:focus-visible, .catalogue:focus-visible { outline: none; }
+.catalogue:focus-visible .catalogueHeading h2 { outline: 2px solid currentColor; outline-offset: 4px; }
 .band:focus-visible .bandCode { width: fit-content; outline: 2px solid currentColor; outline-offset: 4px; }
 
 @media (hover: hover) {
