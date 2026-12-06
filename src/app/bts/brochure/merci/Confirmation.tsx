@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Fireworks } from './Fireworks';
 import styles from './merci.module.css';
 
-export function Confirmation({ programme }: { programme: string }) {
+export function Confirmation({ programme, applicationUrl }: { programme: string; applicationUrl: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const [remaining, setRemaining] = useState(10);
@@ -31,10 +31,11 @@ export function Confirmation({ programme }: { programme: string }) {
     <div className={styles.content}>
       <div className={styles.seal} aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none"><path d="m7 16 6 6 13-14" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg></div>
       <p className={styles.kicker}>{programme} · Brochure 2027</p>
-      <h1 id="brochure-thanks" tabIndex={-1} ref={title}>Merci <em>!</em></h1>
-      <h2>Nous avons bien reçu votre demande.</h2>
-      <p>Vous allez recevoir un e-mail d’Aurélie avec votre brochure et les informations pour préparer votre rentrée.</p>
-      <a href="/dossiersbts" className={styles.button}>Accéder aux brochures <span aria-hidden="true">→</span></a>
+      <h1 id="brochure-thanks" tabIndex={-1} ref={title}>Vous allez bientôt recevoir <em>par mail</em> toutes les informations concernant notre formation.</h1>
+      <div className={styles.actions}>
+        <a href={applicationUrl} className={styles.button}>Compléter mon dossier de préinscription <span aria-hidden="true">→</span></a>
+        <a href="/dossiersbts" className={styles.gallery}>Accéder aux brochures</a>
+      </div>
     </div>
     <p className={styles.timer}>Ouverture de la galerie dans <b>{remaining} s</b></p>
   </dialog>;
