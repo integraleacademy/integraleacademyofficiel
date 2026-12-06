@@ -1,3 +1,4 @@
+import { AdmissionTimeline } from '@/components/AdmissionTimeline';
 import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
 import { btsLearningArtwork } from '@/data/btsIllustrations';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
@@ -139,7 +140,36 @@ function SsiapFinalCta(){return <section className="page-container py-16"><div c
 function SsiapMobileBar(){return <div className="fixed inset-x-3 bottom-20 z-30 grid grid-cols-2 gap-2 rounded-2xl border border-academy-line bg-white/95 p-2 shadow-card backdrop-blur md:hidden"><a href={cassandre.phoneHref} className="rounded-full bg-academy-ink px-3 py-3 text-center text-sm font-black text-white">Appeler</a><a href={ssiapConfig.programPdf} className="rounded-full bg-academy-gold px-3 py-3 text-center text-sm font-black text-academy-gold-text">Recevoir le programme</a></div>}
 
 function ApsFundingGeneric({f,slug}:{f:typeof formations[number];slug:string}){return <ApsSection eyebrow="Budget" title={<>Tarif et <Highlight>financement</Highlight></>}><div className="grid gap-5 lg:grid-cols-[1fr_.75fr]"><div className="reveal rounded-[2rem] border border-academy-line bg-academy-elevated p-6 shadow-card sm:p-8"><p className="text-sm font-black uppercase tracking-[.2em] text-academy-gold">Tarif</p><p className="mt-2 text-4xl font-black sm:text-5xl">{f.price || 'Sur devis'}</p><div className="mt-6 grid gap-3 sm:grid-cols-2">{[f.financing,'Accompagnement admissions','Conseiller dédié','Devis personnalisé'].map(x=><p key={x} className="rounded-2xl bg-academy-bg p-4 font-bold text-academy-muted">✓ {x}</p>)}</div><div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><Button href={`/contact?formation=${trainingContactSlug(slug)}&objet=financement`}>Étudier mon financement</Button><Button href="tel:0422470768" variant="secondary">Appeler</Button></div></div><div className="reveal rounded-[2rem] border border-blue-200 bg-blue-50 p-6 shadow-soft"><p className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-black uppercase tracking-[.16em] text-blue-700 ring-1 ring-blue-100">Financement</p><h3 className="mt-4 text-2xl font-black">Un dossier vérifié avec vous</h3><p className="mt-4 text-lg font-bold leading-8 text-academy-muted">Nous faisons le point sur votre situation, les dates disponibles, les prérequis et les solutions de financement possibles avant de finaliser votre inscription.</p></div></div></ApsSection>}
-function ApsEnrollmentShowcaseGeneric({f,slug}:{f:typeof formations[number];slug:string}){const contactSlug=trainingContactSlug(slug);return <section className="relative isolate overflow-hidden bg-[linear-gradient(135deg,#111111,#263752_60%,#151515)] px-4 py-14 text-white md:py-20"><div className="absolute inset-0 -z-10 opacity-70"><div className="absolute -left-20 top-12 h-72 w-72 rounded-full bg-academy-gold/25 blur-3xl"/><div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-white/10 blur-3xl"/></div><div className="page-container"><div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between"><div><span className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-black text-academy-gold shadow-soft backdrop-blur">Inscription & financement</span><h2 className="mt-4 text-3xl font-black tracking-tight md:text-5xl">Inscription en <Highlight>5 étapes</Highlight></h2><p className="mt-4 max-w-3xl text-base leading-8 text-stone-200 md:text-lg">Nous vous accompagnons depuis le premier échange jusqu’à la validation du dossier et au démarrage de votre formation.</p></div><div className="flex shrink-0 flex-wrap gap-3"><a href="tel:0422470768" className="inline-flex items-center justify-center rounded-full bg-academy-gold px-5 py-3 text-center text-sm font-black text-academy-ink shadow-gold transition hover:-translate-y-0.5">Appeler</a><a href={`/contact?formation=${contactSlug}`} className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-center text-sm font-black text-academy-ink ring-1 ring-academy-line transition hover:-translate-y-0.5">Demander un devis</a></div></div><div className="rounded-[2rem] bg-white/95 p-5 text-academy-ink shadow-[0_28px_90px_rgba(0,0,0,.28)] ring-1 ring-white/20 sm:p-6 md:p-7"><div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">{['Échange téléphonique','Vérification des prérequis','Financement et devis','Finalisation du dossier','Validation et démarrage'].map((title,index)=><article key={title} className="flex h-full min-h-[18rem] flex-col rounded-[1.5rem] border border-academy-line bg-gradient-to-b from-white to-academy-bg/80 p-6 shadow-soft"><span className="grid h-12 w-12 place-items-center rounded-full bg-academy-ink text-sm font-black text-academy-gold">{String(index+1).padStart(2,'0')}</span><h4 className="mt-5 text-lg font-black leading-6 text-academy-ink">{title}</h4><p className="mt-4 flex-1 text-sm font-semibold leading-7 text-academy-muted">{index===0?'Nous faisons le point sur votre projet, vos disponibilités et la formation visée.':index===1?f.prerequisites:index===2?f.financing:index===3?'Nous vérifions les pièces, la session, le lieu et les modalités pratiques.':'Votre inscription est confirmée et vous recevez les informations pour préparer l’entrée en formation.'}</p></article>)}</div></div></div></section>}
+function ApsEnrollmentShowcaseGeneric({ f, slug }: { f: typeof formations[number]; slug: string }) {
+  const contactSlug = trainingContactSlug(slug);
+  const steps = [
+    { title: 'Échange téléphonique', description: 'Nous faisons le point sur votre projet, vos disponibilités et la formation visée.' },
+    { title: 'Vérification des prérequis', description: f.prerequisites },
+    { title: 'Financement et devis', description: f.financing },
+    { title: 'Finalisation du dossier', description: 'Nous vérifions les pièces, la session, le lieu et les modalités pratiques.' },
+    { title: 'Validation et démarrage', description: 'Votre inscription est confirmée et vous recevez les informations pour préparer l’entrée en formation.' },
+  ];
+  return <section id="inscription-financement" className="relative isolate overflow-hidden bg-[linear-gradient(135deg,#111111,#263752_60%,#151515)] px-4 py-14 text-white md:py-20">
+    <div className="absolute inset-0 -z-10 opacity-70">
+      <div className="absolute -left-20 top-12 h-72 w-72 rounded-full bg-academy-gold/25 blur-3xl" />
+      <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
+    </div>
+    <div className="page-container">
+      <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div>
+          <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-black text-academy-gold shadow-soft backdrop-blur">Inscription &amp; financement</span>
+          <h2 className="mt-4 text-3xl font-black tracking-tight md:text-5xl">Inscription en <Highlight>5 étapes</Highlight></h2>
+          <p className="mt-4 max-w-3xl text-base leading-8 text-stone-200 md:text-lg">Nous vous accompagnons depuis le premier échange jusqu’à la validation du dossier et au démarrage de votre formation.</p>
+        </div>
+        <div className="flex shrink-0 flex-wrap gap-3">
+          <a href="tel:0422470768" className="inline-flex items-center justify-center rounded-full bg-academy-gold px-5 py-3 text-center text-sm font-black text-academy-ink shadow-gold transition hover:-translate-y-0.5">Appeler</a>
+          <a href={`/contact?formation=${contactSlug}`} className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-center text-sm font-black text-academy-ink ring-1 ring-academy-line transition hover:-translate-y-0.5">Demander un devis</a>
+        </div>
+      </div>
+      <AdmissionTimeline steps={steps} />
+    </div>
+  </section>;
+}
 
 const apsMissions = [
   ['👁️', 'Surveillance générale', 'Observer, prévenir et sécuriser les personnes et les biens.'],

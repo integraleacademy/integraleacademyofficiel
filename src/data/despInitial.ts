@@ -16,11 +16,11 @@ export const despFinancingCards = [
 ];
 
 export const despEnrollmentSteps = [
-  'Entretien avec un conseiller',
-  'Vérification des prérequis',
-  'Étude du projet de création, reprise ou évolution',
-  'Validation du financement',
-  'Confirmation de l’inscription et accès à la plateforme',
+  { title: 'Entretien avec un conseiller' },
+  { title: 'Vérification des prérequis', description: 'Votre conseiller examine avec vous les conditions d’entrée et les justificatifs à fournir.' },
+  { title: 'Étude du projet de création, reprise ou évolution', description: 'Vous présentez l’entreprise que vous souhaitez créer ou reprendre, ou les responsabilités que vous visez.' },
+  { title: 'Validation du financement', description: 'Vous faites le point avec votre conseiller sur la prise en charge ou le règlement de la formation.' },
+  { title: 'Confirmation de l’inscription et accès à la plateforme', description: 'Une fois votre inscription confirmée, vous accédez aux cours à distance.' },
 ];
 
 export const despOutcomes = [

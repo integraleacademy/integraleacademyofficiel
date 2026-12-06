@@ -31,9 +31,11 @@ test('le parcours inscription APS devient une section dédiée après les dates 
 });
 
 test('les étapes, les actions de financement et les solutions ont des espaces indépendants', () => {
-  for (const area of ['intro', 'steps', 'funding', 'fundingActions']) {
+  for (const area of ['intro', 'funding', 'fundingActions']) {
     assert.ok(enrollmentSection.includes('editorial.' + area));
   }
+  assert.match(enrollmentSection, /<AdmissionTimeline\b/);
+  assert.ok(enrollmentSection.indexOf('<AdmissionTimeline') < enrollmentSection.indexOf('editorial.funding'));
   assert.match(enrollmentSection, /<TrainingFundingOptions options=\{financingOptions\}/);
   assert.ok(enrollmentSection.indexOf('editorial.fundingActions') < enrollmentSection.indexOf('<TrainingFundingOptions'));
   for (const area of ['options', 'optionGrid']) assert.ok(fundingOptionsSection.includes('editorial.' + area));

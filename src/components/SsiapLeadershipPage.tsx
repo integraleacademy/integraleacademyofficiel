@@ -65,7 +65,7 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
   const registration = (session?: TrainingDatesPricingSession) => session ? ssiapRegistrationHref(session, undefined, level) : contact('prochaines dates');
   const admissionSteps = [
     { title: 'Échange avec un conseiller', description: null },
-    { title: team ? 'Justificatifs SSIAP 1 et expérience' : 'Vérification de la voie d’accès', description: <a href="#admission">Consulter les prérequis →</a> },
+    { title: team ? 'Justificatifs SSIAP 1 et expérience' : 'Vérification de la voie d’accès', action: <a href="#admission">Consulter les prérequis →</a> },
     { title: 'Vérification du secourisme', description: 'Préparez votre attestation en cours de validité.' },
     { title: 'Dossier et financement', description: 'Demandez un devis pour votre dossier.' },
     { title: 'Confirmation de l’inscription', description: 'L’équipe vous confirme votre entrée en formation.' },

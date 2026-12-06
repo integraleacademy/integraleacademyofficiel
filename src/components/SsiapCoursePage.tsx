@@ -10,6 +10,7 @@ import compactHeroStyles from '@/components/CompactHero.module.css';
 import { serializeCourseJsonLd } from '@/lib/seo';
 import Link from 'next/link';
 import { EnrollmentContact } from './EnrollmentContact';
+import { AdmissionTimeline } from './AdmissionTimeline';
 
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
 import { TrainingSectionNavigation } from '@/components/TrainingSectionNavigation';
@@ -244,16 +245,9 @@ export function SsiapCoursePage({ config, sessions = [], datesSection }: {
 
 
       <Section id="admission" eyebrow="Admission" title="Les conditions d’accès, vérifiées avant l’inscription" intro="Chaque justificatif est contrôlé pour vous orienter vers le bon parcours et sécuriser votre entrée en formation." tone="paper">
-        <div className="grid gap-4 md:grid-cols-2">
-          {config.prerequisites.map((item, index) => (
-            <article key={item.title} className="rounded-[1.7rem] border border-academy-line bg-white p-5 shadow-soft">
-              <div className="flex items-start gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-red-100 font-black text-red-700">{index + 1}</span>
-                <div><h3 className="text-xl font-black">{item.title}</h3><p className="mt-2 leading-7 text-academy-muted">{item.text}</p>{index === 0 && <EnrollmentContact />}</div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <AdmissionTimeline eyebrow="Avant la formation" title="Votre dossier" accent="d’inscription"
+          steps={config.prerequisites.map(({ title, text }) => ({ title, description: text }))}
+          firstAction={<EnrollmentContact />} />
         <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-[1.7rem] border border-red-200 bg-red-50 p-5 sm:flex-row sm:items-center">
           <div><p className="font-black text-red-950">Vous ne savez pas si vos justificatifs sont suffisants ?</p><p className="mt-1 text-sm font-semibold leading-6 text-red-900">Envoyez votre dossier : l’équipe vérifie votre situation avant tout engagement.</p></div>
           <CTA href={contactHref(config, 'verification des prérequis')} variant="light">Vérifier mes prérequis</CTA>

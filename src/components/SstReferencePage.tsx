@@ -232,7 +232,11 @@ export function SstReferencePage({ sessions }: { sessions: TrainingDatesPricingS
       dates={<TrainingDatesPricingSection compact showCompactBenefits eyebrow="07 — Dates & tarifs" assessmentLabel="Évaluation" sessions={sessions} seatCapacity={10} defaultPrice="Tarif sur devis" defaultLocation="Puget-sur-Argens" priceDescription="Formation initiale SST · 2 jours · 14 heures · Habilitation INRS H34836/2020/SST-1/O/07" registrationHref={sessionHref} benefits={['Employeur / OPCO', 'Financement personnel', 'Parcours sécurité', 'Conseiller dédié']} priceAction={{ href: contactHref('financement SST'), label: 'Étudier mon financement →' }} emptyAction={{ href: contactHref('alerte planning SST'), label: 'Recevoir les prochaines dates →' }} />}
       enrollment={<>
         <TrainingEnrollmentSection number="08" title="Votre inscription au SST" intro="Modalités selon votre projet et les disponibilités."
-          steps={['Échange avec un conseiller', 'Étude du besoin et du financement', 'Devis et dates de formation']}
+          steps={[
+            { title: 'Échange avec un conseiller' },
+            { title: 'Étude du besoin et du financement', description: 'Précisez si la demande vous concerne ou si vous souhaitez former une équipe. Votre conseiller étudie avec vous les financements possibles.' },
+            { title: 'Devis et dates de formation', description: 'L’équipe vous propose un devis et vous indique les disponibilités pour les deux jours de formation.' },
+          ]}
           registration={{ href: sessionHref(next), label: 'Demander un devis' }}
           fundingTitle="Simulez votre reste à charge" fundingNote={<><p>Conseiller dédié</p><p>Si le SST est intégré à un parcours sécurité, l’équipe vérifie avec vous les financements possibles (CPF selon éligibilité, France Travail selon accord). Estimez le montant restant après vos aides et votre CPF.</p></>}
           funding={{ href: contactHref('financement SST'), label: 'Étudier mon financement →' }}

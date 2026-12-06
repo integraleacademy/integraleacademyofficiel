@@ -26,7 +26,6 @@ import { TrainingReferencePage, TrainingReferenceHero } from '@/components/Train
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
 import { btsHeroArtwork, btsMissionArtwork, btsPracticeArtwork } from '@/data/btsIllustrations';
 import { btsMosArtwork } from '@/data/btsMosArtwork';
-import { homeEditorialArtwork } from '@/data/siteIllustrations';
 import { btsExpandedCourses } from '@/data/btsExpanded';
 import { serializeCourseJsonLd } from '@/lib/seo';
 import identity from './BtsIdentity.module.css';
@@ -286,7 +285,7 @@ export function BtsReferencePage({ training }: { training: BtsTrainingHighlight 
     <section id="admission" aria-labelledby="titre-candidature-bts" className={`${styles.section} ${styles.admission}`}>
       <div className={styles.container}>
         <BtsAdmissionChoices code={code} shortName={shortName} applicationUrl={applicationUrl} parcoursup={parcoursup} phone={phone} email={email} />
-        <AcademicAdmissionSteps steps={admissionSteps(Boolean(parcoursup))} timelineArtwork={homeEditorialArtwork.campus}
+        <AcademicAdmissionSteps steps={admissionSteps(Boolean(parcoursup))}
           firstAction={<AdmissionsLink href={applicationUrl}>Candidater</AdmissionsLink>} />
         <Disclosure title="Les conditions d’admission et d’alternance">
           <p>Le BTS est accessible après un baccalauréat ou un titre équivalent, sous réserve de l’étude de votre dossier.</p><List items={course.admission} />

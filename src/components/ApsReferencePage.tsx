@@ -1,5 +1,6 @@
 import { informationRequestHref } from '@/lib/contact-request';
 import { EnrollmentContact } from './EnrollmentContact';
+import { AdmissionTimeline } from './AdmissionTimeline';
 import { TrainingPracticeCards } from './TrainingPracticeCards';
 import { TrainingFundingOptions } from './TrainingFundingOptions';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
@@ -342,16 +343,10 @@ export function ApsReferencePage({ sessions }: { sessions: any[] }) {
               </div>
               <CTA href={apsRegistrationFormUrl} variant="gold">Commencer mon inscription →</CTA>
             </header>
-            <ol className={editorial.steps}>
-              {enrollmentSteps.map(([number, title, text]) => (
-                <li key={number}><span className={editorial.stepNumber}>{number}</span>
-                  <div><h3>{title}</h3>{text && <p>{text}</p>}
-                    {number === '01' && <EnrollmentContact />}
-                    {number === '03' && <a href={identityNumeriqueUrl} target="_blank" rel="noopener noreferrer">Créer mon Identité Numérique →</a>}
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <AdmissionTimeline firstAction={<EnrollmentContact />} steps={enrollmentSteps.map(([number, title, description]) => ({
+              title, description,
+              action: number === '03' && <a href={identityNumeriqueUrl} target="_blank" rel="noopener noreferrer">Créer mon Identité Numérique →</a>,
+            }))} />
             <article className={editorial.funding}>
               <div className={editorial.fundingTitle}><p className={editorial.kicker}>Votre financement</p>
                 <h3>Préparez votre financement</h3>

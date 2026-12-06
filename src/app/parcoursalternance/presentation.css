@@ -7,9 +7,9 @@
 }
 /* Restore the reference typography and spacing inside the course only. */
 .parcours-alternance,
-.parcours-alternance *,
-.parcours-alternance *::before,
-.parcours-alternance *::after {
+.parcours-alternance :where(:not([data-admission-timeline], [data-admission-timeline] *)),
+.parcours-alternance :where(:not([data-admission-timeline], [data-admission-timeline] *))::before,
+.parcours-alternance :where(:not([data-admission-timeline], [data-admission-timeline] *))::after {
   all: revert;
 }
 .parcours-alternance {
@@ -645,42 +645,6 @@
   font-size: 12px;
   color: var(--muted);
 }
-.parcours-alternance .next-steps {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 100px;
-}
-.parcours-alternance .next-steps ol {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.parcours-alternance .next-steps li {
-  display: flex;
-  gap: 20px;
-  border-bottom: 1px solid var(--line);
-  padding: 0 0 25px;
-  margin: 0 0 25px;
-}
-.parcours-alternance .next-steps li > span {
-  font-size: 12px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.parcours-alternance .next-steps h3 {
-  font-size: 21px;
-  margin-bottom: 10px;
-}
-.parcours-alternance .next-steps p {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 0;
-}
 .parcours-alternance .mobile-apply {
   display: none;
 }
@@ -710,8 +674,7 @@
   }
   .parcours-alternance .section-heading,
   .parcours-alternance .funding-grid,
-  .parcours-alternance .calendar-section,
-  .parcours-alternance .next-steps {
+  .parcours-alternance .calendar-section {
     gap: 45px;
   }
   .parcours-alternance .courses {
@@ -783,8 +746,7 @@
   }
   .parcours-alternance .section-heading,
   .parcours-alternance .funding-grid,
-  .parcours-alternance .calendar-section,
-  .parcours-alternance .next-steps {
+  .parcours-alternance .calendar-section {
     grid-template-columns: 1fr;
     gap: 30px;
   }
