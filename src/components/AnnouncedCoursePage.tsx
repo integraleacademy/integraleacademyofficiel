@@ -1,8 +1,7 @@
 import { BachelorReferencePage } from './BachelorReferencePage';
 import { TrainingPresentationFilm } from './TrainingPresentationFilm';
-import Image from 'next/image';
 import Link from 'next/link';
-import { professionalTitleApplicationUrl, SEPTEMBER_INTAKE, titleAdmissionsContact } from '@/data/admissions';
+import { higherStudyAdmissionAction, professionalTitleApplicationUrl, SEPTEMBER_INTAKE, titleAdmissionsContact } from '@/data/admissions';
 import { contactInfo, MASTER_CAMPUSES, PARIS_ADDRESS, PARIS_LANDMARK, PUGET_ADDRESS } from '@/data/locations';
 import { upcomingCourseName, upcomingCourseSlug, type UpcomingCourse, type UpcomingFamily } from '@/data/upcoming-trainings';
 import { announcedCourseContent, type CourseContent } from '@/data/announced-course-content';
@@ -10,36 +9,33 @@ import { announcedCourseArt } from '@/data/announced-course-art';
 import { programmeIllustrations } from '@/data/programme-illustrations';
 import { AnnouncedCourseJourney } from './AnnouncedCourseJourney';
 import { listPublicGoogleReviews } from '@/lib/google-reviews-data';
-import { TrainingReferencePage, TrainingReferenceHero, TrainingCourseSections, TrainingReferenceCampus, TrainingReferenceContact, TrainingReferenceMobileBar } from './TrainingReferenceLayout';
+import { TrainingReferencePage, TrainingReferenceHero, TrainingCourseSections, TrainingReferenceCampus } from './TrainingReferenceLayout';
 import { TrainingEditorialSection as Section } from './TrainingEditorialSection';
 import { TrainingSectionNavigation, type TrainingSectionNavigationItem } from './TrainingSectionNavigation';
 import { TrainingMissionCards } from './TrainingMissionCards';
 import { AnnouncedCoursePractice } from './AnnouncedCoursePractice';
-import { TrainingExamExperience, TrainingOfficialReferences } from './ApsExperienceSections';
-import { TrainingProgramExplorer } from './TrainingProgramExplorer';
+import { TrainingOfficialReferences } from './ApsExperienceSections';
+import { HigherStudyProgram, HigherStudyAlternance, HigherStudyExam } from './HigherStudySections';
 import { AcademicSummary, ApprenticeshipFundingCard, Heading } from './AcademicCourseLayout';
 import { AnnouncedCourseAdmissions } from './AnnouncedCourseAdmissions';
 import { AcademicAdmissionMobileActions } from './AcademicAdmissionsSection';
 import { ProfessionalTitleProgram, ProfessionalTitleExam, ProfessionalTitleAlternance } from './ProfessionalTitleSections';
-import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import academic from './BtsMosExperience.module.css';
 import { CourseTeamBanner } from './CourseTeamBanner';
 import { GoogleReviewsSection } from './GoogleReviewsSection';
 import { FaqDirectoryLink } from './FaqDirectoryLink';
 import styles from './AnnouncedCoursePage.module.css';
-import experience from './ApsExperience.module.css';
 
 const chapters: readonly TrainingSectionNavigationItem[] = [
   { label: 'Métier', href: '#metier' },
-  { label: 'Immersion', href: '#pratique' },
   { label: 'Programme', href: '#programme' },
+  { label: 'Immersion', href: '#pratique' },
   { label: 'Examen', href: '#examen' },
   { label: 'La rentrée', href: '#dates-tarifs' },
   { label: 'Candidature', href: '#admission' },
   { label: 'Débouchés', href: '#debouches' },
   { label: 'FAQ', href: '#questions-frequentes' },
 ];
-const titleChapters = [chapters[0], chapters[2], chapters[1], ...chapters.slice(3)];
 const fireRegulation = 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049957989/';
 const academicReviews = { headingId: 'avis-ecole-titre', eyebrow: 'Avis Google sur l’école', title: 'Leur expérience chez Intégrale Academy', sourceLabel: 'Consulter les avis de l’école sur Google', empty: 'Découvrez les témoignages des stagiaires sur la fiche Google de l’école.' };
 
@@ -87,13 +83,13 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
   const project = detail.project;
   const jobNames = [...new Set([...(course.jobs ?? []), ...detail.jobs].map(job => job.replace(/\.$/, '')))];
   const tp = family.id === 'titres-professionnels';
-  const applicationUrl = tp ? professionalTitleApplicationUrl(name) : undefined;
   const curriculum = detail.curriculum;
   const images = announcedCourseArt[course.anchorId];
   const reviews = await listPublicGoogleReviews();
   const references = <References family={family} course={course} detail={detail} />;
   if (family.id === 'bachelors') return <BachelorReferencePage course={course} detail={detail} images={images} jobs={jobNames}
     campus={<Campus detail={detail} />} references={references} reviews={<GoogleReviewsSection reviews={reviews} copy={academicReviews} />} />;
+  const action = tp ? { href: professionalTitleApplicationUrl(name), label: 'Candidater', mobileLabel: 'Je candidate' } : higherStudyAdmissionAction(course.anchorId);
   const shortName = tp ? ({ PAIE: 'Gestionnaire de paie', RH: 'Assistant RH', SAMA: 'Secrétariat médical', CAGA: 'Accueil administratif', OVT: 'Vidéoprotection' } as Record<string, string>)[detail.mark] || name : `Mastère ${course.tabLabel}`;
   return <TrainingReferencePage theme={detail.theme} className={styles.course}>
     <div className={academic.page}><TrainingReferenceHero id={course.anchorId} badge={`${family.singular} · ${detail.level}`} extendedCopy={name.length > 44}
@@ -101,8 +97,8 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
       title={family.singular} tagline={detail.tagline} description={<><p>{course.description}</p>
         {course.certificationStatus && <p className={styles.instruction}>{course.certificationStatus}</p>}</>}
       illustration={images.hero} caption={detail.missions[0][0]}
-      primaryAction={applicationUrl ? { href: applicationUrl, label: 'Candidater', newTab: true } : { href: '#admission', label: 'Candidature en alternance' }}
-      secondaryAction={tp ? { href: '#programme', label: 'Découvrir le programme' } : { href: contactInfo.phoneHref, label: `Appeler le ${contactInfo.phone}` }}>
+      primaryAction={{ href: action.href, label: action.label, newTab: action.href.startsWith('https://') }}
+      secondaryAction={{ href: '#programme', label: 'Découvrir le programme' }}>
       <AcademicSummary name={name} lead="0 €" caption={<>de frais de scolarité<br />pour l’apprenti</>}
         facts={[['La rentrée', SEPTEMBER_INTAKE, 'en alternance'], ['Le lieu', venue, tp ? 'En présentiel sur la Côte d’Azur' : 'Deux campus au choix'],
           ['Le programme', `${detail.units.length} blocs`, detail.rncp ? `RNCP${detail.rncp}` : detail.level]]}>
@@ -111,47 +107,30 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
     </TrainingReferenceHero></div>
 
     <TrainingSectionNavigation mark={detail.mark} title={shortName}
-      items={curriculum ? titleChapters : chapters} theme={detail.theme} registrationHref="#admission" registrationLabel={tp ? 'Je candidate' : 'Candidater'} />
+      items={chapters} theme={detail.theme} registrationHref="#admission" registrationLabel={tp ? 'Je candidate' : 'Admission'} />
     <TrainingPresentationFilm film={course.anchorId} />
     <AnnouncedCourseJourney course={course} detail={detail} images={images}>
       <Section id="metier" eyebrow="01 — Le métier" title="Les missions au quotidien">
         <TrainingMissionCards items={detail.missions.map(([title, description], index) => ({ title, description, illustration: images.missions[index] }))} />
       </Section>
     </AnnouncedCourseJourney>
-    {curriculum && detail.rncp && <ProfessionalTitleProgram curriculum={curriculum} rncp={detail.rncp} slug={upcomingCourseSlug(course)} illustrations={programmeIllustrations[course.anchorId]} />}
+    {curriculum && detail.rncp ? <ProfessionalTitleProgram curriculum={curriculum} rncp={detail.rncp} slug={upcomingCourseSlug(course)} illustrations={programmeIllustrations[course.anchorId]} />
+      : <HigherStudyProgram course={course} detail={detail} name={`Mastère ${name}`} />}
     <TrainingCourseSections
       admission={null}
       immersion={<AnnouncedCoursePractice course={course} detail={detail} images={images} />}
       campus={<Campus detail={detail} />}
       brochure={null}
-      program={curriculum ? null : <Section id="programme" eyebrow="04 — Compétences & programme" title="Ce que vous apprendrez" intro={project?.objective ?? 'Explorez chaque partie du programme et ses applications professionnelles.'} tone="paper">
-        <TrainingProgramExplorer idPrefix={course.anchorId} units={detail.units} menuTitle="Explorer le programme" tabListLabel={`Programme · ${detail.mark}`} nextLabel="Partie suivante" restartLabel="Revenir au début"
-          hours={String(detail.units.length)} unitLabel="" overview={project || detail.rncp ? 'blocs de compétences' : 'axes de formation'} subtitle={name}
-          facts={[['Qualification', detail.level], ['Lieu', venue]]} />
-      </Section>}
+      program={null}
       pack={null}
-      exam={curriculum && detail.rncp ? <ProfessionalTitleExam curriculum={curriculum} rncp={detail.rncp} image={images.exam} /> : <Section id="examen" eyebrow="05 — Examen" title={project ? 'Les évaluations prévues' : detail.rncp ? 'Comment se déroule l’examen ?' : 'Les modalités de validation'} tone="dark">
-        <TrainingExamExperience metric={detail.exam.metric} label={detail.exam.label} description={detail.rncp ? `Référentiel national RNCP${detail.rncp}` : 'Projet de certification'}
-          theory={<><p className={experience.kicker}>Évaluation</p>
-            <h3 className={styles.examHeading}>{detail.exam.parts[0][0]}</h3>
-            {project ? <ul>{project.assessments.slice(0, 2).map(item => <li key={item}>{item}</li>)}</ul> : <p>{detail.exam.parts[0][1]}</p>}
-
-          </>}
-          practice={<><Image {...images.exam} width={700} height={467} sizes="(max-width: 700px) 90vw, 450px" />
-            <div><p className={experience.kicker}>Validation</p>
-              <h3>{detail.exam.parts[1][0]}</h3>
-              {project ? <ul className={styles.examItems}>{project.assessments.slice(2).map(item => <li key={item}>{item}</li>)}</ul> : <p className={styles.examText}>{detail.exam.parts[1][1]}</p>}
-            </div></>}
-          validation={<div><p>{detail.exam.validation}</p></div>} />
-      </Section>}
+      exam={curriculum && detail.rncp ? <ProfessionalTitleExam curriculum={curriculum} rncp={detail.rncp} image={images.exam} /> : <HigherStudyExam detail={detail} image={images.exam} />}
       dates={<section id="dates-tarifs" className={`${academic.page} ${academic.section} ${academic.tinted}`}>
         <div className={academic.container}>
           <Heading label="Votre rentrée" title={<>Septembre 2027<br /><span>En alternance</span></>}
             text={tp ? 'Les cours ont lieu en présentiel à Puget-sur-Argens. Entre les cours, vous travaillez chez votre employeur.' : 'Vous suivez les cours sur le campus de votre choix, à Paris ou à Puget-sur-Argens, et vous mettez vos compétences en pratique en entreprise.'} />
           <div className={academic.fundingGrid}>
             {curriculum ? <ProfessionalTitleAlternance curriculum={curriculum} name={name} security={detail.mark === 'OVT'} /> :
-              <article className={academic.alternanceBenefits}><p className={academic.eyebrow}>École et entreprise</p>
-                <h3>Votre calendrier d’alternance</h3><p>L’école vous communiquera le jour de la rentrée, les périodes de cours et les dates d’examen.</p></article>}
+              <HigherStudyAlternance course={course} detail={detail} name={`Mastère ${name}`} />}
             <ApprenticeshipFundingCard />
           </div>
         </div>
@@ -164,11 +143,9 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
       </Section>}
       references={references} />
     <GoogleReviewsSection reviews={reviews} copy={academicReviews} />
-    <FaqDirectoryLink embedded id="questions-frequentes" theme={detail.theme === 'violet' ? 'violet' : 'blue'} />
-    {!tp && <div id="contact-formation"><TrainingReferenceContact schoolStyle href={INFORMATION_REQUEST_URL} appointmentLabel="Parlons de votre projet"
-      description={<p>Appelez l’équipe au {contactInfo.phone} pour échanger sur les conditions d’entrée et les prochaines étapes du parcours {name}.</p>} /></div>}
-    {applicationUrl ? <div className={academic.page}>
-      <AcademicAdmissionMobileActions phone={titleAdmissionsContact.phoneHref} adviserLabel="Appeler Aurélie Bayard-Chaussez, service admissions" applicationUrl={applicationUrl} />
-    </div> : <TrainingReferenceMobileBar href="#admission" label="Candidater" phoneHref={contactInfo.phoneHref} phoneLabel="Appeler l’école" />}
+    <FaqDirectoryLink embedded id="questions-frequentes" topicId={project?.slug} theme={detail.theme === 'violet' ? 'violet' : 'blue'} />
+    <div className={academic.page}>
+      <AcademicAdmissionMobileActions phone={titleAdmissionsContact.phoneHref} adviserLabel="Appeler Aurélie Bayard-Chaussez, service admissions" applicationUrl={action.href} actionLabel={action.mobileLabel} />
+    </div>
   </TrainingReferencePage>;
 }

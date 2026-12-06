@@ -6,7 +6,8 @@ import { SsiapContactChoice } from '@/components/SsiapContactChoice';
 import Link from 'next/link';
 import { createPageMetadata } from '@/lib/seo';
 import { informationRequestHref } from '@/lib/contact-request';
-import { ADMISSIONS_URL } from '@/data/admissions';
+import { ADMISSIONS_URL, dmsApplicationUrl, titleAdmissionsEmail } from '@/data/admissions';
+import { upcomingCourseName, upcomingCoursePages } from '@/data/upcoming-trainings';
 import { contact, securityFormations } from '@/data/site';
 import { PARIS_LANDMARK } from '@/data/locations';
 import { schoolVisitCampuses } from '@/lib/school-visit';
@@ -121,13 +122,17 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const information = { href: generalHref, label: 'Demander des informations' };
   const admissions = { href: ADMISSIONS_URL, label: 'Accéder aux admissions' };
   const ssiapChoice = formation === 'ssiap-2' || formation === 'ssiap-3';
+  const selectedCourse = upcomingCoursePages.find(({ course }) => course.anchorId === formation);
+  const studyName = selectedCourse && ['bachelors', 'masteres'].includes(selectedCourse.family.id)
+    ? `${selectedCourse.family.singular} ${upcomingCourseName(selectedCourse.family, selectedCourse.course)}` : undefined;
+  const studyEnquiry = studyName ? { courseName: studyName, href: titleAdmissionsEmail(`Modalités de candidature – ${studyName}`), label: 'Écrire aux admissions' } : undefined;
   const actions = {
     undecided: information,
     security: { ...information, href: ssiapChoice ? '#choix-ssiap' : initialInterest === 'security' ? requestHref : generalHref },
     vtc: { ...information, href: informationRequestHref({ ...params, formation: 'vtc' }) },
     bts: admissions,
-    bachelors: formation === 'bachelor-dms' ? admissions : { href: `mailto:${email}?subject=Informations%20sur%20les%20bachelors`, label: 'Écrire au sujet des bachelors' },
-    masteres: { href: `mailto:${email}?subject=Informations%20sur%20les%20mast%C3%A8res%20IA`, label: 'Écrire au sujet des mastères' },
+    bachelors: formation === 'bachelor-dms' ? { href: dmsApplicationUrl, label: 'Accéder aux admissions du Bachelor DMS', courseName: 'Bachelor DMS' } : (initialInterest === 'bachelors' && studyEnquiry) || { href: `mailto:${email}?subject=Informations%20sur%20les%20bachelors`, label: 'Écrire au sujet des bachelors' },
+    masteres: (initialInterest === 'masteres' && studyEnquiry) || { href: `mailto:${email}?subject=Informations%20sur%20les%20mast%C3%A8res%20IA`, label: 'Écrire au sujet des mastères' },
     'titres-professionnels': admissions,
     parcoursalternance: admissions,
   };

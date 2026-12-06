@@ -12,6 +12,8 @@
   line-height: 1.75;
   overflow-x: clip;
 }
+/* A fragment can cross several long chapters on a bachelor or mastère page. */
+:global(html):has(.higherStudyAdmission) { scroll-behavior: auto; }
 :global([data-theme='dark']) .page {
   --mos-bg: #101b28;
   --mos-surface: #172738;

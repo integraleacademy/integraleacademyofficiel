@@ -9,6 +9,8 @@ section.programSection { padding-top: clamp(1.35rem,3vw,3rem); }
 .unit header { display: flex; align-items: flex-start; gap: .9rem; }
 .marker { flex: 0 0 auto; padding: .4rem .67rem; border-radius: .5rem; background: #162a3e; color: white; font-size: .83rem; font-weight: 750; line-height: 1.5; }
 .unit h3, .alternance h3 { font-size: clamp(1.45rem,2.2vw,2rem); line-height: 1.16; font-weight: 780; letter-spacing: -.035em; color: #142638; }
+.programNote { max-width: 90ch; margin-top: 1.2rem; color: #293d4b; line-height: 1.55; }
+.unitSummary { margin-bottom: .85rem; color: #293d4b; }
 .skills { margin: 1.05rem 0 1.3rem; padding-left: 1.25rem; display: grid; gap: .7rem; list-style: disc; color: #293d4b; }
 .skills li { padding-left: .14rem; }
 .skills li::marker { color: var(--course-accent); }
