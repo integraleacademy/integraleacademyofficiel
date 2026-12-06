@@ -1,0 +1,149 @@
+.page {
+  --club-ink: #203348;
+  --club-muted: #495c67;
+  --club-paper: #fffcf6;
+  --club-gold: #f3cd75;
+  color: var(--club-ink);
+}
+.page section[id] { scroll-margin-top: calc(var(--site-header-height) + 1.25rem); }
+.heading {
+  margin: 0;
+  font-size: var(--site-heading-size);
+  font-weight: 850;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.heading em {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+}
+.opportunities, .meetings, .join { padding-block: var(--site-section-space); }
+.opportunities { background: var(--club-paper); border-top: 1px solid #e5dfd1; }
+.opportunityGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3.75rem);
+  margin-top: clamp(1.75rem, 3vw, 3rem);
+}
+.opportunity { border-top: 1px solid #dcdaca; padding-top: 1.25rem; }
+.icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: .9rem;
+  background: #dcebe7;
+  color: #285d56;
+}
+.opportunity:nth-child(2) .icon { background: #f6e8c5; color: #865c1a; }
+.opportunity:nth-child(3) .icon { background: #e2e8f4; color: #3e5376; }
+.icon svg { width: 1.45rem; height: 1.45rem; }
+.opportunity h3, .meetingNote h3, .formTitle, .receipt h3 {
+  font-size: clamp(1.2rem, 1.5vw, 1.55rem);
+  line-height: 1.24;
+  letter-spacing: -.025em;
+  font-weight: 780;
+}
+.opportunity h3 { margin: 1.1rem 0 .55rem; }
+.opportunity p, .joinCopy > p, .formCard > p, .receipt p {
+  margin: 0;
+  color: var(--club-muted);
+  line-height: 1.65;
+}
+.meetings { background: var(--club-ink); color: #fffaf0; }
+.meetingGrid, .joinGrid {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6.5rem);
+}
+.photo { position: relative; margin: 0; overflow: hidden; border-radius: 1.25rem 1.25rem 3rem 1.25rem; }
+.photo img { display: block; width: 100%; aspect-ratio: 1.55; height: auto; object-fit: cover; }
+.photo figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2rem 1.4rem 1.1rem;
+  background: linear-gradient(transparent, #152533eb);
+  color: white;
+  font-size: .9rem;
+}
+.meetingCopy .heading em { color: var(--club-gold); }
+.meetingCopy p { margin: 1.1rem 0 0; color: #e2e9ed; line-height: 1.65; }
+.meetingNote { margin-top: 1.5rem; border-inline-start: 2px solid var(--club-gold); padding-inline-start: 1.1rem; }
+.meetingNote h3 { margin: 0; color: white; font-size: 1.12rem; }
+.meetingNote p { margin-top: .35rem; }
+.meetingLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  color: var(--club-gold);
+  font-weight: 700;
+}
+.meetingLink:hover, .contact a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.join { background: #f7f2e8; }
+.joinGrid { align-items: start; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.joinCopy .heading em { display: block; color: #84621f; }
+.joinCopy > p { max-width: 52ch; margin-top: 1.2rem; }
+.contact { display: grid; justify-items: start; margin-top: 1.7rem; font-style: normal; }
+.contact span { color: var(--club-muted); font-size: .9rem; }
+.contact a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; overflow-wrap: anywhere; }
+.contact a:first-of-type { font-size: 1.25rem; }
+.formCard { min-width: 0; padding: clamp(1.2rem, 3vw, 2.6rem); border: 1px solid #dedacc; border-radius: 1.5rem; background: var(--club-paper); }
+.formTitle { margin: 0 0 1.4rem; }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.form label:not([hidden]) { display: grid; align-content: start; gap: .4rem; color: var(--club-ink); font-size: .94rem; font-weight: 680; }
+.fullField, .privacy, .error, .sendButton { grid-column: 1 / -1; }
+.form input, .form select {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  min-height: 2.9rem;
+  padding: .6rem .75rem;
+  border: 1px solid #aeb8b6;
+  border-radius: .55rem;
+  background: white;
+  color: var(--club-ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 450;
+}
+.privacy { margin: 0; color: var(--club-muted); font-size: .86rem; line-height: 1.55; }
+.privacy a { text-decoration: underline; text-underline-offset: .15em; }
+.sendButton {
+  display: inline-flex;
+  justify-self: start;
+  justify-content: center;
+  align-items: center;
+  gap: .7rem;
+  min-height: 3rem;
+  padding: .7rem 1.25rem;
+  border-radius: 2rem;
+  background: var(--club-ink);
+  color: white;
+  font-weight: 750;
+  text-align: center;
+}
+.formCard > .sendButton { margin-top: 1rem; }
+.sendButton:hover { background: #36546a; }
+.sendButton:disabled { opacity: .7; cursor: wait; }
+.receipt { padding: 1.25rem; border-radius: .9rem; background: #e7f2ec; }
+.receipt svg { color: #285d46; width: 1.6rem; height: 1.6rem; }
+.receipt h3 { margin: .7rem 0 .4rem; }
+.error { margin: 0; color: #923926; }
+.page :is(a, button, input, select):focus-visible { outline: 3px solid #946b17; outline-offset: 3px; }
+.meetings a:focus-visible { outline-color: var(--club-gold); }
+@media (max-width: 760px) {
+  .meetingGrid, .joinGrid, .opportunityGrid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .meetingCopy { grid-row: 1; }
+  .opportunityGrid { gap: 1rem; }
+  .opportunity { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .9rem; align-items: center; }
+  .opportunity h3 { margin: 0; }
+  .opportunity p { grid-column: 2; margin-top: .25rem; }
+}
+@media (max-width: 520px) {
+  .form { grid-template-columns: minmax(0, 1fr); }
+  .sendButton { width: 100%; }
+}
