@@ -6,11 +6,12 @@ import { arrivalSource, buttonAction, linkAction, publicOrigins, type Confirmati
 
 let publicPaths = new Set<string>();
 const preference = 'ia_audience_off';
+let excludedWithoutStorage = false;
 function disabledByBrowser() {
   return navigator.doNotTrack === '1' || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
 }
 function optedOut() {
-  try { return localStorage.getItem(preference) === '1'; } catch { return false; }
+  try { return excludedWithoutStorage || localStorage.getItem(preference) === '1'; } catch { return excludedWithoutStorage; }
 }
 function send(event: Record<string, string>) {
   if (!publicOrigins.includes(location.origin) || disabledByBrowser() || optedOut()) return;
@@ -20,6 +21,11 @@ function send(event: Record<string, string>) {
     method: 'POST', credentials: 'omit', referrerPolicy: 'origin', keepalive: true,
     headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...event, page }),
   }).catch(() => {});
+}
+
+function withPresenceLock(task: () => Promise<void>) {
+  // Two new tabs share the same first cookie, including during the initial round trip.
+  return navigator.locks ? navigator.locks.request('ia-audience-presence', task) : task();
 }
 
 export function confirmSiteRequest(action: Confirmation) {
@@ -63,6 +69,31 @@ export function SiteAudience({ pages }: { pages: string[] }) {
   useEffect(() => {
     if (!publicOrigins.includes(location.origin)) return;
     publicPaths = new Set(pages);
+    const page = path?.replace(/\/+$/, '') || '/';
+    let disposed = false;
+    let pending = false;
+    let cookieBlocked = false;
+    function canReportPresence() {
+      return !disposed && !cookieBlocked && document.visibilityState === 'visible'
+        && publicPaths.has(page) && !disabledByBrowser() && !optedOut();
+    }
+    async function ping() {
+      if (pending || !canReportPresence()) return;
+      pending = true;
+      try {
+        await withPresenceLock(async () => {
+          if (!canReportPresence()) return;
+          const sendPresence = () => fetch('/api/audience', {
+            method: 'POST', credentials: 'same-origin', cache: 'no-store', referrerPolicy: 'origin',
+            headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'presence', page }),
+            signal: AbortSignal.timeout(8000),
+          });
+          const response = await sendPresence();
+          if (response.status === 201 && canReportPresence()) cookieBlocked = (await sendPresence()).status === 201;
+        });
+      } catch { /* Retry at the next visible heartbeat. */ }
+      finally { pending = false; }
+    }
     function view() {
       if (!path || last.current === path || document.visibilityState !== 'visible') return;
       const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
@@ -71,14 +102,18 @@ export function SiteAudience({ pages }: { pages: string[] }) {
       send({ kind: 'view', source });
     }
     function restored(event: PageTransitionEvent) {
-      if (event.persisted) send({ kind: 'view', source: 'internal' });
+      if (event.persisted) { send({ kind: 'view', source: 'internal' }); void ping(); }
     }
-    view();
-    document.addEventListener('visibilitychange', view);
+    function visible() { view(); void ping(); }
+    visible();
+    const heartbeat = window.setInterval(ping, 45000);
+    document.addEventListener('visibilitychange', visible);
     document.addEventListener('click', trackClick, true);
     window.addEventListener('pageshow', restored);
     return () => {
-      document.removeEventListener('visibilitychange', view);
+      disposed = true;
+      window.clearInterval(heartbeat);
+      document.removeEventListener('visibilitychange', visible);
       document.removeEventListener('click', trackClick, true);
       window.removeEventListener('pageshow', restored);
     };
@@ -91,11 +126,21 @@ export function AudiencePreference() {
   const [browser, setBrowser] = useState(false);
   useEffect(() => { setOff(optedOut()); setBrowser(disabledByBrowser()); }, []);
   return <div data-audience-ignore>
-    <p>Pour comprendre quelles pages et quels boutons sont utiles, nous comptons les consultations, les clics et les demandes confirmées. Ces compteurs sont regroupés par heure, par page et par catégorie d’appareil. Aucun identifiant visiteur ni contenu de formulaire n’est enregistré dans ces statistiques. Les compteurs sont conservés pendant 395 jours.</p>
+    <p>Intégrale Academy compte les pages vues, les clics et les demandes confirmées. Pour compter une seule fois les visiteurs qui reviennent et mesurer le nombre de visiteurs en ligne, le site utilise un cookie aléatoire réservé à sa propre mesure d’audience (ia_audience_visitor). Il expire 365 jours après sa création.</p>
+    <p>Une page visible signale sa présence toutes les 45 secondes. Le compteur en ligne couvre les deux dernières minutes. La plateforme conserve la dernière présence sous des identifiants distincts pour le site et pour chaque page. Les statistiques sont conservées 395 jours. Les réponses aux formulaires et les identifiants publicitaires sont exclus de cette mesure.</p>
     {browser ? <p>Votre navigateur a désactivé cette mesure.</p> :
       <label className="mt-2 inline-flex items-center gap-2"><input type="checkbox" checked={off} onChange={event => {
         const next = event.target.checked;
-        try { if (next) localStorage.setItem(preference, '1'); else localStorage.removeItem(preference); setOff(next); } catch { /* Storage may be disabled. */ }
+        try {
+          if (next) localStorage.setItem(preference, '1'); else localStorage.removeItem(preference);
+          excludedWithoutStorage = false;
+        } catch { excludedWithoutStorage = next; }
+        setOff(next);
+        if (next && publicOrigins.includes(location.origin)) {
+          void withPresenceLock(async () => {
+            await fetch('/api/audience', { method: 'DELETE', credentials: 'same-origin', referrerPolicy: 'origin', signal: AbortSignal.timeout(8000) });
+          }).catch(() => {});
+        }
       }} />Exclure mes visites des statistiques sur ce navigateur</label>}
   </div>;
 }

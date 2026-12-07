@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { arrivalSource, linkAction } from '../src/lib/audience';
-import { POST } from '../src/app/api/audience/route';
+import { DELETE, POST } from '../src/app/api/audience/route';
 
 const origin = 'https://integraleacademy.com';
 function event(data: object, headers: Record<string, string> = {}) {
@@ -36,4 +36,34 @@ test('accepts only official pages and relays bounded aggregate dimensions', asyn
   assert.equal(JSON.parse(String(calls[1].body)).target, '');
   assert.equal((await POST(event({page:'/bts/mos', kind:'lead', action:'bts_brochure'}))).status, 204);
   assert.equal(JSON.parse(String(calls[2].body)).kind, 'lead');
+});
+
+test('presence counts only a returned first-party cookie and never renews it', async t => {
+  const prior = process.env.SITE_AUDIENCE_INGEST_KEY;
+  process.env.SITE_AUDIENCE_INGEST_KEY = 'test-only';
+  t.after(() => { if (prior === undefined) delete process.env.SITE_AUDIENCE_INGEST_KEY; else process.env.SITE_AUDIENCE_INGEST_KEY = prior; });
+  const deliveries: object[] = [];
+  t.mock.method(globalThis, 'fetch', async (_url: string, init: RequestInit) => {
+    deliveries.push(JSON.parse(String(init.body))); return new Response(null, { status: 204 });
+  });
+  const ping = { page: '/bts/mos', kind: 'presence', visitor: 'ignore-body', email: 'ignore-body' };
+  for (const headers of [{ 'sec-gpc': '1' }, { dnt: '1' }, { 'user-agent': 'ExampleBot' }]) {
+    const ignored = await POST(event(ping, headers as Record<string, string>));
+    assert.equal(ignored.status, 204);
+    assert.equal(ignored.headers.get('set-cookie'), null);
+  }
+  assert.equal((await POST(event({ ...ping, page: '/admin' }))).status, 400);
+  const issued = await POST(event(ping));
+  assert.equal(issued.status, 201);
+  const cookie = issued.headers.get('set-cookie')!;
+  assert.match(cookie, /^ia_audience_visitor=[a-f0-9]{32}; Path=\/api\/audience; HttpOnly; Secure; SameSite=Strict; Max-Age=31536000$/);
+  assert.equal((await POST(event(ping))).status, 201);
+  assert.equal(deliveries.length, 0);
+  const pair = cookie.split(';')[0];
+  const counted = await POST(event(ping, { cookie: pair }));
+  assert.equal(counted.status, 204);
+  assert.equal(counted.headers.get('set-cookie'), null);
+  assert.deepEqual(deliveries, [{ kind: 'presence', page: '/bts/mos', visitor: pair.split('=')[1] }]);
+  const forget = await DELETE(new Request(origin + '/api/audience', { method: 'DELETE', headers: { origin } }));
+  assert.match(forget.headers.get('set-cookie')!, /Max-Age=0$/);
 });
