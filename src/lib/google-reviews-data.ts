@@ -1,6 +1,7 @@
 import 'server-only';
 import { getPrisma } from '@/lib/db';
 import type { AdminGoogleReview, PublicGoogleReview } from './google-reviews';
+import { stagingPublicContent } from './staging-public-content';
 
 type ReviewRow = {
   id: string; author: string; rating: number; originalText: string; excerpt: string;
@@ -19,6 +20,8 @@ export async function listAdminGoogleReviews() {
 }
 
 export async function listPublicGoogleReviews(): Promise<PublicGoogleReview[]> {
+  const staging = stagingPublicContent();
+  if (staging) return staging.reviews;
   try {
     const db = await getPrisma();
     if (!db) return [];
