@@ -1,10 +1,34 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { unstable_getResponseFromNextConfig } from 'next/experimental/testing/server';
 import redirects from '../src/data/url-redirects.json';
 import { canonicalSiteHref, SITE_ORIGIN } from '../src/lib/site-urls';
 import sitemap from '../src/app/sitemap';
 import { informationRequestHref, INFORMATION_REQUEST_URL } from '../src/lib/contact-request';
 import config from '../next.config';
+
+test('les anciens domaines rejoignent la page finale en conservant la campagne', async () => {
+  for (const host of ['integralesecuriteformations.com', 'www.integralesecuriteformations.com', 'www.integraleacademy.com']) {
+    for (const [source, target] of [['/', '/'], ['/btsmos', '/bts/mos'], ['/formations-securite/aps', '/formations-securite/aps']]) {
+      const response = await unstable_getResponseFromNextConfig({ nextConfig: config, url: `https://${host}${source}?utm_source=test&gclid=abc` });
+      assert.equal(response.status, 308);
+      assert.equal(response.headers.get('location'), `https://integraleacademy.com${target}?utm_source=test&gclid=abc`);
+    }
+  }
+  const canonical = await unstable_getResponseFromNextConfig({ nextConfig: config, url: 'https://integraleacademy.com/bts/mos' });
+  assert.equal(canonical.status, 200);
+  assert.equal(canonical.headers.get('X-Robots-Tag'), null);
+});
+
+test('les trois éditions PDF des BTS sont exclues des résultats', async () => {
+  for (const directory of ['bts', 'originaux/bts', 'doubles-pages/bts']) {
+    const url = `https://integraleacademy.com/documents/${directory}/bts-mos-2027.pdf`;
+    const response = await unstable_getResponseFromNextConfig({ nextConfig: config, url });
+    assert.equal(response.headers.get('X-Robots-Tag'), 'noindex');
+  }
+  const preview = await unstable_getResponseFromNextConfig({ nextConfig: config, url: 'https://test-integrale-academy-officiel.onrender.com/bts/mos' });
+  assert.match(preview.headers.get('X-Robots-Tag') ?? '', /noindex/);
+});
 
 test('la galerie des brochures est accessible directement sur le site et sur Render', async () => {
   const rules = await config.redirects!();

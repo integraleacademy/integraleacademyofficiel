@@ -33,7 +33,7 @@ export const seoPages: Record<string, SeoPage> = {
     return [path, { title, description, label: title, courseName: title }];
   })),
   '/': {
-    title: 'Formations sécurité, VTC, BTS, bachelors, mastères et titres professionnels',
+    title: 'Formations en sécurité, VTC et BTS en alternance',
     description: 'Préparez votre métier avec Intégrale Academy : sécurité, VTC, BTS, bachelors, mastères et titres professionnels à Puget-sur-Argens, à Paris ou à distance selon le parcours.',
     label: 'Accueil',
   },
@@ -43,7 +43,7 @@ export const seoPages: Record<string, SeoPage> = {
     label: 'Notre école', type: 'AboutPage',
   },
   '/centres': {
-    title: 'Nos écoles et lieux de formation',
+    title: 'Centres de formation à Puget-sur-Argens et à Paris',
     description: 'Retrouvez les adresses de nos centres de Puget-sur-Argens et de Paris. Le DESP et les deux mastères en intelligence artificielle sont proposés dans les deux centres.',
     label: 'Lieux de formation', type: 'CollectionPage',
   },
@@ -53,17 +53,17 @@ export const seoPages: Record<string, SeoPage> = {
     label: 'Formations sécurité', type: 'CollectionPage',
   },
   '/parcoursalternance': {
-    title: 'Parcours sécurité en alternance à Puget-sur-Argens',
+    title: 'Sécurité en alternance dans le Var – APS, A3P et SSIAP 1',
     description: 'Prépare l’APS, l’A3P et le SSIAP 1 en un an à Puget-sur-Argens. Découvre le calendrier 2027, la rémunération et les conditions pour candidater en apprentissage.',
     label: 'Parcours sécurité en alternance', parent: '/formations-securite', courseName: 'Parcours sécurité en alternance',
   },
   '/formations-securite/aps': {
-    title: 'Formation APS à Puget-sur-Argens (Var)',
+    title: 'Formation APS dans le Var – Agent de prévention et de sécurité',
     description: 'Préparez le métier d’agent de prévention et de sécurité avec la formation APS à Puget-sur-Argens : programme, distanciel, pratique, examen et financement.',
     label: 'Formation APS', parent: '/formations-securite',
   },
   '/formations-securite/a3p-apr': {
-    title: 'Formation A3P – Protection rapprochée',
+    title: 'Formation A3P / APR – Agent de protection rapprochée',
     description: 'Formez-vous à la protection rapprochée avec le parcours A3P à Puget-sur-Argens : 328 heures hors examen, mises en situation, prérequis et financements.',
     label: 'Formation A3P', parent: '/formations-securite',
   },
@@ -79,7 +79,7 @@ export const seoPages: Record<string, SeoPage> = {
     label: 'Formations SSIAP', parent: '/formations-securite', type: 'CollectionPage',
   },
   '/formations-securite/ssiap-1': {
-    title: 'Formation SSIAP 1 à Puget-sur-Argens',
+    title: 'Formation SSIAP 1 – Agent de sécurité incendie dans le Var',
     description: 'Préparez le diplôme SSIAP 1 d’agent de sécurité incendie à Puget-sur-Argens. Consultez le programme, les prérequis, l’examen et les prochaines sessions.',
     label: 'Formation SSIAP 1', parent: '/formations-securite/ssiap',
   },
@@ -104,7 +104,7 @@ export const seoPages: Record<string, SeoPage> = {
     label: 'Formation SST', parent: '/formations-securite',
   },
   '/despvaeouinitial': {
-    title: 'DESP : formation initiale ou VAE ?',
+    title: 'Dirigeant d’entreprise de sécurité privée – Formation initiale ou VAE',
     description: 'Formation initiale ou validation des acquis de l’expérience pour devenir dirigeant d’entreprise de sécurité privée ? Choisissez votre parcours ou testez votre profil VAE.',
     label: 'Dirigeant d’entreprise de sécurité privée', parent: '/formations-securite', type: 'CollectionPage',
   },
@@ -121,7 +121,7 @@ export const seoPages: Record<string, SeoPage> = {
     serviceName: 'Accompagnement à la VAE DESP',
   },
   '/vtc': {
-    title: 'Formation chauffeur VTC – Théorie et pratique',
+    title: 'Formation chauffeur VTC à Puget-sur-Argens (Var)',
     description: 'Préparez l’examen chauffeur VTC avec Intégrale Academy : théorie en ligne, conduite professionnelle, véhicule double commande et frais d’examen inclus.',
     label: 'Formation chauffeur VTC', courseName: 'Formation chauffeur VTC',
   },
@@ -131,17 +131,17 @@ export const seoPages: Record<string, SeoPage> = {
     label: 'BTS en alternance', type: 'CollectionPage',
   },
   '/bts/mos': {
-    title: 'BTS MOS en alternance – Management de la sécurité',
+    title: 'BTS MOS en alternance – Management opérationnel de la sécurité',
     description: 'Préparez le BTS Management opérationnel de la sécurité en alternance à Puget-sur-Argens ou à distance : prestations de sécurité, management et relation client.',
     label: 'BTS MOS', parent: '/bts',
   },
   '/bts/mco': {
-    title: 'BTS MCO en alternance – Commerce et management',
+    title: 'BTS MCO en alternance – Management commercial opérationnel',
     description: 'Préparez le BTS Management commercial opérationnel en alternance à Puget-sur-Argens ou à distance : vente, relation client, gestion et management d’équipe.',
     label: 'BTS MCO', parent: '/bts',
   },
   '/bts/ndrc': {
-    title: 'BTS NDRC en alternance – Relation client',
+    title: 'BTS NDRC en alternance – Négociation et digitalisation de la relation client',
     description: 'Préparez le BTS Négociation et digitalisation de la relation client à Puget-sur-Argens ou à distance : prospection, négociation, vente et outils numériques.',
     label: 'BTS NDRC', parent: '/bts',
   },
@@ -183,7 +183,7 @@ export const seoPages: Record<string, SeoPage> = {
   '/club-partenaires': {
     title: 'Le Club Partenaires',
     description: 'À Puget-sur-Argens, rejoignez le Club Partenaires d’Intégrale Academy pour rencontrer des alternants, accueillir une visite, animer un atelier ou échanger entre employeurs.',
-    label: 'Club Partenaires', noindex: true,
+    label: 'Club Partenaires', parent: '/entreprises',
   },
   '/contact': {
     title: 'Contact et admission en formation',
