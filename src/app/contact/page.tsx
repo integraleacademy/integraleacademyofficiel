@@ -12,7 +12,7 @@ import { upcomingCourseName, upcomingCoursePages } from '@/data/upcoming-trainin
 import { contact, securityFormations } from '@/data/site';
 import { PARIS_LANDMARK } from '@/data/locations';
 import { schoolVisitCampuses } from '@/lib/school-visit';
-import { ContactExperience, type ContactInterest } from '@/components/ContactExperience';
+import { ContactExperience, type ContactActions, type ContactInterest } from '@/components/ContactExperience';
 import { ContactMotion } from '@/components/ContactMotion';
 import { TeamPortrait } from '@/components/TeamPortrait';
 import { CampusPhotoCarousel, ContactCampusGallery } from './CampusPhotoCarousel';
@@ -27,7 +27,7 @@ const emailHref = `mailto:${email}?subject=Contact%20site%20internet`;
 
 const contactChapters = [
   ['coordonnees', 'Nous joindre'], ['venir', 'Nos centres'],
-  ['demande', 'Votre demande'], ['reperes', 'Liens utiles'],
+  ['demande', 'Votre demande'],
 ] as const;
 
 const campusPresentation = {
@@ -44,13 +44,6 @@ const campusPresentation = {
     transport: 'Métro Bonne Nouvelle, lignes 8 et 9',
   },
 } as const;
-
-const projectLinks = [
-  { title: 'Les formations', text: 'Sécurité, VTC, BTS, bachelors, mastères et titres professionnels.', href: '/#formations' },
-  { title: 'Les prochaines dates', text: 'Sessions, lieux et disponibilités.', href: '/planning' },
-  { title: 'Les financements', text: 'Les solutions selon votre situation.', href: '/financements' },
-  { title: 'Les entreprises', text: 'Recrutement, alternance et formation.', href: '/entreprises' },
-];
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={diagonal ? 'M6 18 18 6M6 6h12v12' : 'M4 12h16m-6-6 6 6-6 6'} /></svg>;
@@ -118,19 +111,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const params = await searchParams;
   const requestHref = informationRequestHref(params);
   const formation = (Array.isArray(params.formation) ? params.formation[0] : params.formation)?.toLowerCase() ?? '';
-  const generalHref = informationRequestHref({ ...params, formation: undefined });
   const initialInterest = contactInterest(formation, requestHref);
-  const information = { href: generalHref, label: 'Demander des informations' };
   const admissions = { href: ADMISSIONS_URL, label: 'Accéder aux admissions' };
-  const ssiapChoice = formation === 'ssiap-2' || formation === 'ssiap-3';
   const selectedCourse = upcomingCoursePages.find(({ course }) => course.anchorId === formation);
   const studyName = selectedCourse && ['bachelors', 'masteres'].includes(selectedCourse.family.id)
     ? `${selectedCourse.family.singular} ${upcomingCourseName(selectedCourse.family, selectedCourse.course)}` : undefined;
   const studyEnquiry = studyName ? { courseName: studyName, href: titleAdmissionsEmail(`Modalités de candidature – ${studyName}`), label: 'Écrire aux admissions' } : undefined;
-  const actions = {
-    undecided: information,
-    security: { ...information, href: ssiapChoice ? '#choix-ssiap' : initialInterest === 'security' ? requestHref : generalHref },
-    vtc: { ...information, href: informationRequestHref({ ...params, formation: 'vtc' }) },
+  const actions: ContactActions = {
     bts: admissions,
     bachelors: formation === 'bachelor-dms' ? { href: dmsApplicationUrl, label: 'Accéder aux admissions du Bachelor DMS', courseName: 'Bachelor DMS' } : (initialInterest === 'bachelors' && studyEnquiry) || { href: `mailto:${email}?subject=Informations%20sur%20les%20bachelors`, label: 'Écrire au sujet des bachelors' },
     masteres: (initialInterest === 'masteres' && studyEnquiry) || { href: `mailto:${email}?subject=Informations%20sur%20les%20mast%C3%A8res%20IA`, label: 'Écrire au sujet des mastères' },
@@ -138,7 +125,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     parcoursalternance: admissions,
   };
   const heroAction = actions[initialInterest];
-  const HeroLink = ssiapChoice ? 'a' : TrainingActionLink;
 
   return (
     <ContactMotion className={`${school.page} ${styles.page} ${navigation.scope}`}>
@@ -149,7 +135,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             <h1 id="contact-title">Contactez<br /><em>notre équipe</em></h1>
             <p className={school.intro}>Notre équipe vous accompagne dans toutes vos démarches : du financement à l&apos;inscription !</p>
             <div className={styles.heroActions}>
-              <HeroLink href={ssiapChoice ? '#demande' : heroAction.href} className={school.button}>{heroAction.label} <Arrow /></HeroLink>
+              {heroAction && <TrainingActionLink href={heroAction.href} className={school.button}>{heroAction.label} <Arrow /></TrainingActionLink>}
               <a href={phoneHref} className={styles.heroPhone}>
                 <ContactIcon name="phone" />
                 <span><strong>{contact.phone}</strong><small>{contact.hours}</small></span>
@@ -193,24 +179,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       <CampusCards />
 
       <ContactExperience securityChoice={<SsiapContactChoice params={{ ...params, formation }} />} initialInterest={initialInterest} actions={actions} hours={contact.hours} />
-
-      <section id="reperes" className={school.section} aria-labelledby="links-title">
-        <div className={school.container}>
-          <div className={school.sectionHeading} data-contact-reveal>
-            <h2 id="links-title">Liens <em>utiles</em></h2>
-            <p>Parcourez les formations, consultez les dates ou découvrez les solutions pour financer votre projet.</p>
-          </div>
-          <div className={styles.quickLinks} data-contact-reveal>
-            {projectLinks.map(item => {
-              const ProjectLink = item.href.includes('#') ? 'a' : Link;
-              return <ProjectLink key={item.href} href={item.href} className={styles.quickLink}>
-                <h3>{item.title}</h3><p>{item.text}</p>
-                <span className={styles.linkAction}>Découvrir <Arrow diagonal /></span>
-              </ProjectLink>;
-            })}
-          </div>
-        </div>
-      </section>
     </ContactMotion>
   );
 }

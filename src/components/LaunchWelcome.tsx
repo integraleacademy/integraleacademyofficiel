@@ -101,44 +101,27 @@ function WelcomeDialog({ onDismiss }: { onDismiss: () => void }) {
   );
 }
 
-export function LaunchWelcome({ endsAt }: { endsAt: number }) {
-  const [view, setView] = useState<'checking' | 'open' | 'ready' | 'expired'>('checking');
+export function LaunchWelcome() {
+  const [view, setView] = useState<'checking' | 'open' | 'ready'>('checking');
   const replay = useRef<HTMLButtonElement>(null);
   const openedByReplay = useRef(false);
 
   useEffect(() => {
-    let timer: number;
-    function checkDeadline() {
-      window.clearTimeout(timer);
-      const remaining = endsAt - Date.now();
-      if (remaining <= 0) { setView('expired'); return; }
-      // Browsers use a signed 32-bit delay. A visit can start more than 24 days before expiry.
-      timer = window.setTimeout(checkDeadline, Math.min(remaining, 2_147_000_000));
-    }
     setView(window.location.hash || wasDismissed() ? 'ready' : 'open');
-    checkDeadline();
-    window.addEventListener('pageshow', checkDeadline);
-    document.addEventListener('visibilitychange', checkDeadline);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener('pageshow', checkDeadline);
-      document.removeEventListener('visibilitychange', checkDeadline);
-    };
-  }, [endsAt]);
+  }, []);
 
   const dismiss = useCallback(() => {
     dismissedInTab = true;
     try { sessionStorage.setItem(sessionKey, '1'); } catch { /* The in-memory flag covers this visit. */ }
-    setView(Date.now() < endsAt ? 'ready' : 'expired');
+    setView('ready');
     const target = openedByReplay.current ? replay.current : document.getElementById('home-hero-title');
     target?.focus({ preventScroll: true });
-  }, [endsAt]);
+  }, []);
 
-  if (view === 'expired') return null;
   return <div hidden={view === 'checking'} data-home-welcome-pending={view !== 'ready' || undefined}>
     <button ref={replay} type="button" className={styles.replay} onClick={() => {
       openedByReplay.current = true;
-      setView(Date.now() < endsAt ? 'open' : 'expired');
+      setView('open');
     }}>
       <span aria-hidden="true">✧</span> Revoir l’animation
     </button>

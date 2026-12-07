@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { clubActivities, membershipErrors, requestIdPattern } from '@/app/club-partenaires/membership';
-import { getPrisma } from '@/lib/db';
+import { publicLeadsAvailable, savePublicLead } from '@/lib/public-leads';
 
 export async function POST(request: Request) {
   const wantsJson = request.headers.get('accept')?.includes('application/json');
@@ -36,15 +36,11 @@ export async function POST(request: Request) {
   if (!clubActivities.includes(activity)) return fail('activity');
 
   try {
-    const db = await getPrisma();
-    if (!db) return fail('unavailable', 503);
-    await db.chatLead.createMany({
-      data: [{
-        id: `club-${requestId}`, firstName, lastName, email, phone: phone || null,
-        trainingInterest: 'Club Partenaires', source: 'club-partenaires',
-        message: `Entreprise : ${company}\nPremière action souhaitée : ${activity}`,
-      }],
-      skipDuplicates: true,
+    if (!publicLeadsAvailable()) return fail('unavailable', 503);
+    await savePublicLead({
+      id: `club-${requestId}`, firstName, lastName, email, phone: phone || null,
+      trainingInterest: 'Club Partenaires', source: 'club-partenaires',
+      message: `Entreprise : ${company}\nPremière action souhaitée : ${activity}`,
     });
     return wantsJson ? NextResponse.json({ ok: true }) : redirectToForm('demande', requestId);
   } catch {

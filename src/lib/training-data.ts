@@ -9,6 +9,7 @@ import { getPrisma } from '@/lib/db';
 import { canonicalSiteHref } from '@/lib/site-urls';
 import { formatSplitInPersonPeriod } from '@/lib/public-sessions';
 import { toPublicSession } from '@/lib/public-session-data';
+import { stagingPublicContent } from './staging-public-content';
 
 export const sessionStatuses = ['OPEN','FULL','COMING_SOON','HIDDEN'] as const;
 export type SessionStatus = typeof sessionStatuses[number];
@@ -60,6 +61,8 @@ export async function listStoredSessions() {
   }));
 }
 export async function listSessions() {
+  const staging = stagingPublicContent();
+  if (staging) return staging.sessions;
   const [stored, catalogue] = await Promise.all([listStoredSessions(), readManagedSessions()]);
   const trainings = catalogue?.some(row => row.visibility === 'public' || (row.edited && row.visibility === 'match')) ? await listTrainings() : [];
   return mergeManagedSessions(stored, trainings, catalogue);

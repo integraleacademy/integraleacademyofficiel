@@ -51,13 +51,13 @@ export function CampusExplorer() {
       const size = .24 + .13 * lift;
       const facing = target === 0 ? -1 : 1;
       mark!.setAttribute('transform', `translate(${pos.x} ${pos.y}) rotate(${facing * 12 * lift}) scale(${facing * size} ${size}) translate(-50 -80)`);
-      mark!.setAttribute('opacity', '1');
       ink!.style.strokeDasharray = `${Math.abs(p - from)} 1`;
       ink!.style.strokeDashoffset = String(-Math.min(from, p));
     }
     function finish() {
       cancelAnimationFrame(frame);
       paint(1);
+      mark!.setAttribute('opacity', '0');
       setArrived(selected);
     }
     function fly(now: number) {
@@ -68,7 +68,11 @@ export function CampusExplorer() {
     }
     function onPreference() { if (motion.matches) finish(); }
     if (motion.matches || duration < 1) finish();
-    else { paint(0); frame = requestAnimationFrame(fly); }
+    else {
+      mark.setAttribute('opacity', '1');
+      paint(0);
+      frame = requestAnimationFrame(fly);
+    }
     motion.addEventListener('change', onPreference);
     return () => { cancelAnimationFrame(frame); motion.removeEventListener('change', onPreference); };
   }, [selected]);
