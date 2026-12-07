@@ -15,9 +15,9 @@ function DownloadIcon() {
 }
 
 const documents = {
-  qualiopi: 'https://www.integraleacademy.com/_files/ugd/008e7b_86df83a7b7bd48a888a733f301d43fef.pdf',
-  ssiap: 'https://www.integraleacademy.com/_files/ugd/008e7b_cc8ed006f785482f9eee3f22e08c323c.pdf',
-  vtc: 'https://www.integraleacademy.com/_files/ugd/008e7b_0e29b04a71dd4dcc9c0f266d28f0514b.pdf',
+  qualiopi: '/_files/ugd/008e7b_86df83a7b7bd48a888a733f301d43fef.pdf',
+  ssiap: '/_files/ugd/008e7b_cc8ed006f785482f9eee3f22e08c323c.pdf',
+  vtc: '/_files/ugd/008e7b_0e29b04a71dd4dcc9c0f266d28f0514b.pdf',
 };
 
 function DocumentPreview({ document, title }: { document: keyof typeof documents; title: string }) {

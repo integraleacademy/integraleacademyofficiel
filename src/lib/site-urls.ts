@@ -1,11 +1,13 @@
 import { CRM_INFORMATION_REQUEST_URL, INFORMATION_REQUEST_URL } from './contact-request';
-import redirects from '@/data/url-redirects.json';
+import redirects from '../data/url-redirects.json';
 
-export const SITE_ORIGIN = 'https://www.integraleacademy.com';
+export const SITE_ORIGIN = 'https://integraleacademy.com';
 
 const ownedHosts = new Set([
   'www.integraleacademy.com',
   'integraleacademy.com',
+  'integralesecuriteformations.com',
+  'www.integralesecuriteformations.com',
   'integraleacademyofficiel-1.onrender.com',
 ]);
 const destinations = new Map(redirects.map(({ source, destination }) => [source, destination]));

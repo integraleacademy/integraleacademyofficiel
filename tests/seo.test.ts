@@ -14,7 +14,7 @@ test('toutes les formations et les pages publiques possèdent des métadonnées 
   }
   const pages = Object.entries(seoPages).filter(([, page]) => !page.noindex);
   assert.deepEqual(pages.map(([path]) => path).filter(path => path.startsWith('/financements')), ['/financements']);
-  assert.equal(pages.length, 26 + btsFormations.length + upcomingCoursePages.length);
+  assert.equal(pages.length, 27 + btsFormations.length + upcomingCoursePages.length);
   assert.ok(pages.some(([path, page]) => path === '/parcoursalternance' && page.courseName === 'Parcours sécurité en alternance'));
   assert.equal(new Set(pages.map(([, page]) => page.title)).size, pages.length);
   assert.equal(new Set(pages.map(([, page]) => page.description)).size, pages.length);
@@ -38,7 +38,7 @@ test('les URL canoniques neutralisent anciens chemins et paramètres de campagne
 
 test('les confirmations et ressources internes restent exclues du sitemap et de l’index', () => {
   const urls = new Set(sitemap().map(({ url }) => url));
-  assert.equal(seoPages['/club-partenaires'].noindex, true);
+  assert.ok(urls.has('https://integraleacademy.com/club-partenaires'));
   for (const [path, page] of Object.entries(seoPages)) {
     assert.equal(urls.has(`${SITE_ORIGIN}${path}`), !page.noindex, path);
     const robots = createPageMetadata(path).robots;
