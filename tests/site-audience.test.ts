@@ -47,8 +47,9 @@ test('presence counts only a returned first-party cookie and never renews it', a
     deliveries.push(JSON.parse(String(init.body))); return new Response(null, { status: 204 });
   });
   const ping = { page: '/bts/mos', kind: 'presence', visitor: 'ignore-body', email: 'ignore-body' };
-  for (const headers of [{ 'sec-gpc': '1' }, { dnt: '1' }, { 'user-agent': 'ExampleBot' }]) {
-    const ignored = await POST(event(ping, headers as Record<string, string>));
+  const excludedHeaders: Record<string, string>[] = [{ 'sec-gpc': '1' }, { dnt: '1' }, { 'user-agent': 'ExampleBot' }];
+  for (const headers of excludedHeaders) {
+    const ignored = await POST(event(ping, headers));
     assert.equal(ignored.status, 204);
     assert.equal(ignored.headers.get('set-cookie'), null);
   }
