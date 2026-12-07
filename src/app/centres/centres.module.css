@@ -51,7 +51,10 @@
 .photoLabel > span { font-size: .75rem; font-weight: 600; color: #ffe4a6; }
 .photoLabel strong { margin: .15rem 0; font: italic 400 clamp(1.25rem, 2.45vw, 2.8rem)/1.08 Georgia, serif; }
 .photoLabel a { display: inline-flex; gap: .35em; align-items: center; min-height: 44px; color: white; font-size: .85rem; text-decoration: underline; text-underline-offset: .22em; }
-@media (prefers-reduced-motion: no-preference) { .preview img { transition: opacity .38s ease; } }
+@media (prefers-reduced-motion: no-preference) {
+  .preview img { transition: opacity .38s ease; }
+  .mapBird[opacity="0"] { transition: opacity .3s ease-out; }
+}
 @media (max-width: 800px) {
   .explorer { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
   .map, .preview { min-height: clamp(12rem, 40vw, 17rem); }

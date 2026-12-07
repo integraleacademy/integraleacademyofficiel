@@ -4,10 +4,12 @@ import { HeaderContactAction } from './HeaderContactAction';
 import { contactInfo } from '@/data/locations';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { navigation } from '@/data/navigation';
 import { TrainingFamilyMenu } from './TrainingFamilyMenu';
 
 export function MobileHeaderMenu() {
+  const isContactPage = usePathname()?.replace(/\/+$/, '') === '/contact';
   const [isOpen, setIsOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -48,7 +50,7 @@ export function MobileHeaderMenu() {
       </nav>
       <div className="mt-3 grid gap-2">
         <Link className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-academy-ink ring-1 ring-academy-line transition hover:-translate-y-0.5 hover:bg-stone-50" href={contactInfo.phoneHref} onClick={closeMenu}>Appeler le {contactInfo.phone}</Link>
-        <Link className="inline-flex items-center justify-center rounded-full bg-academy-ink px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-black" href="/contact" onClick={closeMenu}>Demander des informations</Link>
+        {!isContactPage && <Link className="inline-flex items-center justify-center rounded-full bg-academy-ink px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-black" href="/contact" onClick={closeMenu}>Demander des informations</Link>}
         <HeaderContactAction hasPhoneLink onClick={closeMenu} />
       </div>
     </div> : null}
