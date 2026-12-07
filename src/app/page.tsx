@@ -56,7 +56,7 @@ export default async function Home() {
                 ))}
               </nav>
               <h1 id="home-hero-title" tabIndex={-1} data-home-hero-item>Votre futur métier mérite une formation <em>à la hauteur</em></h1>
-              <p data-home-hero-item><strong>Faites le premier pas vers votre futur métier !</strong> Que vous souhaitiez apprendre un nouveau métier, préparer un diplôme en alternance ou mettre à jour vos connaissances, notre équipe vous accompagne dans toutes vos démarches.</p>
+              <p data-home-hero-item><strong>Faites le premier pas vers votre futur métier !</strong> Découvrez nos formations en sécurité, VTC et BTS en alternance. Selon le parcours, formez-vous à Puget-sur-Argens, à Paris ou à distance.</p>
               <CompactGoogleRating href="#avis-google" />
               <HomeHeroFamilyLinks />
               <div className={heroStyles.heroProofs} data-home-hero-item aria-label="Points forts d’Intégrale Academy">
@@ -76,11 +76,12 @@ export default async function Home() {
           <div className="page-container">
             <div className={carouselStyles.heading}>
               <h2 id="security-heading">Les métiers de la sécurité</h2>
-              <p>5 formations et un parcours en alternance</p>
+              <p>Découvrez nos formations en sécurité privée et incendie, du premier emploi à l’encadrement d’équipe.</p>
             </div>
             <SecurityTrainingGrid items={securityHighlights} />
             <div className={carouselStyles.footer}>
               <div className={carouselStyles.actions}>
+                <Link href="/formations-securite/cpsp" className={carouselStyles.secondary}>Chef de poste en sécurité privée (CPSP) <span aria-hidden="true">→</span></Link>
                 <Link href="/parcoursalternance" className={carouselStyles.secondary}>Parcours sécurité en alternance <span aria-hidden="true">→</span></Link>
                 <SecurityTrainingComparisonModal items={securityHighlights} className={carouselStyles.secondary} />
                 <Link href="/planning" className={carouselStyles.secondary}>Voir le planning <span aria-hidden="true">→</span></Link>

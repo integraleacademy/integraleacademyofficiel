@@ -1,4 +1,5 @@
 import { contactInfo } from '@/data/locations';
+import { SITE_ORIGIN } from '@/lib/site-urls';
 import { RNCP_REVIEW_STATUS } from '@/data/certification-status';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -12,7 +13,7 @@ import styles from './CertificationProjectPage.module.css';
 
 export function certificationProjectMetadata(project: CertificationProject): Metadata {
   const title = `${project.acronym} — ${project.title}`;
-  const pageUrl = new URL(`/certifications/${project.slug}`, 'https://integraleacademyofficiel-1.onrender.com');
+  const pageUrl = new URL(`/certifications/${project.slug}`, SITE_ORIGIN);
   return {
     metadataBase: new URL(pageUrl.origin),
     title,
