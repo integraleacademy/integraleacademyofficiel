@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getPrisma } from '@/lib/db';
+import { publicLeadsAvailable, savePublicLead } from '@/lib/public-leads';
 import { schoolVisitCampuses, validateSchoolVisit } from '@/lib/school-visit';
 
 export const runtime = 'nodejs';
@@ -21,15 +21,11 @@ export async function POST(request: NextRequest) {
     try { input = JSON.parse(body); } catch { return NextResponse.json({ error: 'Demande invalide.' }, { status: 400 }); }
     const data = validateSchoolVisit(input);
     if (!data) return NextResponse.json({ error: 'Vérifiez votre nom, prénom, adresse e-mail et téléphone.' }, { status: 400 });
-    const prisma = await getPrisma();
-    if (!prisma) return NextResponse.json({ error: 'Le formulaire est momentanément indisponible. Appelez-nous au 04 22 47 07 68.' }, { status: 503 });
-    await prisma.chatLead.upsert({
-      where: { id: 'visite-' + data.requestId }, update: {},
-      create: {
-        id: 'visite-' + data.requestId, firstName: data.firstName, lastName: data.lastName, email: data.email, phone: data.phone,
-        trainingInterest: 'Visite de l’école · ' + schoolVisitCampuses[data.campus], source: 'ecole-visite',
-        message: ['Demande de visite de l’école', 'Lieu : ' + schoolVisitCampuses[data.campus], data.message, 'Date de visite à convenir par téléphone avec l’équipe.'].filter(Boolean).join('\n'),
-      },
+    if (!publicLeadsAvailable()) return NextResponse.json({ error: 'Le formulaire est momentanément indisponible. Appelez-nous au 04 22 47 07 68.' }, { status: 503 });
+    await savePublicLead({
+      id: 'visite-' + data.requestId, firstName: data.firstName, lastName: data.lastName, email: data.email, phone: data.phone,
+      trainingInterest: 'Visite de l’école · ' + schoolVisitCampuses[data.campus], source: 'ecole-visite',
+      message: ['Demande de visite de l’école', 'Lieu : ' + schoolVisitCampuses[data.campus], data.message, 'Date de visite à convenir par téléphone avec l’équipe.'].filter(Boolean).join('\n'),
     });
     return NextResponse.json({ ok: true });
   } catch {

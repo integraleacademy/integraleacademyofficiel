@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getPrisma } from '@/lib/db';
+import { publicLeadsAvailable, savePublicLead } from '@/lib/public-leads';
 import { loadPlanningSessions } from '@/lib/planning-sessions';
 import { planningRegistrationAction, validatePlanningRequest } from '@/lib/planning-registration';
 import { formatVtcExamDate, vtcRegistrationMessage } from '@/data/vtc';
@@ -17,8 +17,7 @@ export async function POST(request: NextRequest) {
     try { input = JSON.parse(body); } catch { return NextResponse.json({ error: 'Demande invalide.' }, { status: 400 }); }
     const data = input && typeof input === 'object' ? validatePlanningRequest(input) : null;
     if (!data) return NextResponse.json({ error: 'Vérifiez votre nom, prénom, adresse e-mail et téléphone.' }, { status: 400 });
-    const prisma = await getPrisma();
-    if (!prisma) return NextResponse.json({ error: 'Le formulaire est momentanément indisponible. Vous pouvez nous appeler au 04 22 47 07 68.' }, { status: 503 });
+    if (!publicLeadsAvailable()) return NextResponse.json({ error: 'Le formulaire est momentanément indisponible. Vous pouvez nous appeler au 04 22 47 07 68.' }, { status: 503 });
     const session = (await loadPlanningSessions()).find((row) => row.id === data.sessionId);
     if (!session) return NextResponse.json({ error: 'Cette session n’est plus proposée. Actualisez le planning pour choisir une nouvelle date.' }, { status: 409 });
     const action = planningRegistrationAction(session);
@@ -26,16 +25,12 @@ export async function POST(request: NextRequest) {
     const dates = session.scheduleKind === 'vtc-exam'
       ? vtcRegistrationMessage(session.startDate, session.endDate) + ' Examen pratique · ' + formatVtcExamDate(session.examDate)
       : formatSessionPeriod(session.startDate, session.endDate) + (session.examDate ? ' · Examen le ' + formatSessionDate(session.examDate) : '');
-    await prisma.chatLead.upsert({
-      where: { id: 'planning-' + data.requestId },
-      update: {},
-      create: {
-        id: 'planning-' + data.requestId,
-        firstName: data.firstName, lastName: data.lastName, email: data.email, phone: data.phone,
-        trainingInterest: session.training?.name || session.title || 'Formation',
-        source: 'planning-' + action.kind,
-        message: [purpose, session.title, 'Session : ' + session.id, dates, 'Lieu : ' + (session.location || 'À confirmer'), 'Aucune place réservée automatiquement.'].filter(Boolean).join('\n'),
-      },
+    await savePublicLead({
+      id: 'planning-' + data.requestId,
+      firstName: data.firstName, lastName: data.lastName, email: data.email, phone: data.phone,
+      trainingInterest: session.training?.name || session.title || 'Formation',
+      source: 'planning-' + action.kind,
+      message: [purpose, session.title, 'Session : ' + session.id, dates, 'Lieu : ' + (session.location || 'À confirmer'), 'Aucune place réservée automatiquement.'].filter(Boolean).join('\n'),
     });
     return NextResponse.json({ ok: true, kind: action.kind });
   } catch {

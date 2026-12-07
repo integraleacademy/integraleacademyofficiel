@@ -7,7 +7,7 @@ import adviser from '@/components/BtsMosExperience.module.css';
 import { PageSectionNavigation, type PageChapter } from '@/components/PageSectionNavigation';
 import navigation from '@/components/PageSectionNavigation.module.css';
 import { PlanningIcon, type PlanningIconName } from '@/components/PlanningIcon';
-import { getPrisma } from '@/lib/db';
+import { publicLeadExists, publicLeadsAvailable } from '@/lib/public-leads';
 import { createPageMetadata } from '@/lib/seo';
 import { MembershipForm } from './MembershipForm';
 import { membershipErrorMessage, requestIdPattern } from './membership';
@@ -71,11 +71,10 @@ export default async function PartnersClubPage({ searchParams }: {
   searchParams: Promise<{ demande?: string; erreur?: string }>;
 }) {
   const { demande, erreur } = await searchParams;
-  const formAvailable = Boolean(process.env.DATABASE_URL);
+  const formAvailable = publicLeadsAvailable();
   let received = false;
   if (typeof demande === 'string' && requestIdPattern.test(demande) && formAvailable) {
-    const db = await getPrisma();
-    received = Boolean(await db?.chatLead.findUnique({ where: { id: `club-${demande}` }, select: { id: true } }).catch(() => null));
+    received = await publicLeadExists(`club-${demande}`).catch(() => false);
   }
 
   return (
