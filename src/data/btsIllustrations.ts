@@ -51,7 +51,7 @@ export const btsProgramArtwork: Record<Exclude<BtsArtworkCode, 'mos'>, ManualIll
   mco: { src: '/images/bts/manuel/mco.webp', alt: 'Deux vendeurs conseillent leurs clients dans un magasin de vêtements.' },
   ndrc: { src: '/images/bts/manuel/ndrc.webp', alt: 'Une apprentie prépare un rendez-vous client en visioconférence.' },
   ci: { src: '/images/bts/manuel/ci.webp', alt: 'Deux collègues examinent un dossier commercial face au terminal portuaire.' },
-  pi: { src: '/images/bts/manuel/pi.webp', alt: 'Une conseillère présente le plan d’un logement pendant une visite.' },
+  pi: { src: '/images/bts/manuel/pi.webp', alt: 'Une conseillère immobilière présente le plan d’un logement pendant une visite.' },
   cg: { src: '/images/bts/manuel/cg.webp', alt: 'Un apprenti comptable vérifie des pièces et des écritures avec sa tutrice.' },
   gpme: { src: '/images/fiches-tp/assistant-ressources-humaines/pratique-2.webp', alt: 'Deux collègues vérifient les prochaines échéances sur un planning mural.' },
 };

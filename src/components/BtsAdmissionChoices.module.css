@@ -16,6 +16,9 @@
   text-wrap: balance;
 }
 .heading h2 em { color: #b7d9ff; font-family: Georgia, serif; font-weight: 400; white-space: nowrap; }
+.titleHeading > div { min-width: 0; max-width: 100%; }
+.titleHeading h2 em { white-space: normal; overflow-wrap: anywhere; }
+@media (min-width: 1000px) { .titleHeading > div { flex: 1 1 32rem; } }
 .heading div > p { max-width: 62ch; margin: 12px 0 0; color: #c9d6e5; font-size: 1rem; line-height: 1.55; }
 .intake {
   display: inline-flex;
@@ -70,6 +73,8 @@
   text-wrap: balance;
 }
 .schoolCopy { grid-area: copy; margin-block: 12px 0; color: #e0edf7; font-size: .98rem; line-height: 1.55; }
+.school .schoolCopy a { display: inline-block; max-width: 100%; color: #fff; font-weight: 650; text-decoration: underline; text-underline-offset: .18em; overflow-wrap: anywhere; }
+.school .schoolCopy a:hover { text-decoration-thickness: 2px; }
 .schoolBody .schoolAction {
   grid-area: action;
   justify-self: start;
@@ -169,6 +174,7 @@
 }
 @media (max-width: 360px) {
   .choices { --inset: 16px; }
+  .schoolCopy a { font-size: .9rem; }
   .schoolBody {
     grid-template-columns: minmax(0, 1fr) 80px;
     grid-template-areas: "label label" "title art" "copy copy" "action action";

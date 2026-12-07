@@ -1,3 +1,4 @@
+import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import viewportStyles from './TrainingHeroViewport.module.css';
 import Image from 'next/image';
@@ -15,7 +16,7 @@ import { TrainingSessionSummary, type TrainingSessionFact } from '@/components/T
 type HeroTheme = 'orange' | 'red' | 'green' | 'violet';
 type HeroFacts = ReadonlyArray<ReadonlyArray<string>>;
 
-export const trainingRegistrationUrl = 'https://assistance-alw9.onrender.com/demande-informations-formations';
+export const trainingRegistrationUrl = INFORMATION_REQUEST_URL;
 
 const formatMonthDayYearParis = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: 'short', year: 'numeric' });
 
@@ -59,7 +60,7 @@ export function TrainingHero({
         <div className="mt-5 max-w-2xl space-y-4 text-lg font-medium leading-8 text-white/80 sm:text-xl">{description}</div>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <TrainingActionLink href={primaryAction.href} className={`${styles.action} ${styles.primaryAction}`}>{primaryAction.label}</TrainingActionLink>
-          <Link href="tel:0422470768" className={`${styles.action} ${styles.secondaryAction}`}>Parler à un conseiller</Link>
+          <Link href="tel:0422470768" className={`${styles.action} ${styles.secondaryAction}`}>Parler à un conseiller formation Intégrale Academy</Link>
           {additionalAction}
         </div>
         {highlights.length > 0 && <div className="mt-7 flex flex-wrap gap-2 text-xs font-bold text-white/80">{highlights.map(label => <span key={label} className={styles.highlight}>✓ {label}</span>)}</div>}
@@ -132,7 +133,7 @@ export function TrainingHeroSessionCard({
     <div data-session-actions className={styles.sessionActions}>
     <p className={styles.sessionPrice}><span>{assistantKey === 'vtc' ? 'Tarif de la formation' : label === 'Votre parcours VAE' ? 'Tarif de l’accompagnement' : 'Tarif de la session'}</span><strong>{formatTrainingPrice(session, defaultPrice)}</strong>{priceNote && <small>{priceNote}</small>}</p>
     <TrainingActionLink href={action.href} className={`${styles.action} ${full ? styles.waitingAction : styles.primaryAction} mt-5 w-full`}>{action.label}</TrainingActionLink>
-    <p className="mt-3 text-center text-xs font-semibold leading-5 text-academy-muted">Un conseiller vérifie votre dossier avant validation.</p>
+    <p className="mt-3 text-center text-xs font-semibold leading-5 text-academy-muted">Un conseiller formation Intégrale Academy vérifie votre dossier avant validation.</p>
     <div className="mt-3"><OrientationAssistant initialFormationKey={assistantKey} hideInfoAction variant="modalTrigger" /></div>
     </div>
   </aside>;

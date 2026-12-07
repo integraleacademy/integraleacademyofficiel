@@ -73,7 +73,8 @@ test('les pages BTS utilisent le sommaire de la fiche MOS avec des ancres propre
   assert.match(btsPage, /<TrainingSectionNavigation mark=\{upperCode\} title=\{shortName\} items=\{navigation\}/);
   for (const id of ['metier', 'alternance', 'formats', 'programme', 'experience', 'admission']) {
     assert.ok(btsPage.includes(`href: '#${id}'`));
-    assert.ok(btsPage.includes(`id="${id}"`));
+    const section = id === 'admission' ? read('src/components/AcademicAdmissionsSection.tsx') : btsPage;
+    assert.ok(section.includes(`id="${id}"`));
   }
   assert.ok(btsPage.includes('id={`faq-${code}`}'));
   assert.ok(btsPage.includes('href: `#faq-${code}`'));

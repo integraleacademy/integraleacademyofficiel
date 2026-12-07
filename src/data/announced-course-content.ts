@@ -1,4 +1,5 @@
 import { MASTER_CAMPUSES } from './locations';
+import { professionalCurricula, type ProfessionalCurriculum } from './professional-title-curricula';
 import { certificationProjects, type CertificationProject } from './certification-projects';
 import type { TrainingProgramUnit } from '@/components/TrainingProgramExplorer';
 
@@ -20,6 +21,7 @@ export type CourseContent = {
   settings: string;
   rncp?: string;
   project?: CertificationProject;
+  curriculum?: ProfessionalCurriculum;
 };
 
 function example(title: string, text: string, document: string, ...rows: Entry[]): CaseStudy {
@@ -113,12 +115,25 @@ function master(project: CertificationProject): CourseContent {
   };
 }
 
-type TitleContent = Omit<CourseContent, 'venue' | 'admission' | 'theme'> & { entry: string; theme: CourseContent['theme'] };
-function professionalTitle({ entry, ...detail }: TitleContent): CourseContent {
-  return { ...detail, venue: 'Puget-sur-Argens', admission: [['Votre projet professionnel', entry], ['Votre entrée en formation', 'Déposez votre candidature sur le portail admissions d’Intégrale Academy. Sélectionnez votre titre professionnel pour préparer votre rentrée en alternance à partir de septembre 2027.']] };
-}
-function titleExam(time: string, written: Entry, oral: Entry): CourseContent['exam'] {
-  return { metric: time, label: 'Durée de l’épreuve du titre complet', parts: [written, oral], validation: 'Le jury évalue les compétences selon le référentiel national du titre professionnel.' };
+type TitleContent = Omit<CourseContent, 'venue' | 'admission' | 'units' | 'exam' | 'curriculum'> & {
+  curriculum: ProfessionalCurriculum;
+};
+
+function professionalTitle({ curriculum, ...detail }: TitleContent): CourseContent {
+  const admission: Entry[] = [
+    ['Votre projet professionnel', curriculum.profile],
+    ['Les pièces du dossier', 'Préparez une pièce d’identité, une photo, votre carte Vitale, votre CV et votre lettre de motivation. Le portail vous guide pour joindre chaque document.'],
+    ['L’entreprise d’accueil', 'Vous pouvez déposer votre dossier avant d’avoir trouvé un employeur. Si vous avez déjà une piste, indiquez-la pour préparer le contrat avec l’école.'],
+  ];
+  if (detail.mark === 'OVT') {
+    admission.push(['Les démarches CNAPS', 'Pour entrer en formation, vous devez présenter une autorisation préalable ou provisoire du CNAPS, ou une carte professionnelle en cours de validité. Pour exercer ensuite en sécurité privée, la carte doit couvrir votre activité. L’école peut vérifier votre situation avant le début des cours.']);
+  }
+  return {
+    ...detail, curriculum, venue: 'Puget-sur-Argens', admission, units: curriculum.units,
+    exam: { metric: curriculum.duration, label: 'Durée totale pour le titre complet',
+      parts: [[curriculum.exam[0][0], curriculum.exam[0][2]], ['Entretien final', curriculum.exam[curriculum.exam.length - 1][2]]],
+      validation: 'Le jury examine vos épreuves et votre dossier professionnel pour se prononcer sur l’attribution du titre ou des certificats de compétences professionnelles.' },
+  };
 }
 
 const payroll = professionalTitle({
@@ -134,9 +149,7 @@ const payroll = professionalTitle({
     example('Expliquer un écart de net', 'Un salarié constate un écart entre deux bulletins. Repérez la ligne et le justificatif qui l’expliquent.', 'Contrôle du bulletin', ['Comparer', 'Deux périodes'], ['Identifier', 'Rubrique modifiée'], ['Répondre', 'Explication au salarié']),
     example("Préparer la clôture du mois", "Une prime figure dans le tableau de suivi mais son justificatif manque. Identifiez la pièce à demander et consignez le point à vérifier avant la clôture.", "Liste de contrôle", ["Entrée", "Variables du mois"], ["Contrôle", "Prime à justifier"], ["Livrable", "Liste des pièces en attente"]),
   ],
-  units: [unit('CCP 1', 'Établir les bulletins', 'Passer des données contractuelles au bulletin contrôlé.', ['Recueillir les variables.', 'Calculer le brut, les cotisations et le net.'], 'Gestion administrative et juridique de la paie'), unit('CCP 2', 'Traiter les événements de la vie professionnelle', 'Mesurer l’effet d’un changement de situation sur la paie.', ['Traiter les absences et les départs.', 'Contrôler les données de synthèse.'], 'Paie et événements du contrat')],
-  entry: 'Présentez votre expérience des chiffres, des tableurs ou du suivi administratif et le type de service paie qui vous intéresse.',
-  exam: titleExam('5 h 05', ['Étude de cas', 'Traiter un dossier de paie en quatre heures après quinze minutes de prise en main du poste.'], ['Échanges avec le jury', 'Un entretien technique de trente minutes puis un entretien final de vingt minutes.']),
+  curriculum: professionalCurricula.payroll,
   jobs: ['Gestionnaire de paie', 'Collaborateur paie', 'Gestionnaire paie et administration du personnel'], settings: 'Services paie d’entreprises, cabinets d’expertise comptable et prestataires spécialisés.',
 });
 
@@ -153,9 +166,7 @@ const hr = professionalTitle({
     example('Suivre un besoin de formation', 'Une équipe demande une formation. Organisez le suivi de la demande jusqu’au retour du salarié.', 'Suivi des compétences', ['Demande', 'Besoin du service'], ['Action', 'Inscription et dates'], ['Bilan', 'Retour du salarié']),
     example("Programmer des entretiens", "Trois candidatures sont retenues. Croisez les disponibilités des candidats et du responsable, puis préparez les convocations.", "Planning de recrutement", ["Entrées", "Disponibilités"], ["Contrôle", "Créneaux validés"], ["Livrable", "Convocations"]),
   ],
-  units: [unit('CCP 1', 'Gérer le quotidien RH', 'Sécuriser le suivi administratif des salariés.', ['Tenir les dossiers à jour.', 'Préparer les variables de paie et les indicateurs RH.'], 'Administration du personnel'), unit('CCP 2', 'Contribuer au développement RH', 'Participer au recrutement, à l’intégration et à la formation.', ['Suivre les candidatures.', 'Organiser les actions de développement des compétences.'], 'Développement des ressources humaines')],
-  entry: 'Précisez votre intérêt pour l’administration du personnel, la relation avec les salariés ou l’organisation des recrutements.',
-  exam: titleExam('4 h 20', ['Étude de cas', 'Traiter en 3 h 30 plusieurs demandes dans le contexte d’un service RH.'], ['Échanges avec le jury', 'Expliquer les choix effectués en entretien technique, puis présenter son parcours lors de l’entretien final.']),
+  curriculum: professionalCurricula.hr,
   jobs: ['Assistant ressources humaines', 'Assistant formation', 'Assistant recrutement'], settings: 'Services RH d’entreprises ou d’associations, cabinets de recrutement et agences d’emploi.',
 });
 
@@ -172,9 +183,7 @@ const medical = professionalTitle({
     example('Préparer un dossier patient', 'Le praticien attend un document avant la consultation. Vérifiez son rattachement et le destinataire de la transmission.', 'Suivi du dossier', ['Identité', 'Vérification'], ['Pièce', 'Document attendu'], ['Transmission', 'Canal autorisé']),
     example("Orienter un patient", "Une patiente arrive pour deux rendez-vous le même jour. Vérifiez son horaire et préparez les indications pour la guider vers le bon service.", "Fiche d’accueil", ["Entrée", "Agenda du jour"], ["Contrôle", "Service et horaire"], ["Livrable", "Orientation du patient"]),
   ],
-  units: [unit('CCP 1', 'Accueillir le patient', 'Assurer le premier contact et le secrétariat courant de la structure.', ['Planifier les rendez-vous.', 'Assurer la prise en charge administrative et financière.'], 'Accueil en structure médicale'), unit('CCP 2', 'Assurer le suivi du parcours', 'Assister les professionnels de santé dans la gestion des dossiers.', ['Tenir les documents médicaux à jour.', 'Transmettre les informations aux destinataires autorisés.'], 'Coordination médico-administrative')],
-  entry: 'Expliquez votre intérêt pour l’accueil des patients, l’organisation des consultations et le suivi confidentiel des dossiers.',
-  exam: titleExam('4 h 20', ['Mise en situation écrite et orale', 'Une étude de cas place le candidat au secrétariat d’une structure médicale fictive pendant 3 h 45.'], ['Échanges avec le jury', 'Un entretien technique et un entretien final complètent les productions et les mises en situation.']),
+  curriculum: professionalCurricula.medical,
   jobs: ['Secrétaire médical', 'Secrétaire médico-administratif', 'Assistant médico-administratif'], settings: 'Cabinets médicaux, centres de santé et services administratifs d’établissements de soins.',
 });
 
@@ -191,9 +200,7 @@ const reception = professionalTitle({
     example('Suivre un courrier', 'Un document doit être transmis et traité avant une échéance. Organisez son parcours jusqu’à la réponse.', 'Suivi du courrier', ['Réception', 'Date de remise'], ['Attribution', 'Destinataire'], ['Clôture', 'Réponse consignée']),
     example("Planifier un rendez-vous collectif", "Un service reçoit trois partenaires le même jour. Croisez les agendas, réservez la salle et envoyez les indications de venue.", "Confirmation de rendez-vous", ["Demande", "Réunion avec trois partenaires"], ["Vérification", "Créneau et salle"], ["Livrable", "Invitation complète"]),
   ],
-  units: [unit('CCP 1', 'Assurer l’accueil', 'Prendre en charge les visiteurs et les demandes à distance.', ['Qualifier et orienter une demande.', 'Adapter la communication à la situation.'], 'Accueil multicanal'), unit('CCP 2', 'Gérer les activités administratives', 'Traiter les documents et l’information courante de la structure.', ['Mettre en forme des documents.', 'Classer les dossiers et suivre les demandes.'], 'Gestion administrative')],
-  entry: 'Présentez les situations d’accueil, de relation client ou de gestion documentaire que vous souhaitez apprendre à traiter.',
-  exam: titleExam('3 h', ['Mise en situation', 'Traiter des dossiers écrits et des situations d’accueil oral dans une même structure fictive.'], ['Échanges avec le jury', 'Un entretien technique, des questions sur les productions du candidat et un entretien final complètent l’épreuve.']),
+  curriculum: professionalCurricula.reception,
   jobs: ['Chargé d’accueil', 'Agent administratif', 'Employé d’accueil et de gestion administrative'], settings: 'Entreprises, associations, administrations et établissements qui accueillent du public.',
 });
 
@@ -210,9 +217,7 @@ const monitoring = professionalTitle({
     example('Passer une consigne', 'Une alerte est toujours en cours à la relève. Préparez les informations indispensables à la continuité du suivi.', 'Fiche de relève', ['État', 'Alerte en cours'], ['Action', 'Vérification consignée'], ['Relève', 'Suivi à poursuivre']),
     example("Transmettre une anomalie d’image", "Une caméra cesse de transmettre pendant la vacation. Consignez l’heure et le secteur concerné, puis préparez le signalement au service habilité.", "Main courante", ["Constat", "Image indisponible"], ["Données", "Heure et secteur"], ["Livrable", "Signalement technique"]),
   ],
-  units: [unit('CCP 1', 'Assurer la vidéoprotection', 'Utiliser les images dans le respect des consignes et du cadre applicable.', ['Identifier les faits utiles.', 'Tracer les événements et les transmissions.'], 'Poste de vidéoprotection'), unit('CCP 2', 'Assurer la télésurveillance', 'Qualifier une alerte et organiser le suivi avec les intervenants habilités.', ['Traiter les signaux d’alarme.', 'Coordonner et consigner le suivi des interventions.'], 'Station de télésurveillance')],
-  entry: 'Exposez votre projet en vidéoprotection ou en télésurveillance. L’équipe vous orientera sur les démarches liées à l’activité envisagée.',
-  exam: titleExam('2 h 40', ['Mises en situation', 'Tenir le poste dans deux scénarios couvrant la vidéoprotection et la télésurveillance.'], ['Questionnaire et entretiens', 'Un questionnaire professionnel, un entretien technique et un entretien final complètent les situations de travail.']),
+  curriculum: professionalCurricula.monitoring,
   jobs: ['Opérateur en vidéoprotection', 'Opérateur en télésurveillance', 'Opérateur de station centrale de télésurveillance'], settings: 'Postes de sécurité, centres de supervision et stations de télésurveillance. Les conditions d’exercice dépendent du poste et de son cadre réglementaire.',
 });
 

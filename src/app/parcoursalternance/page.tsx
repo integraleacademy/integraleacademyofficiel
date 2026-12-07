@@ -1,3 +1,5 @@
+import { CourseMotto } from '@/components/FirstStep';
+import { AdmissionTimeline } from '@/components/AdmissionTimeline';
 import type { Metadata } from 'next';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { Fragment } from 'react';
@@ -7,6 +9,7 @@ import {
   alternanceFaq,
   applicationSteps,
   applicationUrl,
+  parcoursAgeLimit,
   brochureUrl,
   calendar,
   commitments,
@@ -47,7 +50,7 @@ export default function ParcoursSecuriteAlternance() {
             <em>Construis ton avenir.</em>
           </h1>
           <p className="intro">
-            Tu as moins de 26 ans ? Prépare{' '}
+            Tu as moins de {parcoursAgeLimit} ans ? Prépare{' '}
             <strong>3 qualifications reconnues aux métiers de la sécurité en 1 an</strong>, gagne de l’expérience et
             touche un salaire pendant ton alternance.
           </p>
@@ -255,6 +258,10 @@ export default function ParcoursSecuriteAlternance() {
                     le plus favorable
                   </td>
                 </tr>
+                <tr>
+                  <th scope="row">26 ans et plus</th>
+                  <td><strong>100 %</strong> du SMIC ou le minimum conventionnel du poste si celui-ci est plus élevé</td>
+                </tr>
               </tbody>
             </table>
             <p className="salary-note">
@@ -434,7 +441,7 @@ export default function ParcoursSecuriteAlternance() {
             </p>
           </div>
           <p className="fineprint">
-            Moins de 26 ans : il s’agit du public de cette session. L’apprentissage est généralement accessible
+            Cette session s’adresse aux candidats de moins de {parcoursAgeLimit} ans. L’apprentissage est généralement accessible
             jusqu’à 29 ans révolus, avec des dérogations. L’admission reste soumise à l’étude du dossier, aux
             prérequis, aux autorisations nécessaires et à la mise en place du contrat.
           </p>
@@ -464,48 +471,31 @@ export default function ParcoursSecuriteAlternance() {
           ))}
         </ol>
       </section>
-      <section className="section wrap next-steps" id="candidature">
-        <div>
-          <p className="eyebrow">ON AVANCE ENSEMBLE</p>
-          <h2>
-            La suite ?<br />
-            <em>On fait connaissance.</em>
-          </h2>
-          <details className="secondary-contact" id="confidentialite">
-            <summary>
-              Confidentialité des candidatures <span aria-hidden="true">+</span>
-            </summary>
-            <div>
-              <p>
-                Intégrale Sécurité Formations (SASU), 54 chemin du Carreou, 83480 Puget-sur-Argens, utilise les
-                informations de ce formulaire pour étudier ta candidature et te recontacter. Les champs demandés sont
-                nécessaires à ce traitement.
-              </p>
-              <p>
-                Seule l’équipe chargée des candidatures y accède. Les confirmations sont transmises par notre prestataire
-                de messagerie. Les informations sont conservées au maximum <strong>12 mois après l’envoi</strong> pour ce
-                suivi. En cas d’inscription, le dossier de formation fait l’objet d’une information distincte.
-              </p>
-              <p>
-                Tu peux demander l’accès, la rectification ou l’effacement de tes données et retirer ton accord en
-                écrivant à <a href="mailto:ecole@integraleacademy.com">ecole@integraleacademy.com</a>. Tu peux aussi
-                adresser une réclamation à la CNIL. Aucun abonnement publicitaire n’est créé par ce formulaire.
-              </p>
-            </div>
-          </details>
-        </div>
-        <ol>
-          {applicationSteps.map((item, index) => (
-            <li key={item.title}>
-              <span>{index + 1}</span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                {index === 0 && <AdmissionsLink />}
-              </div>
-            </li>
-          ))}
-        </ol>
+      <section className="section wrap" id="candidature">
+        <AdmissionTimeline headingLevel={2} eyebrow="On avance ensemble" title="La suite ?" accent="On fait connaissance."
+          steps={applicationSteps} firstAction={<AdmissionsLink />} />
+        <details className="secondary-contact" id="confidentialite">
+          <summary>
+            Confidentialité des candidatures <span aria-hidden="true">+</span>
+          </summary>
+          <div>
+            <p>
+              Intégrale Sécurité Formations (SASU), 54 chemin du Carreou, 83480 Puget-sur-Argens, utilise les
+              informations de ce formulaire pour étudier ta candidature et te recontacter. Les champs demandés sont
+              nécessaires à ce traitement.
+            </p>
+            <p>
+              Seule l’équipe chargée des candidatures y accède. Les confirmations sont transmises par notre prestataire
+              de messagerie. Les informations sont conservées au maximum <strong>12 mois après l’envoi</strong> pour ce
+              suivi. En cas d’inscription, le dossier de formation fait l’objet d’une information distincte.
+            </p>
+            <p>
+              Tu peux demander l’accès, la rectification ou l’effacement de tes données et retirer ton accord en
+              écrivant à <a href="mailto:ecole@integraleacademy.com">ecole@integraleacademy.com</a>. Tu peux aussi
+              adresser une réclamation à la CNIL. Aucun abonnement publicitaire n’est créé par ce formulaire.
+            </p>
+          </div>
+        </details>
       </section>
       <section className="academy-faq" id="faq" aria-labelledby="faq-title">
         <div className="wrap faq-layout">
@@ -587,6 +577,7 @@ export default function ParcoursSecuriteAlternance() {
               La brochure complète <span aria-hidden="true">↓</span>
             </a>
           </div>
+          <CourseMotto />
           <p className="adviser-address">
             <strong>On se retrouve à l’école ?</strong>
             <br />

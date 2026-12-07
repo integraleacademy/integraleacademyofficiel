@@ -31,7 +31,7 @@ function EquipmentIcon({ kind }: { kind: typeof equipment[number][0] }) {
 }
 
 const securityPhotos = [
-  { src: '/images/aps/experience/pc-centre.webp', alt: 'Le véritable poste central de sécurité d’Intégrale Academy : poste informatique, écran de surveillance, SSI, alarme et moyens de communication', title: 'Votre PC sécurité, au centre.' },
+  { src: '/images/aps/experience/pc-centre.webp', alt: 'Le véritable poste central de sécurité d’Intégrale Academy : poste informatique, écran de surveillance, SSI, alarme et moyens de communication', title: 'Votre PC sécurité, au centre de formation.' },
   { src: '/images/aps/experience/pc-alarme.webp', alt: 'Déclencheur manuel d’alarme incendie dans le centre Intégrale Academy', title: 'Des équipements à manipuler.' },
   { src: '/images/aps/experience/pc-extincteurs.webp', alt: 'Extincteurs pédagogiques du centre de formation Intégrale Academy', title: 'Du matériel pour pratiquer.' },
 ];

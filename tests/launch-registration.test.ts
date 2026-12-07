@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { importedSessionPrice, ssiapRegistrationHref, ssiapSessionFormula } from '../src/lib/ssiap-registration';
 import { informationRequestHref } from '../src/lib/contact-request';
+import { SITE_ORIGIN } from '../src/lib/site-urls';
 import imageLoader from '../src/lib/static-image-loader';
 import { PARIS_ADDRESS, contactInfo } from '../src/data/locations';
 
@@ -11,19 +12,19 @@ test('les formules et dates SSIAP suivent le candidat jusqu’au formulaire', ()
     const url = new URL(ssiapRegistrationHref(session), 'https://www.integraleacademy.com');
     assert.equal(ssiapSessionFormula(title), formula);
     url.searchParams.set('utm_source', 'planning');
-    const next = new URL(informationRequestHref(Object.fromEntries(url.searchParams)));
+    const next = new URL(informationRequestHref(Object.fromEntries(url.searchParams)), SITE_ORIGIN);
     assert.deepEqual([...next.searchParams.values()], ['SSIAP', 'session-test','Du 11/02/2027 au 26/02/2027', formula, 'planning']);
   }
   for (const [slug, code] of [['aps', 'APS'], ['a3p-apr','A3P'], ['desp-dssp','DESP_INIT'], ['ssiap-3','SSIAP3'], ['vtc','VTC']]) {
     for (const id of ['session-janvier', 'session-mars']) {
-      const url = new URL(informationRequestHref({formation: slug, session: id, formule: 'ssiap-1'}));
+      const url = new URL(informationRequestHref({formation: slug, session: id, formule: 'ssiap-1'}), SITE_ORIGIN);
       assert.equal(url.searchParams.get('formation'), code);
       assert.equal(url.searchParams.get('session'), id);
       assert.equal(url.searchParams.has('formule'), false);
     }
   }
-  assert.equal(new URL(informationRequestHref({formation:'aps',session:'invalide!'})).searchParams.has('session'), false);
-  assert.equal(new URL(informationRequestHref({formation:'desp-vae',session:'42'})).searchParams.has('session'), false);
+  assert.equal(new URL(informationRequestHref({formation:'aps',session:'invalide!'}), SITE_ORIGIN).searchParams.has('session'), false);
+  assert.equal(new URL(informationRequestHref({formation:'desp-vae',session:'42'}), SITE_ORIGIN).searchParams.has('session'), false);
 });
 
 test('les images du site ont des variantes statiques et les médias dynamiques gardent leur adresse', () => {

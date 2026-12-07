@@ -76,7 +76,7 @@ const domains = ['cadrage d’un projet de création ou de reprise', 'conformit�
 const steps = [
   {
     title: 'Diagnostic du parcours',
-    description: 'Un conseiller analyse les fonctions exercées, les responsabilités, la durée et la nature des expériences ainsi que les preuves disponibles.',
+    description: 'Un conseiller formation Intégrale Academy analyse les fonctions exercées, les responsabilités, la durée et la nature des expériences ainsi que les preuves disponibles.',
     scenes: [{ kind: 'profile-review', description: 'Animation d’un parcours professionnel analysé au regard du référentiel DESP' }],
   },
   {
@@ -134,7 +134,7 @@ export default async function DespVaePage(){
     />
 
 
-    <CourseFilm film="desp" followPageSound title="Le métier visé par la VAE"
+    <CourseFilm film="desp" title="Le métier visé par la VAE"
       description="Cette présentation du DESP donne un aperçu des responsabilités du dirigeant. Lesquelles exercez-vous déjà dans votre entreprise ?" />
 
     <CourseJourney course="desp-vae">
@@ -225,12 +225,18 @@ export default async function DespVaePage(){
         <section className="page-container py-8"><h2 className="text-2xl font-black">Ce qui est inclus dans les {despVaeAdmin.price}</h2>{includedEntries.length>0 ? <div className="mt-5 grid gap-3">{includedEntries.map(([key,value])=><FeatureCard key={key} title={key}>{String(value)}</FeatureCard>)}</div> : <Note>Un devis détaillé précisant les prestations incluses est remis avant tout engagement.</Note>}</section>
       </>}
       enrollment={<>
-        <TrainingEnrollmentSection number="08" title="Votre inscription en VAE" steps={['Diagnostic du parcours', 'Étude du financement et devis', 'Dossier de faisabilité', 'Décision de recevabilité', 'Accompagnement individuel']}
+        <TrainingEnrollmentSection number="08" title="Votre inscription en VAE" steps={[
+          { title: 'Diagnostic du parcours', description: 'Vous échangez sur vos expériences en lien avec les activités du dirigeant.' },
+          { title: 'Étude du financement et devis', description: 'L’équipe vous remet un devis détaillé pour étudier la prise en charge de votre accompagnement.' },
+          { title: 'Dossier de faisabilité', description: 'Vous décrivez votre parcours et les activités exercées en lien avec le titre DESP.' },
+          { title: 'Décision de recevabilité', description: 'Vous recevez la décision qui détermine la suite de votre démarche.' },
+          { title: 'Accompagnement individuel', description: 'Vous préparez votre dossier de validation, vos preuves et votre présentation devant le jury.' },
+        ]}
           intro={despVaeAdmin.durationNote} registration={{href:'/contact?formation=desp-vae', label:'Recevoir un devis VAE'}}
           optionsHeading="Financements" fundingTitle="Simulez votre reste à charge" fundingNote={<><p>Estimez le montant restant après vos aides et votre CPF.</p><p>Le financement porte sur les prestations prévues au devis. Il ne signifie pas que la recevabilité ou la réussite devant le jury est garantie.</p></>}
           options={despVaeAdmin.financing.map((text, index) => [fundingLabels[index], text])}
           funding={{href:'/contact', label:'Recevoir un devis VAE personnalisé'}} />
-        <TextBlock title="Accessibilité"><p>Intégrale Academy étudie les besoins d’adaptation de chaque candidat, notamment pour les rendez-vous téléphoniques, les outils numériques et la préparation du jury.</p><p>Référent handicap : {despVaeAdmin.accessibilityReferent.name} · {despVaeAdmin.accessibilityReferent.email} · {despVaeAdmin.accessibilityReferent.phone}</p></TextBlock>
+        <TextBlock title="Accessibilité"><p>Intégrale Academy étudie les besoins d’adaptation de chaque candidat, notamment pour les RDV téléphoniques, les outils numériques et la préparation du jury.</p><p>Référent handicap : {despVaeAdmin.accessibilityReferent.name} · {despVaeAdmin.accessibilityReferent.email} · {despVaeAdmin.accessibilityReferent.phone}</p></TextBlock>
         <ConversionStrip theme="orange" />
       </>}
       outcomes={<>

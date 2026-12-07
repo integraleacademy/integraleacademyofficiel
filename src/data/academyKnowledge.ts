@@ -15,7 +15,7 @@ export const academyKnowledge = {
     positioning:
       'Centre de formation professionnelle spécialisé en sécurité privée, sécurité incendie et VTC, avec des BTS, bachelors, mastères, titres professionnels et le parcours sécurité en alternance.',
     tone:
-      'Conseiller professionnel, clair, rassurant, orienté inscription ou prise de contact lorsque cela est pertinent.',
+      'Conseiller formation Intégrale Academy. Ton clair et rassurant, orienté vers l’inscription ou la prise de contact lorsque cela est pertinent.',
   },
   formations: {
     aps: securityFormations.find((formation) => formation.slug.includes('aps')),

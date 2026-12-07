@@ -1,3 +1,9 @@
+# Rédaction des formations
+
+Pour les cours suivis dans les locaux de l’école, employer « au centre de formation » dans les pages, les FAQ et les programmes téléchargeables.
+
+Employer « conseiller formation Intégrale Academy » ou « conseillère formation Intégrale Academy » pour un membre de l’équipe, et « RDV téléphonique » pour un appel planifié. Préciser « conseiller France Travail » lorsque la personne appartient à cet organisme.
+
 # Illustrations des formations
 
 L’accueil d’Intégrale Academy fixe le style des illustrations sur tout le site, du carrousel aux fiches de formation. Cette règle s’applique aussi aux nouvelles filières et aux futures pages.

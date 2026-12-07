@@ -25,10 +25,10 @@ export async function SsiapContactChoice({ params }: { params: Params }) {
   const selectedText = [formulaLabel, safePeriod].filter(Boolean).join(' — ');
   const subjects: Record<string, string> = {
     'prochaines dates': 'Prochaines dates', devis: 'Demande de devis', 'verification des prérequis': 'Vérification des prérequis',
-    'rendez-vous téléphonique avec Cassandre MENARD': 'Rendez-vous téléphonique', [`financement ${label}`]: 'Financement de la formation',
+    'rendez-vous téléphonique avec Cassandre MENARD': 'RDV téléphonique', [`financement ${label}`]: 'Financement de la formation',
   };
   const subject = course === 'ssiap-1' ? 'Inscription' : subjects[first(params.objet) || ''] ?? 'Inscription';
-  const message = subject === 'Inscription' ? `Je souhaite préparer mon inscription : ${selectedText}.` : `Je vous contacte au sujet de la formation ${label} (${subject.toLowerCase()}).`;
+  const message = subject === 'Inscription' ? `Je souhaite préparer mon inscription : ${selectedText}.` : `Je vous contacte au sujet de la formation ${label}. Ma demande concerne le point suivant : ${subject}.`;
   const email = `mailto:ecole@integraleacademy.com?subject=${encodeURIComponent(`${subject} ${formulaLabel}`)}&body=${encodeURIComponent(`Bonjour Cassandre MENARD,\n\n${message}\n\nMerci de me recontacter pour vérifier mon dossier et mon financement.\n\nNom :\nTéléphone :`)}`;
   const secondary = 'inline-flex min-h-12 items-center justify-center rounded-full border border-academy-line px-5 py-3 text-center text-sm font-bold';
   return <section id="choix-ssiap" className="page-container scroll-mt-28 px-4 py-8" aria-labelledby="choix-ssiap-title">

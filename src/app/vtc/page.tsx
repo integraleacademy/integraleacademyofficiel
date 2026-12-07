@@ -185,7 +185,7 @@ export default async function VtcPage() {
         <TrainingAdmission course="vtc" action={contactHref('Vérifier mes prérequis VTC')} actionLabel="Vérifier mon dossier"
           lead={<><h3>Les prérequis<br /><em>à vérifier</em></h3><p>Notre équipe contrôle votre situation avec vous avant la constitution définitive du dossier.</p></>}
           note="Avant de vous inscrire, notre équipe vérifie avec vous les pièces de votre dossier."
-          steps={<>Échange avec un conseiller <span>→</span> Vérification des prérequis <span>→</span> Inscription</>}
+          steps={<>Échange avec un conseiller formation Intégrale Academy <span>→</span> Vérification des prérequis <span>→</span> Inscription</>}
           points={prerequisites.map(([title, text]) => ({ title, content: <p>{text}</p> }))} />
       </Section>}
 
@@ -260,10 +260,11 @@ export default async function VtcPage() {
         <TrainingEnrollmentSection number="08" simpleHeading title="Du premier appel à votre entrée en formation" registrationAnchor={null} fundingSimulatorHref={vtcFundingHref}
           intro="Choisissez votre examen et transmettez votre demande en ligne. Cassandre MENARD peut vous accompagner pour vérifier vos prérequis et préparer votre financement."
           steps={[
-            { title: 'Planifiez votre premier échange', description: 'Choisissez avec Cassandre la date d’examen qui convient à votre projet.' },
-            { title: 'Préparez votre projet', description: 'Avec votre conseillère, vérifiez votre permis, les pièces du dossier et la date limite d’inscription à l’examen.' },
-            { title: 'Choisissez votre financement', description: <>Étudiez vos droits CPF, une demande auprès de France Travail ou un règlement personnel.<br /><a href={identityUrl} target="_blank" rel="noopener noreferrer">Préparer mon Identité Numérique →</a></> },
-            { title: 'Finalisez votre inscription', description: 'Avec l’équipe, validez votre dossier et les modalités de règlement avec votre conseillère.' },
+            { title: 'Planifiez votre premier RDV téléphonique', description: 'Choisissez avec Cassandre la date d’examen qui convient à votre projet.' },
+            { title: 'Préparez votre projet', description: 'Avec votre conseillère formation Intégrale Academy, vérifiez votre permis, les pièces du dossier et la date limite d’inscription à l’examen.' },
+            { title: 'Choisissez votre financement', description: 'Étudiez vos droits CPF, une demande auprès de France Travail ou un règlement personnel.',
+              action: <a href={identityUrl} target="_blank" rel="noopener noreferrer">Préparer mon Identité Numérique</a> },
+            { title: 'Finalisez votre inscription', description: 'Validez votre dossier et les modalités de règlement avec votre conseillère formation Intégrale Academy.' },
             { title: 'Commencez la théorie', description: 'Recevez vos identifiants par e-mail, ouvrez votre première séquence et organisez votre préparation pratique avec l’équipe.' },
           ]}
           registration={{ href: registrationForm, label: 'Commencer mon inscription →' }} fundingTitle="Préparez votre financement"
@@ -272,7 +273,7 @@ export default async function VtcPage() {
           funding={{ href: fundingHref, label: 'Étudier mon financement' }}
           options={[
             ['CPF', 'Mobilisez vos droits. Financement possible selon votre éligibilité et les règles applicables à votre dossier.'],
-            ['France Travail', 'Présentez votre projet. Nous préparons avec vous les éléments utiles à transmettre à votre conseiller.'],
+            ['France Travail', 'Présentez votre projet. Nous préparons avec vous les éléments utiles à transmettre à votre conseiller France Travail.'],
             ['Paiement personnel', 'Échelonnez votre règlement. Des solutions en 3, 4 ou 10 fois peuvent être étudiées selon votre situation.'],
           ]} />
         <VtcAutonomousEnrollmentBanner />
@@ -301,7 +302,7 @@ export default async function VtcPage() {
     <div id="avis-vtc"><GoogleReviewsSection reviews={reviews} copy={courseReviewCopy} /></div>
     <div id="faq-vtc"><FaqDirectoryLink embedded theme="violet" /></div>
     <TrainingReferenceContact schoolStyle
-      title="Rendez-vous téléphonique avec votre conseillère"
+      title="RDV téléphonique avec votre conseillère formation Intégrale Academy"
       description="Cassandre MENARD, Responsable commerciale, vérifie votre éligibilité, vous explique le calendrier et vous aide à choisir le financement adapté."
       href={vtcAppointmentHref} appointmentLabel="Prendre rendez-vous avec Cassandre MENARD" />
     <TrainingReferenceMobileBar href={registrationForm} label={sessions.length ? 'M’inscrire' : 'Demander les dates'} contactAction={appointmentAction} />

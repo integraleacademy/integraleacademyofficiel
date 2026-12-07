@@ -110,3 +110,49 @@ export const vtcFaq = [
     ],
   },
 ];
+
+export const employerQuestions = [
+  {
+    q: 'Comment proposer une offre d’alternance à vos candidats ?',
+    a: 'Indiquez le poste, la commune, le diplôme recherché, les missions et la date de début souhaitée. Ajoutez les coordonnées de la personne qui recevra les candidatures. L’équipe pourra vérifier le lien avec le parcours et organiser la mise en relation.',
+    links: [{ href: '/entreprises', label: 'Préparer mon recrutement avec l’école' }],
+  },
+  {
+    q: 'Puis-je accueillir un apprenti en dehors du secteur de la sécurité ?',
+    a: 'Oui. Une boutique peut accueillir un BTS MCO, une agence immobilière un BTS PI et un cabinet comptable un BTS CG. Le point de départ est la mission confiée et son lien avec le diplôme. Décrivez le poste et le temps que pourra consacrer le maître d’apprentissage à la personne recrutée.',
+    links: [{ href: '/bts#formations-bts', label: 'Comparer les sept spécialités de BTS' }],
+  },
+  {
+    q: 'Puis-je former plusieurs salariés déjà en poste et obtenir un devis de groupe ?',
+    a: 'Oui, l’école étudie les demandes de groupe. Indiquez le nombre de salariés, leurs qualifications actuelles, le résultat recherché et vos disponibilités. Pour du SST ou du SSIAP, précisez aussi qui a besoin d’une formation initiale, d’un maintien des compétences ou d’une remise à niveau.',
+    links: [{ href: '/contact#demande', label: 'Présenter mon besoin de formation' }],
+  },
+  {
+    q: 'Puis-je louer la salle de Paris pour une formation ou une réunion ?',
+    a: 'Oui. La salle du 34 rue Poissonnière accueille jusqu’à 12 participants et un intervenant. Sur sa page de réservation, choisissez vos dates, votre créneau et le nombre de personnes. Vous y trouverez les tarifs et les disponibilités. La réservation est confirmée par écrit.',
+    links: [{ href: '/34poissonniere', label: 'Voir la salle, les tarifs et les disponibilités' }],
+  },
+  {
+    q: 'À quoi sert le Club Partenaires et comment le rejoindre ?',
+    a: 'Le club met en relation l’école et les entreprises qui souhaitent accueillir des apprentis, présenter leurs métiers ou participer à des rencontres professionnelles. Sur la page du club, expliquez ce que vous aimeriez proposer et laissez les coordonnées de votre interlocuteur.',
+    links: [{ href: '/club-partenaires#rejoindre', label: 'Rejoindre le Club Partenaires' }],
+  },
+];
+
+export const vtcOptions = [
+  {
+    q: 'J’ai déjà réussi la théorie VTC. Puis-je préparer seulement la conduite ?',
+    a: 'Oui. L’école affiche 600 € pour la préparation pratique avec le véhicule d’examen, ou 150 € pour la réservation du véhicule seul. Indiquez votre date d’admissibilité, la ville et la période de l’épreuve afin de vérifier les disponibilités avant de réserver.',
+    links: [{ href: '/vtc', label: 'Voir les formules VTC' }],
+  },
+  {
+    q: 'Me faut-il ma propre voiture pour passer la pratique VTC ?',
+    a: 'Dans la formule complète à 1 500 €, l’école met à disposition le véhicule à double commande pour l’épreuve pratique. Si vous avez choisi une autre formule ou si vous souhaitez repasser l’épreuve, faites confirmer la réservation du véhicule pour votre convocation.',
+    links: [{ href: '/vtc#examen', label: 'Préparer mon examen VTC' }],
+  },
+  {
+    q: 'Puis-je commencer la théorie VTC avant ma convocation ?',
+    a: 'Oui. Après la finalisation de votre dossier de formation, vous pouvez travailler la théorie en ligne. Choisissez aussi l’échéance d’examen visée. La date limite de dépôt du dossier et le jour de l’épreuve sont deux dates différentes.',
+    links: [{ href: '/vtc', label: 'Voir le prochain examen VTC' }],
+  },
+];

@@ -94,7 +94,7 @@ export function GlobalContactCTA() {
   if (pathname === '/') return <HomeContactCTA />;
 
   return (
-    <section className="px-4 py-10 sm:py-12 md:py-16" aria-labelledby="global-contact-cta-title">
+    <section className="px-4 py-10 sm:py-12 md:py-16" aria-labelledby="global-contact-cta-title" data-course-motto={pathname?.startsWith('/formations-securite/') || undefined}>
       <div className="page-container">
         <div ref={shellRef} onMouseMove={updateSpotlight} className={`${styles.shell} ${isVisible ? styles.shellVisible : ''}`}>
           <div className={styles.inner}>
@@ -151,8 +151,8 @@ export function GlobalContactCTA() {
                 <div className={`${styles.revealItem} mt-6 grid gap-3 xl:grid-cols-[1.18fr_.82fr]`} style={{ '--delay': '480ms' } as CSSProperties}>
                   <TrainingActionLink href={primaryContactHref} className={`${styles.primaryButton} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-gold`}>
                     {isBts ? <EmailIcon /> : <CalendarIcon />}
-                    <span className={styles.longLabel}>{isBts ? 'Écrire à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS' : 'Réserver un rendez-vous téléphonique'}</span>
-                    <span className={styles.shortLabel}>{isBts ? 'Écrire à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS' : 'Réserver un rendez-vous téléphonique'}</span>
+                    <span className={styles.longLabel}>{isBts ? 'Écrire à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS' : 'Réserver un RDV téléphonique'}</span>
+                    <span className={styles.shortLabel}>{isBts ? 'Écrire à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS' : 'Réserver un RDV téléphonique'}</span>
                     <span className={styles.arrow} aria-hidden="true">→</span>
                   </TrainingActionLink>
                   <a href={directPhoneHref} className={`${styles.secondaryButton} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-gold`}>

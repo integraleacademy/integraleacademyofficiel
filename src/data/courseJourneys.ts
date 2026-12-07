@@ -40,7 +40,7 @@ const professionalJourneys = {
     id: 'parcours-a3p', name: 'A3P', theme: 'green', eyebrow: 'PROTECTION RAPPROCHÉE · A3P',
     heading: ['Votre parcours', 'de formation A3P'],
     steps: [
-      copy('Votre candidature', 'Pouvez-vous rejoindre la prochaine session ?', 'Un conseiller fait le point avec vous sur votre expérience et les pièces à réunir avant l’inscription.', '#admission', 'Voir les conditions d’entrée'),
+      copy('Votre candidature', 'Pouvez-vous rejoindre la prochaine session ?', 'Un conseiller formation Intégrale Academy fait le point avec vous sur votre expérience et les pièces à réunir avant l’inscription.', '#admission', 'Voir les conditions d’entrée'),
       copy('Votre certification', 'Quel titre préparez-vous ?', 'En fin de formation, vous présentez au jury un dossier sur une mission réalisée pendant votre parcours.', '#inscription', 'Préparer mon inscription'),
     ],
     opening: { image: originalArtwork['a3p-parcours'].src, kicker: 'PUGET-SUR-ARGENS · VAR', heading: ['Votre formation', 'en présentiel'], text: 'L’école accueille jusqu’à 12 stagiaires par session A3P.' },

@@ -64,8 +64,8 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
   const contact = (subject: string) => `/contact?formation=${level}&objet=${encodeURIComponent(subject)}#choix-ssiap`;
   const registration = (session?: TrainingDatesPricingSession) => session ? ssiapRegistrationHref(session, undefined, level) : contact('prochaines dates');
   const admissionSteps = [
-    { title: 'Échange avec un conseiller', description: null },
-    { title: team ? 'Justificatifs SSIAP 1 et expérience' : 'Vérification de la voie d’accès', description: <a href="#admission">Consulter les prérequis →</a> },
+    { title: 'Échange avec un conseiller formation Intégrale Academy', description: null },
+    { title: team ? 'Justificatifs SSIAP 1 et expérience' : 'Vérification de la voie d’accès', action: <a href="#admission">Consulter les prérequis</a> },
     { title: 'Vérification du secourisme', description: 'Préparez votre attestation en cours de validité.' },
     { title: 'Dossier et financement', description: 'Demandez un devis pour votre dossier.' },
     { title: 'Confirmation de l’inscription', description: 'L’équipe vous confirme votre entrée en formation.' },
@@ -104,7 +104,7 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
           points={prerequisites.map(item => ({ title: item.title, content: <p>{item.text}</p> }))}
           lead={<><h3>Les prérequis,<br /><em>expliqués simplement</em></h3><p className={shared.admissionSupport}><strong>{team ? 'Qualification, expérience, secourisme et aptitude médicale' : 'Deux voies d’accès et un secourisme à jour'}</strong></p></>}
           note="Vous ne savez pas si vos justificatifs sont suffisants ? L’équipe vérifie votre situation avant tout engagement."
-          steps={<>Échange avec un conseiller <span>→</span> Vérification du dossier <span>→</span> Confirmation de l’inscription</>}
+          steps={<>Échange avec un conseiller formation Intégrale Academy <span>→</span> Vérification du dossier <span>→</span> Confirmation de l’inscription</>}
           afterPoints={<div className={styles.admissionLinks}>{team && <a href="/documents/certificat-medical-ssiap.pdf" target="_blank" rel="noopener noreferrer">Télécharger le certificat médical (PDF) ↗</a>}<a href="#dates-tarifs">Consulter les dates et le tarif →</a></div>} />
       </Section>}
       immersion={<>
@@ -145,9 +145,9 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
         registrationHref={registration} priceAction={{ href: contact('devis'), label: 'Demander un devis →' }} emptyAction={{ href: registration(), label: 'Recevoir les prochaines dates →' }} />}
       enrollment={<TrainingEnrollmentSection number="09" title="Du premier appel à votre entrée en formation." intro={<strong>Cinq étapes, un dossier maîtrisé</strong>}
         steps={admissionSteps}
-        registration={{ href: informationRequestHref({ formation: level }), label: 'Commencer mon inscription →' }} fundingTitle="Simulez votre reste à charge" fundingNote="Votre conseiller étudie avec vous les aides possibles au regard de votre situation et de la session choisie."
+        registration={{ href: informationRequestHref({ formation: level }), label: 'Commencer mon inscription →' }} fundingTitle="Simulez votre reste à charge" fundingNote="Votre conseiller formation Intégrale Academy étudie avec vous les aides possibles au regard de votre situation et de la session choisie."
         funding={{ href: contact(`financement ${label}`), label: 'Étudier mon financement →' }} options={[
-          ['CPF', 'Selon éligibilité, vérifiez l’offre disponible avec notre équipe.'], ['France Travail', 'Votre conseiller étudie votre demande de prise en charge.'], ['Employeur ou OPCO', 'Un devis permet à votre employeur d’étudier votre projet.'], ['Financement personnel', 'L’équipe vous précise les modalités de règlement.'],
+          ['CPF', 'Selon éligibilité, vérifiez l’offre disponible avec notre équipe.'], ['France Travail', 'Votre conseiller France Travail étudie votre demande de prise en charge.'], ['Employeur ou OPCO', 'Un devis permet à votre employeur d’étudier votre projet.'], ['Financement personnel', 'L’équipe vous précise les modalités de règlement.'],
         ]} />}
       outcomes={<Section id="debouches" label="10 — Débouchés & emploi" tone="paper" title={<>Travaillez, évoluez, <em>maintenez vos compétences</em></>} intro="Votre parcours vous prépare aux responsabilités correspondant à votre niveau SSIAP.">
         <div className="grid items-start gap-5 lg:grid-cols-2"><article className="rounded-[2rem] border border-academy-line bg-white p-6"><p className={styles.eyebrow}>Après le {label}</p><h3 className="mt-3 text-3xl font-black">Les postes accessibles</h3>

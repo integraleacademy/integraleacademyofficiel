@@ -10,6 +10,7 @@ import compactHeroStyles from '@/components/CompactHero.module.css';
 import { serializeCourseJsonLd } from '@/lib/seo';
 import Link from 'next/link';
 import { EnrollmentContact } from './EnrollmentContact';
+import { AdmissionTimeline } from './AdmissionTimeline';
 
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
 import { TrainingSectionNavigation } from '@/components/TrainingSectionNavigation';
@@ -194,7 +195,7 @@ export function SsiapCoursePage({ config, sessions = [], datesSection }: {
               <p className="mt-5 max-w-2xl text-lg font-medium leading-8 text-white/72 sm:text-xl">{config.intro}</p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <CTA href={datesSection ? '#dates-tarifs' : contactHref(config, 'prochaines dates')} variant="red">{datesSection ? 'Voir les prochaines dates →' : 'Recevoir les prochaines dates →'}</CTA>
-                <CTA href="tel:0422470768" variant="outline">Parler à un conseiller</CTA>
+                <CTA href="tel:0422470768" variant="outline">Parler à un conseiller formation Intégrale Academy</CTA>
               </div>
             </div>
 
@@ -244,16 +245,9 @@ export function SsiapCoursePage({ config, sessions = [], datesSection }: {
 
 
       <Section id="admission" eyebrow="Admission" title="Les conditions d’accès, vérifiées avant l’inscription" intro="Chaque justificatif est contrôlé pour vous orienter vers le bon parcours et sécuriser votre entrée en formation." tone="paper">
-        <div className="grid gap-4 md:grid-cols-2">
-          {config.prerequisites.map((item, index) => (
-            <article key={item.title} className="rounded-[1.7rem] border border-academy-line bg-white p-5 shadow-soft">
-              <div className="flex items-start gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-red-100 font-black text-red-700">{index + 1}</span>
-                <div><h3 className="text-xl font-black">{item.title}</h3><p className="mt-2 leading-7 text-academy-muted">{item.text}</p>{index === 0 && <EnrollmentContact />}</div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <AdmissionTimeline eyebrow="Avant la formation" title="Votre dossier" accent="d’inscription"
+          steps={config.prerequisites.map(({ title, text }) => ({ title, description: text }))}
+          firstAction={<EnrollmentContact />} />
         <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-[1.7rem] border border-red-200 bg-red-50 p-5 sm:flex-row sm:items-center">
           <div><p className="font-black text-red-950">Vous ne savez pas si vos justificatifs sont suffisants ?</p><p className="mt-1 text-sm font-semibold leading-6 text-red-900">Envoyez votre dossier : l’équipe vérifie votre situation avant tout engagement.</p></div>
           <CTA href={contactHref(config, 'verification des prérequis')} variant="light">Vérifier mes prérequis</CTA>
@@ -338,7 +332,7 @@ export function SsiapCoursePage({ config, sessions = [], datesSection }: {
       <section className="bg-academy-bg px-4 pb-20 pt-8">
         <div className="page-container overflow-hidden rounded-[2.4rem] border border-academy-line bg-[#FFFDF8] p-7 shadow-card sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-12 lg:p-12">
           <div><Eyebrow>Votre projet SSIAP</Eyebrow><h2 className="mt-4 max-w-3xl text-4xl font-black tracking-[-.05em] sm:text-5xl">Faites vérifier votre parcours avant de vous inscrire</h2><p className="mt-5 max-w-2xl text-lg leading-8 text-academy-muted">Cassandre MENARD, Responsable commerciale, vous aide à choisir le bon niveau, contrôler les justificatifs et préparer votre financement.</p></div>
-          <div className="mt-7 flex shrink-0 flex-col gap-3 lg:mt-0"><CTA href={contactHref(config, 'rendez-vous téléphonique avec Cassandre MENARD')}>Réserver un rendez-vous téléphonique →</CTA><CTA href="tel:0422470768" variant="light">Appeler Cassandre MENARD, Responsable commerciale</CTA></div>
+          <div className="mt-7 flex shrink-0 flex-col gap-3 lg:mt-0"><CTA href={contactHref(config, 'rendez-vous téléphonique avec Cassandre MENARD')}>Réserver un RDV téléphonique →</CTA><CTA href="tel:0422470768" variant="light">Appeler Cassandre MENARD, Responsable commerciale</CTA></div>
         </div>
       </section>
 

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { ADMISSIONS_URL } from '@/data/admissions';
 import type { BtsExpandedCourse } from '@/data/btsExpanded';
 import { PlanningIcon } from './PlanningIcon';
@@ -58,18 +59,39 @@ export function BtsPreparationPanel({ course, id, isMos, schoolDays, contactHref
     footerTitle: <>{schoolDays} jours <span>à l’école par semaine</span></>,
     footerBody: "Présentez votre rythme à l’employeur dès le premier échange. L’équipe de l’école vous communiquera les dates de votre promotion.",
   };
+  return <AcademicPreparationPanel id={id} titleId={titleId} copy={copy} steps={steps} security={isMos}
+    intro={isMos ? course.specificPanel?.body : `En ${course.shortName}, l’entreprise vous confie des missions liées au diplôme. Voici comment identifier un employeur et lui présenter votre projet.`}
+    stamp={isMos ? 'CNAPS' : course.shortName} contactHref={contactHref} contactLabel="Préparer mes démarches avec Aurélie BAYARD-CHAUSSEZ, Responsable des BTS"
+    actionHref={isMos ? '/formations-securite/aps' : '#alternance'} actionLabel={isMos ? 'Découvrir la formation APS' : 'Voir mon rythme d’alternance'}
+    note={isMos ? <>L’autorisation préalable permet d’entrer en formation APS ; elle ne permet pas d’exercer une activité de sécurité privée en entreprise. La délivrance de la carte professionnelle reste soumise à l’examen de votre dossier par le CNAPS. <a href="https://www.cnaps.interieur.gouv.fr/Demarches-en-ligne/Vous-etes-un-particulier/Se-former-aux-metiers-de-la-securite-privee/Se-former-aux-metiers-de-la-securite-privee" target="_blank" rel="noopener noreferrer">Consulter les démarches officielles.</a></> : <>Vous pouvez déposer votre dossier pendant votre recherche d’entreprise. <a href={ADMISSIONS_URL}>Accéder au portail des admissions.</a></>} />;
+}
+
+type PreparationCopy = {
+  heading: ReactNode; cardLabel: string; cardTitle: ReactNode; cardDescription: ReactNode; caption: string;
+  firstLabel: string; firstTitle: ReactNode; firstBody: ReactNode;
+  secondLabel: string; secondTitle: ReactNode; secondBody: ReactNode;
+  thirdLabel: string; thirdTitle: ReactNode; thirdBody: ReactNode;
+  stepsLabel: string; footerLabel: string; footerTitle: ReactNode; footerBody: string;
+};
+
+type PreparationProps = {
+  id: string; titleId: string; intro: ReactNode; copy: PreparationCopy; steps: readonly (readonly string[])[];
+  security: boolean; stamp: string; contactHref: string; contactLabel: string; actionHref: string; actionLabel: string; note: ReactNode;
+};
+
+export function AcademicPreparationPanel({ id, titleId, intro, copy, steps, security, stamp, contactHref, contactLabel, actionHref, actionLabel, note }: PreparationProps) {
   return <section id={id} className={styles.cnapsPanel} aria-labelledby={titleId}>
     <div className={styles.cnapsHeading}>
       <div>
         <p className={styles.eyebrow}>À préparer dès votre candidature</p>
         <h3 id={titleId}>{copy.heading}</h3>
-        <p className={styles.cnapsIntro}>{isMos ? course.specificPanel?.body : `En ${course.shortName}, l’entreprise vous confie des missions liées au diplôme. Voici comment identifier un employeur et lui présenter votre projet.`}</p>
+        <p className={styles.cnapsIntro}>{intro}</p>
       </div>
       <div className={styles.cnapsVisual} aria-hidden="true">
         <div className={styles.cnapsCardArt}>
-          <div className={styles.cnapsCardTop}><span>{copy.cardLabel}</span>{isMos ? <svg width="42" height="46" viewBox="0 0 42 46" fill="none"><path d="M21 3 37 9v12c0 10-7 17-16 22C12 38 5 31 5 21V9L21 3Z" stroke="currentColor" strokeWidth="1.8" /><path d="m13 22 5 5 11-12" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg> : <svg width="42" height="46" viewBox="0 0 42 46" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="14" width="36" height="25" rx="3"/><path d="M14 14V9h14v5M3 23c9 5 27 5 36 0M21 23v6"/></svg>}</div>
+          <div className={styles.cnapsCardTop}><span>{copy.cardLabel}</span>{security ? <svg width="42" height="46" viewBox="0 0 42 46" fill="none"><path d="M21 3 37 9v12c0 10-7 17-16 22C12 38 5 31 5 21V9L21 3Z" stroke="currentColor" strokeWidth="1.8" /><path d="m13 22 5 5 11-12" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg> : <svg width="42" height="46" viewBox="0 0 42 46" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="14" width="36" height="25" rx="3"/><path d="M14 14V9h14v5M3 23c9 5 27 5 36 0M21 23v6"/></svg>}</div>
           <strong>{copy.cardTitle}</strong>
-          <div className={styles.cnapsCardBottom}><span>{copy.cardDescription}</span><span>{isMos ? 'CNAPS' : course.shortName}</span></div>
+          <div className={styles.cnapsCardBottom}><span>{copy.cardDescription}</span><span>{stamp}</span></div>
         </div>
         <span className={styles.cnapsVisualCaption}>{copy.caption}</span>
       </div>
@@ -100,9 +122,9 @@ export function BtsPreparationPanel({ course, id, isMos, schoolDays, contactHref
       </div>
       <div className={styles.cnapsFooter}>
         <div><p className={styles.eyebrow}>{copy.footerLabel}</p><p className={styles.cnapsPrice}>{copy.footerTitle}</p><p>{copy.footerBody}</p></div>
-        <div className={styles.cnapsActions}><Link className={styles.button} href={isMos ? "/formations-securite/aps" : "#alternance"}>{isMos ? "Découvrir la formation APS" : "Voir mon rythme d’alternance"} <PlanningIcon name="arrow" /></Link><a className={styles.textLink} href={contactHref}>Préparer mes démarches avec Aurélie BAYARD-CHAUSSEZ, Responsable des BTS <PlanningIcon name="arrow" /></a></div>
+        <div className={styles.cnapsActions}><Link className={styles.button} href={actionHref}>{actionLabel} <PlanningIcon name="arrow" /></Link><a className={styles.textLink} href={contactHref}>{contactLabel} <PlanningIcon name="arrow" /></a></div>
       </div>
-      <p className={styles.cnapsNote}>{isMos ? <>L’autorisation préalable permet d’entrer en formation APS ; elle ne permet pas d’exercer une activité de sécurité privée en entreprise. La délivrance de la carte professionnelle reste soumise à l’examen de votre dossier par le CNAPS. <a href="https://www.cnaps.interieur.gouv.fr/Demarches-en-ligne/Vous-etes-un-particulier/Se-former-aux-metiers-de-la-securite-privee/Se-former-aux-metiers-de-la-securite-privee" target="_blank" rel="noopener noreferrer">Consulter les démarches officielles.</a></> : <>Vous pouvez déposer votre dossier pendant votre recherche d’entreprise. <a href={ADMISSIONS_URL}>Accéder au portail des admissions.</a></>}</p>
+      <p className={styles.cnapsNote}>{note}</p>
     </div>
   </section>;
 }

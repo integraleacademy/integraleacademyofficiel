@@ -1,13 +1,16 @@
+import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import Image from 'next/image';
 import { ADMISSIONS_URL } from '@/data/admissions';
+import type { ManualIllustration } from '@/data/manualIllustrations';
 import type { ReactNode } from 'react';
 import styles from './BtsMosExperience.module.css';
+import { AdmissionTimeline } from './AdmissionTimeline';
 
 export function Arrow() {
   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 export function Apply({ children = 'Candidater', className = '', href = '#admission' }: { children?: ReactNode; className?: string; href?: string }) {
-  const external = href.startsWith('https://');
+  const external = href.startsWith('https://') || href.split(/[?#]/, 1)[0] === INFORMATION_REQUEST_URL;
   return <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} className={`${styles.button} ${className}`}>{children}<Arrow /></a>;
 }
 export function List({ items }: { items: readonly string[] }) {
@@ -44,13 +47,13 @@ export function DirectAdmissionsCard({ label, description, note = 'L’équipe a
   </article>;
 }
 
-export function AcademicAdmissionSteps({ steps, firstAction }: { steps: readonly (readonly string[])[]; firstAction?: ReactNode }) {
-  return <>
-    <div className={styles.admissionIntro}><p className={styles.eyebrow}>Et ensuite ?</p><h3>De votre candidature à votre rentrée</h3></div>
-    <ol className={styles.admissionSteps}>{steps.map(([title, text], index) => <li key={title}>
-      <span className={styles.admissionStepNumber}>0{index + 1}</span><h3>{title}</h3><p>{text}</p>{index === 0 && firstAction}
-    </li>)}</ol>
-  </>;
+export function AcademicAdmissionSteps({ steps, firstAction, timelineArtwork }: {
+  steps: readonly (readonly string[])[];
+  firstAction?: ReactNode;
+  timelineArtwork?: ManualIllustration;
+}) {
+  return <AdmissionTimeline id="etapes-candidature" title="De votre candidature" accent="à votre rentrée"
+    steps={steps.map(([title, description]) => ({ title, description }))} firstAction={firstAction} artwork={timelineArtwork} />;
 }
 
 export function ApprenticeshipFundingCard({ children, note }: { children?: ReactNode; note?: ReactNode }) {

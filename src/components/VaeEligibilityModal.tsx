@@ -27,7 +27,7 @@ function resultFor(score: number) {
   };
   if (score >= 5) return {
     title: 'Profil à étudier',
-    description: 'Votre expérience couvre une partie du référentiel. Un conseiller peut examiner vos missions et vos preuves avec vous.',
+    description: 'Votre expérience couvre une partie du référentiel. Un conseiller formation Intégrale Academy peut examiner vos missions et vos preuves avec vous.',
   };
   return {
     title: 'Formation initiale probablement plus adaptée',

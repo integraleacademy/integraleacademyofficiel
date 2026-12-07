@@ -23,7 +23,7 @@ export function TrainingAdmission({ course, points, lead, action, actionLabel = 
         <summary><span>{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><span className={styles.plus} aria-hidden="true">+</span></summary>
         {content}
       </details>)}
-      <p className={styles.admissionSteps}>{steps ?? <>Échange conseiller <span>→</span> Vérification du dossier <span>→</span> Demande CNAPS (ministère de l’Intérieur) <span>→</span> Admission confirmée</>}</p>
+      <p className={styles.admissionSteps}>{steps ?? <>Échange avec un conseiller formation Intégrale Academy <span>→</span> Vérification du dossier <span>→</span> Demande CNAPS (ministère de l’Intérieur) <span>→</span> Admission confirmée</>}</p>
       {afterPoints}
     </div>
   </div>;
@@ -45,7 +45,7 @@ export function ApsHybridExperience() {
       <ApsElearningPreview />
     </div>
     <div className={styles.inPerson}><div><p className={styles.kicker}>À Puget-sur-Argens</p><h3><strong>124 h</strong> à l’école</h3></div><p><strong>63,5 h de pratique</strong><span>Ateliers en groupe.</span></p><p><strong>60,5 h de théorie</strong><span>Travail en salle avec le formateur.</span></p><a href="#pratique">Voir les ateliers <span aria-hidden="true">↑</span></a></div>
-    <ol className={styles.hybridSteps}>{[['Accueil au centre','Présentation du parcours'],['Cours en ligne','Depuis votre espace personnel'],['Retour à l’école','Avec votre promotion'],['Examen en présentiel','Évaluation devant jury']].map(([title, text], index) => <li key={title}><span>0{index+1}</span><div><strong>{title}</strong><small>{text}</small></div></li>)}</ol>
+    <ol className={styles.hybridSteps}>{[['Accueil au centre de formation','Présentation du parcours'],['Cours en ligne','Depuis votre espace personnel'],['Retour à l’école','Avec votre promotion'],['Examen en présentiel','Évaluation devant jury']].map(([title, text], index) => <li key={title}><span>0{index+1}</span><div><strong>{title}</strong><small>{text}</small></div></li>)}</ol>
   </>;
 }
 

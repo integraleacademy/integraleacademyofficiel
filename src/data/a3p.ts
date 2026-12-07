@@ -247,12 +247,12 @@ export const a3pFaq = [
   },
   {
     q: 'Où se déroule la formation ?',
-    a: 'Le parcours A3P se déroule en présentiel au centre Côte d’Azur d’Intégrale Academy, au 54 chemin du Carreou, 83480 Puget-sur-Argens, dans le Var. Vous y suivez les enseignements et retrouvez votre groupe pour les exercices encadrés.\n\n' +
+    a: 'Le parcours A3P se déroule en présentiel au centre de formation Côte d’Azur d’Intégrale Academy, au 54 chemin du Carreou, 83480 Puget-sur-Argens, dans le Var. Vous y suivez les enseignements et retrouvez votre groupe pour les exercices encadrés.\n\n' +
       'Un stationnement gratuit est disponible sur le site. Avant de réserver vos trajets, relevez dans le planning les différentes périodes de cours et la date d’examen propres à votre session. Votre convocation précise les modalités de rendez-vous.',
   },
   {
     q: 'Peut-on être hébergé sur place ?',
-    a: 'Oui, vous pouvez demander une place en dortoir collectif au centre de Puget-sur-Argens. Pour 2027, cet hébergement coûte 350 € TTC pour la totalité de la formation A3P. Les résidents disposent d’une cuisine équipée, d’une salle de bain avec douche, d’un lave-linge, d’un sèche-linge et d’espaces communs.\n\n' +
+    a: 'Oui, vous pouvez demander une place en dortoir collectif au centre de formation de Puget-sur-Argens. Pour 2027, cet hébergement coûte 350 € TTC pour la totalité de la formation A3P. Les résidents disposent d’une cuisine équipée, d’une salle de bain avec douche, d’un lave-linge, d’un sèche-linge et d’espaces communs.\n\n' +
       'Les couchages sont proposés sur réservation, sous réserve de disponibilité. Indiquez la session A3P souhaitée au moment de votre demande et faites confirmer les périodes couvertes et les modalités d’arrivée avant d’organiser votre séjour.',
   },
   {
@@ -262,7 +262,7 @@ export const a3pFaq = [
   },
   {
     q: 'France Travail peut-il financer la formation ?',
-    a: 'Si vous êtes inscrit à France Travail, vous pouvez présenter un projet de formation A3P à votre conseiller. Une demande de prise en charge individuelle ou de complément peut être examinée selon votre situation, vos droits et la cohérence du parcours avec votre retour à l’emploi.\n\n' +
+    a: 'Si vous êtes inscrit à France Travail, vous pouvez présenter un projet de formation A3P à votre conseiller France Travail. Une demande de prise en charge individuelle ou de complément peut être examinée selon votre situation, vos droits et la cohérence du parcours avec votre retour à l’emploi.\n\n' +
       'Avant la session, demandez le programme, les dates et un devis au centre. Décrivez le poste que vous visez et, si vous en avez, les pistes de recrutement repérées. France Travail examine ces éléments et décide du montant éventuellement accordé. Attendez sa réponse pour arrêter votre budget.',
   },
   {

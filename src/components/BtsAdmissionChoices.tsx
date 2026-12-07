@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import type { ReactNode } from 'react';
 import { SEPTEMBER_INTAKE } from '@/data/admissions';
 import { Apply, Arrow, ParcoursupLogo } from './AcademicCourseLayout';
 import { PlanningIcon, type PlanningIconName } from './PlanningIcon';
@@ -7,16 +8,25 @@ import styles from './BtsAdmissionChoices.module.css';
 
 const parcoursupBase = 'https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=';
 
-type Props = {
+export type AdmissionChoicesProps = {
   code: string;
   shortName: string;
   applicationUrl: string;
   parcoursup?: readonly [string, string];
   phone: string;
   email: string;
+  audience?: 'bts' | 'title' | 'bachelor' | 'mastere';
+  schoolCard?: { intro: string; heading: string; copy?: ReactNode; label: string; documents: readonly string[]; documentsTitle?: string; parcoursupPending?: boolean };
+
 };
 
-export function BtsAdmissionChoices({ code, shortName, applicationUrl, parcoursup, phone, email }: Props) {
+export function candidatureHeadingId(audience: AdmissionChoicesProps['audience'] = 'bts') {
+  return `titre-candidature-${audience === 'title' ? 'tp' : audience}`;
+}
+
+export function BtsAdmissionChoices({ code, shortName, applicationUrl, parcoursup, phone, email, schoolCard, audience = 'bts' }: AdmissionChoicesProps) {
+  const title = audience === 'title';
+  const academic = audience !== 'bts';
   const links: { href: string; icon: PlanningIconName; title: string; detail: string }[] = parcoursup ? [
     { href: parcoursupBase + parcoursup[0], icon: 'location', title: `${shortName} en présentiel`, detail: 'Intégrale Academy · Puget-sur-Argens' },
     { href: parcoursupBase + parcoursup[1], icon: 'screen', title: `${shortName} 100 % à distance`, detail: 'Intégrale Academy Paris · Cours en direct sur Zoom' },
@@ -26,35 +36,35 @@ export function BtsAdmissionChoices({ code, shortName, applicationUrl, parcoursu
   ];
 
   return <>
-    <header className={styles.heading}>
+    <header className={`${styles.heading} ${academic ? styles.titleHeading : ''}`}>
       <div>
-        <h2 id="titre-candidature-bts">Candidature en <em>{shortName}</em></h2>
-        <p>{parcoursup ? 'Candidatez auprès de l’école ou sur Parcoursup.' : 'Déposez votre dossier auprès de l’école. Aurélie peut vous aider à choisir votre format de cours.'}</p>
+        <h2 id={candidatureHeadingId(audience)}>{title ? 'Candidature au titre professionnel' : 'Candidature en'} <em>{shortName}</em></h2>
+        <p>{schoolCard?.intro ?? (title ? 'Déposez votre dossier auprès de l’école. Vous pouvez candidater même si vous cherchez encore une entreprise.' : parcoursup ? 'Candidatez auprès de l’école ou sur Parcoursup.' : 'Déposez votre dossier auprès de l’école. Aurélie peut vous aider à choisir votre format de cours.')}</p>
       </div>
       <p className={styles.intake}><PlanningIcon name="calendar" />Rentrée · {SEPTEMBER_INTAKE}</p>
     </header>
 
-    <div className={styles.choices}>
+    <div id={academic ? 'inscription' : undefined} className={styles.choices}>
       <article className={styles.school}>
         <div className={styles.schoolBody}>
           <p className={styles.schoolLabel}>Auprès de l’école</p>
-          <h3>Votre dossier de candidature en ligne</h3>
-          <p className={styles.schoolCopy}>Choisissez votre format de cours et joignez vos justificatifs. L’école vous confirme la réception par e‑mail.</p>
-          <Apply className={styles.schoolAction} href={applicationUrl}>Candidater</Apply>
+          <h3>{schoolCard?.heading ?? 'Votre dossier de candidature en ligne'}</h3>
+          <p id={schoolCard?.parcoursupPending ? 'notification-dms' : undefined} className={styles.schoolCopy}>{schoolCard?.copy ?? <>Déposez votre candidature directement sur notre site internet <a href={applicationUrl} target="_blank" rel="noopener noreferrer">admissions.<wbr />integraleconnect.com</a></>}</p>
+          <Apply className={styles.schoolAction} href={applicationUrl}>{schoolCard?.label ?? 'Candidater'}</Apply>
           <div className={styles.art}>
             <Image src="/images/bts/dossier-candidature.webp" alt="Un candidat prépare son CV sur son ordinateur." fill sizes="(max-width: 579px) 200px, (max-width: 999px) 62vw, (max-width: 1250px) 45vw, 36vw" />
           </div>
         </div>
         <details className={styles.documents}>
-          <summary><PlanningIcon name="book" />Les pièces à préparer<span className={styles.toggle} aria-hidden="true" /></summary>
-          <ul>{['Pièce d’identité', 'Photo d’identité', 'Copie de la carte Vitale', 'CV', 'Lettre de motivation'].map(document => <li key={document}><PlanningIcon name="check" />{document}</li>)}</ul>
+          <summary><PlanningIcon name="book" />{schoolCard?.documentsTitle ?? 'Les pièces à préparer'}<span className={styles.toggle} aria-hidden="true" /></summary>
+          <ul>{(schoolCard?.documents ?? ['Pièce d’identité', 'Photo d’identité', 'Copie de la carte Vitale', 'CV', 'Lettre de motivation']).map(document => <li key={document}><PlanningIcon name="check" />{document}</li>)}</ul>
         </details>
       </article>
 
-      <article className={styles.alternative} id={parcoursup ? 'candidature-parcoursup' : `orientation-${code}`}>
+      <article className={styles.alternative} id={parcoursup || schoolCard?.parcoursupPending ? 'candidature-parcoursup' : `orientation-${code}`}>
         {parcoursup ? <div className={styles.brand}><ParcoursupLogo /></div> : <div className={styles.adviser}>
           <TeamPortrait person="aurelie" size={80} sizes="44px" />
-          <span><strong>Aurélie Bayard-Chaussez</strong><small>Responsable des BTS</small></span>
+          <span><strong>Aurélie Bayard-Chaussez</strong><small>{academic ? 'Service admissions' : 'Responsable des BTS'}</small></span>
         </div>}
         <h3>{parcoursup ? 'Formulez votre vœu' : 'Parlez de votre projet avec Aurélie'}</h3>
         <div className={styles.links}>
@@ -66,7 +76,8 @@ export function BtsAdmissionChoices({ code, shortName, applicationUrl, parcoursu
         </div>
         <p className={styles.note}>{parcoursup
           ? <>Les vœux suivent le calendrier Parcoursup. En cours d’année, utilisez le dossier de l’école ou <a href={`#contact-${code}`}>contactez Aurélie</a>.</>
-          : 'Aurélie vous conseille sur le choix du format et la recherche d’une entreprise pour votre alternance.'}</p>
+          : schoolCard?.parcoursupPending ? 'La fiche Parcoursup du Bachelor DMS sera indiquée ici dès sa publication. Le portail de l’école permet de suivre l’ouverture des candidatures.'
+          : academic ? 'Aurélie vous renseigne sur les pièces à joindre, la recherche d’un employeur et les dates de la promotion.' : 'Aurélie vous conseille sur le choix du format et la recherche d’une entreprise pour votre alternance.'}</p>
       </article>
     </div>
   </>;

@@ -1,4 +1,5 @@
-export const INFORMATION_REQUEST_URL = 'https://assistance-alw9.onrender.com/demande-informations-formations';
+export const INFORMATION_REQUEST_URL = '/demande-informations-formations';
+export const CRM_INFORMATION_REQUEST_URL = 'https://assistance-alw9.onrender.com/demande-informations-formations';
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -26,7 +27,7 @@ export function hasSessionRegistration(formation?: string) {
   return Boolean(code && code !== 'DESP_VAE');
 }
 
-const campaignKeys = [
+export const campaignKeys = [
   'gclid', 'wbraid', 'gbraid', 'gad_source', 'gad_campaignid',
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
 ];
@@ -34,7 +35,7 @@ const campaignKeys = [
 /** Keep the selected training and campaign when continuing to the existing CRM form. */
 export function informationRequestHref(params: SearchParams = {}): string {
   const first = (value: SearchParams[string]) => Array.isArray(value) ? value[0] : value;
-  const target = new URL(INFORMATION_REQUEST_URL);
+  const target = new URL(CRM_INFORMATION_REQUEST_URL);
   const formation = formationCodes[(first(params.formation) || '').toLowerCase()];
   if (formation) target.searchParams.set('formation', formation);
   const session = first(params.session) || '';
@@ -49,5 +50,5 @@ export function informationRequestHref(params: SearchParams = {}): string {
     const value = first(params[key]);
     if (value) target.searchParams.set(key, value);
   }
-  return target.href;
+  return target.pathname + target.search;
 }

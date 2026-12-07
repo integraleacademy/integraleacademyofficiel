@@ -1,5 +1,6 @@
 import { informationRequestHref } from '@/lib/contact-request';
 import { EnrollmentContact } from './EnrollmentContact';
+import { AdmissionTimeline } from './AdmissionTimeline';
 import { TrainingPracticeCards } from './TrainingPracticeCards';
 import { TrainingFundingOptions } from './TrainingFundingOptions';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
@@ -103,16 +104,16 @@ const practicalExercises = [
 ];
 
 const enrollmentSteps = [
-  ['01', 'Planifiez votre premier rendez-vous téléphonique'],
-  ['02', 'Échangeons sur votre projet', 'Avec un conseiller, vérifiez les prérequis, choisissez une session et identifiez les financements adaptés à votre situation.'],
+  ['01', 'Planifiez votre premier RDV téléphonique'],
+  ['02', 'Échangeons sur votre projet', 'Avec un conseiller formation Intégrale Academy, vérifiez les prérequis, choisissez une session et identifiez les financements adaptés à votre situation.'],
   ['03', 'Créez votre Identité Numérique', 'Si vous souhaitez utiliser votre compte CPF ou demandez un financement à France Travail, vous devez créer votre Identité Numérique La Poste afin de sécuriser et valider vos démarches en ligne.'],
-  ['04', 'Finalisons votre inscription', 'Lors d’un second entretien téléphonique, votre conseiller fait le point avec vous sur le financement et les pièces du dossier.'],
+  ['04', 'Finalisons votre inscription', 'Lors d’un second RDV téléphonique, votre conseiller formation Intégrale Academy fait le point avec vous sur le financement et les pièces du dossier.'],
   ['05', 'Recevez votre convocation officielle', 'Vous y trouverez la date, l’horaire et le lieu où vous présenter.'],
 ];
 
 const financingOptions = [
   ['CPF', 'Mobilisez vos droits disponibles depuis Mon Compte Formation. Préparez votre Identité Numérique La Poste avant la validation de votre inscription.'],
-  ['France Travail', 'Votre conseiller peut étudier une prise en charge selon votre projet professionnel. Nous préparons la demande avec vous lors du second rendez-vous téléphonique.'],
+  ['France Travail', 'Votre conseiller France Travail peut étudier une prise en charge selon votre projet professionnel. Nous préparons la demande avec vous lors du second RDV téléphonique.'],
   ['Employeur ou OPCO', 'La formation peut être financée dans le cadre d’un projet de recrutement, d’une évolution professionnelle ou du plan de développement des compétences.'],
   ['Financement personnel', 'Vous financez directement votre parcours. Des facilités de paiement peuvent être étudiées avec notre équipe selon votre dossier.'],
 ];
@@ -234,7 +235,7 @@ function HeroSession({ sessions }: { sessions: any[] }) {
         <p className={styles.sessionPrice}><span>Tarif de la session</span><strong>{priceLabel(session?.priceLabel)}</strong></p>
         <CTA href={action.href} variant={full ? 'light' : 'blue'} className="w-full">{action.label}</CTA>
         {session && <SessionCalendarLink session={session} />}
-        <p className="mt-3 text-center text-xs font-bold text-academy-muted">Un conseiller vérifie votre dossier avant validation.</p>
+        <p className="mt-3 text-center text-xs font-bold text-academy-muted">Un conseiller formation Intégrale Academy vérifie votre dossier avant validation.</p>
         <CompactAssistant />
       </div>
     </div>
@@ -342,23 +343,17 @@ export function ApsReferencePage({ sessions }: { sessions: any[] }) {
               </div>
               <CTA href={apsRegistrationFormUrl} variant="gold">Commencer mon inscription →</CTA>
             </header>
-            <ol className={editorial.steps}>
-              {enrollmentSteps.map(([number, title, text]) => (
-                <li key={number}><span className={editorial.stepNumber}>{number}</span>
-                  <div><h3>{title}</h3>{text && <p>{text}</p>}
-                    {number === '01' && <EnrollmentContact />}
-                    {number === '03' && <a href={identityNumeriqueUrl} target="_blank" rel="noopener noreferrer">Créer mon Identité Numérique →</a>}
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <AdmissionTimeline firstAction={<EnrollmentContact />} steps={enrollmentSteps.map(([number, title, description]) => ({
+              title, description,
+              action: number === '03' && <a href={identityNumeriqueUrl} target="_blank" rel="noopener noreferrer">Créer mon Identité Numérique</a>,
+            }))} />
             <article className={editorial.funding}>
               <div className={editorial.fundingTitle}><p className={editorial.kicker}>Votre financement</p>
                 <h3>Préparez votre financement</h3>
               </div>
               <div className={editorial.identity}>
                   <p>CPF ou France Travail ? Anticipez votre Identité Numérique.</p>
-                  <p>Créez votre Identité Numérique La Poste avant votre second rendez-vous téléphonique afin de pouvoir valider vos droits CPF ou votre demande de financement.</p>
+                  <p>Créez votre Identité Numérique La Poste avant votre second RDV téléphonique afin de pouvoir valider vos droits CPF ou votre demande de financement.</p>
                   <a href={identityNumeriqueUrl} target="_blank" rel="noopener noreferrer">En savoir plus sur l’Identité Numérique →</a>
               </div>
               <div className={editorial.fundingActions}>

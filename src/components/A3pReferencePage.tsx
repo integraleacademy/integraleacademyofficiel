@@ -1,5 +1,6 @@
 import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
 import { EnrollmentContact } from './EnrollmentContact';
+import { AdmissionTimeline } from './AdmissionTimeline';
 import { CourseBrochureCard } from '@/components/CourseBrochureCard';
 import { TrainingCourseSections, TrainingReferencePage, TrainingReferenceHero, TrainingReferenceSection as Section, TrainingReferenceMissions, TrainingReferenceCampus, TrainingReferenceContact, TrainingReferenceMobileBar } from '@/components/TrainingReferenceLayout';
 import { TrainingCourseTestimonials } from '@/components/TrainingCourseTestimonials';
@@ -145,13 +146,13 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
     />
 
 
-    <CourseFilm film="a3p" followPageSound title="Se former à la protection rapprochée"
+    <CourseFilm film="a3p" title="Se former à la protection rapprochée"
       description="Découvrez la formation A3P d’Intégrale Academy à Puget-sur-Argens, sur la Côte d’Azur." />
 
     <CourseJourney course="a3p">
       <Section id="metier" label="01 — Le métier" title={<>Des exemples de missions <em>auprès du client</em></>} intro="La mission de l’agent de protection rapprochée est d’assurer la sécurité physique de son client. Dans chacune de ses interventions, il fait preuve de discrétion et respecte la vie privée de la personne qu’il accompagne."
         fullWidthFooter={
-          <CourseFilm film="neo" followPageSound title="C’est quoi, le métier" titleAccent="de garde du corps ?"
+          <CourseFilm film="neo" title="C’est quoi, le métier" titleAccent="de garde du corps ?"
             description="Après vingt ans en protection rapprochée, Véronique forme les futurs gardes du corps chez Intégrale Academy. Au micro de Néo, elle raconte son métier." />
         }>
         <TrainingReferenceMissions items={[
@@ -307,12 +308,10 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
                 <h2><span>Du premier appel à votre entrée en formation.</span><span>Nous vous accompagnons de A à Z</span></h2>
                 <p><strong>Un parcours vérifié avant la rentrée</strong><br />L’admission tient compte des délais de financement et d’instruction CNAPS. Il est recommandé d’engager les démarches dès que votre projet est confirmé.</p>
               </div><CTA href={registrationFormUrl}>Commencer mon inscription →</CTA></header>
-              <ol className={editorial.steps}>{a3pEnrollmentSteps.map(([number, title, body]) => (
-                <li key={number}><span className={editorial.stepNumber}>{number.padStart(2, '0')}</span><div><h3>{title}</h3><p>{body}</p>
-                  {number === '1' && <EnrollmentContact />}
-                  {number === '3' && <a href={a3pContact('financement-a3p')}>Étudier mon financement →</a>}
-                </div></li>
-              ))}</ol>
+              <AdmissionTimeline firstAction={<EnrollmentContact />} steps={a3pEnrollmentSteps.map(([number, title, description]) => ({
+                title, description,
+                action: number === '3' && <a href={a3pContact('financement-a3p')}>Étudier mon financement</a>,
+              }))} />
               <article className={editorial.funding}>
                 <div className={editorial.fundingTitle}><p className={editorial.kicker}>Votre financement</p><h3>Préparez votre financement</h3><p className="mt-3 text-sm text-white/80">Simulez votre reste à charge. Estimez le montant restant après vos aides et votre CPF.</p></div>
                 <div className={editorial.identity}><p>Vous envisagez d’utiliser votre CPF ?</p><p>Pour valider votre inscription sur Mon Compte Formation, préparez votre accès FranceConnect+.</p>
@@ -321,7 +320,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
               </article>
               <TrainingFundingOptions options={[
                 ['CPF', 'Selon éligibilité, mobilisez les droits disponibles sur votre compte.'],
-                ['France Travail', 'Votre conseiller étudie votre demande de prise en charge selon votre projet.'],
+                ['France Travail', 'Votre conseiller France Travail étudie votre demande de prise en charge selon votre projet.'],
                 ['Employeur ou OPCO', 'Présentez votre projet de formation à votre employeur pour étudier le financement.'],
                 ['Financement personnel', 'Paiement échelonné selon votre dossier. L’équipe vous présente les modalités.'],
               ]} />

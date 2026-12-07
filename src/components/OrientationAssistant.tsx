@@ -49,7 +49,7 @@ const calendlyDirigeantUrl = 'https://calendly.com/integraleacademy/dirigeant';
 const apsFormation = securityFormations.find(formation => formation.slug === '/formations-securite/aps');
 
 const formations: AssistantFormation[] = [
-  { key: 'aps', label: 'Agent de sécurité privée (APS)', artwork: '/images/planning-metiers/aps.webp', infoUrl: '/formations-securite/aps', rdvUrl: 'https://assistance-alw9.onrender.com/demande-informations-formations', homeTitle: 'Agent de sécurité', homeSubtitle: 'APS · surveillance' },
+  { key: 'aps', label: 'Agent de sécurité privée (APS)', artwork: '/images/planning-metiers/aps.webp', infoUrl: '/formations-securite/aps', rdvUrl: INFORMATION_REQUEST_URL, homeTitle: 'Agent de sécurité', homeSubtitle: 'APS · surveillance' },
   { key: 'a3p', label: 'Agent de protection physique des personnes (A3P)', artwork: '/images/planning-metiers/a3p.webp', infoUrl: '/formations-securite/a3p-apr', rdvUrl: '/contact?formation=a3p&type=rdv', homeTitle: 'Agent de protection', homeSubtitle: 'A3P · APR' },
   { key: 'desp', label: 'Dirigeant d’entreprise de sécurité (DESP)', artwork: '/images/planning-metiers/dirigeant.webp', infoUrl: '/despvaeouinitial', rdvUrl: '/contact?formation=desp&type=rdv', homeTitle: 'Dirigeant d’entreprise', homeSubtitle: 'Initial · VAE' },
   { key: 'vtc', label: vtcCourse.label, artwork: '/images/planning-metiers/vtc.webp', infoUrl: '/vtc', rdvUrl: '/contact?formation=vtc&type=rdv', homeTitle: vtcCourse.label, homeSubtitle: 'Théorie · pratique' },
@@ -281,7 +281,7 @@ export function OrientationAssistant({initialFormationKey, initialStep, hideInfo
           <span className={styles.optionIcon}><AssistantIcon name="calendar" /></span>
           <h3>Faisons le point ensemble</h3>
           <p>Notre équipe vous accompagne pour vérifier votre projet, vos financements possibles et les prochaines dates disponibles.</p>
-          <div className={styles.actions}><TrainingActionLink href={selectedFormation.rdvUrl} className={styles.primaryAction}>Réserver un rendez-vous téléphonique <AssistantIcon name="arrow" /></TrainingActionLink>{!shouldHideInfoAction && <Link href={selectedFormation.infoUrl} className={styles.secondaryAction}>Voir d’abord les informations</Link>}</div>
+          <div className={styles.actions}><TrainingActionLink href={selectedFormation.rdvUrl} className={styles.primaryAction}>Réserver un RDV téléphonique <AssistantIcon name="arrow" /></TrainingActionLink>{!shouldHideInfoAction && <Link href={selectedFormation.infoUrl} className={styles.secondaryAction}>Voir d’abord les informations</Link>}</div>
         </div>}
 
       </div>
@@ -417,7 +417,7 @@ function IframeModalButton({label,url,title,featured=false}:{label:string;url:st
             <div className="max-w-sm rounded-[2rem] border border-academy-gold/25 bg-white/85 p-8 shadow-soft backdrop-blur">
               <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-academy-gold/15 ring-8 ring-academy-gold/10"><span className="h-9 w-9 animate-spin rounded-full border-4 border-academy-gold/25 border-t-academy-gold" aria-hidden="true" /></div>
               <p className="mt-6 text-lg font-black text-academy-ink">Chargement en cours…</p>
-              <p className="mt-2 text-sm font-semibold leading-6 text-academy-muted">Nous préparons l’agenda sécurisé pour votre rendez-vous téléphonique.</p>
+              <p className="mt-2 text-sm font-semibold leading-6 text-academy-muted">Nous préparons l’agenda sécurisé pour votre RDV téléphonique.</p>
             </div>
           </div>}
           <iframe src={url} title={title} onLoad={()=>setIframeLoaded(true)} className="h-full w-full border-0 bg-white" />
@@ -444,7 +444,7 @@ function DespActionGrid({vae=false}:{vae?:boolean}){
   return <div className="grid gap-3 sm:grid-cols-2">
     {vae ? <VaeEligibilityModal className="inline-flex min-h-14 items-center justify-center rounded-2xl bg-white px-4 py-3 text-center text-sm font-black text-academy-ink ring-1 ring-academy-line transition hover:-translate-y-0.5 hover:ring-academy-gold" /> : <Link href="/dirigeant" className="inline-flex min-h-14 items-center justify-center rounded-2xl bg-white px-4 py-3 text-center text-sm font-black text-academy-ink ring-1 ring-academy-line transition hover:-translate-y-0.5 hover:ring-academy-gold">En savoir plus sur la formation initiale DESP</Link>}
     {vae && <Link href="/vaedirigeant" className="inline-flex min-h-14 items-center justify-center rounded-2xl bg-white px-4 py-3 text-center text-sm font-black text-academy-ink ring-1 ring-academy-line transition hover:-translate-y-0.5 hover:ring-academy-gold">En savoir plus sur la VAE Dirigeant</Link>}
-    <IframeModalButton label="Réserver un rendez-vous téléphonique" url={calendlyDirigeantUrl} title="Réserver un rendez-vous téléphonique" featured />
+    <IframeModalButton label="Réserver un RDV téléphonique" url={calendlyDirigeantUrl} title="Réserver un RDV téléphonique" featured />
     <TrainingActionLink className="inline-flex min-h-14 items-center justify-center rounded-2xl bg-white px-4 py-3 text-center text-sm font-black text-academy-ink ring-1 ring-academy-line transition hover:-translate-y-0.5 hover:ring-academy-gold">Demander un devis personnalisé</TrainingActionLink>
     <FinancingModalButton />
   </div>;

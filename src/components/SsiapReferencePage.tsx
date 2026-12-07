@@ -1,6 +1,7 @@
 import { TrainingImmersionSection } from '@/components/TrainingImmersionSection';
 import { informationRequestHref } from '@/lib/contact-request';
 import { EnrollmentContact } from './EnrollmentContact';
+import { AdmissionTimeline } from './AdmissionTimeline';
 import { SsiapInitialNavigation, SsiapInitialSections, SsiapInitialContact, SsiapRoleComparison, SsiapSkills } from './SsiapInitialSections';
 import { SsiapCourseFilm } from './SsiapCourseFilm';
 import { CourseJourney } from '@/components/CourseJourney';
@@ -57,7 +58,15 @@ const prerequisites = [
   ['Français professionnel', 'Compréhension suffisante pour suivre la formation et passer les épreuves.'],
 ];
 
-const enrollment = ['Échange avec un conseiller', 'Vérification du secourisme', 'Test de rédaction', 'Dossier médical et financement', 'Confirmation de l’inscription'];
+const enrollment = [
+  { title: 'Échange avec un conseiller formation Intégrale Academy' },
+  { title: 'Vérification du secourisme', description: 'Préparez votre justificatif de secourisme pour que l’équipe puisse vérifier sa validité.',
+    action: <a href="#admission">Consulter les prérequis</a> },
+  { title: 'Test de rédaction', description: 'Vous retranscrivez une anomalie sur une main courante.' },
+  { title: 'Dossier médical et financement', description: 'Faites compléter le certificat médical et étudiez votre financement avec votre conseiller formation Intégrale Academy.',
+    action: <a href="/documents/certificat-medical-ssiap.pdf" target="_blank" rel="noopener noreferrer">Télécharger le certificat médical (PDF)</a> },
+  { title: 'Confirmation de l’inscription', description: 'L’équipe vous confirme votre inscription à la session choisie.' },
+];
 
 const program = [
   ['01', 'Le feu et ses conséquences', '6 h', 'Triangle et classes de feu, fumées, propagation, réaction et résistance au feu, moyens d’extinction.'],
@@ -155,7 +164,7 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
           lead={<><h3>Les prérequis,<br /><em>expliqués simplement</em></h3>
             <p className={shared.admissionSupport}><strong>Secourisme, aptitude médicale et expression écrite</strong></p></>}
           note="Préparez votre justificatif de secourisme et votre certificat médical."
-          steps={<>{enrollment[0]} <span>→</span> {enrollment[1]} <span>→</span> {enrollment[2]} <span>→</span> {enrollment[4]}</>}
+          steps={<>{enrollment[0].title} <span>→</span> {enrollment[1].title} <span>→</span> {enrollment[2].title} <span>→</span> {enrollment[4].title}</>}
           afterPoints={<div className={styles.admissionLinks}>
             <a href="/documents/certificat-medical-ssiap.pdf" target="_blank" rel="noopener noreferrer">Télécharger le certificat médical (PDF) ↗</a>
             <a href="#dates-tarifs">Choisir entre SSIAP 1 et SSIAP 1 + SST →</a>
@@ -208,11 +217,7 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
         <p className={editorial.kicker}>09 — Inscription &amp; financement</p>
         <header className={editorial.intro}><div><h2><span>Du premier appel à votre entrée en formation.</span><span>Nous vous accompagnons de A à Z</span></h2>
           <p><strong>Cinq étapes, un dossier maîtrisé</strong></p></div><CTA href={informationRequestHref({ formation: 'ssiap-1' })}>Commencer mon inscription →</CTA></header>
-        <ol className={editorial.steps}>{enrollment.map((item, index) => <li key={item}><span className={editorial.stepNumber}>{String(index + 1).padStart(2, '0')}</span><div><h3>{item}</h3>
-          {index === 0 && <EnrollmentContact />}
-          {index === 1 && <a href="#admission">Consulter les prérequis →</a>}
-          {index === 3 && <a href="/documents/certificat-medical-ssiap.pdf" target="_blank" rel="noopener noreferrer">Télécharger le certificat médical (PDF) ↗</a>}
-        </div></li>)}</ol>
+        <AdmissionTimeline steps={enrollment} firstAction={<EnrollmentContact />} />
         <article className={editorial.funding}>
           <div><p className={editorial.kicker}>Votre financement</p><h3>Simulez votre reste à charge</h3><p className="mt-3 text-sm">Estimez le montant restant après vos aides et votre CPF.</p></div>
           <div className={editorial.identity}><p>Vous envisagez d’utiliser votre CPF ?</p><p>Pour valider votre inscription sur Mon Compte Formation, préparez votre accès FranceConnect+.</p>
@@ -221,7 +226,7 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
         </article>
         <TrainingFundingOptions options={[
           ['CPF', 'Selon éligibilité, mobilisez les droits disponibles sur votre compte.'],
-          ['France Travail', 'Votre conseiller étudie la demande de prise en charge selon votre projet.'],
+          ['France Travail', 'Votre conseiller France Travail étudie la demande de prise en charge selon votre projet.'],
           ['Employeur ou OPCO', 'Votre employeur peut étudier votre demande de financement.'],
           ['Financement personnel', 'Paiement personnel. Facilités étudiées selon votre dossier (paiement x3 / x4 / x10).'],
         ]} />

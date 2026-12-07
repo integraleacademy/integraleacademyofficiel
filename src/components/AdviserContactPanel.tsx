@@ -7,7 +7,7 @@ import { TeamPortrait } from './TeamPortrait';
 import styles from './BtsMosExperience.module.css';
 
 type Props = { id?: string; children: ReactNode } & (
-  | { audience: 'bts' | 'club'; emailHref: string }
+  | { audience: 'bts' | 'club' | 'title' | 'bachelor' | 'mastere'; emailHref: string }
   | { audience: 'professional'; emailHref?: never }
 );
 
@@ -16,7 +16,7 @@ export function AdviserContactPanel({ id, audience, emailHref, children }: Props
   const professional = audience === 'professional';
   const firstName = professional ? 'Cassandre' : 'Aurélie';
   const surname = professional ? 'MENARD' : 'BAYARD-CHAUSSEZ';
-  const label = { bts: 'Votre contact BTS', club: 'Votre contact entreprises', professional: 'Votre contact formation' }[audience];
+  const label = { bts: 'Votre contact BTS', club: 'Votre contact entreprises', title: 'Votre contact admissions', bachelor: 'Votre contact bachelor', mastere: 'Votre contact mastère', professional: 'Votre contact formation' }[audience];
   const actionHref = professional ? INFORMATION_REQUEST_URL : emailHref;
   const actionLabel = professional ? 'Prendre rendez-vous avec Cassandre MENARD'
     : bts ? 'Écrire à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS' : 'Écrire à Aurélie BAYARD-CHAUSSEZ';
@@ -54,16 +54,16 @@ export function AdviserContactPanel({ id, audience, emailHref, children }: Props
   );
 }
 
-export function BtsQuestionsPanel({ id, titleId, emailHref, children }: {
-  id?: string; titleId?: string; emailHref: string; children?: ReactNode;
+export function BtsQuestionsPanel({ id, titleId, emailHref, children, audience = 'bts', applicationUrl = ADMISSIONS_URL, actionLabel = 'Déposer ma candidature' }: {
+  id?: string; titleId?: string; emailHref: string; children?: ReactNode; audience?: 'bts' | 'title' | 'bachelor' | 'mastere'; applicationUrl?: string; actionLabel?: string;
 }) {
   return (
-    <AdviserContactPanel id={id} audience="bts" emailHref={emailHref}>
+    <AdviserContactPanel id={id} audience={audience} emailHref={emailHref}>
       <p className={styles.eyebrow}>Un interlocuteur pour vous et votre famille</p>
       <h2 id={titleId}>Vos questions ont<br /><span>un visage</span></h2>
       <p>{children ?? 'Votre projet, le choix du format, la candidature ou le contrat : Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, vous aide à comprendre la suite, avant toute décision définitive.'}</p>
-      <div className={styles.parentTrust}><span>Diplôme d’État</span><span>Suivi pédagogique</span><span>Équipe identifiée</span></div>
-      <Apply href={ADMISSIONS_URL}>Déposer ma candidature</Apply>
+      <div className={styles.parentTrust}><span>{{ bts: 'Diplôme d’État', title: 'Titre professionnel', bachelor: 'Bachelor en alternance', mastere: 'Mastère en alternance' }[audience]}</span><span>Suivi pédagogique</span><span>Équipe identifiée</span></div>
+      <Apply href={applicationUrl}>{actionLabel}</Apply>
     </AdviserContactPanel>
   );
 }

@@ -306,7 +306,7 @@ Le candidat contacte Intégrale Academy au :
 
 # **04 22 47 07 68**
 
-Objectif : convenir d’un rendez-vous téléphonique pour parler du projet de formation.
+Objectif : convenir d’un RDV téléphonique pour parler du projet de formation.
 
 ---
 
@@ -956,7 +956,7 @@ Réponse :
 
 Très bien. Pour être rappelé au sujet de la formation Chauffeur VTC, laissez vos coordonnées.
 
-Un conseiller pourra vous expliquer le tarif, le financement, les dates d’examen et l’inscription.
+Un conseiller formation Intégrale Academy pourra vous expliquer le tarif, le financement, les dates d’examen et l’inscription.
 
 Vous pouvez aussi appeler directement le **04 22 47 07 68**.
 
