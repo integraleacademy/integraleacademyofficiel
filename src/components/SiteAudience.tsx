@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { arrivalSource, buttonAction, linkAction, publicOrigins, type Confirmation, type Placement } from '@/lib/audience';
+import { arrivalSource, buttonAction, isVtcFormLink, linkAction, publicOrigins, type Confirmation, type Placement } from '@/lib/audience';
 
 let publicPaths = new Set<string>();
 const preference = 'ia_audience_off';
@@ -51,11 +51,22 @@ function trackClick(event: MouseEvent) {
   if (control instanceof HTMLAnchorElement) {
     const url = new URL(control.href, location.href);
     if (!['http:', 'https:', 'mailto:', 'tel:'].includes(url.protocol)) return;
-    const action = linkAction(url, marker, url.origin === location.origin && url.pathname === location.pathname);
+    const vtcForm = isVtcFormLink(location.pathname, url) && !disabledByBrowser() && !optedOut();
+    if (event.type === 'auxclick' && (!vtcForm || event.button !== 1)) return;
+    if (vtcForm) {
+      // These links open the normal CRM handoff in a new tab. Tag only an actual activation.
+      const original = control.getAttribute('href')!;
+      url.searchParams.set('suivi_vtc', '1');
+      const tagged = url.href;
+      control.href = tagged;
+      window.setTimeout(() => { if (control.href === tagged) control.setAttribute('href', original); }, 0);
+    }
+    const action = vtcForm ? 'vtc_form' : linkAction(url, marker, url.origin === location.origin && url.pathname === location.pathname);
     const path = url.pathname.replace(/\/+$/, '') || '/';
     const target = publicOrigins.includes(url.origin) && publicPaths.has(path) ? path : '';
     send({ kind: 'click', action, zone, target });
   } else {
+    if (event.type === 'auxclick') return;
     const submit = control.matches('input[type="submit"],button[type="submit"]');
     const description = control.getAttribute('aria-label') || control.textContent?.slice(0, 100) || '';
     const action = submit ? 'submit' : marker === 'brochure' ? 'brochure' : buttonAction(description);
@@ -109,12 +120,14 @@ export function SiteAudience({ pages }: { pages: string[] }) {
     const heartbeat = window.setInterval(ping, 45000);
     document.addEventListener('visibilitychange', visible);
     document.addEventListener('click', trackClick, true);
+    document.addEventListener('auxclick', trackClick, true);
     window.addEventListener('pageshow', restored);
     return () => {
       disposed = true;
       window.clearInterval(heartbeat);
       document.removeEventListener('visibilitychange', visible);
       document.removeEventListener('click', trackClick, true);
+      document.removeEventListener('auxclick', trackClick, true);
       window.removeEventListener('pageshow', restored);
     };
   }, [path, pages]);
@@ -127,7 +140,7 @@ export function AudiencePreference() {
   useEffect(() => { setOff(optedOut()); setBrowser(disabledByBrowser()); }, []);
   return <div data-audience-ignore>
     <p>Intégrale Academy compte les pages vues, les clics et les demandes confirmées. Pour compter une seule fois les visiteurs qui reviennent et mesurer le nombre de visiteurs en ligne, le site utilise un cookie aléatoire réservé à sa propre mesure d’audience (ia_audience_visitor). Il expire 365 jours après sa création.</p>
-    <p>Une page visible signale sa présence toutes les 45 secondes. Le compteur en ligne couvre les deux dernières minutes. La plateforme conserve la dernière présence sous des identifiants distincts pour le site et pour chaque page. Les statistiques sont conservées 395 jours. Les réponses aux formulaires et les identifiants publicitaires sont exclus de cette mesure.</p>
+    <p>Une page visible signale sa présence toutes les 45 secondes. Le compteur en ligne couvre les deux dernières minutes. La plateforme conserve la dernière présence sous des identifiants distincts pour le site et pour chaque page. Les statistiques sont conservées 395 jours. Pour le formulaire VTC, une référence temporaire propre au clic permet de compter les demandes commencées et reçues par le CRM. Seuls des totaux sont transmis au tableau de bord. Les réponses aux formulaires et les identifiants publicitaires sont exclus de cette mesure.</p>
     {browser ? <p>Votre navigateur a désactivé cette mesure.</p> :
       <label className="mt-2 inline-flex items-center gap-2"><input type="checkbox" checked={off} onChange={event => {
         const next = event.target.checked;

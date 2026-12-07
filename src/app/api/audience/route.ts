@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { actions, confirmations, placements, publicOrigins, sources } from '@/lib/audience';
+import { actions, audienceExcluded, confirmations, placements, publicOrigins, sources } from '@/lib/audience';
 import { audiencePage } from '@/lib/audience-pages';
 import { isAllowedAdminOrigin } from '@/lib/admin/request-origin';
 
@@ -53,7 +53,7 @@ async function smallJson(request: Request) {
 export async function POST(request: Request) {
   if (!officialRequest(request)) return finish(403);
   const agent = request.headers.get('user-agent') || '';
-  if (request.headers.get('sec-gpc') === '1' || request.headers.get('dnt') === '1' || /bot\b|crawler|spider|preview|lighthouse|headless/i.test(agent)) return finish(204);
+  if (audienceExcluded(request.headers)) return finish(204);
   if (!request.headers.get('content-type')?.startsWith('application/json')) return finish(415);
   if (Number(request.headers.get('content-length')) > 1600) return finish(413);
   let raw;

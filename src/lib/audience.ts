@@ -3,7 +3,7 @@ export const sources = ['direct', 'google', 'search', 'social', 'partner', 'othe
 export const placements = ['header', 'footer', 'menu', 'floating', 'dialog', 'form', 'content'] as const;
 export const actions = [
   'navigation', 'information', 'phone', 'email', 'appointment', 'application', 'brochure',
-  'session', 'calendar', 'funding', 'download', 'maps', 'video', 'social', 'external',
+  'vtc_form', 'session', 'calendar', 'funding', 'download', 'maps', 'video', 'social', 'external',
   'program', 'prices', 'faq', 'whatsapp', 'section', 'menu', 'filter', 'carousel', 'submit', 'button',
 ] as const;
 export const confirmations = ['bts_brochure', 'planning', 'visit', 'partnership', 'chat'] as const;
@@ -11,6 +11,16 @@ export type Action = typeof actions[number];
 export type Confirmation = typeof confirmations[number];
 export type Placement = typeof placements[number];
 export type Source = typeof sources[number];
+
+export function isVtcFormLink(page: string, url: URL) {
+  return page.replace(/\/+$/, '') === '/vtc' && publicOrigins.includes(url.origin)
+    && url.pathname === '/demande-informations-formations' && url.searchParams.get('formation') === 'VTC';
+}
+
+export function audienceExcluded(headers: Headers) {
+  return headers.get('sec-gpc') === '1' || headers.get('dnt') === '1'
+    || /bot\b|crawler|spider|preview|lighthouse|headless|facebookexternalhit|meta-external/i.test(headers.get('user-agent') || '');
+}
 
 export function arrivalSource(referrer: string): Source {
   if (!referrer) return 'direct';
