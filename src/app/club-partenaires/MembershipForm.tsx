@@ -1,5 +1,7 @@
 'use client';
 
+import { confirmSiteRequest } from '@/components/SiteAudience';
+
 import Link from 'next/link';
 import { useRef, useState, type FormEvent } from 'react';
 import { PlanningIcon } from '@/components/PlanningIcon';
@@ -26,8 +28,10 @@ export function MembershipForm({ requestId, received, initialError }: {
         method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form),
       });
       const result = await response.json();
-      if (response.ok && result.ok) setSent(true);
-      else setError(membershipErrorMessage(result.error) || membershipErrors.unavailable);
+      if (response.ok && result.ok) {
+        confirmSiteRequest('partnership');
+        setSent(true);
+      } else setError(membershipErrorMessage(result.error) || membershipErrors.unavailable);
     } catch {
       setError(membershipErrors.unavailable);
     } finally {

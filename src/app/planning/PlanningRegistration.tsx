@@ -1,5 +1,7 @@
 'use client';
 
+import { confirmSiteRequest } from '@/components/SiteAudience';
+
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { formatSessionDate, formatSessionNumericDate, formatSessionPeriod } from '@/lib/public-sessions';
@@ -41,6 +43,7 @@ export function PlanningRegistration({ session, onClose, returnLabel = 'Revenir 
       const response = await fetch('/api/planning/requests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...values, sessionId: session.id, requestId: requestId.current }) });
       const data = await response.json();
       if (!response.ok || !data.ok) throw new Error(data.error || 'La demande n’a pas pu être enregistrée.');
+      confirmSiteRequest('planning');
       setSuccess(true);
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Connexion interrompue. Réessayez.'); }
     finally { setSending(false); }

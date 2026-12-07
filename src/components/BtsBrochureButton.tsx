@@ -1,5 +1,7 @@
 'use client';
 
+import { confirmSiteRequest } from '@/components/SiteAudience';
+
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { btsBrochureCover } from '@/data/course-brochures';
@@ -54,6 +56,7 @@ export function BtsBrochureButton({ code, title, className, children }: Props) {
       if (!response.ok || !/^[a-f0-9]{32}$/.test(result.token || '')) {
         throw new Error(result.error || 'Votre demande n’a pas pu être confirmée. Réessayez dans un instant.');
       }
+      confirmSiteRequest('bts_brochure');
       window.location.assign(`/bts/brochure/merci?bts=${code}`);
     } catch (reason) {
       setError(reason instanceof Error && reason.name === 'Error' ? reason.message :

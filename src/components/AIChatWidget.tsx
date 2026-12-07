@@ -1,5 +1,7 @@
 'use client';
 
+import { confirmSiteRequest } from '@/components/SiteAudience';
+
 import { FormEvent, useEffect, useRef, useState } from 'react';
 
 const WELCOME_MESSAGE =
@@ -93,6 +95,7 @@ export function AIChatWidget() {
       setError('Impossible de transmettre vos coordonnées pour le moment. Vous pouvez appeler le 04 22 47 07 68.');
       return;
     }
+    confirmSiteRequest('chat');
     setLeadSent(true);
     setShowLeadForm(false);
     setMessages((currentMessages) => [...currentMessages, { role: 'assistant', content: 'Merci, votre demande a bien été transmise. L’équipe Intégrale Academy pourra vous recontacter rapidement.' }]);
