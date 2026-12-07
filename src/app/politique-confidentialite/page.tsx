@@ -1,3 +1,4 @@
+import { AudiencePreference } from '@/components/SiteAudience';
 import { AdClickPreference } from '@/components/AdClickPreference';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -119,6 +120,8 @@ export default function Page() {
                 <div className="rounded-2xl bg-academy-bg p-4"><dt className="font-bold text-academy-ink dark:text-white">Fermeture de la fenêtre de contact</dt><dd>Ce choix évite de réafficher la fenêtre pendant la session de l’onglet.<span className="mt-1 block break-all text-xs">Stockage de session : integrale-academy-project-popup-dismissed</span></dd></div>
                 <div className="rounded-2xl bg-academy-bg p-4"><dt className="font-bold text-academy-ink dark:text-white">Connexion à l’administration</dt><dd>Un cookie de session réservé aux administrateurs authentifiés expire après 24 heures.<span className="mt-1 block break-all text-xs">Cookie : ia_admin_session</span></dd></div>
               </dl>
+              <h3 className="font-bold text-academy-ink">Statistiques du site</h3>
+              <AudiencePreference />
               <AdClickPreference />
               <p>Vous pouvez effacer ces informations dans les réglages de votre navigateur ; cela réinitialise les préférences ou déconnecte l’administration.</p>
               <p>Le formulaire externe de demande d’informations utilise aussi Google Tag Manager et mémorise des informations d’origine publicitaire. Les services externes peuvent appliquer leurs propres cookies et règles de confidentialité. Les préférences de fonctionnement décrites ci-dessus ne constituent pas un consentement à ces traceurs. Consultez les informations et réglages du service utilisé ainsi que les <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi" className={linkClass}>explications de la CNIL sur les cookies</a>.</p>

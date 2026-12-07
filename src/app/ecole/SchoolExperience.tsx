@@ -1,5 +1,7 @@
 'use client';
 
+import { confirmSiteRequest } from '@/components/SiteAudience';
+
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import Image from 'next/image';
@@ -139,6 +141,7 @@ function VisitDialog({ campus, onClose }: { campus: SchoolVisitCampus; onClose: 
       const response = await fetch('/api/ecole/visites', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...values, campus, requestId: requestId.current }) });
       const data = await response.json();
       if (!response.ok || !data.ok) throw new Error(data.error || 'La demande n’a pas pu être enregistrée.');
+      confirmSiteRequest('visit');
       setSuccess(true);
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Connexion interrompue. Réessayez ou appelez-nous.'); }
     finally { inFlight.current = false; setSending(false); }

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import { SiteAudience } from '@/components/SiteAudience';
+import { audiencePages } from '@/lib/audience-pages';
 import { ConsentedAdClick } from '@/components/AdClickPreference';
 import { SITE_ORIGIN } from '@/lib/site-urls';
 import { SITE_NAME, SOCIAL_IMAGE } from '@/lib/seo';
@@ -28,4 +30,4 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="fr" style={{ colorScheme: 'light' }}><body className="bg-academy-bg text-academy-ink"><OrganizationSeo/><Header/><GoogleRatingBadge/><main>{children}<FaqDirectoryLink /></main><PageSeo/><GlobalContactCTA/><Footer/><GlobalMobileCTA/><Suspense fallback={null}><ConsentedAdClick/></Suspense></body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="fr" style={{ colorScheme: 'light' }}><body className="bg-academy-bg text-academy-ink"><OrganizationSeo/><Header/><GoogleRatingBadge/><main>{children}<FaqDirectoryLink /></main><PageSeo/><GlobalContactCTA/><Footer/><GlobalMobileCTA/><Suspense fallback={null}><ConsentedAdClick/><SiteAudience pages={audiencePages}/></Suspense></body></html>}
