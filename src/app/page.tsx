@@ -37,8 +37,6 @@ const proofItems = [
   ['2 centres', 'Côte d’Azur · Paris'],
 ] as const;
 
-const welcomeEndsAt = Date.parse('2027-01-01T00:00:00+01:00');
-
 export default async function Home() {
   const [sessions, googleReviews] = await Promise.all([listSessions(), listPublicGoogleReviews()]);
   const securityHighlights = createHomeSecurityHighlights(sessions);
@@ -64,7 +62,7 @@ export default async function Home() {
                 <span>Financements possibles</span>
                 <span>École fondée en 2018</span>
               </div>
-              {Date.now() < welcomeEndsAt && <LaunchWelcome endsAt={welcomeEndsAt} />}
+              <LaunchWelcome />
             </div>
             <HomeHeroIllustrations />
           </HomeHeroComposition>

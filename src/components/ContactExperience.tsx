@@ -12,6 +12,7 @@ import school from '@/app/ecole/ecole.module.css';
 import styles from './ContactExperience.module.css';
 
 export type ContactInterest = 'security' | 'vtc' | 'bts' | 'bachelors' | 'masteres' | 'titres-professionnels' | 'parcoursalternance' | 'undecided';
+export type ContactActions = Partial<Record<ContactInterest, { href: string; label: string; courseName?: string }>>;
 
 const interests = [
   { id: 'security', label: 'Sécurité', detail: 'Sécurité privée & incendie', icon: 'shield', image: '/images/formation-scenes-manuel/aps-arrivee.webp', imageAlt: 'Illustration d’un échange autour d’une formation en sécurité', message: 'Je souhaite me reconvertir dans la sécurité. Par où commencer ?', response: 'Parlons du métier qui vous attire, des prérequis et des formations possibles.', topics: ['Votre métier', 'Les prérequis', 'Le financement'], next: 'Trouvons la formation qui vous correspond', description: 'Faites le point sur les métiers de la sécurité, les conditions d’entrée et les formations qui correspondent à votre profil.' },
@@ -64,7 +65,7 @@ function Avatar({ bts, large = false }: { bts: boolean; large?: boolean }) {
 export function ContactExperience({ initialInterest = 'undecided', actions, hours, securityChoice }: {
   securityChoice?: ReactNode;
   initialInterest?: ContactInterest;
-  actions: Record<ContactInterest, { href: string; label: string; courseName?: string }>;
+  actions: ContactActions;
   hours: string;
 }) {
   const [interest, setInterest] = useState<ContactInterest>(initialInterest);
@@ -77,7 +78,6 @@ export function ContactExperience({ initialInterest = 'undecided', actions, hour
   const visibleAdvisers = interest === 'undecided' ? [advisers.security, advisers.bts] : [adviser];
   const schoolEmailHref = 'mailto:ecole@integraleacademy.com?subject=Mon%20projet%20de%20formation';
   const action = actions[interest];
-  const ProjectActionLink = action.href.startsWith('#') ? 'a' : TrainingActionLink;
 
   function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number, total: number, select: (index: number) => void, refs: (HTMLButtonElement | null)[]) {
     let next: number;
@@ -169,12 +169,12 @@ export function ContactExperience({ initialInterest = 'undecided', actions, hour
           </div>
           <div className={styles.adviserActions} key={interest}>
             <span className={styles.projectBadge}><Icon name={selected.icon} />{selected.label}</span>
-            <h3>{action.courseName ?? selected.next}</h3>
+            <h3>{action?.courseName ?? selected.next}</h3>
             <p>{selected.description}</p>
-            <ProjectActionLink href={action.href} className={`${school.button} ${styles.primaryAction}`}>
+            {action && <TrainingActionLink href={action.href} className={`${school.button} ${styles.primaryAction}`}>
               {action.label}<Icon name="arrow" />
-            </ProjectActionLink>
-            {interest === 'bachelors' && !action.courseName && <Link href={dmsApplicationUrl} className={school.textLink}>Admissions Bachelor DMS <Icon name="arrow" /></Link>}
+            </TrainingActionLink>}
+            {interest === 'bachelors' && !action?.courseName && <Link href={dmsApplicationUrl} className={school.textLink}>Admissions Bachelor DMS <Icon name="arrow" /></Link>}
             <div className={styles.directContact}>
               <a href={contactInfo.phoneHref} aria-label={`Appeler le standard au ${contactInfo.phone}`}>
                 <Icon name="phone" /><span><small>Standard Intégrale Academy</small>{contactInfo.phone}</span><Icon name="diagonal" />
