@@ -1,8 +1,9 @@
-type ProgramTheme = 'blue' | 'green' | 'red';
+type ProgramTheme = 'blue' | 'green' | 'orange' | 'red';
 
 const themes: Record<ProgramTheme, string> = {
   blue: 'bg-blue-700 hover:bg-blue-800 focus-visible:ring-blue-300',
   green: 'bg-emerald-700 hover:bg-emerald-800 focus-visible:ring-emerald-300',
+  orange: 'bg-orange-700 hover:bg-orange-800 focus-visible:ring-orange-300',
   red: 'bg-red-700 hover:bg-red-800 focus-visible:ring-red-300',
 };
 

@@ -3,6 +3,7 @@ import { informationRequestHref } from '@/lib/contact-request';
 import { despArtwork } from '@/data/manualIllustrations';
 import Image from 'next/image';
 import { TrainingAdmission, TrainingExamExperience } from '@/components/ApsExperienceSections';
+import { TrainingProgramDownload } from '@/components/TrainingProgramDownload';
 import { TrainingProgramExplorer } from '@/components/TrainingProgramExplorer';
 import { TrainingEnrollmentSection } from '@/components/TrainingEnrollmentSection';
 import { DespOfficialReferences } from '@/components/DespOfficialReferences';
@@ -170,7 +171,10 @@ export default async function DespInitialPage(){
       campus={<><CourseTeamBanner /><DespTrainingCentres id="ecole-desp-initial" /></>}
       brochure={<CourseBrochureCard course="dirigeant" />}
       program={
-        <TrainingReferenceSection id="programme" eyebrow="04 — Programme" title="Programme détaillé" tone="paper">
+        <TrainingReferenceSection id="programme" eyebrow="04 — Programme" title="Programme détaillé" tone="paper"
+          intro="Retrouvez la répartition des 245 heures par thème, les mises en situation et les neuf épreuves de certification.">
+          <TrainingProgramDownload href="/documents/programme-desp.pdf" course="DESP initial" theme="orange"
+            detailLabel="DESP initial · PDF · 23 pages · Nouvel onglet" className="mb-6 w-full sm:w-auto" />
           <TrainingProgramExplorer idPrefix="desp-programme" menuTitle="Les cinq axes du programme" tabListLabel="Axes du DESP initial"
             nextLabel="Axe suivant" restartLabel="Revenir au premier axe" hours="245" overview="Une formation hybride" subtitle="7 semaines"
             facts={[['À distance', '175 heures'], ['En présentiel', '70 heures'], ['Certification', despInitialAdminData.rncpCode]]}
