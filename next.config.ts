@@ -10,7 +10,7 @@ const legacyHost = [{
 }];
 
 const nextConfig: NextConfig = {
-  output: 'standalone',
+  // Render runs `next start`, which uses the default server output.
   images: { ...imageWidths, loader: 'custom', loaderFile: './src/lib/static-image-loader.ts' },
   async redirects() {
     return [
