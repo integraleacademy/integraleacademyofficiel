@@ -19,7 +19,7 @@ import { HigherStudyProgram, HigherStudyAlternance, HigherStudyExam } from './Hi
 import { AcademicSummary, ApprenticeshipFundingCard, Heading } from './AcademicCourseLayout';
 import { AnnouncedCourseAdmissions } from './AnnouncedCourseAdmissions';
 import { AcademicAdmissionMobileActions } from './AcademicAdmissionsSection';
-import { ProfessionalTitleProgram, ProfessionalTitleExam, ProfessionalTitleAlternance, PlannedTitleDelivery } from './ProfessionalTitleSections';
+import { ProfessionalTitleProgram, ProfessionalTitleExam, ProfessionalTitleAlternance } from './ProfessionalTitleSections';
 import academic from './BtsMosExperience.module.css';
 import { CourseTeamBanner } from './CourseTeamBanner';
 import { GoogleReviewsSection } from './GoogleReviewsSection';
@@ -36,11 +36,6 @@ const chapters: readonly TrainingSectionNavigationItem[] = [
   { label: 'Débouchés', href: '#debouches' },
   { label: 'FAQ', href: '#questions-frequentes' },
 ];
-const plannedChapters = chapters.map(item => {
-  if (item.href === '#dates-tarifs') return { ...item, label: 'Modalités' };
-  if (item.href === '#admission') return { ...item, label: 'Contact' };
-  return item;
-});
 const fireRegulation = 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049957989/';
 const academicReviews = { headingId: 'avis-ecole-titre', eyebrow: 'Avis Google sur l’école', title: 'Leur expérience chez Intégrale Academy', sourceLabel: 'Consulter les avis de l’école sur Google', empty: 'Découvrez les témoignages des stagiaires sur la fiche Google de l’école.' };
 
@@ -89,13 +84,13 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
   const jobNames = [...new Set([...(course.jobs ?? []), ...detail.jobs].map(job => job.replace(/\.$/, '')))];
   const tp = family.id === 'titres-professionnels';
   const curriculum = detail.curriculum;
-  const planned = curriculum?.plannedDelivery;
+  const delivery = curriculum?.blendedDelivery;
   const images = announcedCourseArt[course.anchorId];
   const reviews = await listPublicGoogleReviews();
   const references = <References family={family} course={course} detail={detail} />;
   if (family.id === 'bachelors') return <BachelorReferencePage course={course} detail={detail} images={images} jobs={jobNames}
     campus={<Campus detail={detail} />} references={references} reviews={<GoogleReviewsSection reviews={reviews} copy={academicReviews} />} />;
-  const action = planned ? { href: '#admission', label: 'Contacter les admissions', mobileLabel: 'Me renseigner' }
+  const action = course.applicationMode === 'contact' ? { href: '#admission', label: 'Préparer ma candidature', mobileLabel: 'Ma candidature' }
     : tp ? { href: professionalTitleApplicationUrl(name), label: 'Candidater', mobileLabel: 'Je candidate' } : higherStudyAdmissionAction(course.anchorId);
   const shortName = tp ? ({ PAIE: 'Gestionnaire de paie', RH: 'Assistant RH', SAMA: 'Secrétariat médical', CAGA: 'Accueil administratif', OVT: 'Vidéoprotection', FPA: 'Formateur d’adultes' } as Record<string, string>)[detail.mark] || name : `Mastère ${course.tabLabel}`;
   return <TrainingReferencePage theme={detail.theme} className={styles.course}>
@@ -103,22 +98,19 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
       heading={course.shortTitle} accent={course.title}
       title={family.singular} tagline={detail.tagline} description={<><p>{course.description}</p>
         {course.certificationStatus && <p className={styles.instruction}>{course.certificationStatus}</p>}</>}
-      illustration={images.hero} caption={planned ? 'Animer une séance' : detail.missions[0][0]}
+      illustration={images.hero} caption={detail.mark === 'FPA' ? 'Animer une séance' : detail.missions[0][0]}
       primaryAction={{ href: action.href, label: action.label, newTab: action.href.startsWith('https://') }}
       secondaryAction={{ href: '#programme', label: 'Découvrir le programme' }}>
-      {planned ? <AcademicSummary name={name} lead={detail.mark} caption={<>Prochainement<br />chez Intégrale Academy</>}
-        facts={[['Le parcours', 'Formation continue', 'ou apprentissage'], ['Le lieu', venue, 'Au centre de formation et à distance'],
-          ['Le programme', `${curriculum.units.length} blocs`, `RNCP${detail.rncp}`]]}>
-        <p>Calendrier en préparation.</p><a href="#dates-tarifs">Voir les modalités ↓</a>
-      </AcademicSummary> : <AcademicSummary name={name} lead="0 €" caption={<>de frais de scolarité<br />pour l’apprenti</>}
-        facts={[['La rentrée', SEPTEMBER_INTAKE, 'en alternance'], ['Le lieu', venue, tp ? 'En présentiel sur la Côte d’Azur' : 'Deux campus au choix'],
+      <AcademicSummary name={name} lead="0 €" caption={<>de frais de scolarité<br />pour l’apprenti</>}
+        facts={[['La rentrée', SEPTEMBER_INTAKE, delivery ? 'Apprentissage ou formation continue' : 'en alternance'],
+          ['Le lieu', venue, delivery ? 'Au centre de formation et à distance' : tp ? 'En présentiel sur la Côte d’Azur' : 'Deux campus au choix'],
           ['Le programme', `${detail.units.length} blocs`, detail.rncp ? `RNCP${detail.rncp}` : detail.level]]}>
         <p>Dans le cadre d’un contrat d’apprentissage.</p><a href="#dates-tarifs">Voir les modalités de la rentrée ↓</a>
-      </AcademicSummary>}
+      </AcademicSummary>
     </TrainingReferenceHero></div>
 
     <TrainingSectionNavigation mark={detail.mark} title={shortName}
-      items={planned ? plannedChapters : chapters} theme={detail.theme} registrationHref="#admission" registrationLabel={tp ? action.mobileLabel : 'Admission'} />
+      items={chapters} theme={detail.theme} registrationHref="#admission" registrationLabel={tp ? action.mobileLabel : 'Admission'} />
     <TrainingPresentationFilm film={course.anchorId} />
     <AnnouncedCourseJourney course={course} detail={detail} images={images}>
       <Section id="metier" eyebrow="01 — Le métier" title="Les missions au quotidien">
@@ -135,14 +127,14 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
       program={null}
       pack={null}
       exam={curriculum && detail.rncp ? <ProfessionalTitleExam curriculum={curriculum} rncp={detail.rncp} image={images.exam} /> : <HigherStudyExam detail={detail} image={images.exam} />}
-      dates={planned && curriculum ? <PlannedTitleDelivery curriculum={curriculum} delivery={planned} /> : <section id="dates-tarifs" className={`${academic.page} ${academic.section} ${academic.tinted}`}>
+      dates={<section id="dates-tarifs" className={`${academic.page} ${academic.section} ${academic.tinted}`}>
         <div className={academic.container}>
-          <Heading label="Votre rentrée" title={<>Septembre 2027<br /><span>En alternance</span></>}
-            text={tp ? 'Les cours ont lieu en présentiel à Puget-sur-Argens. Entre les cours, vous travaillez chez votre employeur.' : 'Vous suivez les cours sur le campus de votre choix, à Paris ou à Puget-sur-Argens, et vous mettez vos compétences en pratique en entreprise.'} />
+          <Heading label="Votre rentrée" title={<>{SEPTEMBER_INTAKE}<br /><span>{delivery ? 'Apprentissage ou formation continue' : 'En alternance'}</span></>}
+            text={delivery?.format ?? (tp ? 'Les cours ont lieu en présentiel à Puget-sur-Argens. Entre les cours, vous travaillez chez votre employeur.' : 'Vous suivez les cours sur le campus de votre choix, à Paris ou à Puget-sur-Argens, et vous mettez vos compétences en pratique en entreprise.')} />
           <div className={academic.fundingGrid}>
             {curriculum ? <ProfessionalTitleAlternance curriculum={curriculum} name={name} security={detail.mark === 'OVT'} /> :
               <HigherStudyAlternance course={course} detail={detail} name={`Mastère ${name}`} />}
-            <ApprenticeshipFundingCard />
+            <ApprenticeshipFundingCard note={delivery && 'En formation continue, contactez les admissions pour connaître le tarif et les financements possibles.'} />
           </div>
         </div>
       </section>}

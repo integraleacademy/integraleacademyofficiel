@@ -27,7 +27,7 @@ const employerSteps = [
 export function AnnouncedCourseAdmissions({ course, detail, name }: {
   course: UpcomingCourse; detail: CourseContent; name: string;
 }) {
-  if (detail.curriculum) return <ProfessionalTitleAdmission code={course.anchorId} name={name} detail={detail} curriculum={detail.curriculum} />;
+  if (detail.curriculum) return <ProfessionalTitleAdmission code={course.anchorId} contactOnly={course.applicationMode === 'contact'} name={name} detail={detail} curriculum={detail.curriculum} />;
   const guide = higherStudyGuide(course.anchorId);
   if (!guide) return null;
   const bachelor = course.anchorId.startsWith('bachelor-');

@@ -5,17 +5,26 @@ import { hasDetailedCalendar } from '../src/lib/detailed-calendar-eligibility';
 import test from 'node:test';
 import { PDFDocument } from 'pdf-lib';
 import { ADMISSIONS_URL } from '../src/data/admissions';
+import { upcomingCoursePages } from '../src/data/upcoming-trainings';
+import { btsHighlights } from '../src/data/bts-highlights';
 import { scheduledIntakes } from '../src/data/intakes';
 import { sessionCalendarPosition } from '../src/lib/planning-calendar';
 import { toPublicSession } from '../src/lib/public-session-data';
 import { sessionCalendar } from '../src/lib/session-calendar';
 import { createCalendarPdf } from '../src/lib/session-calendar-pdf';
 
-test('les quinze formations de septembre et les deux promotions sécurité renvoient aux admissions', () => {
+test('les rentrées du catalogue et les deux promotions sécurité respectent le canal de candidature de chaque formation', () => {
   const admissions = scheduledIntakes.filter(session => session.scheduleKind === 'admissions');
-  assert.equal(admissions.length, 17);
-  assert.ok(admissions.every(session => session.registrationUrl === ADMISSIONS_URL));
-  assert.equal(admissions.filter(session => session.startDate.startsWith('2027-09')).length, 15);
+  const september = admissions.filter(session => session.startDate.startsWith('2027-09'));
+  const announced = upcomingCoursePages.filter(({ course }) => course.status === 'SEPTEMBRE 2027');
+  assert.deepEqual(september.map(s => s.training.pageUrl).sort(), [...btsHighlights.map(bts => bts.slug), ...announced.map(x => x.path)].sort());
+  assert.equal(admissions.filter(s => s.training.slug === 'parcoursalternance').length, 2);
+  assert.equal(admissions.length, september.length + 2);
+  for (const session of admissions) {
+    const entry = announced.find(x => x.path === session.training.pageUrl);
+    const expected = entry?.course.applicationMode === 'contact' ? entry.path + '#admission' : ADMISSIONS_URL;
+    assert.equal(session.registrationUrl, expected, session.id);
+  }
   assert.equal(new Set(admissions.map(s => s.id)).size, admissions.length);
 });
 

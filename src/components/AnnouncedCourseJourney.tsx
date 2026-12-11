@@ -16,7 +16,7 @@ export function AnnouncedCourseJourney({ course, detail, images, children }: {
     theme: course.anchorId.startsWith('bachelor-') || detail.theme === 'turquoise' ? 'blue' : detail.theme,
     heading: ['De votre projet au métier,', 'passez à l’action'],
     steps: [
-      { label: 'Votre projet', title: 'Comment entrer en formation ?', description: detail.admission[0][1], href: '#admission', link: detail.curriculum?.plannedDelivery ? 'Contacter les admissions' : 'Voir les conditions d’entrée' },
+      { label: 'Votre projet', title: 'Comment entrer en formation ?', description: detail.admission[0][1], href: '#admission', link: 'Voir les conditions d’entrée' },
       { label: 'Votre formation', title: 'Que vais-je apprendre ?', description: detail.tagline, href: '#programme', link: 'Explorer le programme' },
       { label: 'L’immersion terrain', title: workshop.title, description: workshop.text, href: '#pratique', link: 'Découvrir les mises en situation' },
       { label: 'Votre prochain chapitre', title: 'Quels métiers après la formation ?', description: detail.settings, href: '#debouches', link: 'Découvrir les débouchés' },

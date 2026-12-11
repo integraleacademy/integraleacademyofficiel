@@ -13,7 +13,7 @@ export type ProfessionalCurriculum = {
   company: string;
   profile: string;
   units: readonly [ProfessionalUnit, ProfessionalUnit, ...ProfessionalUnit[]];
-  plannedDelivery?: { format: string; calendar: string };
+  blendedDelivery?: { format: string; calendar: string };
   duration: string;
   exam: readonly (readonly [name: string, duration: string, task: string])[];
 };
@@ -24,9 +24,9 @@ export const professionalCurricula = {
     tools: 'Vous préparez un déroulé de séance, un support vidéo et une grille d’évaluation. Vous testez vos consignes avec un groupe et reprenez les étapes qui ont posé problème.',
     company: 'Dans un organisme de formation ou le service formation d’une entreprise, vous préparez et animez des séances avec un tuteur. Vous conservez des exemples de travaux et de retours pour votre dossier technique.',
     profile: 'Quel savoir-faire souhaitez-vous transmettre et à quel public ? Préparez un exemple tiré de votre métier. L’équipe fera le point avec vous sur votre expérience, votre projet et votre aisance avec les outils numériques.',
-    plannedDelivery: {
-      format: 'Le parcours prévu associe des séances au centre de formation à Puget-sur-Argens, du tutorat à distance et des mises en pratique en entreprise.',
-      calendar: 'Les dates, le rythme et le tarif en formation continue restent à confirmer. Les candidatures en ligne ne sont pas encore ouvertes. Le service admissions peut déjà étudier votre projet avec vous.',
+    blendedDelivery: {
+      format: 'Vous alternez entre des ateliers au centre de formation à Puget-sur-Argens, du tutorat à distance et des mises en pratique en entreprise.',
+      calendar: 'La rentrée est prévue en septembre 2027. Le service admissions vous précisera le jour de rentrée, le rythme des cours et les périodes en entreprise.',
     },
     units: [
       { number: 'CCP 1', shortTitle: 'Conception', title: 'Concevoir et préparer une formation', delivery: 'Progression et scénario pédagogiques',

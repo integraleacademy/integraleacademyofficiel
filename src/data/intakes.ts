@@ -7,27 +7,29 @@ import { upcomingCoursePages, upcomingCourseName } from './upcoming-trainings';
 const courses = [
   ...btsHighlights.map(bts => ({
     slug: 'bts-' + bts.slug.split('/').pop(), pageUrl: bts.slug,
-    name: `${bts.shortTitle} · ${bts.title}`, category: 'bts', location: 'Puget-sur-Argens ou visioconférence',
+    name: `${bts.shortTitle} · ${bts.title}`, category: 'bts', contactOnly: false, location: 'Puget-sur-Argens ou visioconférence',
     rhythm: btsRhythms[bts.shortTitle.slice(4) as BtsCode].description, durationLabel: '2 ans',
   })),
   ...upcomingCoursePages.filter(({ course }) => course.status === 'SEPTEMBRE 2027').map(({ course, family, path }) => ({
     slug: course.anchorId, pageUrl: path, name: `${family.singular} ${upcomingCourseName(family, course)}`, category: family.id,
+    contactOnly: course.applicationMode === 'contact',
     location: family.location ?? (course.anchorId === 'bachelor-dms' ? 'Puget-sur-Argens' : 'Lieu à préciser'),
     rhythm: course.anchorId === 'bachelor-dms' ? 'Périodes de deux semaines à l’école, en alternance avec l’entreprise.'
+      : course.applicationMode === 'contact' ? 'Apprentissage ou formation continue à Puget-sur-Argens et à distance.'
       : family.id === 'titres-professionnels' ? 'Formation en alternance à Puget-sur-Argens.' : '',
     durationLabel: course.anchorId === 'bachelor-dms' ? '1 an · 461 h de cours' : null,
   })),
 ];
 
 export const scheduledIntakes = [
-  ...courses.map(({ location, durationLabel, rhythm, ...training }) => {
+  ...courses.map(({ location, durationLabel, rhythm, contactOnly, ...training }) => {
     const dms = training.slug === 'bachelor-dms';
     return {
       id: septemberId(training.slug), title: training.name, scheduleKind: 'admissions', datePrecision: dms ? 'day' : 'month',
       // These bounds place a month-only intake in the September calendar, without assigning attendance days.
       startDate: '2027-09-01', endDate: dms ? '2028-08-31' : '2027-09-30',
-      location, durationLabel, publicNotes: rhythm, status: 'OPEN', showSeatsLeft: false,
-      registrationUrl: ADMISSIONS_URL, training: { ...training, isActive: true },
+      location, durationLabel, publicNotes: rhythm, status: contactOnly ? 'COMING_SOON' : 'OPEN', showSeatsLeft: false,
+      registrationUrl: contactOnly ? training.pageUrl + '#admission' : ADMISSIONS_URL, training: { ...training, isActive: true },
     };
   }),
   {

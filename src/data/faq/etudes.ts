@@ -65,7 +65,7 @@ export const mastersQuestions = [
 export const titleQuestions = [
   {
     q: 'Quels titres professionnels peut-on préparer en alternance ?',
-    a: 'À Puget-sur-Argens, les cinq titres annoncés pour septembre 2027 concernent la paie, les ressources humaines, le secrétariat médico-administratif, l’accueil et la vidéoprotection. Un sixième parcours, Formateur professionnel d’adultes (FPA), est en préparation. Ses dates restent à confirmer.',
+    a: 'Six titres professionnels sont proposés à Puget-sur-Argens pour la rentrée de septembre 2027. Vous pouvez vous former à la paie, aux ressources humaines, au secrétariat médico-administratif, à l’accueil, à la vidéoprotection ou préparer le titre de Formateur professionnel d’adultes (FPA).',
     links: [titres, { href: '/titres-professionnels/formateur-professionnel-adultes', label: 'Découvrir le titre FPA' }],
   },
   {
@@ -131,7 +131,8 @@ export function professionalTitleQuestions(anchorId: keyof typeof titleAdvice) {
   const detail = announcedCourseContent[anchorId];
   const advice = titleAdvice[anchorId];
   const curriculum = detail.curriculum!;
-  const planned = curriculum.plannedDelivery;
+  const delivery = curriculum.blendedDelivery;
+  const contactOnly = course.applicationMode === 'contact';
   const questions = [
     {
       q: 'Que fait un ' + name.charAt(0).toLocaleLowerCase('fr') + name.slice(1) + ' au quotidien ?',
@@ -146,17 +147,17 @@ export function professionalTitleQuestions(anchorId: keyof typeof titleAdvice) {
     {
       q: 'Dans quelles structures chercher mon alternance pour ce titre ?',
       a: advice.placement,
-      links: [{ href: path + '#admission', label: planned ? 'En parler avec les admissions' : 'Préparer ma candidature' }],
+      links: [{ href: path + '#admission', label: 'Préparer ma candidature' }],
     },
     {
-      q: planned ? 'Comment se déroulera la formation FPA ?' : 'Où auront lieu les cours et quel sera mon rythme d’alternance ?',
-      a: planned ? `La formation continue et l’apprentissage sont prévus. ${planned.format}` : 'Les cours se déroulent à Puget-sur-Argens à partir de septembre 2027. La durée du parcours, le nombre d’heures au centre de formation et le calendrier école/entreprise de cette promotion restent à confirmer. Vous pouvez demander le calendrier au service admissions.',
+      q: delivery ? 'Quand commence la formation FPA et comment se déroule-t-elle ?' : 'Où auront lieu les cours et quel sera mon rythme d’alternance ?',
+      a: delivery ? `${delivery.calendar} Vous pouvez choisir l’apprentissage ou la formation continue. ${delivery.format}` : 'Les cours se déroulent à Puget-sur-Argens à partir de septembre 2027. La durée du parcours, le nombre d’heures au centre de formation et le calendrier école/entreprise de cette promotion restent à confirmer. Vous pouvez demander le calendrier au service admissions.',
       links: [{ href: path + '#dates-tarifs', label: 'Voir les modalités de la rentrée' }],
     },
     {
-      q: planned ? 'Quand pourrai-je candidater au titre FPA ?' : 'Puis-je candidater avant de trouver mon employeur ?',
-      a: planned?.calendar ?? 'Oui. Vous pouvez déposer votre dossier pour septembre 2027 et poursuivre vos recherches. Si les sessions ne sont pas encore datées, votre candidature peut être étudiée avant la confirmation de votre place.',
-      links: [{ href: path + '#admission', label: planned ? 'Contacter les admissions' : 'Candidater à ce titre' }],
+      q: contactOnly ? 'Quand pourrai-je candidater au titre FPA ?' : 'Puis-je candidater avant de trouver mon employeur ?',
+      a: contactOnly ? 'Les candidatures en ligne ne sont pas encore ouvertes pour la rentrée de septembre 2027. Vous pouvez déjà contacter Aurélie pour préparer votre dossier et étudier les possibilités de financement.' : 'Oui. Vous pouvez déposer votre dossier pour septembre 2027 et poursuivre vos recherches. Si les sessions ne sont pas encore datées, votre candidature peut être étudiée avant la confirmation de votre place.',
+      links: [{ href: path + '#admission', label: contactOnly ? 'Contacter les admissions' : 'Candidater à ce titre' }],
     },
     {
       q: 'Quel niveau vais-je obtenir et où vérifier la certification ?',

@@ -270,6 +270,13 @@ function deliveryPeriodRows(session: Session): { label: string; value: string; i
   ];
 }
 
+function IntakeAction({ session }: { session: Session }) {
+  if (session.scheduleKind === 'employeur') return <a href="/entreprises#contact-entreprises">Parler de mon recrutement</a>;
+  const contactHref = planningFormationHref(session) + '#admission';
+  if (session.registrationUrl === contactHref) return <Link href={contactHref}>Contacter les admissions</Link>;
+  return <a href={ADMISSIONS_URL}>Déposer ma candidature</a>;
+}
+
 function SessionCard({
   session,
   isNext,
@@ -290,7 +297,7 @@ function SessionCard({
     <div><p className={styles.eyebrow}>{publicIntakePeriod(session)}</p><h3>{sessionTitle(session)}</h3>
       <p>{session.location}{session.durationLabel && ` · ${session.durationLabel}`}</p>{session.publicNotes && <p>{session.publicNotes}</p>}
       {session.datePrecision === 'month' && <small>Le jour de rentrée sera précisé par l’école.</small>}
-    </div><div className={styles.intakeActions}><a href={session.scheduleKind === 'employeur' ? '/entreprises#contact-entreprises' : ADMISSIONS_URL}>{session.scheduleKind === 'employeur' ? 'Parler de mon recrutement' : 'Déposer ma candidature'}</a>
+    </div><div className={styles.intakeActions}><IntakeAction session={session} />
       <Link href={planningFormationHref(session)}>Découvrir la formation</Link></div>
   </article>;
 
@@ -412,7 +419,7 @@ function SessionDetails({ session, onClose, onRequest }: { session: Session; onC
     <p className={styles.dialogLocation}><Icon name="location" />{session.location || 'Centre à confirmer'}</p>
     <dl className={styles.dialogFacts}><div><dt>Tarif</dt><dd>{displayPrice(session)}</dd></div><div><dt>Durée</dt><dd>{displayDuration(session)}</dd></div></dl>
     <SessionCalendarLink session={session} />
-    <div className={styles.dialogActions}>{session.scheduleKind === 'admissions' ? <a href={session.scheduleKind === 'employeur' ? '/entreprises#contact-entreprises' : ADMISSIONS_URL}>{session.scheduleKind === 'employeur' ? 'Parler de mon recrutement' : 'Déposer ma candidature'}</a> : <button type="button" onClick={onRequest}>Parler de cette session <Icon name="arrow" /></button>}<Link href={planningFormationHref(session)}>Découvrir le programme <Icon name="arrow" /></Link></div>
+    <div className={styles.dialogActions}>{session.scheduleKind === 'admissions' ? <IntakeAction session={session} /> : <button type="button" onClick={onRequest}>Parler de cette session <Icon name="arrow" /></button>}<Link href={planningFormationHref(session)}>Découvrir le programme <Icon name="arrow" /></Link></div>
     <p className={styles.dialogFootnote}>{isBtsTraining(session.training?.slug, session.training?.category)
       ? 'Vous pouvez déposer votre dossier de candidature même si vous cherchez encore une entreprise.'
       : 'Votre choix est repris dans la demande. L’équipe vous accompagne pour les prérequis, le financement et l’inscription.'}</p>
