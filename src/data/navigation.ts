@@ -11,7 +11,7 @@ type UpcomingFamilyId = (typeof upcomingFamilies)[number]['id'];
 const familyDescriptions: Record<UpcomingFamilyId, string> = {
   bachelors: 'Cybermenaces et management de la sécurité',
   masteres: 'Intelligence artificielle et automatisation',
-  'titres-professionnels': 'Paie, RH, accueil, secrétariat et surveillance',
+  'titres-professionnels': 'Paie, RH, accueil, secrétariat, surveillance et formation d’adultes',
 };
 
 export const coreTrainingNavigation: TrainingMenuFamily[] = [

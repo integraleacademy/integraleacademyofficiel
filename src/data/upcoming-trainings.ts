@@ -122,6 +122,14 @@ export const upcomingFamilies: UpcomingFamily[] = [
         status: 'SEPTEMBRE 2027',
         topics: ['Observer les images et identifier une situation inhabituelle.', 'Traiter les signaux d’alarme selon les consignes du site.', 'Alerter les interlocuteurs concernés et consigner les événements.'],
       },
+      {
+        anchorId: 'tp-formateur-professionnel-adultes', shortTitle: 'Formateur', title: 'professionnel d’adultes (FPA)', tabLabel: 'FPA',
+        description: 'Préparer un atelier, transmettre votre savoir-faire à un groupe d’adultes et suivre les progrès de chacun.',
+        imageSrc: '/images/formation-scenes-manuel/desp-vae-jury.webp',
+        imageAlt: 'Une formatrice présente un exemple sur grand écran à trois adultes au centre de formation.',
+        status: 'PROCHAINEMENT',
+        topics: ['Construire une séance à partir d’une demande de formation.', 'Animer un groupe et évaluer les progrès de chacun.', 'Accompagner les apprenants au centre de formation et à distance.', 'Analyser sa pratique et actualiser ses supports.'],
+      },
     ],
   },
 ];

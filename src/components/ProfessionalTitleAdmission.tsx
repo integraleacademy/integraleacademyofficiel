@@ -4,7 +4,7 @@ import type { ProfessionalCurriculum } from '@/data/professional-title-curricula
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { AcademicAdmissionsSection } from './AcademicAdmissionsSection';
 import { AcademicPreparationPanel } from './BtsPreparationPanel';
-import { BtsQuestionsPanel } from './AdviserContactPanel';
+import { AdviserContactPanel, BtsQuestionsPanel } from './AdviserContactPanel';
 import { Arrow } from './AcademicCourseLayout';
 import styles from './BtsMosExperience.module.css';
 
@@ -32,6 +32,18 @@ const securitySteps = [
 export function ProfessionalTitleAdmission({ code, name, detail, curriculum }: {
   code: string; name: string; detail: CourseContent; curriculum: ProfessionalCurriculum;
 }) {
+  if (curriculum.plannedDelivery) return <div className={styles.page} data-academic-course>
+    <section id="admission" aria-labelledby="titre-admissions-tp" className={`${styles.section} ${styles.admission}`}>
+      <div className={styles.container}>
+        <AdviserContactPanel id="contact-formation" audience="title" emailHref={titleAdmissionsEmail(`Renseignements – ${name}`)}>
+          <p className={styles.eyebrow}>Service admissions · {detail.mark}</p>
+          <h2 id="titre-admissions-tp">Préparez votre projet <span>avec Aurélie</span></h2>
+          <p>{curriculum.profile}</p>
+          <p>Contactez Aurélie pour connaître les prochaines dates et discuter des possibilités de financement ou d’aménagement du parcours.</p>
+        </AdviserContactPanel>
+      </div>
+    </section>
+  </div>;
   const applicationUrl = professionalTitleApplicationUrl(name);
   const email = titleAdmissionsEmail(`Candidature – ${name}`);
   const security = detail.mark === 'OVT';

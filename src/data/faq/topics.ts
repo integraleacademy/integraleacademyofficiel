@@ -38,6 +38,7 @@ export const faqTopics = [
   { id: 'tp-sama', label: 'Secrétaire assistant médico-administratif', family: 'Titres professionnels', path: '/titres-professionnels/secretaire-assistant-medico-administratif' },
   { id: 'tp-caga', label: 'Chargé d’accueil et de gestion administrative', family: 'Titres professionnels', path: '/titres-professionnels/charge-accueil-gestion-administrative' },
   { id: 'tp-ovt', label: 'Opérateur en vidéoprotection et en télésurveillance', family: 'Titres professionnels', path: '/titres-professionnels/operateur-videoprotection-telesurveillance' },
+  { id: 'tp-fpa', label: 'Formateur professionnel d’adultes (FPA)', family: 'Titres professionnels', path: '/titres-professionnels/formateur-professionnel-adultes' },
   { id: 'cpiaa', label: 'Mastère CPIAA · Chef de produit IA et automatisation', family: 'Bachelors et mastères', path: '/certifications/cpiaa' },
   { id: 'eiag', label: 'Mastère EIAG · Ingénierie de l’IA générative', family: 'Bachelors et mastères', path: '/certifications/eiag' },
 ] as const;

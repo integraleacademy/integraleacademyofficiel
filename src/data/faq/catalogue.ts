@@ -59,6 +59,7 @@ export const questionsByTopic: Record<FaqTopic, readonly CatalogueQuestion[]> = 
   'tp-sama': professionalTitleQuestions('tp-secretaire-assistant-medico-administratif'),
   'tp-caga': professionalTitleQuestions('tp-charge-accueil-gestion-administrative'),
   'tp-ovt': professionalTitleQuestions('tp-operateur-videoprotection-telesurveillance'),
+  'tp-fpa': professionalTitleQuestions('tp-formateur-professionnel-adultes'),
   cpiaa: [...mastersQuestions, ...cpiaaFaq],
   eiag: [...mastersQuestions, ...eiagFaq],
 };

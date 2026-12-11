@@ -44,6 +44,12 @@ export const additionalMissionIllustrations = {
 } as const;
 
 export const programmeIllustrations = {
+  'tp-formateur-professionnel-adultes': [
+    scene('formation-scenes-manuel/desp-vae-preuves', 'Un formateur organise son scénario pédagogique à partir de plusieurs documents.'),
+    scene('programmes-metiers/commun/expression', 'Deux participants expliquent les résultats d’un exercice au groupe.'),
+    scene('programmes-metiers/commun/langues', 'Une tutrice échange en visioconférence avec un apprenant.'),
+    scene('programmes-metiers/ndrc/unite-7', 'Deux collègues relisent un support numérique et notent les corrections à apporter.'),
+  ],
   'bachelor-eirc': [
     scene('programmes-metiers/eirc/unite-1', 'Deux analystes comparent l’origine de documents dans une salle de veille.'),
     scene('programmes-metiers/eirc/unite-2', 'Une professionnelle ordonne les observations sur une frise chronologique au mur.'),

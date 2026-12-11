@@ -140,6 +140,24 @@ function professionalTitle({ curriculum, ...detail }: TitleContent): CourseConte
   };
 }
 
+const fpa = professionalTitle({
+  theme: 'turquoise', mark: 'FPA', level: 'Niveau 5 (Bac +2)', rncp: '37275', tagline: 'Comment transmettre ce que vous savez faire ?',
+  missions: [
+    ['Préparer un atelier', 'Partir d’une situation de travail et décider ce que les participants devront savoir faire seuls à la fin de la séance.'],
+    ['Faire participer le groupe', 'Montrer un exemple, faire essayer chaque participant et repérer ce qui mérite une nouvelle explication.'],
+    ['Suivre les progrès de chacun', 'Recevoir un apprenant en entretien, identifier son point de blocage et choisir ensemble la prochaine étape.'],
+    ['Améliorer la séance suivante', 'Comparer les résultats aux objectifs, relire les retours du groupe et adapter les supports.'],
+  ],
+  practice: [
+    example('Expliquer une formule de calcul', 'Vous connaissez votre tableur par cœur. Préparez un exercice pour un collègue qui l’ouvre pour la première fois.', 'Déroulé de l’atelier', ['Public', 'Débutant'], ['Objectif', 'Calculer un total'], ['Vérification', 'Refaire le calcul sur un autre tableau']),
+    example('Comprendre une erreur', 'Un stagiaire réussit avec votre aide puis se trompe seul. Comment repérer l’étape à retravailler ?', 'Grille d’observation', ['Observation', 'Faire décrire le geste'], ['Adaptation', 'Décomposer la consigne'], ['Suivi', 'Observer un nouvel essai sans aide']),
+    example('Vérifier la compréhension du groupe', 'Vous venez de présenter un graphique. Préparez une question qui permette à chacun d’expliquer ce qu’il en retient.', 'Évaluation de fin de séance', ['Support', 'Graphique projeté'], ['Consigne', 'Expliquer une évolution'], ['Critère', 'Justifier sa réponse avec deux valeurs']),
+  ],
+  curriculum: professionalCurricula.fpa,
+  jobs: ['Formateur d’adultes', 'Formateur en entreprise', 'Formateur technique', 'Formateur consultant'],
+  settings: 'Organismes de formation, centres de formation d’apprentis et services formation des entreprises. Selon votre spécialité, vous pouvez exercer comme salarié ou indépendant.',
+});
+
 const payroll = professionalTitle({
   theme: 'green', mark: 'PAIE', level: 'Niveau 5 (Bac +2)', rncp: '37948', tagline: 'Des heures travaillées au bulletin de salaire',
   missions: [
@@ -233,4 +251,5 @@ export const announcedCourseContent: Record<string, CourseContent> = {
   'tp-secretaire-assistant-medico-administratif': medical,
   'tp-charge-accueil-gestion-administrative': reception,
   'tp-operateur-videoprotection-telesurveillance': monitoring,
+  'tp-formateur-professionnel-adultes': fpa,
 };

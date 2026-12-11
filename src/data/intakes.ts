@@ -10,7 +10,7 @@ const courses = [
     name: `${bts.shortTitle} · ${bts.title}`, category: 'bts', location: 'Puget-sur-Argens ou visioconférence',
     rhythm: btsRhythms[bts.shortTitle.slice(4) as BtsCode].description, durationLabel: '2 ans',
   })),
-  ...upcomingCoursePages.map(({ course, family, path }) => ({
+  ...upcomingCoursePages.filter(({ course }) => course.status === 'SEPTEMBRE 2027').map(({ course, family, path }) => ({
     slug: course.anchorId, pageUrl: path, name: `${family.singular} ${upcomingCourseName(family, course)}`, category: family.id,
     location: family.location ?? (course.anchorId === 'bachelor-dms' ? 'Puget-sur-Argens' : 'Lieu à préciser'),
     rhythm: course.anchorId === 'bachelor-dms' ? 'Périodes de deux semaines à l’école, en alternance avec l’entreprise.'

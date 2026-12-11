@@ -666,6 +666,43 @@
         "sur le parcours ?"
       ]
     },
+    "tp-formateur-professionnel-adultes": {
+      "label": "Formateur",
+      "fullName": "professionnel d’adultes",
+      "title": "Transmettre votre métier à des adultes",
+      "series": "TITRE PROFESSIONNEL · FPA",
+      "heroImage": "formation-scenes-manuel/bts-cg-budget.webp",
+      "scenes": [
+        {
+          "lead": "Préparez",
+          "accent": "la séance.",
+          "note": "Partez d’un geste métier et décomposez-le en étapes.",
+          "image": "formation-scenes-manuel/bts-campus-etudiante-chino-sauge.webp"
+        },
+        {
+          "lead": "Faites pratiquer",
+          "accent": "le groupe.",
+          "note": "Montrez le geste, puis laissez chacun essayer.",
+          "image": "programmes-metiers/sst/apercu.webp"
+        },
+        {
+          "lead": "Accompagnez",
+          "accent": "chaque adulte.",
+          "note": "Reprenez la difficulté avec un autre exemple.",
+          "image": "formation-scenes-manuel/desp-vae-parcours-entretien.webp"
+        },
+        {
+          "lead": "Améliorez",
+          "accent": "vos cours.",
+          "note": "Utilisez les retours du groupe pour adapter la suite.",
+          "image": "programmes-metiers/poei/bilan.webp"
+        }
+      ],
+      "invitation": [
+        "Une question",
+        "sur le parcours ?"
+      ]
+    },
     "tp-operateur-videoprotection-telesurveillance": {
       "label": "Opérateur",
       "fullName": "en vidéoprotection et télésurveillance",

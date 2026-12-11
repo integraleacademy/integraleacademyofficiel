@@ -23,7 +23,9 @@ export const seoPages: Record<string, SeoPage> = {
     const name = upcomingCourseName(family, course);
     const title = `${family.singular} ${name}`;
     let description = course.description;
-    if (family.id === 'titres-professionnels') {
+    if (course.status === 'PROCHAINEMENT') {
+      description = `${name} à Puget-sur-Argens. Découvrez le programme, les épreuves et les débouchés de ce titre professionnel en préparation.`;
+    } else if (family.id === 'titres-professionnels') {
       description = `${name} en alternance à Puget-sur-Argens à partir de septembre 2027. Programme, épreuves et candidature en ligne.`;
     } else if (course.anchorId === 'bachelor-dms') {
       description = 'Bachelor DMS à Puget-sur-Argens. Préparez le DESP et le SSIAP 3 en alternance dès septembre 2027. Retrouvez les prérequis, le calendrier et la brochure.';

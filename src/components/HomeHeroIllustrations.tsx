@@ -48,7 +48,7 @@ const scenes: HeroScene[] = [
   ...upcomingFamilies.map<HeroScene>(family => ({
     label: family.label, href: `#${family.id}`,
     title: { bachelors: 'Enquêter ou diriger une équipe de sécurité', masteres: 'Concevoir des produits et des applications IA', 'titres-professionnels': 'Apprendre un métier en alternance' }[family.id],
-    description: { bachelors: 'Deux bachelors pour travailler dans le renseignement sur les cybermenaces ou le management de la sécurité.', masteres: 'Deux parcours à Paris et à Puget-sur-Argens, du pilotage de produit à l’ingénierie de l’IA générative.', 'titres-professionnels': 'Paie, ressources humaines, secrétariat médical, accueil et vidéoprotection.' }[family.id],
+    description: { bachelors: 'Deux bachelors pour travailler dans le renseignement sur les cybermenaces ou le management de la sécurité.', masteres: 'Deux parcours à Paris et à Puget-sur-Argens, du pilotage de produit à l’ingénierie de l’IA générative.', 'titres-professionnels': 'Paie, ressources humaines, secrétariat médical, accueil, vidéoprotection et formation d’adultes.' }[family.id],
     action: `Découvrir nos ${family.label.toLowerCase()}`,
     ...familyScenes[family.id],
   })),

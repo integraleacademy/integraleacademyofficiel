@@ -12,12 +12,48 @@ export type ProfessionalCurriculum = {
   tools: string;
   company: string;
   profile: string;
-  units: readonly [ProfessionalUnit, ProfessionalUnit];
+  units: readonly [ProfessionalUnit, ProfessionalUnit, ...ProfessionalUnit[]];
+  plannedDelivery?: { format: string; calendar: string };
   duration: string;
   exam: readonly (readonly [name: string, duration: string, task: string])[];
 };
 
 export const professionalCurricula = {
+  fpa: {
+    heading: 'De la conception d’un atelier au suivi des apprenants',
+    tools: 'Vous préparez un déroulé de séance, un support vidéo et une grille d’évaluation. Vous testez vos consignes avec un groupe et reprenez les étapes qui ont posé problème.',
+    company: 'Dans un organisme de formation ou le service formation d’une entreprise, vous préparez et animez des séances avec un tuteur. Vous conservez des exemples de travaux et de retours pour votre dossier technique.',
+    profile: 'Quel savoir-faire souhaitez-vous transmettre et à quel public ? Préparez un exemple tiré de votre métier. L’équipe fera le point avec vous sur votre expérience, votre projet et votre aisance avec les outils numériques.',
+    plannedDelivery: {
+      format: 'Le parcours prévu associe des séances au centre de formation à Puget-sur-Argens, du tutorat à distance et des mises en pratique en entreprise.',
+      calendar: 'Les dates, le rythme et le tarif en formation continue restent à confirmer. Les candidatures en ligne ne sont pas encore ouvertes. Le service admissions peut déjà étudier votre projet avec vous.',
+    },
+    units: [
+      { number: 'CCP 1', shortTitle: 'Conception', title: 'Concevoir et préparer une formation', delivery: 'Progression et scénario pédagogiques',
+        items: ['Clarifier la demande, le niveau de départ et les compétences à acquérir.', 'Organiser les étapes du parcours entre ateliers, travail à distance et accompagnement.', 'Créer les supports, les exercices et les critères de réussite.'],
+        exercise: 'Un service veut former ses nouvelles recrues à l’accueil téléphonique. Prévoyez une démonstration, un jeu de rôle et un exercice à distance.',
+        assessment: 'Vous justifiez la progression choisie et montrez comment chaque activité répond au besoin de départ.' },
+      { number: 'CCP 2', shortTitle: 'Animation', title: 'Animer une séance et évaluer les acquis', delivery: 'Animation et évaluation',
+        items: ['Faire participer le groupe en variant les méthodes et les supports.', 'Observer les réalisations et expliquer les résultats à chaque participant.', 'Repérer une difficulté et proposer une autre façon de s’exercer.'],
+        exercise: 'Après une démonstration, deux participants sautent une étape. Faites-leur expliquer leur raisonnement, adaptez la consigne et observez le nouvel essai.',
+        assessment: 'Le jury examine vos choix d’animation, vos critères d’évaluation et la réponse apportée à une difficulté réelle.' },
+      { number: 'CCP 3', shortTitle: 'Accompagnement', title: 'Accompagner les apprenants tout au long du parcours', delivery: 'Entretiens et tutorat à distance',
+        items: ['Accueillir chaque adulte et définir avec lui ses objectifs de progression.', 'Organiser des points de suivi, y compris à distance, et mobiliser les bons interlocuteurs.', 'Relier les compétences acquises au projet professionnel de la personne.'],
+        exercise: 'Une participante ne rend plus ses exercices en ligne. Préparez un entretien, convenez ensemble d’une étape de reprise et fixez un point de suivi.',
+        assessment: 'Vous expliquez comment vous avez adapté le parcours et vérifié les progrès de la personne accompagnée.' },
+      { number: 'CCP 4', shortTitle: 'Qualité et RSE', title: 'Améliorer ses pratiques et agir en formateur responsable', delivery: 'Qualité et responsabilité sociale des entreprises',
+        items: ['Appliquer les règles de la formation et du métier enseigné, en tenant compte des besoins d’accessibilité.', 'Suivre les évolutions du métier et actualiser les ressources pédagogiques.', 'Analyser une séance vécue et évaluer les effets des changements apportés.'],
+        exercise: 'Plusieurs stagiaires ont eu du mal à lire une fiche. Revoyez sa présentation, faites-la tester et notez ce qui a changé.',
+        assessment: 'Le jury s’appuie sur vos exemples de veille et d’analyse de pratique pour apprécier la qualité et la responsabilité de vos choix.' },
+    ],
+    duration: '3 h',
+    exam: [
+      ['Mise en situation professionnelle', '55 min', 'À partir d’un sujet tiré au sort, vous préparez pendant 45 minutes l’analyse d’une situation que vous avez vécue. Vous la présentez ensuite au jury en 10 minutes.'],
+      ['Entretien technique', '20 min', 'Vous répondez aux questions du jury sur votre manière d’accompagner les apprenants, notamment à distance.'],
+      ['Présentation du dossier technique et questions', '1 h 35', 'Pour chacun des quatre chapitres, vous présentez vos travaux et expliquez vos choix. Le jury vous interroge après chaque présentation.'],
+      ['Entretien final', '10 min', 'Vous échangez avec le jury sur votre pratique du métier, notamment à partir de votre dossier professionnel.'],
+    ],
+  },
   payroll: {
     heading: 'Du relevé d’heures au bulletin de paie',
     tools: 'Vous rapprochez un contrat, un relevé de temps et un bulletin. Un tableau de contrôle vous permet de retrouver l’origine d’un écart.',
