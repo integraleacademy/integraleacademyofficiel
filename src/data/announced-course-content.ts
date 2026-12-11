@@ -15,6 +15,7 @@ export type CourseContent = {
   practice: readonly CaseStudy[];
 
   units: readonly TrainingProgramUnit[];
+  prerequisites?: readonly [string, string];
   admission: readonly Entry[];
   exam: { metric: string; label: string; parts: readonly [Entry, Entry]; validation: string };
   jobs: readonly string[];
@@ -72,9 +73,12 @@ const dms: CourseContent = {
     unit('DESP', 'Directeur d’entreprise de sécurité privée', 'Piloter une entreprise de sécurité, du devis au suivi du contrat.', ['Cadre juridique, création d’agence et responsabilités.', 'Budget, prix de vente, marges et appels d’offres.', 'Suivi des contrats, planification et management.'], 'Titre à finalité professionnelle de niveau 6 (Bac +3) · RNCP40552', '245 h'),
     unit('SSIAP 3', 'Chef de service de sécurité incendie', 'Prévenir les risques incendie et conseiller l’exploitant d’un établissement.', ['Comportement du feu, construction et lecture de plans.', 'Réglementation incendie et analyse des risques.', 'Conseil, management du service et budget.'], 'Diplôme de chef de service de sécurité incendie et d’assistance à personnes', '216 h'),
   ],
+  prerequisites: [
+    'Diplôme ou certification de niveau 5 (bac +2)',
+    'Diplôme ou certification de niveau 4 (bac) et au moins 3 ans d’expérience dans le secteur de la sécurité privée',
+  ],
   admission: [
-    ['Voie niveau 4 · bac ou équivalent', 'Justifier de trois ans d’expérience professionnelle en sécurité privée, en équivalent temps plein.'],
-    ['Voie niveau 5 · bac +2', 'Un BTS MOS ou un autre diplôme ou titre de niveau 5 (Bac +2) permet de candidater directement.'],
+    ['Justificatifs d’admission', 'Joignez la copie de votre diplôme ou de votre certification. Si vous candidatez avec un niveau 4, ajoutez les certificats de travail ou attestations d’employeur couvrant au moins 3 ans en sécurité privée.'],
     ['Accès au DESP', 'Présenter une autorisation préalable ou provisoire du CNAPS, ou une carte professionnelle en cours de validité.'],
     ['Secourisme pour le SSIAP 3', 'Présenter un AFPS ou un PSC de moins de deux ans, ou un SST ou un PSE 1 en cours de validité.'],
   ],

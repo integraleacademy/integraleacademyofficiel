@@ -12,6 +12,7 @@ export type AdmissionChoicesProps = {
   code: string;
   shortName: string;
   applicationUrl: string;
+  prerequisites?: readonly [string, string];
   parcoursup?: readonly [string, string] | ParcoursupSearch;
   phone: string;
   email: string;
@@ -24,7 +25,7 @@ export function candidatureHeadingId(audience: AdmissionChoicesProps['audience']
   return `titre-candidature-${audience === 'title' ? 'tp' : audience}`;
 }
 
-export function BtsAdmissionChoices({ code, shortName, applicationUrl, parcoursup, phone, email, schoolCard, audience = 'bts' }: AdmissionChoicesProps) {
+export function BtsAdmissionChoices({ code, shortName, applicationUrl, prerequisites, parcoursup, phone, email, schoolCard, audience = 'bts' }: AdmissionChoicesProps) {
   const title = audience === 'title';
   const academic = audience !== 'bts';
   const search = parcoursup && 'searchUrl' in parcoursup;
@@ -48,6 +49,12 @@ export function BtsAdmissionChoices({ code, shortName, applicationUrl, parcoursu
       <p className={styles.intake}><PlanningIcon name="calendar" />Rentrée · {SEPTEMBER_INTAKE}</p>
     </header>
 
+    {prerequisites && <div className={styles.prerequisites}>
+      <h3>Prérequis pour candidater</h3>
+      <p>{prerequisites[0]}</p>
+      <strong>ou</strong>
+      <p>{prerequisites[1]}</p>
+    </div>}
     <div id={academic ? 'inscription' : undefined} className={styles.choices}>
       <article className={styles.school}>
         <div className={styles.schoolBody}>

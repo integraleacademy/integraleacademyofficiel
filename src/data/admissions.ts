@@ -15,7 +15,7 @@ export function professionalTitleApplicationUrl(name: string) {
   return url.href;
 }
 
-const dmsOpening = Date.parse('2027-01-10T00:00:00+01:00');
+const dmsOpening = Date.parse('2026-12-11T00:00:00+01:00');
 export const dmsApplicationUrl = new URL('bachelor-dms', ADMISSIONS_URL).href;
 export const dmsOpeningCalendar = new URL('ouverture.ics?formation=bachelor-dms', ADMISSIONS_URL).href;
 

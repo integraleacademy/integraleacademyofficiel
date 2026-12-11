@@ -6,7 +6,7 @@ import { higherStudyGuide, higherStudyUnits } from '../src/data/higher-study-pro
 import { upcomingCoursePages } from '../src/data/upcoming-trainings';
 
 test('le Bachelor DMS propose Candidater et Parcoursup avant et après l’ouverture du portail', () => {
-  const opening = Date.parse('2027-01-09T23:00:00Z');
+  const opening = Date.parse('2026-12-10T23:00:00Z');
   const before = higherStudyAdmissionAction('bachelor-dms', opening - 1);
   const after = higherStudyAdmissionAction('bachelor-dms', opening);
   assert.equal(before.status, 'scheduled');
@@ -19,6 +19,17 @@ test('le Bachelor DMS propose Candidater et Parcoursup avant et après l’ouver
     assert.equal(action.parcoursup?.searchUrl, 'https://dossier.parcoursup.fr/Candidat/carte');
     assert.equal(action.parcoursup?.calendarUrl, 'https://www.parcoursup.gouv.fr/calendrier');
   }
+});
+
+test('le Bachelor DMS demande le justificatif d’expérience uniquement pour le niveau 4', () => {
+  const { prerequisites } = announcedCourseContent['bachelor-dms'];
+  assert.ok(prerequisites);
+  assert.equal(prerequisites[0], 'Diplôme ou certification de niveau 5 (bac +2)');
+  assert.match(prerequisites[1], /Diplôme ou certification de niveau 4 \(bac\).*au moins 3 ans.*sécurité privée/);
+  const documents = higherStudyGuide('bachelor-dms')!.prepare;
+  assert.ok(documents.some(item => item.includes('Copie du diplôme ou de la certification')));
+  assert.ok(documents.some(item => /niveau 4 uniquement.*3 ans.*sécurité privée/.test(item)));
+  assert.equal(announcedCourseContent['bachelor-eirc'].prerequisites, undefined);
 });
 
 test('chaque formation en projet a des exemples par enseignement et son propre contact', () => {
