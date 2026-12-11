@@ -19,11 +19,23 @@ const dmsOpening = Date.parse('2027-01-10T00:00:00+01:00');
 export const dmsApplicationUrl = new URL('bachelor-dms', ADMISSIONS_URL).href;
 export const dmsOpeningCalendar = new URL('ouverture.ics?formation=bachelor-dms', ADMISSIONS_URL).href;
 
+export type ParcoursupSearch = {
+  searchUrl: string; searchHint: string;
+  calendarUrl: string; calendarHint: string;
+};
+
+const dmsParcoursup: ParcoursupSearch = {
+  searchUrl: 'https://dossier.parcoursup.fr/Candidat/carte',
+  searchHint: 'Recherchez « Intégrale Academy » à Puget-sur-Argens.',
+  calendarUrl: 'https://www.parcoursup.gouv.fr/calendrier',
+  calendarHint: 'Ouverture des vœux le 18 janvier 2027',
+};
+
 export function higherStudyAdmissionAction(code: string, now = Date.now()) {
   if (code === 'bachelor-dms') {
-    const open = now >= dmsOpening;
-    return { href: dmsApplicationUrl, label: open ? 'Candidater' : 'Voir l’ouverture des candidatures',
-      mobileLabel: open ? 'Je candidate' : 'Voir l’ouverture', status: open ? 'open' as const : 'scheduled' as const };
+    const label = 'Candidater';
+    return { href: dmsApplicationUrl, label, mobileLabel: label, parcoursup: dmsParcoursup,
+      status: now >= dmsOpening ? 'open' as const : 'scheduled' as const };
   }
   return { href: `/contact?formation=${encodeURIComponent(code)}#demande`, label: 'Demander les modalités', mobileLabel: 'Me renseigner', status: 'information' as const };
 }

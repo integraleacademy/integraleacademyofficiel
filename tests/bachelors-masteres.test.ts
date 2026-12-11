@@ -5,7 +5,7 @@ import { announcedCourseContent } from '../src/data/announced-course-content';
 import { higherStudyGuide, higherStudyUnits } from '../src/data/higher-study-programmes';
 import { upcomingCoursePages } from '../src/data/upcoming-trainings';
 
-test('le changement de libellé DMS suit l’ouverture du portail à minuit à Paris', () => {
+test('le Bachelor DMS propose Candidater et Parcoursup avant et après l’ouverture du portail', () => {
   const opening = Date.parse('2027-01-09T23:00:00Z');
   const before = higherStudyAdmissionAction('bachelor-dms', opening - 1);
   const after = higherStudyAdmissionAction('bachelor-dms', opening);
@@ -13,6 +13,12 @@ test('le changement de libellé DMS suit l’ouverture du portail à minuit à P
   assert.equal(after.status, 'open');
   assert.equal(before.href, 'https://admissions.integraleconnect.com/bachelor-dms');
   assert.equal(after.href, before.href);
+  for (const action of [before, after]) {
+    assert.equal(action.label, 'Candidater');
+    assert.equal(action.mobileLabel, 'Candidater');
+    assert.equal(action.parcoursup?.searchUrl, 'https://dossier.parcoursup.fr/Candidat/carte');
+    assert.equal(action.parcoursup?.calendarUrl, 'https://www.parcoursup.gouv.fr/calendrier');
+  }
 });
 
 test('chaque formation en projet a des exemples par enseignement et son propre contact', () => {
@@ -27,6 +33,7 @@ test('chaque formation en projet a des exemples par enseignement et son propre c
     if (course.anchorId === 'bachelor-dms') continue;
     const action = higherStudyAdmissionAction(course.anchorId);
     assert.equal(action.status, 'information');
+    assert.equal(action.parcoursup, undefined);
     assert.equal(action.href, `/contact?formation=${course.anchorId}#demande`);
   }
 });

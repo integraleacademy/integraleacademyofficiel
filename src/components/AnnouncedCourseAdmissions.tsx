@@ -10,7 +10,7 @@ import { Disclosure, List } from './AcademicCourseLayout';
 import styles from './BtsMosExperience.module.css';
 
 const dmsSteps = [
-  ['Je choisis le Bachelor DMS', 'Le portail du Bachelor DMS indique la date d’ouverture puis donne accès au dossier pour la rentrée de septembre 2027.'],
+  ['Je choisis comment candidater', 'Je dépose mon dossier sur le portail de l’école ou je formule un vœu sur Parcoursup pour le Bachelor DMS à Puget-sur-Argens.'],
   ['Je prépare ma candidature', 'Je présente mon projet et je joins mon CV et les justificatifs de mon parcours.'],
   ['L’école étudie mon dossier', 'L’équipe vérifie les conditions d’entrée au DESP et au SSIAP 3 et me précise la suite.'],
   ['Je recherche mon employeur', 'Je contacte les entreprises avec l’appui de l’école. Si j’ai déjà un employeur, je transmets ses coordonnées.'],
@@ -47,14 +47,15 @@ export function AnnouncedCourseAdmissions({ course, detail, name }: {
   ];
   const card = {
     heading: dms ? 'Votre dossier de candidature en ligne' : 'Préparez votre candidature',
-    intro: dms ? 'La rentrée est prévue à Puget-sur-Argens en septembre 2027.' : 'Le dossier de candidature ouvrira ultérieurement. Le service admissions peut déjà vous renseigner sur cette formation.',
+    intro: dms ? 'Candidatez directement auprès de l’école ou sur Parcoursup.' : 'Le dossier de candidature ouvrira ultérieurement. Le service admissions peut déjà vous renseigner sur cette formation.',
     copy: action.status === 'open' ? undefined : dms ? <>Le dépôt du dossier ouvre le <strong>10 janvier 2027</strong> sur le portail du Bachelor DMS. Vous pouvez déjà préparer vos pièces.</>
       : <>Retrouvez les coordonnées des admissions pour le <strong>{displayName}</strong> et préparez votre premier échange avec l’école.</>,
-    label: action.label, documents: guide.prepare, documentsTitle: dms ? 'Les pièces à préparer' : 'À préparer pour le premier échange', parcoursupPending: dms,
+    label: action.label, documents: guide.prepare, documentsTitle: dms ? 'Les pièces à préparer' : 'À préparer pour le premier échange',
+    copyId: dms ? 'notification-dms' : undefined,
   };
   return <div className={`${styles.page} ${styles.higherStudyAdmission}`} data-academic-course>
     <AcademicAdmissionsSection audience={bachelor ? 'bachelor' : 'mastere'} code={course.anchorId} shortName={displayName} schoolCard={card}
-      applicationUrl={action.href} phone={titleAdmissionsContact.phoneHref} email={email} steps={steps}
+      applicationUrl={action.href} parcoursup={action.parcoursup} phone={titleAdmissionsContact.phoneHref} email={email} steps={steps}
       conditions={<>
         {detail.admission.map(([title, description]) => <div key={title}><h4>{title}</h4><p>{description}</p></div>)}
         {dms && <><Disclosure title="Comment se détermine ma rémunération en apprentissage ?"><List items={['La rémunération minimale varie selon votre âge.', 'Un précédent contrat d’apprentissage peut entrer dans le calcul.', 'La convention collective peut prévoir un montant plus élevé.']} /></Disclosure>

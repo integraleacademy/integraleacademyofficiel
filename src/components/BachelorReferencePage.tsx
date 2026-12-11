@@ -58,7 +58,7 @@ export function BachelorReferencePage({ course, detail, images, jobs, campus, re
         <p>{dms ? 'Sous réserve de la conclusion et de la prise en charge du contrat d’apprentissage.' : course.certificationStatus}</p><a href="#dates-tarifs">Voir la rentrée et les modalités <span aria-hidden="true">↓</span></a>
       </AcademicSummary>
     </TrainingReferenceHero>
-    <div className={styles.navigation}><TrainingSectionNavigation mark={detail.mark} title={name} items={navigation} registrationHref="#admission" registrationLabel={dms ? 'Je candidate' : 'Admission'} theme="bts" /></div>
+    <div className={styles.navigation}><TrainingSectionNavigation mark={detail.mark} title={name} items={navigation} registrationHref="#admission" registrationLabel={dms ? action.label : 'Admission'} theme="bts" /></div>
     <TrainingPresentationFilm film={course.anchorId} />
     <AnnouncedCourseJourney course={course} detail={detail} images={images}>
       <section id="metier" className={styles.section}><div className={styles.container}>
