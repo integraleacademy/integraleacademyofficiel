@@ -12,7 +12,6 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const curriculum = detail.curriculum!;
   const title = upcomingCourseName(entry.family, entry.course);
   const delivery = curriculum.blendedDelivery;
-  const contactOnly = entry.course.applicationMode === 'contact';
   const bodySize = delivery ? 11.6 : 10.4;
   const pageCount = Math.ceil(curriculum.units.length / 2) + 1;
   const { sheet, download, bold, normal, navy, teal, body } = await createProgrammePdf(title, `Intégrale Academy   |   RNCP ${detail.rncp}   |   Puget-sur-Argens`, pageCount);
@@ -58,8 +57,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   exam.text(delivery?.calendar ?? 'Les frais de scolarité sont pris en charge en contrat d’apprentissage. Contactez les admissions pour le nombre d’heures au centre de formation et le calendrier école/entreprise de votre promotion.', bodySize);
   exam.gap(11);
   exam.text('Préparer votre candidature', 16, bold, navy);
-  exam.text(contactOnly ? curriculum.profile : 'Vous pouvez déposer le dossier avant d’avoir trouvé une entreprise. Préparez votre pièce d’identité, une photo, votre carte Vitale, votre CV et votre lettre de motivation.', bodySize);
-  if (contactOnly) exam.text('Les candidatures en ligne ne sont pas encore ouvertes. Contactez Aurélie pour préparer votre dossier.', bodySize);
+  if (delivery) {
+    exam.text(curriculum.profile, bodySize);
+    exam.gap(5);
+    exam.text('Pour septembre 2027, déposez votre candidature en alternance sur admissions.integraleconnect.com en choisissant le titre Formateur professionnel d’adultes (FPA).', bodySize);
+  }
+  exam.text('Vous pouvez déposer le dossier avant d’avoir trouvé une entreprise. Préparez votre pièce d’identité, une photo, votre carte Vitale, votre CV et votre lettre de motivation.', bodySize);
   if (detail.mark === 'OVT') { exam.gap(3); exam.text(detail.admission.find(([label]) => label === 'Les démarches CNAPS')![1]); }
   exam.gap(7);
   exam.text(`${titleAdmissionsContact.name}   |   ${titleAdmissionsContact.phone}   |   ${titleAdmissionsContact.email}`, 9.5, bold, teal);

@@ -272,9 +272,8 @@ function deliveryPeriodRows(session: Session): { label: string; value: string; i
 
 function IntakeAction({ session }: { session: Session }) {
   if (session.scheduleKind === 'employeur') return <a href="/entreprises#contact-entreprises">Parler de mon recrutement</a>;
-  const contactHref = planningFormationHref(session) + '#admission';
-  if (session.registrationUrl === contactHref) return <Link href={contactHref}>Contacter les admissions</Link>;
-  return <a href={ADMISSIONS_URL}>Déposer ma candidature</a>;
+  const href = session.registrationUrl || ADMISSIONS_URL;
+  return <a href={href}>{href === ADMISSIONS_URL ? 'Déposer ma candidature' : 'Candidater'}</a>;
 }
 
 function SessionCard({

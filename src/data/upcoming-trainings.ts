@@ -15,7 +15,6 @@ export type UpcomingCourse = {
   imageSrc: string;
   imageAlt: string;
   status: TrainingStatus;
-  applicationMode?: 'portal' | 'contact';
   topics: string[];
   jobs?: string[];
   certificationStatus?: string;
@@ -128,7 +127,7 @@ export const upcomingFamilies: UpcomingFamily[] = [
         description: 'Préparer un atelier, transmettre votre savoir-faire à un groupe d’adultes et suivre les progrès de chacun.',
         imageSrc: '/images/formation-scenes-manuel/desp-vae-jury.webp',
         imageAlt: 'Une formatrice présente un exemple sur grand écran à trois adultes au centre de formation.',
-        status: 'SEPTEMBRE 2027', applicationMode: 'contact',
+        status: 'SEPTEMBRE 2027',
         topics: ['Construire une séance à partir d’une demande de formation.', 'Animer un groupe et évaluer les progrès de chacun.', 'Accompagner les apprenants au centre de formation et à distance.', 'Analyser sa pratique et actualiser ses supports.'],
       },
     ],

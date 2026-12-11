@@ -1,3 +1,4 @@
+import { professionalTitleApplicationUrl } from '../admissions';
 import { announcedCourseContent } from '../announced-course-content';
 import { RNCP_REVIEW_STATUS } from '../certification-status';
 import { upcomingCourseName, upcomingCoursePages } from '../upcoming-trainings';
@@ -70,7 +71,7 @@ export const titleQuestions = [
   },
   {
     q: 'Comment candidater à un titre professionnel sans avoir encore d’employeur ?',
-    a: 'Pour les titres ouverts aux candidatures, cliquez sur « Candidater » sur la fiche du métier. Vous pouvez envoyer votre dossier pendant votre recherche d’entreprise. Pour le FPA, contactez directement le service admissions depuis la fiche de la formation.',
+    a: 'Cliquez sur « Candidater » sur la fiche du métier. Le portail présélectionne votre titre professionnel. Vous pouvez déposer votre dossier pour septembre 2027 pendant votre recherche d’entreprise.',
     links: [titres],
   },
   {
@@ -132,7 +133,7 @@ export function professionalTitleQuestions(anchorId: keyof typeof titleAdvice) {
   const advice = titleAdvice[anchorId];
   const curriculum = detail.curriculum!;
   const delivery = curriculum.blendedDelivery;
-  const contactOnly = course.applicationMode === 'contact';
+  const fpa = anchorId === 'tp-formateur-professionnel-adultes';
   const questions = [
     {
       q: 'Que fait un ' + name.charAt(0).toLocaleLowerCase('fr') + name.slice(1) + ' au quotidien ?',
@@ -155,9 +156,10 @@ export function professionalTitleQuestions(anchorId: keyof typeof titleAdvice) {
       links: [{ href: path + '#dates-tarifs', label: 'Voir les modalités de la rentrée' }],
     },
     {
-      q: contactOnly ? 'Quand pourrai-je candidater au titre FPA ?' : 'Puis-je candidater avant de trouver mon employeur ?',
-      a: contactOnly ? 'Les candidatures en ligne ne sont pas encore ouvertes pour la rentrée de septembre 2027. Vous pouvez déjà contacter Aurélie pour préparer votre dossier et étudier les possibilités de financement.' : 'Oui. Vous pouvez déposer votre dossier pour septembre 2027 et poursuivre vos recherches. Si les sessions ne sont pas encore datées, votre candidature peut être étudiée avant la confirmation de votre place.',
-      links: [{ href: path + '#admission', label: contactOnly ? 'Contacter les admissions' : 'Candidater à ce titre' }],
+      q: fpa ? 'Comment candidater au titre FPA pour septembre 2027 ?' : 'Puis-je candidater avant de trouver mon employeur ?',
+      a: fpa ? 'Les candidatures en alternance sont ouvertes pour septembre 2027. Cliquez sur « Candidater » pour accéder au formulaire avec le FPA présélectionné. Vous pouvez déposer votre dossier avant d’avoir trouvé un employeur. Pour la formation continue, contactez Aurélie.' : 'Oui. Vous pouvez déposer votre dossier pour septembre 2027 et poursuivre vos recherches. Si les sessions ne sont pas encore datées, votre candidature peut être étudiée avant la confirmation de votre place.',
+      links: fpa ? [{ href: professionalTitleApplicationUrl(name), label: 'Candidater' }, { href: path + '#contact-formation', label: 'Contacter Aurélie' }]
+        : [{ href: path + '#admission', label: 'Candidater à ce titre' }],
     },
     {
       q: 'Quel niveau vais-je obtenir et où vérifier la certification ?',

@@ -18,15 +18,6 @@ const steps = [
   ['Je rejoins ma promotion', 'L’école me confirme ma place et m’envoie les dates avant mon arrivée au centre de formation à Puget-sur-Argens.'],
 ] as const;
 
-const preparationSteps = [
-  ['Je présente mon projet', 'J’indique à Aurélie le métier que j’exerce et les compétences que je souhaite transmettre à des adultes.'],
-  ['Je choisis mon parcours', 'Je compare avec l’école l’apprentissage et la formation continue en fonction de ma situation.'],
-  ['Je prépare mon dossier', 'Je rassemble mon CV et un exemple de séance ou de geste professionnel que je pourrais enseigner.'],
-  ['Je prévois la pratique en entreprise', 'Je repère un organisme de formation ou une entreprise où je pourrai animer des ateliers avec un tuteur.'],
-  ['Je candidate à l’ouverture', 'Je dépose mon dossier lorsque les candidatures en ligne ouvrent. L’équipe étudie mon projet et mes expériences.'],
-  ['Je prépare ma rentrée', 'Après mon admission, je vérifie le calendrier, le financement et les modalités de mon arrivée à Puget-sur-Argens.'],
-] as const;
-
 const employerSteps = [
   ['Repérez des employeurs', 'Choisissez des structures qui exercent le métier près de chez vous et identifiez la personne qui suit les candidatures.'],
   ['Présentez votre candidature', 'Envoyez votre CV avec le nom du titre et une activité que vous souhaitez apprendre.'],
@@ -38,18 +29,11 @@ const securitySteps = [
   ['Vérifiez les missions en entreprise', 'Présentez les activités proposées par l’employeur pour que l’école vérifie avec vous les conditions applicables.'],
 ] as const;
 
-export function ProfessionalTitleAdmission({ code, name, detail, curriculum, contactOnly }: {
-  code: string; name: string; detail: CourseContent; curriculum: ProfessionalCurriculum; contactOnly: boolean;
+export function ProfessionalTitleAdmission({ code, name, detail, curriculum }: {
+  code: string; name: string; detail: CourseContent; curriculum: ProfessionalCurriculum;
 }) {
-  const email = titleAdmissionsEmail(contactOnly ? `Renseignements – ${name}` : `Candidature – ${name}`);
-  const applicationUrl = contactOnly ? email : professionalTitleApplicationUrl(name);
-  const schoolCard = contactOnly ? {
-    heading: 'Préparez votre candidature',
-    intro: 'Les candidatures en ligne ne sont pas encore ouvertes. Aurélie peut déjà vous accompagner pour la rentrée de septembre 2027.',
-    copy: 'Présentez votre expérience à Aurélie pour choisir entre apprentissage et formation continue.',
-    label: 'Écrire aux admissions', documentsTitle: 'À préparer pour le premier échange',
-    documents: ['Votre CV', 'Le savoir-faire que vous souhaitez transmettre', 'Le public que vous souhaitez former'],
-  } : undefined;
+  const applicationUrl = professionalTitleApplicationUrl(name);
+  const email = titleAdmissionsEmail(`Candidature – ${name}`);
   const security = detail.mark === 'OVT';
   const preparationId = security ? 'demarches-cnaps' : 'preparer-mon-alternance';
   const copy = security ? {
@@ -69,11 +53,11 @@ export function ProfessionalTitleAdmission({ code, name, detail, curriculum, con
   };
   return <div className={styles.page} data-academic-course>
     <AcademicAdmissionsSection audience="title" code={code} shortName={name} applicationUrl={applicationUrl} phone={titleAdmissionsContact.phoneHref} email={email}
-      schoolCard={schoolCard} steps={contactOnly ? preparationSteps : steps}
+      steps={steps}
       conditions={<>
         <p>{curriculum.profile}</p>
-        {contactOnly ? <p>En apprentissage, vous pouvez préparer votre recherche d’entreprise avec Aurélie. En formation continue, elle vous renseigne sur les possibilités de financement et d’aménagement du parcours.</p>
-          : <p>Vous pouvez déposer votre dossier pendant votre recherche d’entreprise. Si les dates de la session restent à fixer, le service admissions peut étudier votre dossier avant de confirmer votre place.</p>}
+        <p>Vous pouvez déposer votre dossier pendant votre recherche d’entreprise. Si les dates de la session restent à fixer, le service admissions peut étudier votre dossier avant de confirmer votre place.</p>
+        {curriculum.blendedDelivery && <p>Pour un projet en formation continue, <a className={styles.textLink} href={email}>contactez Aurélie</a> afin d’étudier le financement et les aménagements possibles.</p>}
         {security && <p>{detail.admission.find(([label]) => label === 'Les démarches CNAPS')?.[1]}</p>}
         <p>Besoin d’un aménagement lié au handicap ? <a className={styles.textLink} href={INFORMATION_REQUEST_URL} target="_blank" rel="noopener noreferrer">En parler avec l’équipe</a></p>
         <a className={styles.textLink} href={`#${preparationId}`}>{security ? 'Préparer mes démarches CNAPS' : 'Préparer mes démarches en entreprise'} <Arrow /></a>
@@ -82,10 +66,8 @@ export function ProfessionalTitleAdmission({ code, name, detail, curriculum, con
         security={security} stamp={security ? 'CNAPS' : detail.mark} contactHref="#contact-formation" contactLabel="Préparer mes démarches avec Aurélie"
         intro={security ? 'Une autorisation pour se former et une carte pour exercer répondent à deux démarches différentes. Voici ce qu’il faut vérifier pour votre projet.' : `Vous préparez le titre « ${name} ». Voici comment choisir un employeur et lui présenter les missions que vous souhaitez apprendre.`}
         actionHref={security ? cnaps : '#dates-tarifs'} actionLabel={security ? 'Consulter les démarches du CNAPS' : 'Voir les modalités de la rentrée'}
-        note={security ? <>Pour exercer ensuite en sécurité privée, votre carte professionnelle doit couvrir l’activité exercée.</> : contactOnly ? <>Vous envisagez la formation continue ? <a href={email}>Parlez de votre projet avec Aurélie.</a></>
-          : <>Vous pouvez déposer votre dossier pendant votre recherche. <a href={applicationUrl}>Accéder au portail des admissions.</a></>} />}
-      contact={<BtsQuestionsPanel id="contact-formation" audience="title" emailHref={email} applicationUrl={contactOnly ? '#etapes-candidature' : applicationUrl}
-        actionLabel={contactOnly ? 'Voir les étapes de candidature' : undefined}>
+        note={security ? <>Pour exercer ensuite en sécurité privée, votre carte professionnelle doit couvrir l’activité exercée.</> : <>Vous pouvez déposer votre dossier pendant votre recherche. <a href={applicationUrl}>Accéder au portail des admissions.</a></>} />}
+      contact={<BtsQuestionsPanel id="contact-formation" audience="title" emailHref={email} applicationUrl={applicationUrl}>
         Aurélie Bayard-Chaussez, du service admissions, répond à vos questions sur le titre, votre dossier et la recherche d’un employeur.
       </BtsQuestionsPanel>} />
   </div>;

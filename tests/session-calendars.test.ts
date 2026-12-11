@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { hasDetailedCalendar } from '../src/lib/detailed-calendar-eligibility';
 import test from 'node:test';
 import { PDFDocument } from 'pdf-lib';
-import { ADMISSIONS_URL } from '../src/data/admissions';
+import { ADMISSIONS_URL, professionalTitleApplicationUrl } from '../src/data/admissions';
 import { upcomingCoursePages } from '../src/data/upcoming-trainings';
 import { btsHighlights } from '../src/data/bts-highlights';
 import { scheduledIntakes } from '../src/data/intakes';
@@ -22,7 +22,7 @@ test('les rentrées du catalogue et les deux promotions sécurité respectent le
   assert.equal(admissions.length, september.length + 2);
   for (const session of admissions) {
     const entry = announced.find(x => x.path === session.training.pageUrl);
-    const expected = entry?.course.applicationMode === 'contact' ? entry.path + '#admission' : ADMISSIONS_URL;
+    const expected = entry?.course.tabLabel === 'FPA' ? professionalTitleApplicationUrl('Formateur professionnel d’adultes (FPA)') : ADMISSIONS_URL;
     assert.equal(session.registrationUrl, expected, session.id);
   }
   assert.equal(new Set(admissions.map(s => s.id)).size, admissions.length);

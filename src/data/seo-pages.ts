@@ -25,8 +25,8 @@ export const seoPages: Record<string, SeoPage> = {
     let description = course.description;
     if (course.status === 'PROCHAINEMENT') {
       description = `${name} à Puget-sur-Argens. Découvrez le programme, les épreuves et les débouchés de ce titre professionnel en préparation.`;
-    } else if (course.applicationMode === 'contact') {
-      description = `${name} à Puget-sur-Argens dès septembre 2027, en apprentissage ou en formation continue. Programme, examen et contact admissions.`;
+    } else if (course.anchorId === 'tp-formateur-professionnel-adultes') {
+      description = `${name} à Puget-sur-Argens dès septembre 2027, en apprentissage ou en formation continue. Programme, examen et candidature en ligne.`;
     } else if (family.id === 'titres-professionnels') {
       description = `${name} en alternance à Puget-sur-Argens à partir de septembre 2027. Programme, épreuves et candidature en ligne.`;
     } else if (course.anchorId === 'bachelor-dms') {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { PDFDocument } from 'pdf-lib';
 import { GET } from '../src/app/api/programmes/titres-professionnels/[slug]/route';
+import { professionalTitleApplicationUrl } from '../src/data/admissions';
 import { announcedCourseContent } from '../src/data/announced-course-content';
 import { questionsByTopic } from '../src/data/faq/catalogue';
 import { faqTopics } from '../src/data/faq/topics';
@@ -19,7 +20,6 @@ test('le FPA annonce la rentrée de septembre 2027 sur le site et oriente vers l
   const { course } = page;
   assert.equal(course.tabLabel, 'FPA');
   assert.equal(course.status, 'SEPTEMBRE 2027');
-  assert.equal(course.applicationMode, 'contact');
   const links = announcedTrainingNavigation.flatMap(group => group.courses).filter(link => link.href === path);
   assert.equal(links.length, 1);
   assert.equal(links[0].status, course.status);
@@ -29,14 +29,19 @@ test('le FPA annonce la rentrée de septembre 2027 sur le site et oriente vers l
     assert.equal(findFaqGroups(questionsByTopic, undefined, search)[0]?.topic.id, 'tp-fpa');
   }
   assert.match(seoPages[path].description, /septembre 2027/i);
-  assert.doesNotMatch(seoPages[path].description, /prochainement|candidature en ligne/i);
+  assert.match(seoPages[path].description, /candidature en ligne/i);
+  assert.doesNotMatch(JSON.stringify(questionsByTopic['tp-fpa']), /pas encore ouvertes|prochainement/i);
   assert.ok(questionsByTopic['tp-fpa'].some(item => /septembre 2027/i.test(item.a)));
   const sessions = scheduledIntakes.filter(intake => intake.training.pageUrl === path);
   assert.equal(sessions.length, 1);
   assert.equal(sessions[0].datePrecision, 'month');
   assert.equal(sessions[0].startDate.slice(0, 7), '2027-09');
-  assert.equal(sessions[0].registrationUrl, path + '#admission');
-  assert.equal(sessions[0].status, 'COMING_SOON');
+  const url = new URL(sessions[0].registrationUrl);
+  assert.equal(url.origin + url.pathname, 'https://admissions.integraleconnect.com/titres-professionnels');
+  assert.equal(url.searchParams.get('formation'), 'TP FORMATEUR PROFESSIONNEL D’ADULTES (FPA)');
+  assert.equal(url.href, professionalTitleApplicationUrl(links[0].label));
+  assert.ok(questionsByTopic['tp-fpa'].some(item => item.links?.some(link => link.label === 'Candidater' && link.href === url.href)));
+  assert.equal(sessions[0].status, 'OPEN');
   assert.ok(scheduledIntakes.some(intake => intake.training.pageUrl === '/titres-professionnels/gestionnaire-de-paie'));
 });
 

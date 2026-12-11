@@ -90,8 +90,7 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
   const references = <References family={family} course={course} detail={detail} />;
   if (family.id === 'bachelors') return <BachelorReferencePage course={course} detail={detail} images={images} jobs={jobNames}
     campus={<Campus detail={detail} />} references={references} reviews={<GoogleReviewsSection reviews={reviews} copy={academicReviews} />} />;
-  const action = course.applicationMode === 'contact' ? { href: '#admission', label: 'Préparer ma candidature', mobileLabel: 'Ma candidature' }
-    : tp ? { href: professionalTitleApplicationUrl(name), label: 'Candidater', mobileLabel: 'Je candidate' } : higherStudyAdmissionAction(course.anchorId);
+  const action = tp ? { href: professionalTitleApplicationUrl(name), label: 'Candidater', mobileLabel: 'Je candidate' } : higherStudyAdmissionAction(course.anchorId);
   const shortName = tp ? ({ PAIE: 'Gestionnaire de paie', RH: 'Assistant RH', SAMA: 'Secrétariat médical', CAGA: 'Accueil administratif', OVT: 'Vidéoprotection', FPA: 'Formateur d’adultes' } as Record<string, string>)[detail.mark] || name : `Mastère ${course.tabLabel}`;
   return <TrainingReferencePage theme={detail.theme} className={styles.course}>
     <div className={academic.page}><TrainingReferenceHero id={course.anchorId} badge={`${family.singular} · ${detail.level}`} extendedCopy={name.length > 44}
