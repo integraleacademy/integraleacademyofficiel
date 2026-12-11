@@ -32,6 +32,12 @@ test('le Bachelor DMS demande le justificatif d’expérience uniquement pour le
   assert.equal(announcedCourseContent['bachelor-eirc'].prerequisites, undefined);
 });
 
+test('l’école dépose la demande CNAPS pour le Bachelor DMS', () => {
+  const dms = announcedCourseContent['bachelor-dms'];
+  assert.ok(dms.admission.some(([, text]) => text.includes('Intégrale Academy dépose la demande auprès du CNAPS pour vous')));
+  assert.ok(!higherStudyGuide('bachelor-dms')!.prepare.some(item => item.includes('CNAPS')));
+});
+
 test('chaque formation en projet a des exemples par enseignement et son propre contact', () => {
   const courses = upcomingCoursePages.filter(entry => entry.family.id !== 'titres-professionnels');
   assert.equal(courses.length, 4);

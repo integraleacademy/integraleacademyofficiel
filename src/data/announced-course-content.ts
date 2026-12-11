@@ -79,7 +79,7 @@ const dms: CourseContent = {
   ],
   admission: [
     ['Justificatifs d’admission', 'Joignez la copie de votre diplôme ou de votre certification. Si vous candidatez avec un niveau 4, ajoutez les certificats de travail ou attestations d’employeur couvrant au moins 3 ans en sécurité privée.'],
-    ['Accès au DESP', 'Présenter une autorisation préalable ou provisoire du CNAPS, ou une carte professionnelle en cours de validité.'],
+    ['Accès au DESP · Démarches auprès du CNAPS', 'Si une autorisation préalable est nécessaire, Intégrale Academy dépose la demande auprès du CNAPS pour vous. Vous avez déjà une carte professionnelle ou une autorisation en cours de validité ? Signalez-le à l’équipe.'],
     ['Secourisme pour le SSIAP 3', 'Présenter un AFPS ou un PSC de moins de deux ans, ou un SST ou un PSE 1 en cours de validité.'],
   ],
   exam: { metric: '2', label: 'Examens distincts', parts: [['DESP · 13 et 14 avril 2028', 'Un QCM de réglementation, une étude de cas écrite et un entretien oral devant le jury.'], ['SSIAP 3 · 22 et 23 juin 2028', 'Un QCM de 40 questions en 40 minutes, la rédaction d’une notice technique en 2 h 30 et un oral de 15 minutes.']], validation: 'Dates prévisionnelles à confirmer avec les jurys. Chaque diplôme est délivré séparément, après réussite à ses épreuves.' },

@@ -12,7 +12,7 @@ import styles from './BtsMosExperience.module.css';
 const dmsSteps = [
   ['Je choisis comment candidater', 'Je dépose mon dossier sur le portail de l’école ou je formule un vœu sur Parcoursup pour le Bachelor DMS à Puget-sur-Argens.'],
   ['Je prépare ma candidature', 'Je joins la copie de mon diplôme ou de ma certification. Avec un niveau 4, je justifie aussi d’au moins 3 ans d’expérience en sécurité privée.'],
-  ['L’école étudie mon dossier', 'L’équipe vérifie les conditions d’entrée au DESP et au SSIAP 3 et me précise la suite.'],
+  ['L’école étudie mon dossier', 'L’équipe vérifie les conditions d’entrée au DESP et au SSIAP 3. Si nécessaire, elle dépose pour moi la demande d’autorisation préalable auprès du CNAPS.'],
   ['Je recherche mon employeur', 'Je contacte les entreprises avec l’appui de l’école. Si j’ai déjà un employeur, je transmets ses coordonnées.'],
   ['Je prépare mon contrat', 'L’école et l’employeur organisent mon entrée en apprentissage et la prise en charge de la formation.'],
   ['Je rejoins ma promotion', 'Je commence le parcours à Puget-sur-Argens et j’alterne les cours de DESP et de SSIAP 3 avec les périodes en entreprise.'],
