@@ -39,7 +39,7 @@ export default function Page() {
 
       <div className="page-container py-10 sm:py-14">
         <div className="mb-8 rounded-[1.7rem] border border-academy-gold/30 bg-academy-gold-soft/25 p-5 sm:p-7">
-          <p className="text-xs font-bold text-academy-gold-strong">Mise à jour le <time dateTime="2026-09-09">9 septembre 2026</time></p>
+          <p className="text-xs font-bold text-academy-gold-strong">Mise à jour le <time dateTime="2026-12-12">12 décembre 2026</time></p>
           <p className="mt-3 max-w-4xl text-sm leading-7 text-academy-muted sm:text-base">
             Cette politique concerne le site Intégrale Academy et le traitement de vos demandes d’informations, de rappel et de candidature par notre équipe. Elle explique aussi ce qui se passe lorsque vous ouvrez nos formulaires ou un service externe.
           </p>
@@ -124,7 +124,7 @@ export default function Page() {
               <AudiencePreference />
               <AdClickPreference />
               <p>Vous pouvez effacer ces informations dans les réglages de votre navigateur ; cela réinitialise les préférences ou déconnecte l’administration.</p>
-              <p>Le formulaire externe de demande d’informations utilise aussi Google Tag Manager et mémorise des informations d’origine publicitaire. Les services externes peuvent appliquer leurs propres cookies et règles de confidentialité. Les préférences de fonctionnement décrites ci-dessus ne constituent pas un consentement à ces traceurs. Consultez les informations et réglages du service utilisé ainsi que les <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi" className={linkClass}>explications de la CNIL sur les cookies</a>.</p>
+              <p>Pour plus d’informations, consultez les <a href="https://policies.google.com/technologies/partner-sites?hl=fr" className={linkClass}>informations de Google sur ses partenaires</a> et les <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi" className={linkClass}>explications de la CNIL sur les cookies</a>.</p>
             </PrivacySection>
 
             <PrivacySection id="services-externes" title="Services externes et hébergement">

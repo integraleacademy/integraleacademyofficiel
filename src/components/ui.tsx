@@ -289,7 +289,7 @@ export function Footer(){
       </section>
       <div className={footerStyles.bottom}>
         <p>Site créé avec ❤️ par Clément VAILLANT</p>
-        <nav aria-label="Informations légales"><Link href="/mentions-legales">Mentions légales</Link><Link href="/politique-confidentialite">Confidentialité</Link><Link href="/admin/ia">Administration</Link></nav>
+        <nav aria-label="Informations légales"><Link href="/mentions-legales">Mentions légales</Link><Link href="/politique-confidentialite">Confidentialité</Link><Link href="/politique-confidentialite#mesure-publicitaire">Cookies</Link><Link href="/admin/ia">Administration</Link></nav>
       </div>
     </div>
   </footer>

@@ -1,12 +1,13 @@
 import { createHmac, randomBytes } from 'node:crypto';
 import { audienceExcluded, publicOrigins } from '@/lib/audience';
 import { NextRequest, NextResponse } from 'next/server';
-import { AD_SESSION_COOKIE, crmFormDestination } from '@/lib/google-ad-click';
+import { AD_CHOICE_COOKIE, adSessionForRequest, AD_SESSION_COOKIE, crmFormDestination } from '@/lib/google-ad-click';
 
 export const dynamic = 'force-dynamic';
 
 export function GET(request: NextRequest) {
-  const destination = crmFormDestination(request.nextUrl.searchParams, request.cookies.get(AD_SESSION_COOKIE)?.value);
+  const session = adSessionForRequest(request.headers, request.cookies.get(AD_SESSION_COOKIE)?.value, request.cookies.get(AD_CHOICE_COOKIE)?.value);
+  const destination = crmFormDestination(request.nextUrl.searchParams, session);
   const key = process.env.VTC_FUNNEL_KEY;
   const host = request.headers.get('host') || request.nextUrl.host;
   if (key && publicOrigins.includes(`https://${host.toLowerCase()}`) && !audienceExcluded(request.headers)

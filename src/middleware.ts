@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { AD_SESSION_COOKIE, grantedAdSession, readAdClick, readAdSession } from './lib/google-ad-click';
+import { AD_CHOICE_COOKIE, adSessionForRequest, AD_SESSION_COOKIE, grantedAdSession, readAdClick, readAdSession } from './lib/google-ad-click';
 
 const ADMIN_SESSION_COOKIE='ia_admin_session';
 const protectedAdminPaths=new Set(['/admin/ia','/admin/ia/formations','/admin/ia/sessions','/admin/ia/leads']);
@@ -18,7 +18,8 @@ export function middleware(request:NextRequest){
   }
   const response = NextResponse.next();
   const click = readAdClick(request.nextUrl.searchParams);
-  if (click && readAdSession(request.cookies.get(AD_SESSION_COOKIE)?.value).choice === 'granted') {
+  const session = adSessionForRequest(request.headers, request.cookies.get(AD_SESSION_COOKIE)?.value, request.cookies.get(AD_CHOICE_COOKIE)?.value);
+  if (click && readAdSession(session).choice === 'granted') {
     response.cookies.set(AD_SESSION_COOKIE, grantedAdSession(click), { path: '/', sameSite: 'lax', secure: request.nextUrl.protocol === 'https:' });
     response.headers.set('Cache-Control', 'private, no-store');
   }

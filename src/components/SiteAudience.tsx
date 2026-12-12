@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { recordConversion } from '@/lib/google-ads-browser';
 import { usePathname } from 'next/navigation';
 import { arrivalSource, buttonAction, isVtcFormLink, linkAction, publicOrigins, type Confirmation, type Placement } from '@/lib/audience';
 
@@ -30,6 +31,8 @@ function withPresenceLock(task: () => Promise<void>) {
 
 export function confirmSiteRequest(action: Confirmation) {
   send({ kind: 'lead', action });
+  // These callbacks run only when the corresponding lead API has acknowledged the request.
+  if (['planning', 'visit', 'chat', 'bts_brochure'].includes(action)) recordConversion('lead');
 }
 
 function placement(element: Element): Placement {

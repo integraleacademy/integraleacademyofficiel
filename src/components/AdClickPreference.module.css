@@ -1,0 +1,40 @@
+.banner {
+  position: fixed;
+  inset: auto auto max(1.25rem, env(safe-area-inset-bottom)) 1.25rem;
+  z-index: 60;
+  display: grid;
+  gap: .875rem;
+  width: min(25.5rem, calc(100vw - 2.5rem));
+  max-height: 65dvh;
+  overflow: auto;
+  padding: 1.125rem 1.25rem;
+  color: #192b40;
+  background: #fff;
+  border: 1px solid #d5dfeb;
+  border-top: 3px solid #d6a64c;
+  border-radius: 1.125rem;
+  box-shadow: 0 8px 36px #0e29442b;
+  text-align: left;
+}
+.banner h2 { font-size: 1rem; line-height: 1.25; font-weight: 800; letter-spacing: -.015em; }
+.banner p { margin: .4rem 0 0; font-size: .865rem; line-height: 1.45; color: #35485b; }
+.banner a { text-decoration: underline; text-underline-offset: .15em; font-weight: 650; color: #243d57; }
+.actions { display: flex; flex-wrap: wrap; gap: .625rem; max-width: 24rem; }
+.actions button {
+  flex: 1 1 6rem;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border: 1px solid #9aabbb;
+  border-radius: .75rem;
+  color: #14283d;
+  background: #f7f9fc;
+  font-size: .9rem;
+  line-height: 1.2;
+  font-weight: 750;
+}
+.actions button:hover, .actions button[aria-pressed="true"] { background: #fff5da; border-color: #926b25; }
+.actions button:focus-visible, .banner a:focus-visible { outline: 3px solid #275881; outline-offset: 2px; }
+@media (max-width: 767px) {
+  .banner { left: .75rem; width: calc(100vw - 1.5rem); bottom: calc(5.5rem + env(safe-area-inset-bottom)); gap: .7rem; padding: .95rem 1rem; }
+}
+@media (max-height: 480px) { .banner { bottom: .75rem; max-height: 58dvh; } }
