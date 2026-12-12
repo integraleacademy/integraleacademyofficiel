@@ -34,6 +34,10 @@ export const metadata: Metadata = {
   twitter: { ...pageMetadata.twitter, images: [previewImage] },
 };
 
+function ExternalArrow() {
+  return <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+
 const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
 
 export default function ParcoursSecuriteAlternance() {
@@ -56,7 +60,7 @@ export default function ParcoursSecuriteAlternance() {
           </p>
           <div className="hero-actions">
             <a className="button" href={applicationUrl}>
-              Je commence ma candidature <span aria-hidden="true">↗</span>
+              Je commence ma candidature <ExternalArrow />
             </a>
             <a className="text-link" href={brochureUrl}>
               Télécharger la brochure <span aria-hidden="true">↓</span>
@@ -102,7 +106,7 @@ export default function ParcoursSecuriteAlternance() {
             </p>
           </div>
           <div className="floating-label">
-            <span aria-hidden="true">↗</span>
+            <ExternalArrow />
             <div>
               <strong>Puget-sur-Argens</strong>
               <small>Ton école sur la Côte d’Azur</small>
@@ -200,7 +204,7 @@ export default function ParcoursSecuriteAlternance() {
               règles applicables.
             </p>
             <a className="button button-light" href={applicationUrl}>
-              Ça m’intéresse, je candidate <span aria-hidden="true">↗</span>
+              Ça m’intéresse, je candidate <ExternalArrow />
             </a>
           </div>
           <div className="zero-card">
@@ -294,7 +298,7 @@ export default function ParcoursSecuriteAlternance() {
           </p>
           <p><a href="/planning?formation=parcoursalternance&dates=toutes#sessions">Comparer les deux promotions</a></p>
           <div className="commitment">
-            <span aria-hidden="true">↗</span>
+            <ExternalArrow />
             <p>
               <strong>Tu t’engages pour l’année complète.</strong>Ce n’est pas une formation de quelques semaines :
               l’école et l’entreprise comptent sur ton assiduité.
@@ -434,7 +438,7 @@ export default function ParcoursSecuriteAlternance() {
             </ul>
           </div>
           <div className="accessibility-note">
-            <span aria-hidden="true">↗</span>
+            <ExternalArrow />
             <p>
               <strong>Un besoin lié au handicap ?</strong> <a href="#contact">Contacte Aurélie BAYARD-CHAUSSEZ</a> pour étudier les
               aménagements possibles et les exigences des métiers.
@@ -571,7 +575,7 @@ export default function ParcoursSecuriteAlternance() {
           </p>
           <div className="hero-actions">
             <a className="button" href={applicationUrl}>
-              Je candidate pour 2027 <span aria-hidden="true">↗</span>
+              Je candidate pour 2027 <ExternalArrow />
             </a>
             <a className="text-link" href={brochureUrl}>
               La brochure complète <span aria-hidden="true">↓</span>
@@ -615,13 +619,13 @@ export default function ParcoursSecuriteAlternance() {
               <span>
                 Ligne directe<strong>04 87 83 06 15</strong>
               </span>
-              <span aria-hidden="true">↗</span>
+              <ExternalArrow />
             </a>
             <a href="tel:+33769390457">
               <span>
                 Mobile<strong>07 69 39 04 57</strong>
               </span>
-              <span aria-hidden="true">↗</span>
+              <ExternalArrow />
             </a>
             <a className="adviser-email" href="mailto:aurelie@integraleacademy.com">
               <span>
@@ -632,7 +636,7 @@ export default function ParcoursSecuriteAlternance() {
                   integraleacademy.com
                 </strong>
               </span>
-              <span aria-hidden="true">↗</span>
+              <ExternalArrow />
             </a>
           </div>
           <details className="secondary-contact">
@@ -655,7 +659,7 @@ export default function ParcoursSecuriteAlternance() {
       </section>
       <div className="mobile-apply" data-fixed-actions="course">
         <a className="button" href={applicationUrl}>
-          Je candidate <span aria-hidden="true">↗</span>
+          Je candidate <ExternalArrow />
         </a>
       </div>
     </div>

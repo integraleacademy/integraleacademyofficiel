@@ -1,15 +1,15 @@
 .carousel { min-width: 0; }
-.stage { position: relative; overflow: hidden; border-radius: 26px; background: rgb(var(--surface-soft)); }
-.scenes { display: grid; }
+.stage { position: relative; overflow: hidden; border-radius: 26px; background: #0c1624; box-shadow: 0 24px 48px -30px #13233788; }
+.scenes { display: grid; touch-action: pan-y pinch-zoom; }
 .scene { grid-area: 1 / 1; min-width: 0; margin: 0; visibility: hidden; opacity: 0; transform: translateX(12px); pointer-events: none; transition: opacity .6s ease, transform .6s ease, visibility .6s; }
 .scene[data-current='true'] { visibility: visible; opacity: 1; transform: none; pointer-events: auto; }
 .sceneLink { position: relative; display: block; height: 100%; color: #fff; text-decoration: none; }
 .scene img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; user-select: none; }
-.sceneContent { position: absolute; inset: auto 0 0; padding: clamp(5rem, 8vw, 8rem) clamp(1.5rem, 2.5vw, 2.75rem) clamp(1.75rem, 2.5vw, 2.75rem); background: linear-gradient(transparent, rgba(12, 22, 36, .9) 45%, #0c1624); }
+.sceneContent { position: absolute; inset: auto 0 0; padding: clamp(4rem, 7vw, 7rem) clamp(1.5rem, 2.5vw, 2.75rem) 3.25rem; background: linear-gradient(transparent, rgba(12, 22, 36, .92) 36%, #0c1624 70%); }
 .sceneLabel { display: block; margin-bottom: .75rem; color: #f5d582; font-size: .75rem; font-weight: 800; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; }
 .sceneContent h2 { margin: 0; color: #fff; font-size: clamp(1.75rem, 2.6vw, 2.75rem); font-weight: 800; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
 .sceneContent p { max-width: 52ch; margin: .875rem 0 0; color: #e7eaf0; font-size: 1rem; line-height: 1.6; }
-.sceneAction { display: inline-flex; align-items: center; gap: .875rem; margin-top: 1.25rem; color: #fff; font-size: .9375rem; font-weight: 750; line-height: 1.5; }
+.sceneAction { display: inline-flex; align-items: center; gap: .875rem; margin-top: 1.25rem; color: #fff; font-size: 1rem; font-weight: 750; line-height: 1.5; }
 .sceneAction > span { transition: transform .2s ease; }
 .sceneLink:hover .sceneAction > span { transform: translateX(5px); }
 .sceneLink:focus-visible { outline: 3px solid #f5d582 !important; outline-offset: -5px !important; border-radius: 26px; }
@@ -24,26 +24,36 @@
   .sceneLink {
     display: grid;
     align-content: end;
-    min-height: clamp(24rem, 70svh, 42rem);
+    min-height: clamp(32rem, 75svh, 47rem);
     background: #0c1624;
   }
   .scene img {
     position: absolute;
     inset: 0 0 auto;
-    height: 88%;
+    height: 76%;
     aspect-ratio: auto;
     object-position: center 40%;
     mask-image: linear-gradient(to bottom, #000 70%, transparent);
   }
   .sceneContent { position: relative; }
 }
+.timeline { position: absolute; bottom: 1.45rem; inset-inline: clamp(1.5rem, 2.5vw, 2.75rem); display: flex; gap: 5px; pointer-events: none; }
+.timeline span { height: 3px; flex: 1; border-radius: 6px; background: #ffffff42; overflow: hidden; }
+.timeline [data-position='past'] { background: #f1cf827a; }
+.timeline [data-position='now'] { background: #f1cf82; }
+.timeline [data-position='now']:has(i) { background: #ffffff42; }
+.timeline i { display: block; height: 100%; background: #f1cf82; transform-origin: left; animation: elapsed 6s linear both; }
+@keyframes elapsed { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (max-width: 700px) {
   .stage { border-radius: 20px; }
-  .sceneContent { position: static; flex: 1; padding: clamp(1.375rem, 5vw, 2rem); background: #0c1624; }
+  .sceneContent { position: static; flex: 1; padding: 1.35rem 1.35rem 6.7rem; background: #0c1624; }
   .sceneContent h2 { font-size: clamp(1.625rem, 5vw, 2rem); }
   .sceneLink { display: flex; flex-direction: column; background: #0c1624; }
   .scene img { aspect-ratio: 3 / 2; }
-  .controls { top: 12px; right: 12px; }
+  .controls { top: auto; bottom: 2rem; left: 1.35rem; right: 1.35rem; padding: 0; gap: .45rem; border: 0; }
+  .controls button { border: 1px solid #ffffff4d; }
+  .counter { padding: 0; margin-right: auto; font-size: .82rem; }
+  .timeline { bottom: 1rem; inset-inline: 1.35rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .carousel *, .carousel *::after { transition: none !important; transform: none; }

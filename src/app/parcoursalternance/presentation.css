@@ -1840,3 +1840,11 @@
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+@media (max-width: 760px) {
+  .parcours-alternance .hero h1 { font-size: clamp(34px, 10.1vw, 46px); line-height: 1.08; }
+  .parcours-alternance .hero .intro { margin-block: 1.1rem; }
+  .parcours-alternance .hero-actions { margin-top: 1.15rem; gap: .5rem; }
+  .parcours-alternance .hero-actions .text-link { min-height: 44px; width: 100%; justify-content: center; }
+  .parcours-alternance .hero .micro { text-align: center; font-size: .83rem; }
+}

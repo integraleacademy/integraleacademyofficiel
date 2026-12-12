@@ -97,7 +97,7 @@ export function AcademyJourney() {
           <div className={styles.phoneHalo} aria-hidden="true" />
           <div className={styles.phone} id={panelId} aria-label={`Illustration : étape ${active + 1}`}>
             <div className={styles.phoneTop} aria-hidden="true"><span>9:41</span><i /><span>▰</span></div>
-            <div className={styles.phoneBrand}><img src="/images/sigle.png" width="30" height="30" alt="" /><strong>INTÉGRALE<br /><span>ACADEMY</span></strong><small>Votre parcours</small></div>
+            <div className={styles.phoneBrand}><img src="/images/sigle.png" loading="lazy" decoding="async" width="30" height="30" alt="" /><strong>INTÉGRALE<br /><span>ACADEMY</span></strong><small>Votre parcours</small></div>
             <div key={active} className={styles.phoneContent}>
               <p className={styles.phoneEyebrow}>ÉTAPE 0{active + 1} / 03</p><h3>{steps[active].label}</h3>
               {active === 0 && <><img className={styles.phoneArt} src="/images/formation-scenes-manuel/aps-arrivee.webp" alt="Illustration de l’accueil d’un apprenant" width="420" height="280" loading="lazy" /><div className={styles.choice}>Sécurité privée <span>↗︎</span></div><div className={styles.choice}>Chauffeur VTC <span>↗︎</span></div><div className={styles.choice}>BTS en alternance <span>↗︎</span></div></>}

@@ -11,6 +11,7 @@ import { TrainingFamilyMenu } from './TrainingFamilyMenu';
 export function MobileHeaderMenu() {
   const isContactPage = usePathname()?.replace(/\/+$/, '') === '/contact';
   const [isOpen, setIsOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!isOpen) return;
@@ -21,11 +22,24 @@ export function MobileHeaderMenu() {
       }
     }
     document.addEventListener('keydown', closeOnEscape);
-    return () => document.removeEventListener('keydown', closeOnEscape);
+    const desktop = window.matchMedia('(min-width: 1280px)');
+    function closeOutside(event: Event) {
+      if (event.target instanceof Node && !root.current?.contains(event.target)) setIsOpen(false);
+    }
+    const closeOnDesktop = () => { if (desktop.matches) setIsOpen(false); };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape);
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
   }, [isOpen]);
   const closeMenu = () => setIsOpen(false);
 
-  return <div className="relative">
+  return <div className="relative" ref={root}>
     <button
       type="button"
       aria-expanded={isOpen}
@@ -33,9 +47,12 @@ export function MobileHeaderMenu() {
       ref={toggle}
       aria-controls={isOpen ? "mobile-navigation" : undefined}
       onClick={() => setIsOpen(current => !current)}
-      className="min-h-11 rounded-full border border-academy-line bg-academy-surface px-3.5 py-2 text-sm font-bold text-academy-ink shadow-soft sm:px-4"
+      className="inline-flex items-center gap-2 min-h-11 rounded-full border border-academy-line bg-academy-surface px-3.5 max-[360px]:px-2.5 py-2 text-sm font-bold text-academy-ink shadow-soft sm:px-4"
     >
-      Menu
+      <svg className="max-[360px]:hidden" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+        <path d={isOpen ? 'M3 3l10 10M13 3 3 13' : 'M1 4h14M1 8h14M1 12h9'} />
+      </svg>
+      {isOpen ? 'Fermer' : 'Menu'}
     </button>
     {isOpen ? <div id="mobile-navigation" className="fixed inset-x-3 top-[calc(var(--site-header-height)+.5rem)] max-h-[calc(100dvh-var(--site-header-height)-1.5rem)] w-auto overflow-y-auto overscroll-contain rounded-3xl bg-academy-surface p-4 text-academy-ink shadow-soft ring-1 ring-academy-line sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-3 sm:max-h-[80vh] sm:w-[min(22rem,calc(100vw-2rem))]">
       <nav className="grid gap-2" aria-label="Navigation mobile">

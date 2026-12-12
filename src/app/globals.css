@@ -463,3 +463,26 @@
   :where(a, button)[data-academy-action], :where(a, button)[data-academy-action] > svg:last-child { transition: none; }
   :where(a, button)[data-academy-action]:hover { transform: none; }
 }
+
+/* The header stays above the in-page navigation and its keyboard focus ring. */
+.site-header :is(a, button):focus-visible {
+  outline: 2px solid #ffd273;
+  outline-offset: 3px;
+}
+.site-header #mobile-navigation :is(a, button):focus-visible { outline-color: #9d6a11; }
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .site-header nav[aria-label="Navigation principale"] > a { padding-inline: .55rem; }
+  .site-header > div > div > div > a { padding-inline: .85rem; }
+}
+@media (max-width: 1023px) {
+  main form :is(input:not([type="checkbox"],[type="radio"]), select, textarea) { font-size: max(16px, 1rem); }
+  main :is(a, button, input, select, summary, textarea):focus-visible { scroll-margin-block: 9rem 7rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mobile-navigation { animation: open-navigation .2s ease-out; }
+  @keyframes open-navigation { from { opacity: .7; transform: translateY(-6px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .site-header :is(a, button, span) { transition: none; }
+}
