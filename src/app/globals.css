@@ -483,6 +483,7 @@
   @keyframes open-navigation { from { opacity: .7; transform: translateY(-6px); } }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  /* ScrollTrigger may restore an inline smooth value after its next refresh. */
+  html, body { scroll-behavior: auto !important; }
   .site-header :is(a, button, span) { transition: none; }
 }

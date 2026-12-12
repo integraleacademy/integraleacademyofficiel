@@ -25,12 +25,9 @@ export function HomePageAnimations() {
     const root = document.querySelector<HTMLElement>('[data-home-page]');
     if (!root) return;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    const context = gsap.context(() => {
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.registerPlugin(ScrollTrigger);
       const heroItems = Array.from(root.querySelectorAll<HTMLElement>('[data-home-hero-item]'));
       if (heroItems.length > 0) {
         gsap.from(heroItems, {
@@ -111,7 +108,7 @@ export function HomePageAnimations() {
       }
     }, root);
 
-    return () => context.revert();
+    return () => media.revert();
   }, []);
 
   return null;
