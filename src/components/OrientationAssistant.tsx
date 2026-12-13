@@ -85,7 +85,7 @@ type AssistantFormationDetails = { title: string; shortLabel: string; sessionSlu
 function familyDetails(id: UpcomingFamily['id']): AssistantFormationDetails {
   const family = upcomingFamilies.find(entry => entry.id === id)!;
   return { title: family.label, shortLabel: family.label, sessionSlugs: family.items.map(course => course.anchorId), price: 'Consulter la fiche de formation',
-    keyPoints: ['Rentrée en septembre 2027', ...family.items.map(course => upcomingCourseName(family, course))] };
+    keyPoints: family.items.map(course => `${upcomingCourseName(family, course)} · ${course.status.toLocaleLowerCase('fr')}`) };
 }
 
 const formationDetails: Record<FormationKey, AssistantFormationDetails> = {
@@ -357,7 +357,7 @@ function FormationAssistantResult({ formation, sessions, hideInfoAction, showDat
   const price = key === 'bts' ? details.price : formatTrainingPrice(next, details.price);
   const family = upcomingFamilies.find(group => group.id === key);
   const courses = family
-    ? family.items.map(course => ({ href: upcomingCoursePath(family, course), label: upcomingCourseName(family, course) }))
+    ? family.items.map(course => ({ href: upcomingCoursePath(family, course), label: upcomingCourseName(family, course) + (course.status === 'PROCHAINEMENT' ? ' · Prochainement' : '') }))
     : key === 'bts' ? btsHighlights.map(course => ({ href: course.slug, label: `${course.shortTitle} · ${course.title}` })) : [];
   const sharedIntake = next?.scheduleKind === 'admissions' && candidates.length > 1 && candidates.every(session =>
     session.scheduleKind === 'admissions' && session.location === next.location && publicIntakePeriod(session) === publicIntakePeriod(next));

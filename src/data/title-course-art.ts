@@ -14,6 +14,20 @@ function titleIllustrations(slug: string, extra: AnnouncedCourseArt['practice'],
 }
 
 export const titleCourseArt = {
+  'tp-formateur-professionnel-adultes': {
+    hero: { src: '/images/formation-scenes-manuel/bts-cg-budget.webp', alt: 'Un formateur explique un graphique à deux adultes qui travaillent sur ordinateur.' },
+    missions: [
+      { src: '/images/formation-scenes-manuel/bts-campus-etudiante-chino-sauge.webp', alt: 'Deux collègues organisent les étapes d’un atelier sur un tableau.' },
+      { src: '/images/programmes-metiers/a3p/unite-2.webp', alt: 'Une formatrice échange avec quatre adultes devant un tableau de consignes.' },
+      { src: '/images/formation-scenes-manuel/desp-vae-parcours-entretien.webp', alt: 'Un formateur fait le point avec une apprenante en entretien individuel.' },
+      { src: '/images/programmes-metiers/poei/bilan.webp', alt: 'Deux collègues analysent les résultats consignés dans un classeur.' },
+    ],
+    practice: [
+      { src: '/images/formation-scenes-manuel/bts-cg-parcours.webp', alt: 'Une formatrice montre à un participant les données à sélectionner dans un tableur.' },
+      { src: '/images/formation-scenes-manuel/sst-pedagogie.webp', alt: 'Deux adultes reprennent une consigne pendant un atelier de secourisme.' },
+    ],
+    exam: { src: '/images/formation-scenes-manuel/bts-ndrc-negociation.webp', alt: 'Une candidate présente ses travaux sur tablette devant les deux membres du jury.' },
+  },
   'tp-gestionnaire-de-paie': titleIllustrations('gestionnaire-de-paie', additionalMissionIllustrations['tp-gestionnaire-de-paie'], [
     'Une gestionnaire de paie compare deux bulletins affichés sur ses écrans.',
     'Un responsable de chantier transmet un relevé d’heures au gestionnaire de paie.',

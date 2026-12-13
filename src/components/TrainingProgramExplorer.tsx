@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import styles from './ApsExperience.module.css';
 
 export type TrainingProgramUnit = {
@@ -40,6 +40,14 @@ export function TrainingProgramExplorer(props: ProgramTabsProps & (ProgramSummar
   const [active, setActive] = useState(0);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const tabList = useRef<HTMLDivElement | null>(null);
+  const [horizontal, setHorizontal] = useState(false);
+  useEffect(() => {
+    const mobile = window.matchMedia('(max-width: 800px)');
+    const sync = () => setHorizontal(mobile.matches);
+    sync();
+    mobile.addEventListener('change', sync);
+    return () => mobile.removeEventListener('change', sync);
+  }, []);
   function select(index: number, focus = false) {
     setActive(index);
     const button = buttons.current[index];
@@ -73,8 +81,8 @@ export function TrainingProgramExplorer(props: ProgramTabsProps & (ProgramSummar
     <div className={styles.programBody}>
       <div className={styles.programMenu}>
         <p className={styles.kicker}>{menuTitle} {nextLabel && <span>Sélectionnez une unité ↓</span>}</p>
-        <div ref={tabList} className={styles.programTabs} role="tablist" aria-label={tabListLabel} aria-orientation="vertical">
-          {units.map(({ number, title, duration }, index) => <button key={number} ref={node => { buttons.current[index] = node; }} type="button" role="tab" id={`${idPrefix}-tab-${index}`} aria-controls={`${idPrefix}-panel-${index}`} aria-selected={active === index} tabIndex={active === index ? 0 : -1} onClick={() => select(index)} onKeyDown={event => navigate(event, index)}><span>{number}</span><strong>{title}</strong><small>{duration}</small><span aria-hidden="true">↗</span></button>)}
+        <div ref={tabList} className={styles.programTabs} role="tablist" aria-label={tabListLabel} aria-orientation={horizontal ? 'horizontal' : 'vertical'}>
+          {units.map(({ number, title, duration }, index) => <button key={number} ref={node => { buttons.current[index] = node; }} type="button" role="tab" id={`${idPrefix}-tab-${index}`} aria-controls={`${idPrefix}-panel-${index}`} aria-selected={active === index} tabIndex={active === index ? 0 : -1} onClick={() => select(index)} onKeyDown={event => navigate(event, index)}><span>{number}</span><strong>{title}</strong><small>{duration}</small><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span></button>)}
         </div>
       </div>
       <div className={styles.programDetail}>

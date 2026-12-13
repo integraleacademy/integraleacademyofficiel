@@ -4,7 +4,7 @@ import { PARIS_ADDRESS, PUGET_ADDRESS } from './locations';
 export const globalFaq = [
   {
     q: 'Quelles formations propose Intégrale Academy ?',
-    a: 'Vous pouvez apprendre un métier de la sécurité privée, de la sécurité incendie ou du transport VTC, ou préparer un diplôme en alternance. Le catalogue présente sept BTS, des bachelors, deux mastères en intelligence artificielle et des titres professionnels en paie, ressources humaines, accueil, secrétariat médical et surveillance.',
+    a: 'Vous pouvez apprendre un métier de la sécurité privée, de la sécurité incendie ou du transport VTC, ou préparer un diplôme en alternance. Le catalogue présente sept BTS, des bachelors, deux mastères en intelligence artificielle et des titres professionnels en paie, ressources humaines, accueil, secrétariat médical, surveillance et formation d’adultes.',
     links: [{ href: '/#formations', label: 'Explorer le catalogue' }, { href: '/planning', label: 'Voir les sessions programmées' }],
   },
   {

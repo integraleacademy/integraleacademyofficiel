@@ -44,6 +44,12 @@ export const additionalMissionIllustrations = {
 } as const;
 
 export const programmeIllustrations = {
+  'tp-formateur-professionnel-adultes': [
+    scene('formation-scenes-manuel/desp-vae-preuves', 'Un formateur organise son scénario pédagogique à partir de plusieurs documents.'),
+    scene('programmes-metiers/commun/expression', 'Deux participants expliquent les résultats d’un exercice au groupe.'),
+    scene('programmes-metiers/commun/langues', 'Une tutrice échange en visioconférence avec un apprenant.'),
+    scene('programmes-metiers/ndrc/unite-7', 'Deux collègues relisent un support numérique et notent les corrections à apporter.'),
+  ],
   'bachelor-eirc': [
     scene('programmes-metiers/eirc/unite-1', 'Deux analystes comparent l’origine de documents dans une salle de veille.'),
     scene('programmes-metiers/eirc/unite-2', 'Une professionnelle ordonne les observations sur une frise chronologique au mur.'),
@@ -122,12 +128,6 @@ export const programmeIllustrations = {
     scene('ssiap-3/etude-plans', 'Une cheffe de service étudie un plan de bâtiment.'),
     scene('ssiap-3/budget-maintenance', 'Le service de sécurité prépare un dossier de maintenance.'),
   ],
-  'cpsp': [
-    scene('bts/mos-unifie-2026/manager', 'Un chef de poste et les agents de son équipe se réunissent sur le site.'),
-    scene('formation-scenes-manuel/aps-pc-pedagogique', 'Des agents étudient l’organisation du poste de sécurité.'),
-    scene('a3p/manuel/briefing', 'Une équipe fait le point lors d’un briefing de service.'),
-    scene('ssiap-2/compte-rendu', 'Un responsable transmet à sa hiérarchie un compte rendu de service.'),
-  ],
 } as const;
 
 const common = {
@@ -204,5 +204,4 @@ export const btsProgrammeIllustrations = {
 export const programmeOverviews = {
   a3p: scene('programmes-metiers/a3p/apercu', 'Une formatrice et quatre stagiaires en protection des personnes préparent un exercice dans une salle claire ouverte sur le campus.'),
   sst: scene('programmes-metiers/sst/apercu', 'Une formatrice accueille des salariés devant les mannequins et le matériel pédagogique de la formation SST.'),
-  cpsp: scene('programmes-metiers/cpsp/apercu', 'Une cheffe de poste rejoint une équipe en tenue professionnelle à l’entrée d’un poste de sécurité lumineux.'),
 };

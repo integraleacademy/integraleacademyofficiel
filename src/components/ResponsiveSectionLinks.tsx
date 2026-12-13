@@ -22,6 +22,7 @@ export function ResponsiveSectionLinks({
   const disclosure = useRef<HTMLDetailsElement>(null);
   const summary = useRef<HTMLElement>(null);
   const shortcuts = allLinks ? items : items.filter(item => shortcutHrefs.includes(item.href)).slice(0, 3);
+  const chapter = items.findIndex(item => item.href === activeHref) + 1;
   const activeInPanel = !shortcuts.some(item => item.href === activeHref);
 
   useEffect(() => {
@@ -95,7 +96,7 @@ export function ResponsiveSectionLinks({
       }}>
       <summary ref={summary} data-section-toggle data-active-section={activeInPanel || undefined} className={styles.toggle}>
         <span className={styles.desktopLabel}>Autres rubriques</span>
-        <span className={styles.compactLabel}>Sommaire</span>
+        <span className={styles.compactLabel}>Sommaire{allLinks && chapter > 0 && <span className={styles.chapter} aria-hidden="true"> {chapter}/{items.length}</span>}</span>
         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </summary>
       <div className={styles.panel} data-section-panel>

@@ -27,6 +27,7 @@ const synonyms = [
   ['parking', 'stationner', 'stationnement', 'garer'],
   ['salaire', 'remuneration', 'paye', 'payee', 'toucher'],
   ['candidature', 'candidatures', 'candidater', 'postuler', 'candidate'],
+  ['formateur', 'formateurs', 'formatrice', 'formatrices'],
   ['employeur', 'entreprise', 'entreprises', 'employeurs'],
   ['brochure', 'brochures', 'plaquette', 'plaquettes'],
   ['repasser', 'rattrapage', 'echoue', 'rate'],

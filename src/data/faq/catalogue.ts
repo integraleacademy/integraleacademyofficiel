@@ -6,7 +6,7 @@ import { despInitialFaq } from '../despInitial';
 import { despVaeFaq } from '../despVae';
 import { ssiap2Config, ssiap3Config, ssiapMaintenanceConfig } from '../ssiap-catalogue';
 import { cpiaaFaq, eiagFaq } from './certifications';
-import { apsCourseFaq, cpspFaq, despChoiceFaq, ssiapOverviewFaq, ssiap1Faq, sstFaq } from './security';
+import { apsCourseFaq, despChoiceFaq, ssiapOverviewFaq, ssiap1Faq, sstFaq } from './security';
 import { btsMosFaq, btsMcoFaq, btsNdrcFaq, btsCiFaq, btsPiFaq, btsCgFaq, btsGpmeFaq } from './bts';
 import { businessFaq, employerQuestions, fundingFaq, vtcFaq, vtcOptions } from './practical';
 import {
@@ -32,7 +32,6 @@ export const questionsByTopic: Record<FaqTopic, readonly CatalogueQuestion[]> = 
   'parcours-alternance': alternanceFaq,
   aps: apsCourseFaq,
   a3p: a3pFaq,
-  cpsp: cpspFaq,
   desp: despChoiceFaq,
   'desp-initial': despInitialFaq,
   'desp-vae': despVaeFaq,
@@ -59,6 +58,7 @@ export const questionsByTopic: Record<FaqTopic, readonly CatalogueQuestion[]> = 
   'tp-sama': professionalTitleQuestions('tp-secretaire-assistant-medico-administratif'),
   'tp-caga': professionalTitleQuestions('tp-charge-accueil-gestion-administrative'),
   'tp-ovt': professionalTitleQuestions('tp-operateur-videoprotection-telesurveillance'),
+  'tp-fpa': professionalTitleQuestions('tp-formateur-professionnel-adultes'),
   cpiaa: [...mastersQuestions, ...cpiaaFaq],
   eiag: [...mastersQuestions, ...eiagFaq],
 };

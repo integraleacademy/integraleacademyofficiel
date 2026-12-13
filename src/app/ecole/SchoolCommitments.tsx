@@ -101,7 +101,6 @@ export function SchoolCommitments() {
             <div><dt>ADEF · Agréments de formation</dt><dd><ul className={styles.adefList}>
               <li><span>Agrément ADEF APS</span><strong>8320032701</strong></li>
               <li><span>Agrément ADEF A3P</span><strong>8320111201</strong></li>
-              <li><span>Agrément ADEF CPSP</span><strong>8325091511</strong></li>
             </ul></dd></div>
             <div><dt>INRS · Sauveteur secouriste du travail</dt><dd>Habilité par l’INRS pour les formations SST.<strong>Habilitation n°H34836/2020/SST-1/O/07</strong></dd></div>
           </dl>

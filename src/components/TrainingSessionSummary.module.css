@@ -1,17 +1,33 @@
-.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; min-width: 0; margin: 0; }
-.fact { min-width: 0; padding: 10px 12px; border: 1px solid rgba(var(--hero-rgb), .16); border-radius: 14px; background: rgba(var(--hero-rgb), .035); }
-.fact dt { margin: 0 0 5px; color: #52657a; font-size: 10px; line-height: 1.5; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
-.fact dd { display: grid; gap: 2px; min-width: 0; margin: 0; }
-.fact strong { margin-bottom: 2px; color: var(--hero-strong); font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -.025em; overflow-wrap: anywhere; }
-.fact dd > span { color: #52657a; font-size: 11.5px; line-height: 1.5; }
-:global(html.dark) .fact { background: #18232f; border-color: #3a4959; }
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.fact {
+  min-width: 0;
+  padding: .75rem .9rem;
+  border-inline-start: 1px solid rgba(var(--hero-rgb), .2);
+}
+.fact:nth-child(n+3) { border-top: 1px solid rgba(var(--hero-rgb), .14); }
+.fact dt { margin-bottom: .3rem; color: #475b70; font-size: .75rem; line-height: 1.5; font-weight: 750; letter-spacing: .075em; text-transform: uppercase; }
+.fact dd { display: grid; gap: .22rem; min-width: 0; margin: 0; }
+.fact strong { color: var(--hero-strong); font-size: 1.125rem; font-weight: 800; line-height: 1.3; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.fact small { color: #52657a; font-size: .8rem; line-height: 1.45; }
+.fact dd > span { color: #475b70; font-size: .875rem; line-height: 1.5; }
+:global(html.dark) .fact { border-color: #3a4959; }
 :global(html.dark) .fact strong { color: var(--hero-accent); }
+:global(html.dark) .fact small,
 :global(html.dark) .fact dt,
 :global(html.dark) .fact dd > span { color: #b9c9dc; }
-@media (max-width: 380px) { .facts { grid-template-columns: minmax(0, 1fr); } }
-
-/* Shared responsive scale: readable at 100%, with natural content height. */
-
-.fact dt { font-size: .75rem; }
-.fact dd > span { font-size: .8125rem; }
-.fact strong { font-size: 1.125rem; }
+@media (max-width: 700px) {
+  .fact:nth-child(odd) { border-inline-start: none; padding-inline-start: 0; }
+  .fact:nth-child(even) { padding-inline-end: 0; }
+  .fact strong { font-size: 1.03rem; }
+}
+@media (max-width: 365px) {
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .fact:nth-child(n) { border-inline-start: none; padding-inline: 0; }
+  .fact:nth-child(2) { border-top: 1px solid rgba(var(--hero-rgb), .14); }
+}

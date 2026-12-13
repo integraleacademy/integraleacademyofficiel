@@ -24,6 +24,7 @@ export function AnnouncedCourseJourney({ course, detail, images, children }: {
     opening: { image: images.hero, heading: ['Votre projet', detail.mark], note: course.description },
     study: { value: dms ? '1' : String(detail.units.length), label: dms ? ['an', 'en alternance'] : ['axes', 'de formation'],
       panels: dms ? [['DESP', '245 heures pour préparer la direction d’entreprise.'], ['SSIAP 3', '216 heures pour préparer la direction d’un service incendie.']]
+        : detail.mark === 'FPA' ? [['CCP 1 et 2', 'Concevoir, animer et évaluer une séance.'], ['CCP 3 et 4', 'Accompagner les apprenants et améliorer ses pratiques.']]
         : [[first.number, first.title], [second.number, second.title]] },
     practice: { heading: ['En atelier,', workshop.title.charAt(0).toLowerCase() + workshop.title.slice(1)], image: images.practice[0], note: workshop.document },
     outcome: { code: detail.mark, role: [job, ''], links: [['01 · ÉVALUATION', 'Les épreuves', 'Découvrir les modalités', '#examen'], ['02 · MÉTIER', 'Les débouchés', 'Explorer les postes visés', '#debouches']] },

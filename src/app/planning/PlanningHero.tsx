@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { PlanningIcon as Icon } from '@/components/PlanningIcon';
 import styles from './planning.module.css';
 
-export type PlanningFormationKey = 'aps' | 'a3p' | 'director' | 'ssiap' | 'vtc' | 'sst' | 'bts' | 'bachelors' | 'masteres' | 'titres-professionnels' | 'parcoursalternance' | 'poei' | 'cpsp';
+export type PlanningFormationKey = 'aps' | 'a3p' | 'director' | 'ssiap' | 'vtc' | 'sst' | 'bts' | 'bachelors' | 'masteres' | 'titres-professionnels' | 'parcoursalternance' | 'poei';
 export type PlanningFormationOption = {
   key: PlanningFormationKey;
   label: string;

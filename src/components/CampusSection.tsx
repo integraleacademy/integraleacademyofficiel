@@ -22,7 +22,7 @@ export function CampusSection({ showDirections = false }: { showDirections?: boo
             const artwork = destinationArtwork[planningKey];
             const photoCount = campusPhotos[id].length;
             const galleryHref = `#photos-${planningKey}`;
-            const sessionsLabel = id === 'paris' ? 'Voir les sessions programmées à Paris' : 'Voir les dates sur la Côte d’Azur';
+            const sessionsLabel = id === 'paris' ? 'Voir les dates programmées à Paris' : 'Voir les dates sur la Côte d’Azur';
             return (
               <article key={id} id={`centre-${planningKey}`} className={styles.centre}>
                 <Image {...artwork} width={1536} height={1024} sizes={coverSizes} className={id === 'paris' ? styles.parisArtwork : undefined} />

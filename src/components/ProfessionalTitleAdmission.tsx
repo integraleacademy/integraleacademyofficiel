@@ -57,6 +57,7 @@ export function ProfessionalTitleAdmission({ code, name, detail, curriculum }: {
       conditions={<>
         <p>{curriculum.profile}</p>
         <p>Vous pouvez déposer votre dossier pendant votre recherche d’entreprise. Si les dates de la session restent à fixer, le service admissions peut étudier votre dossier avant de confirmer votre place.</p>
+        {curriculum.blendedDelivery && <p>Pour un projet en formation continue, <a className={styles.textLink} href={email}>contactez Aurélie</a> afin d’étudier le financement et les aménagements possibles.</p>}
         {security && <p>{detail.admission.find(([label]) => label === 'Les démarches CNAPS')?.[1]}</p>}
         <p>Besoin d’un aménagement lié au handicap ? <a className={styles.textLink} href={INFORMATION_REQUEST_URL} target="_blank" rel="noopener noreferrer">En parler avec l’équipe</a></p>
         <a className={styles.textLink} href={`#${preparationId}`}>{security ? 'Préparer mes démarches CNAPS' : 'Préparer mes démarches en entreprise'} <Arrow /></a>

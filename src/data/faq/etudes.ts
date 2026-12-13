@@ -1,3 +1,4 @@
+import { professionalTitleApplicationUrl } from '../admissions';
 import { announcedCourseContent } from '../announced-course-content';
 import { RNCP_REVIEW_STATUS } from '../certification-status';
 import { upcomingCourseName, upcomingCoursePages } from '../upcoming-trainings';
@@ -65,12 +66,12 @@ export const mastersQuestions = [
 export const titleQuestions = [
   {
     q: 'Quels titres professionnels peut-on préparer en alternance ?',
-    a: 'Cinq parcours sont annoncés à Puget-sur-Argens à partir de septembre 2027. Vous pouvez préparer les métiers de gestionnaire de paie, assistant ressources humaines, secrétaire assistant médico-administratif, chargé d’accueil et de gestion administrative ou opérateur en vidéoprotection et en télésurveillance.',
-    links: [titres],
+    a: 'Six titres professionnels sont proposés à Puget-sur-Argens pour la rentrée de septembre 2027. Vous pouvez vous former à la paie, aux ressources humaines, au secrétariat médico-administratif, à l’accueil, à la vidéoprotection ou préparer le titre de Formateur professionnel d’adultes (FPA).',
+    links: [titres, { href: '/titres-professionnels/formateur-professionnel-adultes', label: 'Découvrir le titre FPA' }],
   },
   {
     q: 'Comment candidater à un titre professionnel sans avoir encore d’employeur ?',
-    a: 'Sur la fiche du métier, cliquez sur « Candidater ». Le formulaire s’ouvre avec votre formation déjà sélectionnée. Vous pouvez envoyer votre dossier pendant votre recherche d’entreprise. Dès qu’un employeur vous propose des missions, communiquez-les au CFA.',
+    a: 'Cliquez sur « Candidater » sur la fiche du métier. Le portail présélectionne votre titre professionnel. Vous pouvez déposer votre dossier pour septembre 2027 pendant votre recherche d’entreprise.',
     links: [titres],
   },
   {
@@ -90,6 +91,11 @@ export const titleQuestions = [
 ];
 
 const titleAdvice = {
+  'tp-formateur-professionnel-adultes': {
+    day: 'Vous préparez des ateliers à partir de situations de travail, faites pratiquer les participants et adaptez vos explications aux difficultés observées. Vous accompagnez aussi les apprenants à distance.',
+    placement: 'Contactez les organismes de formation, les CFA ou les services formation des entreprises de votre secteur. Demandez si vous pourrez préparer et animer des séances auprès d’adultes avec un tuteur.',
+    exam: 'Vous analysez une situation vécue, passez un entretien technique puis présentez les quatre chapitres de votre dossier technique au jury. Un entretien final complète les épreuves.',
+  },
   'tp-gestionnaire-de-paie': {
     day: 'Vous rassemblez les heures travaillées, les absences et les primes, puis vous établissez et contrôlez les bulletins de salaire. Vous pouvez aussi expliquer un écart de paie à un salarié.',
     placement: 'Cherchez un service paie en entreprise, un cabinet d’expertise comptable ou un prestataire de paie. Demandez si vous pourrez participer à la collecte des variables et au contrôle des bulletins.',
@@ -126,15 +132,17 @@ export function professionalTitleQuestions(anchorId: keyof typeof titleAdvice) {
   const detail = announcedCourseContent[anchorId];
   const advice = titleAdvice[anchorId];
   const curriculum = detail.curriculum!;
+  const delivery = curriculum.blendedDelivery;
+  const fpa = anchorId === 'tp-formateur-professionnel-adultes';
   const questions = [
     {
-      q: 'Que fait un ' + name.toLocaleLowerCase('fr') + ' au quotidien ?',
+      q: 'Que fait un ' + name.charAt(0).toLocaleLowerCase('fr') + name.slice(1) + ' au quotidien ?',
       a: advice.day,
       links: [{ href: path, label: 'Découvrir le métier et le programme' }],
     },
     {
       q: 'Quelles compétences vais-je travailler en formation ?',
-      a: `Vous préparez deux certificats de compétences professionnelles. ${curriculum.units[0].title}. ${curriculum.units[1].title}. ${curriculum.tools}`,
+      a: `Vous préparez ${curriculum.units.length} certificats de compétences professionnelles. ${curriculum.units.map(unit => unit.title).join('. ')}. ${curriculum.tools}`,
       links: [{ href: path + '#programme', label: 'Lire les compétences et les exercices de chaque bloc' }],
     },
     {
@@ -143,14 +151,15 @@ export function professionalTitleQuestions(anchorId: keyof typeof titleAdvice) {
       links: [{ href: path + '#admission', label: 'Préparer ma candidature' }],
     },
     {
-      q: 'Où auront lieu les cours et quel sera mon rythme d’alternance ?',
-      a: 'Les cours se déroulent à Puget-sur-Argens à partir de septembre 2027. La durée du parcours, le nombre d’heures au centre de formation et le calendrier école/entreprise de cette promotion restent à confirmer. Vous pouvez demander le calendrier au service admissions.',
+      q: delivery ? 'Quand commence la formation FPA et comment se déroule-t-elle ?' : 'Où auront lieu les cours et quel sera mon rythme d’alternance ?',
+      a: delivery ? `${delivery.calendar} Vous pouvez choisir l’apprentissage ou la formation continue. ${delivery.format}` : 'Les cours se déroulent à Puget-sur-Argens à partir de septembre 2027. La durée du parcours, le nombre d’heures au centre de formation et le calendrier école/entreprise de cette promotion restent à confirmer. Vous pouvez demander le calendrier au service admissions.',
       links: [{ href: path + '#dates-tarifs', label: 'Voir les modalités de la rentrée' }],
     },
     {
-      q: 'Puis-je candidater avant de trouver mon employeur ?',
-      a: 'Oui. Vous pouvez déposer votre dossier pour septembre 2027 et poursuivre vos recherches. Si les sessions ne sont pas encore datées, votre candidature peut être étudiée avant la confirmation de votre place.',
-      links: [{ href: path + '#admission', label: 'Candidater à ce titre' }],
+      q: fpa ? 'Comment candidater au titre FPA pour septembre 2027 ?' : 'Puis-je candidater avant de trouver mon employeur ?',
+      a: fpa ? 'Les candidatures en alternance sont ouvertes pour septembre 2027. Cliquez sur « Candidater » pour accéder au formulaire avec le FPA présélectionné. Vous pouvez déposer votre dossier avant d’avoir trouvé un employeur. Pour la formation continue, contactez Aurélie.' : 'Oui. Vous pouvez déposer votre dossier pour septembre 2027 et poursuivre vos recherches. Si les sessions ne sont pas encore datées, votre candidature peut être étudiée avant la confirmation de votre place.',
+      links: fpa ? [{ href: professionalTitleApplicationUrl(name), label: 'Candidater' }, { href: path + '#contact-formation', label: 'Contacter Aurélie' }]
+        : [{ href: path + '#admission', label: 'Candidater à ce titre' }],
     },
     {
       q: 'Quel niveau vais-je obtenir et où vérifier la certification ?',

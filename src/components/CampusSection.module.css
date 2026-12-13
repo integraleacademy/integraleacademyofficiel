@@ -25,3 +25,9 @@
 @media (prefers-reduced-motion: reduce) {
   .caption a span { transition: none; }
 }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .centre > img { transition: object-position .7s ease-out; }
+  .centre:hover > img { object-position: center 45%; }
+  .centre:hover > .parisArtwork { object-position: center 28%; }
+}

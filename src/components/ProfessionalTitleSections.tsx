@@ -11,7 +11,7 @@ type Props = { curriculum: ProfessionalCurriculum; rncp: string };
 const registry = (rncp: string) => `https://www.francecompetences.fr/recherche/rncp/${rncp}/`;
 
 export function ProfessionalTitleProgram({ curriculum, rncp, slug, illustrations }: Props & { slug: string; illustrations: readonly ManualIllustration[] }) {
-  return <AcademicProgramCards heading={curriculum.heading} navLabel="Accéder aux deux blocs du programme" outline="Les deux certificats de compétences professionnelles"
+  return <AcademicProgramCards heading={curriculum.heading} navLabel={`Accéder aux ${curriculum.units.length} blocs du programme`} outline={`Les ${curriculum.units.length} certificats de compétences professionnelles`}
     units={curriculum.units.map((unit, index) => ({ ...unit, id: `programme-ccp-${index + 1}`, outcome: unit.assessment, illustration: illustrations[index] }))}
     outcomeLabel="Ce que le jury évalue" resources={<>
       <a href="#examen">Voir le détail des épreuves ↓</a>
@@ -30,7 +30,7 @@ export function ProfessionalTitleExam({ curriculum, rncp, image }: Props & { ima
 
 export function ProfessionalTitleAlternance({ curriculum, name, security }: { curriculum: ProfessionalCurriculum; name: string; security: boolean }) {
   return <AcademicAlternanceDetails atSchool={<>{curriculum.tools}{security && <figure className={styles.campusPhoto}><Image src="/images/aps/experience/pc-centre.webp" alt="Écrans et équipements du poste central de sécurité à Puget-sur-Argens" width={720} height={480} sizes="(max-width: 720px) 85vw, 450px" /><figcaption>Le poste central de sécurité du centre de formation de Puget-sur-Argens</figcaption></figure>}</>} inCompany={curriculum.company}
-    calendar="La rentrée est prévue à partir de septembre 2027. La durée du parcours, le nombre d’heures au centre de formation et le rythme des semaines en entreprise seront communiqués avant votre engagement."
+    calendar={curriculum.blendedDelivery?.calendar ?? 'La rentrée est prévue à partir de septembre 2027. La durée du parcours, le nombre d’heures au centre de formation et le rythme des semaines en entreprise seront communiqués avant votre engagement.'}
     contact={titleAdmissionsEmail(`Calendrier de l’alternance – ${name}`)} />;
 }
 

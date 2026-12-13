@@ -15,6 +15,7 @@ export type CourseContent = {
   practice: readonly CaseStudy[];
 
   units: readonly TrainingProgramUnit[];
+  prerequisites?: readonly [string, string];
   admission: readonly Entry[];
   exam: { metric: string; label: string; parts: readonly [Entry, Entry]; validation: string };
   jobs: readonly string[];
@@ -72,10 +73,13 @@ const dms: CourseContent = {
     unit('DESP', 'Directeur d’entreprise de sécurité privée', 'Piloter une entreprise de sécurité, du devis au suivi du contrat.', ['Cadre juridique, création d’agence et responsabilités.', 'Budget, prix de vente, marges et appels d’offres.', 'Suivi des contrats, planification et management.'], 'Titre à finalité professionnelle de niveau 6 (Bac +3) · RNCP40552', '245 h'),
     unit('SSIAP 3', 'Chef de service de sécurité incendie', 'Prévenir les risques incendie et conseiller l’exploitant d’un établissement.', ['Comportement du feu, construction et lecture de plans.', 'Réglementation incendie et analyse des risques.', 'Conseil, management du service et budget.'], 'Diplôme de chef de service de sécurité incendie et d’assistance à personnes', '216 h'),
   ],
+  prerequisites: [
+    'Diplôme ou certification de niveau 5 (bac +2)',
+    'Diplôme ou certification de niveau 4 (bac) et au moins 3 ans d’expérience dans le secteur de la sécurité privée',
+  ],
   admission: [
-    ['Voie niveau 4 · bac ou équivalent', 'Justifier de trois ans d’expérience professionnelle en sécurité privée, en équivalent temps plein.'],
-    ['Voie niveau 5 · bac +2', 'Un BTS MOS ou un autre diplôme ou titre de niveau 5 (Bac +2) permet de candidater directement.'],
-    ['Accès au DESP', 'Présenter une autorisation préalable ou provisoire du CNAPS, ou une carte professionnelle en cours de validité.'],
+    ['Justificatifs d’admission', 'Joignez la copie de votre diplôme ou de votre certification. Si vous candidatez avec un niveau 4, ajoutez les certificats de travail ou attestations d’employeur couvrant au moins 3 ans en sécurité privée.'],
+    ['Accès au DESP · Démarches auprès du CNAPS', 'Si une autorisation préalable est nécessaire, Intégrale Academy dépose la demande auprès du CNAPS pour vous. Vous avez déjà une carte professionnelle ou une autorisation en cours de validité ? Signalez-le à l’équipe.'],
     ['Secourisme pour le SSIAP 3', 'Présenter un AFPS ou un PSC de moins de deux ans, ou un SST ou un PSE 1 en cours de validité.'],
   ],
   exam: { metric: '2', label: 'Examens distincts', parts: [['DESP · 13 et 14 avril 2028', 'Un QCM de réglementation, une étude de cas écrite et un entretien oral devant le jury.'], ['SSIAP 3 · 22 et 23 juin 2028', 'Un QCM de 40 questions en 40 minutes, la rédaction d’une notice technique en 2 h 30 et un oral de 15 minutes.']], validation: 'Dates prévisionnelles à confirmer avec les jurys. Chaque diplôme est délivré séparément, après réussite à ses épreuves.' },
@@ -135,6 +139,24 @@ function professionalTitle({ curriculum, ...detail }: TitleContent): CourseConte
       validation: 'Le jury examine vos épreuves et votre dossier professionnel pour se prononcer sur l’attribution du titre ou des certificats de compétences professionnelles.' },
   };
 }
+
+const fpa = professionalTitle({
+  theme: 'turquoise', mark: 'FPA', level: 'Niveau 5 (Bac +2)', rncp: '37275', tagline: 'Comment transmettre ce que vous savez faire ?',
+  missions: [
+    ['Préparer un atelier', 'Partir d’une situation de travail et décider ce que les participants devront savoir faire seuls à la fin de la séance.'],
+    ['Faire participer le groupe', 'Montrer un exemple, faire essayer chaque participant et repérer ce qui mérite une nouvelle explication.'],
+    ['Suivre les progrès de chacun', 'Recevoir un apprenant en entretien, identifier son point de blocage et choisir ensemble la prochaine étape.'],
+    ['Améliorer la séance suivante', 'Comparer les résultats aux objectifs, relire les retours du groupe et adapter les supports.'],
+  ],
+  practice: [
+    example('Expliquer une formule de calcul', 'Vous connaissez votre tableur par cœur. Préparez un exercice pour un collègue qui l’ouvre pour la première fois.', 'Déroulé de l’atelier', ['Public', 'Débutant'], ['Objectif', 'Calculer un total'], ['Vérification', 'Refaire le calcul sur un autre tableau']),
+    example('Comprendre une erreur', 'Un stagiaire réussit avec votre aide puis se trompe seul. Comment repérer l’étape à retravailler ?', 'Grille d’observation', ['Observation', 'Faire décrire le geste'], ['Adaptation', 'Décomposer la consigne'], ['Suivi', 'Observer un nouvel essai sans aide']),
+    example('Vérifier la compréhension du groupe', 'Vous venez de présenter un graphique. Préparez une question qui permette à chacun d’expliquer ce qu’il en retient.', 'Évaluation de fin de séance', ['Support', 'Graphique projeté'], ['Consigne', 'Expliquer une évolution'], ['Critère', 'Justifier sa réponse avec deux valeurs']),
+  ],
+  curriculum: professionalCurricula.fpa,
+  jobs: ['Formateur d’adultes', 'Formateur en entreprise', 'Formateur technique', 'Formateur consultant'],
+  settings: 'Organismes de formation, centres de formation d’apprentis et services formation des entreprises. Selon votre spécialité, vous pouvez exercer comme salarié ou indépendant.',
+});
 
 const payroll = professionalTitle({
   theme: 'green', mark: 'PAIE', level: 'Niveau 5 (Bac +2)', rncp: '37948', tagline: 'Des heures travaillées au bulletin de salaire',
@@ -229,4 +251,5 @@ export const announcedCourseContent: Record<string, CourseContent> = {
   'tp-secretaire-assistant-medico-administratif': medical,
   'tp-charge-accueil-gestion-administrative': reception,
   'tp-operateur-videoprotection-telesurveillance': monitoring,
+  'tp-formateur-professionnel-adultes': fpa,
 };

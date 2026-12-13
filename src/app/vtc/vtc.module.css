@@ -139,3 +139,34 @@
 .workshopDisclosure .workshop { padding: 1.25rem 0; border-radius: 1rem; }
 .workshopDisclosure { scroll-margin-top: 7rem; }
 .offerDetails .included { margin-top: .5rem; }
+
+/* The financing deep link is also used by existing campaigns. */
+.page [id="financer"]:target { outline: 2px solid var(--course-accent); outline-offset: 4px; }
+.quickLinks {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  gap: 0 clamp(14px, 1.65vw, 26px);
+  color: #eee3fc;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.quickLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-color: #d4b2fa88;
+  text-underline-offset: .32em;
+}
+.quickLinks a:hover { color: white; text-decoration-color: currentColor; }
+.page [data-course-actions] + div { margin-top: .5rem; }
+@media (max-width: 1023px) {
+  /* Appointment remains in the persistent mobile bar. */
+  .page [data-course-actions] > a:nth-child(2) { display: none; }
+  .page [data-course-actions] { margin-top: 1.15rem; gap: .25rem; }
+  .quickLinks { font-size: clamp(.8rem, 3.45vw, .92rem); justify-content: space-between; gap: 0 .45rem; }
+}
+@media (min-width: 510px) and (max-width: 1023px) {
+  .quickLinks { justify-content: flex-start; gap: 0 1.5rem; }
+}

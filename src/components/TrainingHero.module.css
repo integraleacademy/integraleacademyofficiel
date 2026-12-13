@@ -60,9 +60,9 @@
 .sessionOverview, .sessionDetails, .sessionActions { min-width: 0; }
 .sessionApproval { margin-top: 16px; color: #52657a; font-size: 11px; line-height: 1.6; }
 .sessionPrice { display: grid; gap: 2px; margin: 0 0 12px; text-align: center; }
-.sessionPrice > span { color: #52657a; font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.sessionPrice > span { color: #52657a; font-size: 12px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
 .sessionPrice > strong { font-size: 26px; font-weight: 800; line-height: 1.25; letter-spacing: -.035em; }
-.sessionPrice > small { color: #52657a; font-size: 11px; line-height: 1.5; }
+.sessionPrice > small { color: #52657a; font-size: 13px; line-height: 1.5; }
 .sessionCard[data-layout='summary'] { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, .8fr); align-items: center; gap: 22px; }
 .sessionCard[data-layout='summary'] [data-session-actions] > a { margin-top: 0; }
 .locationChoices { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }

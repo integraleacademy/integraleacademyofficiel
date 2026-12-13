@@ -312,3 +312,16 @@
   .courseNavCta { padding-inline: .65rem; font-size: .78rem; }
   .courseNavCtaArrow { display: none; }
 }
+
+.courseNav .courseNavLink:not(.courseNavLinkActive):not(:hover) { background: transparent; box-shadow: none; }
+.progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  pointer-events: none;
+  background: var(--nav-accent);
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .progress { transition: transform .32s cubic-bezier(.2,.7,.25,1); }
+}

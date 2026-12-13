@@ -140,8 +140,13 @@ export default async function VtcPage() {
       tagline="100 h de théorie en ligne et 5 h au volant avec votre formateur" illustration={vtcArtwork.accueil}
       description={<><p>Révisez à votre rythme, puis entraînez-vous sur un véhicule à double commande. <strong>{vtcCourse.priceLabel}, frais d’examen et prêt du véhicule le jour de l’épreuve inclus.</strong></p>
         {theoryDate && <p className={styles.mobileExamDates}><strong>{examHeadline}</strong><span>{deadlineDetails}</span></p>}</>}
-      primaryAction={{ href: registrationForm, label: sessions.length ? 'Commencer mon inscription VTC' : 'Demander les prochaines dates' }}
+      primaryAction={{ href: registrationForm, label: sessions.length ? 'Demander des informations' : 'Demander les prochaines dates' }}
       secondaryAction={appointmentAction}
+      additionalAction={<nav className={styles.quickLinks} aria-label="Accès rapides VTC">
+        <a href="#dates-tarifs">Dates et tarifs</a>
+        <a href="#financer">Financement</a>
+        <a href="#programme">Programme</a>
+      </nav>}
       highlights={['Centre agréé', 'Qualiopi', 'CPF selon éligibilité']}>
       <TrainingHeroSessionCard theme="violet" assistantKey="vtc" label="Calendrier VTC" session={sessions[0]} sessionCount={sessions.length}
         defaultPrice={vtcCourse.priceLabel} defaultLocation={vtcCourse.location} registrationHref={sessions[0] && getSessionSeatAvailability(sessions[0]).tone !== 'full' ? '#dates-tarifs' : registrationForm} sessionActionLabel={sessions.length > 1 ? "Choisir une autre date" : "Voir le détail de l’examen"}
@@ -257,7 +262,7 @@ export default async function VtcPage() {
       </TrainingDatesPricingSection>}
 
       enrollment={<>
-        <TrainingEnrollmentSection number="08" simpleHeading title="Du premier appel à votre entrée en formation" registrationAnchor={null} fundingSimulatorHref={vtcFundingHref}
+        <TrainingEnrollmentSection number="08" fundingAnchor="financer" simpleHeading title="Du premier appel à votre entrée en formation" registrationAnchor={null} fundingSimulatorHref={vtcFundingHref}
           intro="Choisissez votre examen et transmettez votre demande en ligne. Cassandre MENARD peut vous accompagner pour vérifier vos prérequis et préparer votre financement."
           steps={[
             { title: 'Planifiez votre premier RDV téléphonique', description: 'Choisissez avec Cassandre la date d’examen qui convient à votre projet.' },

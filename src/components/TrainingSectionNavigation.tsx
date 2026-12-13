@@ -97,13 +97,18 @@ export function TrainingSectionNavigation({
       const stickyOffset = navBounds && navBounds.top <= 80 ? navBounds.bottom + 12 : 0;
       const viewportOffset = Math.min(window.innerHeight * .3, 260);
       const activationLine = Math.max(stickyOffset, viewportOffset);
-      const positions = sections.map((section) => ({ section, top: section.getBoundingClientRect().top }));
-      const current = positions
-        .filter(({ top }) => top <= activationLine)
-        .sort((first, second) => second.top - first.top)[0]
-        ?? positions.sort((first, second) => first.top - second.top)[0];
-
-      if (current) setActiveHref(`#${current.section.id}`);
+      // Nearest preceding chapter, or the first one if still in the introduction.
+      let first: HTMLElement | undefined;
+      let current: HTMLElement | undefined;
+      let firstTop = Infinity;
+      let currentTop = -Infinity;
+      for (const section of sections) {
+        const top = section.getBoundingClientRect().top;
+        if (top < firstTop) { first = section; firstTop = top; }
+        if (top <= activationLine && top > currentTop) { current = section; currentTop = top; }
+      }
+      const active = current ?? first;
+      if (active) setActiveHref(`#${active.id}`);
     };
     const requestUpdate = () => {
       window.cancelAnimationFrame(animationFrame);
@@ -162,6 +167,8 @@ export function TrainingSectionNavigation({
 
   return (
     <nav ref={navRef} aria-label={ariaLabel} className={styles.courseNav} data-theme={theme}>
+      {items.length > 0 && <span aria-hidden="true" className={styles.progress}
+        style={{ transform: `scaleX(${(items.findIndex(item => item.href === activeHref) + 1) / items.length})` }} />}
       <div className={`${styles.courseNavShell} page-container`}>
         <a href={firstHref} className={styles.courseNavIdentity} onClick={() => setActiveHref(firstHref)}>
           <span className={styles.courseNavMark}>{mark}</span>

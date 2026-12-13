@@ -34,7 +34,7 @@
 .primaryFamily:hover, .primaryFamily:focus-within { background: rgb(var(--surface-elevated)); }
 .primaryHeading { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
 .primaryHeading strong { font-size: .94rem; line-height: 1.35; font-weight: 800; }
-.primaryIcon { position: absolute; top: .75rem; left: .75rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .75rem; background: rgb(var(--accent) / .2); font-size: 1.22rem; }
+.primaryIcon { position: absolute; top: .75rem; left: .75rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .75rem; background: rgb(var(--accent) / .2); color: #81581b; }
 .primaryDescription { margin: .35rem 0 0; color: rgb(var(--text-muted)); font-size: .8rem; font-weight: 500; line-height: 1.6; }
 .primaryDescription::first-letter { text-transform: uppercase; }
 .primaryDescription a:hover, .primaryHeading:hover strong, .announced h2 a:hover { text-decoration: underline; text-underline-offset: .17em; }

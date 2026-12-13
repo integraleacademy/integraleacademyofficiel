@@ -14,7 +14,11 @@ const guides: Record<CourseId, StudyGuide> = {
     inCompany: 'Avec votre maître d’apprentissage, vous pouvez suivre un contrat de sécurité, préparer le planning d’une équipe ou participer au suivi d’un service incendie.',
     employers: 'Agences de sécurité privée, services internes de sécurité, établissements recevant du public et immeubles de grande hauteur.',
     project: 'Présentez un projet qui associe l’organisation d’une prestation de sécurité et le suivi d’un service incendie.',
-    prepare: ['Pièce d’identité', 'Photo d’identité', 'Copie de la carte Vitale', 'CV', 'Lettre de motivation'],
+    prepare: [
+      'Pièce d’identité', 'Photo d’identité', 'Copie de la carte Vitale', 'CV', 'Lettre de motivation',
+      'Copie du diplôme ou de la certification de niveau 5 ou 4',
+      'Pour le niveau 4 uniquement, justificatifs d’au moins 3 ans d’expérience en sécurité privée (certificats de travail ou attestations d’employeur)',
+    ],
     workshops: [
       { shortTitle: 'Direction d’agence', exercise: 'Un client ajoute une ronde de nuit. Calculez les heures et le coût de revient, puis présentez un devis révisé en expliquant son incidence sur la marge.' },
       { shortTitle: 'Service incendie', exercise: 'L’exploitant souhaite modifier le cloisonnement d’une salle. Annotez le plan et préparez un avis sur les dégagements, la circulation et l’accès aux équipements.' },

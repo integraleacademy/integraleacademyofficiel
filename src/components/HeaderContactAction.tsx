@@ -6,7 +6,7 @@ import { btsHighlights } from '@/data/bts-highlights';
 import { ADMISSIONS_LINK_LABEL, ADMISSIONS_URL, btsApplicationUrl } from '@/data/admissions';
 import { isBtsCoursePath } from '@/lib/bts-paths';
 import { isCertificationProjectPath } from '@/lib/certification-project-paths';
-import { isUpcomingCoursePath } from '@/data/upcoming-trainings';
+import { upcomingCoursePages } from '@/data/upcoming-trainings';
 import { contactInfo } from '@/data/locations';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { TrainingActionLink } from './TrainingActionLink';
@@ -15,11 +15,11 @@ export function HeaderContactAction({ onClick, hasPhoneLink = false, children }:
   const pathname = usePathname();
   const path = pathname?.replace(/\/+$/, '');
   const bts = path === '/bts' || isBtsCoursePath(path);
-  const announced = isUpcomingCoursePath(path);
+  const announced = upcomingCoursePages.find(entry => entry.path === path);
   const admissions = bts || announced || path === '/parcoursalternance';
   const phoneOnly = isCertificationProjectPath(path);
   const action = bts ? { href: btsApplicationUrl(btsHighlights.find(item => item.slug === path)?.visual), label: 'Candidater' }
-    : announced ? { href: '#admission', label: 'Candidature en alternance' }
+    : announced ? { href: '#admission', label: announced.course.status === 'PROCHAINEMENT' ? 'Contacter les admissions' : 'Candidature en alternance' }
     : admissions ? { href: ADMISSIONS_URL, label: ADMISSIONS_LINK_LABEL }
     : phoneOnly ? { href: contactInfo.phoneHref, label: `Appeler le ${contactInfo.phone}` }
     : { href: INFORMATION_REQUEST_URL, label: 'Prendre un RDV téléphonique' };

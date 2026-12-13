@@ -194,27 +194,6 @@ export const ssiapOverviewFaq = [
   },
 ];
 
-export const cpspFaq = [
-  {
-    q: 'Comment s’inscrire ?',
-    a: 'Indiquez « Chef de poste en sécurité privée (CPSP) » dans votre demande d’informations. Précisez si vous occupez déjà un poste d’agent de prévention et de sécurité, depuis combien de temps et si votre employeur accompagne votre projet. Cette certification s’adresse aux agents souhaitant évoluer vers l’encadrement d’une équipe.\n\n' +
-      'L’école vérifie votre expérience et votre carte professionnelle, puis vous communique les dates disponibles et le devis de la session. Si vous devez solliciter un financement, demandez également le programme pour présenter les compétences visées à votre entreprise ou à votre financeur.',
-  },
-  {
-    q: 'Où se déroulent les formations ?',
-    a: 'Le CPSP est organisé au centre de formation Côte d’Azur d’Intégrale Academy, au 54 chemin du Carreou, 83480 Puget-sur-Argens, dans le Var. Le travail en présentiel permet de s’exercer à répartir les tâches, transmettre des consignes et rendre compte à la hiérarchie ou au client.\n\n' +
-      'Le centre dispose d’un stationnement gratuit. Si vous venez de loin ou devez aménager votre planning de travail, demandez les dates de cours et d’évaluation de votre session pour prévoir votre déplacement et vos absences.',
-  },
-  {
-    q: 'Comment sont validés les prérequis ?',
-    a: 'Pour entrer en CPSP, vous devez détenir une carte professionnelle en cours de validité et justifier d’au moins six mois d’expérience en équivalent temps plein comme agent de prévention et de sécurité. Ces deux conditions figurent sur la fiche officielle de la certification « Assurer les missions de chef de poste en sécurité privée » (RS7132).\n\n' +
-      'Préparez votre carte et une attestation établissant la durée de votre expérience au poste. Si vous avez travaillé à temps partiel ou auprès de plusieurs employeurs, précisez les périodes et les quotités pour que l’école puisse vérifier le cumul avant de confirmer l’admission.',
-    links: [
-      { href: 'https://www.francecompetences.fr/recherche/rs/7132/', label: 'Vérifier les prérequis du CPSP' },
-    ],
-  },
-];
-
 export const despChoiceFaq = [
   {
     q: 'Comment s’inscrire ?',

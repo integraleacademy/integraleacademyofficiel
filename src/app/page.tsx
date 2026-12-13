@@ -48,14 +48,16 @@ export default async function Home() {
         <div className={heroStyles.container}>
           <HomeHeroComposition>
             <div className={heroStyles.heroCopy}>
-              <nav className={heroStyles.heroCentres} aria-label="Nos centres de formation" data-home-hero-item>
-                {locations.map(centre => (
-                  <a key={centre.id} href={`#centre-${centre.planningKey}`}>{centre.shortName}</a>
-                ))}
-              </nav>
               <h1 id="home-hero-title" tabIndex={-1} data-home-hero-item>Votre futur métier mérite une formation <em>à la hauteur</em></h1>
+              <div className={heroStyles.heroLocation} data-home-hero-item>
+                <nav className={heroStyles.heroCentres} aria-label="Nos centres de formation">
+                  {locations.map(centre => (
+                    <a key={centre.id} href={`#centre-${centre.planningKey}`}>{centre.shortName}</a>
+                  ))}
+                </nav>
+                <CompactGoogleRating href="#avis-google" />
+              </div>
               <p data-home-hero-item><strong>Faites le premier pas vers votre futur métier !</strong> Découvrez nos formations en sécurité, VTC et BTS en alternance. Selon le parcours, formez-vous à Puget-sur-Argens, à Paris ou à distance.</p>
-              <CompactGoogleRating href="#avis-google" />
               <HomeHeroFamilyLinks />
               <div className={heroStyles.heroProofs} data-home-hero-item aria-label="Points forts d’Intégrale Academy">
                 <span>Formations réglementées</span>
@@ -79,7 +81,6 @@ export default async function Home() {
             <SecurityTrainingGrid items={securityHighlights} />
             <div className={carouselStyles.footer}>
               <div className={carouselStyles.actions}>
-                <Link href="/formations-securite/cpsp" className={carouselStyles.secondary}>Chef de poste en sécurité privée (CPSP) <span aria-hidden="true">→</span></Link>
                 <Link href="/parcoursalternance" className={carouselStyles.secondary}>Parcours sécurité en alternance <span aria-hidden="true">→</span></Link>
                 <SecurityTrainingComparisonModal items={securityHighlights} className={carouselStyles.secondary} />
                 <Link href="/planning" className={carouselStyles.secondary}>Voir le planning <span aria-hidden="true">→</span></Link>

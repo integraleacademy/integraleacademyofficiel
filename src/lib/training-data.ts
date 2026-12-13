@@ -7,7 +7,7 @@ import { mergeManagedSessions, readManagedSessions } from './managed-sessions';
 import { getSessionSeatAvailability, resolveSessionSeatCapacity } from '@/lib/session-seat-availability';
 import { getPrisma } from '@/lib/db';
 import { canonicalSiteHref } from '@/lib/site-urls';
-import { formatSplitInPersonPeriod } from '@/lib/public-sessions';
+import { formatSplitInPersonPeriod, isWithdrawnTraining } from '@/lib/public-sessions';
 import { toPublicSession } from '@/lib/public-session-data';
 import { stagingPublicContent } from './staging-public-content';
 
@@ -68,14 +68,18 @@ export async function listSessions() {
   return mergeManagedSessions(stored, trainings, catalogue);
 }
 export async function listLeads(){const p=await getPrisma(); return p? p.chatLead.findMany({orderBy:{createdAt:'desc'}}) : [];}
-export async function listPublicSessions() { return (await listSessions()).filter(isPublishedCampus).map(toPublicSession); }
+export async function listPublicSessions() {
+  return (await listSessions())
+    .filter(session => isPublishedCampus(session) && !isWithdrawnTraining(session.training?.slug))
+    .map(toPublicSession);
+}
 export async function dashboardStats(){const [t,s,l]=await Promise.all([listTrainings(),listStoredSessions(),listLeads()]); return {activeTrainings:t.filter((x:any)=>x.isActive).length,openSessions:s.filter((x:any)=>x.status==='OPEN').length,leadCount:l.length,lastLead:l[0]||null};}
 export async function getRelevantDynamicTrainingData(question:string){
   const slugs=detectTrainingSlugs(question);
-  const allSessions = await listSessions();
+  const allSessions = (await listSessions()).filter(session => !isWithdrawnTraining(session.training?.slug));
   const vtc = getVtcPlanningSessions(new Date(), allSessions.filter(s => s.training?.slug === 'vtc'));
   const sessions=[...allSessions.filter(s => s.training?.slug !== 'vtc'), ...vtc].filter((s:any)=>isPublishedCampus(s) && s.status!=='HIDDEN' && (!slugs.length || slugs.includes(s.training?.slug))).sort((a:any,b:any)=> (a.status==='OPEN'?-2:a.status==='COMING_SOON'?-1:0) - (b.status==='OPEN'?-2:b.status==='COMING_SOON'?-1:0) || +new Date(a.startDate)- +new Date(b.startDate));
-  const trainings=(await listTrainings()).filter((t:any)=>!slugs.length || slugs.includes(t.slug));
+  const trainings = (await listTrainings()).filter(t => !isWithdrawnTraining(t.slug) && (!slugs.length || slugs.includes(t.slug)));
   const formatDate=(value:any)=>value?new Date(value).toLocaleDateString('fr-FR'):'non précisée';
   const formatPeriod=(start:any,end:any)=>start&&end?`du ${formatDate(start)} au ${formatDate(end)}`:start?`à partir du ${formatDate(start)}`:end?`jusqu’au ${formatDate(end)}`:'non précisée';
   const context=sessions.map((s:any)=>{

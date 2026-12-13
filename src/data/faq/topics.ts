@@ -11,7 +11,6 @@ export const faqTopics = [
   { id: 'parcours-alternance', label: 'Parcours sécurité en alternance', family: 'Sécurité', path: '/parcoursalternance' },
   { id: 'aps', label: 'APS · Agent de sécurité privée', family: 'Sécurité', path: '/formations-securite/aps' },
   { id: 'a3p', label: 'A3P · Protection rapprochée', family: 'Sécurité', path: '/formations-securite/a3p-apr' },
-  { id: 'cpsp', label: 'CPSP · Chef de poste en sécurité privée', family: 'Sécurité', path: '/formations-securite/cpsp' },
   { id: 'desp', label: 'DESP · Choisir son parcours', family: 'Sécurité', path: '/despvaeouinitial' },
   { id: 'desp-initial', label: 'DESP · Formation initiale', family: 'Sécurité', path: '/dirigeant' },
   { id: 'desp-vae', label: 'DESP · VAE', family: 'Sécurité', path: '/vaedirigeant' },
@@ -38,6 +37,7 @@ export const faqTopics = [
   { id: 'tp-sama', label: 'Secrétaire assistant médico-administratif', family: 'Titres professionnels', path: '/titres-professionnels/secretaire-assistant-medico-administratif' },
   { id: 'tp-caga', label: 'Chargé d’accueil et de gestion administrative', family: 'Titres professionnels', path: '/titres-professionnels/charge-accueil-gestion-administrative' },
   { id: 'tp-ovt', label: 'Opérateur en vidéoprotection et en télésurveillance', family: 'Titres professionnels', path: '/titres-professionnels/operateur-videoprotection-telesurveillance' },
+  { id: 'tp-fpa', label: 'Formateur professionnel d’adultes (FPA)', family: 'Titres professionnels', path: '/titres-professionnels/formateur-professionnel-adultes' },
   { id: 'cpiaa', label: 'Mastère CPIAA · Chef de produit IA et automatisation', family: 'Bachelors et mastères', path: '/certifications/cpiaa' },
   { id: 'eiag', label: 'Mastère EIAG · Ingénierie de l’IA générative', family: 'Bachelors et mastères', path: '/certifications/eiag' },
 ] as const;

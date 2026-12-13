@@ -74,7 +74,7 @@ export function TrainingReferenceHero({ id, badge, heading, accent, title, tagli
           <h1 id={`${id}-title`}>{heading}<br /><em>{accent}</em></h1>
           <p className={reference.heroTagline}>{tagline}</p>
           <div className={`${reference.heroDescription} ${styles.description}`}>{description}</div>
-          <div className={reference.actions}><TrainingReferenceAction href={primaryAction.href} newTab={primaryAction.newTab}>{primaryAction.label}</TrainingReferenceAction><TrainingReferenceAction href={secondaryAction.href} newTab={secondaryAction.newTab} outline>{secondaryAction.label}</TrainingReferenceAction>{additionalAction}</div>
+          <div className={reference.actions} data-course-actions><TrainingReferenceAction href={primaryAction.href} newTab={primaryAction.newTab}>{primaryAction.label}</TrainingReferenceAction><TrainingReferenceAction href={secondaryAction.href} newTab={secondaryAction.newTab} outline>{secondaryAction.label}</TrainingReferenceAction>{additionalAction}</div>
           {highlights.length > 0 && <div className={reference.heroHighlights}>{highlights.map(item => <span key={item}>✓ {item}</span>)}</div>}
         </div>
         <figure className={reference.heroArtwork}>
