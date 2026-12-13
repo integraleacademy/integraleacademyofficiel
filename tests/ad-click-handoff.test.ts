@@ -4,7 +4,7 @@ import { NextRequest } from 'next/server';
 import { GET } from '../src/app/demande-informations-formations/route';
 import { middleware } from '../src/middleware';
 import { AD_SESSION_COOKIE, grantedAdSession, readAdClick } from '../src/lib/google-ad-click';
-import { CRM_INFORMATION_REQUEST_URL, informationRequestHref } from '../src/lib/contact-request';
+import { CRM_INFORMATION_REQUEST_URL, DESP_VAE_REQUEST_URL, informationRequestHref } from '../src/lib/contact-request';
 
 const origin = 'https://integraleacademyofficiel-1.onrender.com';
 function request(path: string, value?: string) {
@@ -42,4 +42,14 @@ test('acceptation, refus et absence de clic restent distincts et les liens ne tr
   assert.equal(middleware(request('/vtc?gclid=Ignored', 'denied')).cookies.getAll().length, 0);
   assert.deepEqual(Object.fromEntries(destination('/demande-informations-formations?gclid=ABC&mail=test&redirect=https://example.com', 'denied')), { ia_ads: 'off' });
   assert.equal(destination('/demande-informations-formations?wbraid=Another', grantedAdSession(readAdClick(params))).has('gclid'), false);
+});
+
+test('le CRM reçoit le choix DESP VAE sans session et ne reçoit le clic publicitaire qu’avec accord', () => {
+  const click = readAdClick(new URLSearchParams('gclid=TestConsentement'));
+  assert.deepEqual(Object.fromEntries(destination(DESP_VAE_REQUEST_URL, grantedAdSession(click))),
+    { formation: 'DESP_VAE', gclid: 'TestConsentement' });
+  for (const choice of [undefined, 'denied']) {
+    assert.deepEqual(Object.fromEntries(destination(DESP_VAE_REQUEST_URL, choice)),
+      { formation: 'DESP_VAE', ia_ads: 'off' });
+  }
 });

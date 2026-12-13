@@ -7,10 +7,10 @@ const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'
 test('la demande de brochure ne se fait plus passer pour un téléchargement direct', () => {
   const card = read('src/components/CourseBrochureCard.tsx');
   const companies = read('src/app/entreprises/page.tsx');
-  for (const source of [card, companies]) {
-    assert.match(source, /Recevoir la brochure/);
-    assert.match(source, /href=\{INFORMATION_REQUEST_URL\}[^>]*target="_blank"/);
-  }
+  for (const source of [card, companies]) assert.match(source, /Recevoir la brochure/);
+  assert.match(companies, /href=\{INFORMATION_REQUEST_URL\}[^>]*target="_blank"/);
+  assert.match(card, /requestHref\s*=\s*INFORMATION_REQUEST_URL/);
+  assert.match(card, /href=\{requestHref\}[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
   assert.doesNotMatch(card, /Télécharger la brochure/);
   assert.match(card, /formulaire de demande d’informations/);
   assert.match(card, /relatedCourses/);

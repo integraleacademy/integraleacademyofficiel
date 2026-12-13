@@ -15,6 +15,7 @@ import { originalArtwork } from '@/data/originalArtwork';
 import { CourseJourney } from '@/components/CourseJourney';
 import { TrainingWelcomePack } from '@/components/TrainingWelcomePack';
 
+import { DESP_VAE_REQUEST_URL } from '@/lib/contact-request';
 import { createPageMetadata } from '@/lib/seo';
 import { VaeEligibilityModal } from '@/components/VaeEligibilityModal';
 import { isPublicUpcomingSession } from '@/components/PublicTrainingSessions';
@@ -129,7 +130,7 @@ export default async function DespVaePage(){
       mark="DESP"
       title="DESP en VAE"
       items={navigationItems}
-      registrationHref="#dates-tarifs"
+      registrationHref={DESP_VAE_REQUEST_URL}
       theme="orange"
     />
 
@@ -153,7 +154,7 @@ export default async function DespVaePage(){
     <TrainingCourseSections
       admission={
         <TrainingReferenceSection id="eligibilite" eyebrow="02 — Admission" title="Votre dossier est-il prêt pour la VAE DESP ?" tone="stone">
-          <div id="admission"><TrainingAdmission course="desp-vae" action="/contact?formation=desp-vae" actionLabel="Faire étudier mon parcours"
+          <div id="admission"><TrainingAdmission course="desp-vae" action={DESP_VAE_REQUEST_URL} actionLabel="Faire étudier mon parcours"
             lead={<><p className={experience.kicker}>Test rapide</p><h3>Tester mon <em>éligibilité à la VAE</em></h3><p>Répondez à quelques questions pour savoir si votre profil semble compatible avec une démarche VAE DESP.</p><div className="my-4"><VaeEligibilityModal /></div></>}
             points={[
               { title: 'À qui s’adresse la VAE DESP ?', content: <BulletList items={profiles} /> },
@@ -179,7 +180,7 @@ export default async function DespVaePage(){
       }
       campus={<TrainingReferenceCampus editorialId="ecole-desp-vae" groupLabel="Accompagnement VAE" groupSize="Individualisé"
         description="L’accompagnement peut être réalisé à distance selon l’organisation convenue. Le lieu, la date et le format du jury dépendent de la convocation du certificateur." />}
-      brochure={<CourseBrochureCard course="vaedirigeant" />}
+      brochure={<CourseBrochureCard course="vaedirigeant" requestHref={DESP_VAE_REQUEST_URL} />}
       program={
         <TrainingReferenceSection id="preuves" eyebrow="04 — Dossier de validation" title="Quelles preuves fournir ?" tone="paper">
           <TrainingProgramExplorer idPrefix="vae-preuves" menuTitle="Les familles de preuves" tabListLabel="Preuves du dossier VAE"
@@ -218,9 +219,9 @@ export default async function DespVaePage(){
       defaultLocation="À distance · jury selon convocation"
       priceDescription="Accompagnement VAE individualisé · jury de certification"
       benefits={['CPF', 'France Travail', 'Employeur / OPCO', 'Accompagnement dédié']}
-      registrationHref={(session) => session.id ? `/contact?formation=desp-vae&session=${encodeURIComponent(String(session.id))}` : '/contact?formation=desp-vae'}
-      priceAction={{ href: '/contact?formation=desp-vae&objet=financement', label: 'Étudier mon financement →' }}
-      emptyAction={{ href: '/contact?formation=desp-vae&objet=alerte-jury', label: 'Recevoir les prochaines dates →' }}
+      registrationHref={() => DESP_VAE_REQUEST_URL}
+      priceAction={{ href: DESP_VAE_REQUEST_URL, label: 'Étudier mon financement →' }}
+      emptyAction={{ href: DESP_VAE_REQUEST_URL, label: 'Recevoir les prochaines dates →' }}
     />
         <section className="page-container py-8"><h2 className="text-2xl font-black">Ce qui est inclus dans les {despVaeAdmin.price}</h2>{includedEntries.length>0 ? <div className="mt-5 grid gap-3">{includedEntries.map(([key,value])=><FeatureCard key={key} title={key}>{String(value)}</FeatureCard>)}</div> : <Note>Un devis détaillé précisant les prestations incluses est remis avant tout engagement.</Note>}</section>
       </>}
@@ -232,17 +233,18 @@ export default async function DespVaePage(){
           { title: 'Décision de recevabilité', description: 'Vous recevez la décision qui détermine la suite de votre démarche.' },
           { title: 'Accompagnement individuel', description: 'Vous préparez votre dossier de validation, vos preuves et votre présentation devant le jury.' },
         ]}
-          intro={despVaeAdmin.durationNote} registration={{href:'/contact?formation=desp-vae', label:'Recevoir un devis VAE'}}
+          intro={despVaeAdmin.durationNote} registration={{ href: DESP_VAE_REQUEST_URL, label: 'Recevoir un devis VAE' }}
+          requestHref={DESP_VAE_REQUEST_URL}
           optionsHeading="Financements" fundingTitle="Simulez votre reste à charge" fundingNote={<><p>Estimez le montant restant après vos aides et votre CPF.</p><p>Le financement porte sur les prestations prévues au devis. Il ne signifie pas que la recevabilité ou la réussite devant le jury est garantie.</p></>}
           options={despVaeAdmin.financing.map((text, index) => [fundingLabels[index], text])}
-          funding={{href:'/contact', label:'Recevoir un devis VAE personnalisé'}} />
+          funding={{ href: DESP_VAE_REQUEST_URL, label: 'Recevoir un devis VAE personnalisé' }} />
         <TextBlock title="Accessibilité"><p>Intégrale Academy étudie les besoins d’adaptation de chaque candidat, notamment pour les RDV téléphoniques, les outils numériques et la préparation du jury.</p><p>Référent handicap : {despVaeAdmin.accessibilityReferent.name} · {despVaeAdmin.accessibilityReferent.email} · {despVaeAdmin.accessibilityReferent.phone}</p></TextBlock>
-        <ConversionStrip theme="orange" />
+        <ConversionStrip theme="orange" requestHref={DESP_VAE_REQUEST_URL} />
       </>}
       outcomes={<>
         <DespCareerPaths course="vae" outcomes={outcomes} />
         <Info title="Après la validation du titre" items={afterValidation} />
-        <section id="comparatif-initial-vae" className="page-container py-8"><h2 className="text-2xl font-black">Comparer DESP initial et DESP VAE</h2><div className="mt-5 grid gap-4 md:grid-cols-2"><FeatureCard title="DESP initial">destiné aux personnes devant acquérir les compétences · 245 heures de formation · cours, études de cas et évaluations · parcours à distance et en présentiel.</FeatureCard><FeatureCard title="DESP VAE">destiné aux personnes maîtrisant déjà les compétences · pas de formation initiale de 245 heures · dossier fondé sur des expériences réelles · accompagnement à l’analyse et à la rédaction · présentation devant un jury.</FeatureCard></div><Note>Lorsque l’expérience ne couvre pas suffisamment les cinq activités du titre, la formation initiale est généralement plus adaptée.</Note><div className="mt-5"><Button href="/contact" variant="orange">Faire étudier mon parcours</Button></div></section>
+        <section id="comparatif-initial-vae" className="page-container py-8"><h2 className="text-2xl font-black">Comparer DESP initial et DESP VAE</h2><div className="mt-5 grid gap-4 md:grid-cols-2"><FeatureCard title="DESP initial">destiné aux personnes devant acquérir les compétences · 245 heures de formation · cours, études de cas et évaluations · parcours à distance et en présentiel.</FeatureCard><FeatureCard title="DESP VAE">destiné aux personnes maîtrisant déjà les compétences · pas de formation initiale de 245 heures · dossier fondé sur des expériences réelles · accompagnement à l’analyse et à la rédaction · présentation devant un jury.</FeatureCard></div><Note>Lorsque l’expérience ne couvre pas suffisamment les cinq activités du titre, la formation initiale est généralement plus adaptée.</Note><div className="mt-5"><Button href={DESP_VAE_REQUEST_URL} variant="orange">Faire étudier mon parcours</Button></div></section>
         <Info title="Pourquoi suivre cette VAE chez Intégrale Academy" items={why}/>
       </>}
       references={<DespOfficialReferences course="desp-vae" conditions={afterValidation} note="Le titre DESP, l’agrément personnel du dirigeant et l’autorisation d’exercice de l’entreprise sont trois éléments distincts."
@@ -252,8 +254,8 @@ export default async function DespVaePage(){
     <div id="faq-desp-vae"><FaqDirectoryLink embedded theme="orange" /></div>
     <TrainingReferenceContact schoolStyle
       description={<><p className="font-bold">Cassandre MENARD, Responsable commerciale, vous accompagne dans votre choix</p><p>Elle étudie votre expérience, vous aide à choisir entre le DESP initial et la VAE et vous présente les modalités d’accompagnement et de financement.</p></>}
-      href="/contact?formation=desp-vae&objet=rendez-vous"
-      additionalActions={<><VaeEligibilityModal label="Tester mon éligibilité"/><Button href="/contact?formation=desp-vae" variant="orange">Recevoir un devis VAE</Button></>}
+      href={DESP_VAE_REQUEST_URL}
+      additionalActions={<><VaeEligibilityModal label="Tester mon éligibilité"/><Button href={DESP_VAE_REQUEST_URL} variant="orange">Recevoir un devis VAE</Button></>}
     />
     <TrainingReferenceMobileBar href="#eligibilite" label="Tester mon éligibilité" />
   </TrainingReferencePage>

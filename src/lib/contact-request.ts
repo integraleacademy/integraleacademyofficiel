@@ -52,3 +52,6 @@ export function informationRequestHref(params: SearchParams = {}): string {
   }
   return target.pathname + target.search;
 }
+
+// Une demande VAE concerne le parcours individuel, sans réservation de session.
+export const DESP_VAE_REQUEST_URL = informationRequestHref({ formation: 'desp-vae' });

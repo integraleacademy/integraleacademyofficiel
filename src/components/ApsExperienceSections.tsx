@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { TrainingActionLink } from './TrainingActionLink';
 import { ApsElearningPreview } from './ApsElearningPreview';
 import styles from './ApsExperience.module.css';
 
@@ -14,7 +15,7 @@ export function TrainingAdmission({ course, points, lead, action, actionLabel = 
       <span className={styles.documentIcon} aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="14" y="8" width="36" height="48" rx="5" stroke="currentColor" strokeWidth="2"/><path d="M23 21h18M23 29h12M23 40l6 6 13-14" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
       <p className={styles.kicker}>Votre entrée en formation</p>
       {lead}
-      <Link className={styles.primaryLink} href={action}>{actionLabel} <span aria-hidden="true">↗</span></Link>
+      <TrainingActionLink className={styles.primaryLink} href={action}>{actionLabel} <span aria-hidden="true">↗</span></TrainingActionLink>
       <p className={styles.small}>{note ?? 'L’autorisation préalable est nécessaire avant l’entrée en formation, sauf carte professionnelle valide.'}</p>
     </aside>
     <div className={styles.requirements}>

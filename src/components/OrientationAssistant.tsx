@@ -6,7 +6,7 @@ import { ADMISSIONS_URL, ADMISSIONS_LINK_LABEL } from '@/data/admissions';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import Link from 'next/link';
 import Image from 'next/image';
-import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
+import { DESP_VAE_REQUEST_URL, INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { NextSessionSummary } from './NextSessionSummary';
 import { nextSessionForLocation, sessionMatchesLocation } from '@/lib/session-location-filter';
 import { planningSsiapCourse } from '@/lib/planning-ssiap';
@@ -42,6 +42,7 @@ type AssistantFormation = {
 function enrollmentHref(formation: AssistantFormation) {
   if (['bts','bachelors','masteres','titres-professionnels','parcoursalternance'].includes(formation.key)) return ADMISSIONS_URL;
   if (formation.key === 'ssiap-2' || formation.key === 'ssiap-3') return `${formation.infoUrl}#dates-tarifs`;
+  if (formation.key === 'desp-vae') return DESP_VAE_REQUEST_URL;
   return INFORMATION_REQUEST_URL;
 }
 
@@ -60,7 +61,7 @@ const formations: AssistantFormation[] = [
 
 // Contextual choices for the course heroes; the home assistant keeps its existing menu.
 const contextualFormations: AssistantFormation[] = [
-  { key: 'desp-vae', label: 'Dirigeant d’entreprise de sécurité privée par la VAE', artwork: '/images/planning-metiers/dirigeant.webp', infoUrl: '/vaedirigeant', rdvUrl: '/contact?formation=desp-vae&type=rdv', homeTitle: 'DESP par la VAE', homeSubtitle: 'Expérience · accompagnement' },
+  { key: 'desp-vae', label: 'Dirigeant d’entreprise de sécurité privée par la VAE', artwork: '/images/planning-metiers/dirigeant.webp', infoUrl: '/vaedirigeant', rdvUrl: DESP_VAE_REQUEST_URL, homeTitle: 'DESP par la VAE', homeSubtitle: 'Expérience · accompagnement' },
   { key: 'sst', label: 'Sauveteur secouriste du travail (SST)', artwork: '/images/formation-scenes-manuel/sst-pedagogie.webp', infoUrl: '/formations-securite/sst', rdvUrl: '/contact?formation=sst&type=rdv', homeTitle: 'Secourisme au travail', homeSubtitle: 'SST' },
   { key: 'ssiap-1', label: 'Agent de sécurité incendie (SSIAP 1)', artwork: '/images/ssiap-1/manuel/recyclage.webp', infoUrl: '/formations-securite/ssiap-1', rdvUrl: '/contact?formation=ssiap-1&type=rdv', homeTitle: 'SSIAP 1', homeSubtitle: 'Agent' },
   { key: 'ssiap-2', label: 'Chef d’équipe de sécurité incendie (SSIAP 2)', artwork: '/images/planning-metiers/ssiap.webp', infoUrl: '/formations-securite/ssiap-2', rdvUrl: '/contact?formation=ssiap-2&type=rdv', homeTitle: 'SSIAP 2', homeSubtitle: 'Chef d’équipe' },

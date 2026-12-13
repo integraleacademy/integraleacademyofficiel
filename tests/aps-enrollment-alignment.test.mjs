@@ -78,7 +78,8 @@ test('le parcours reprend précisément les cinq étapes du support commercial',
   const sharedContact = readFileSync(new URL('../src/components/EnrollmentContact.tsx', import.meta.url), 'utf8');
   assert.match(enrollmentSection, /<EnrollmentContact\s*\/>/);
   assert.match(sharedContact, /href=\{contactInfo.phoneHref\}>Appeler le <bdi className="whitespace-nowrap">\{contactInfo.phone\}<\/bdi>/);
-  assert.match(sharedContact, /href=\{INFORMATION_REQUEST_URL\}>réservez un RDV en cliquant ici/);
+  assert.match(sharedContact, /requestHref\s*=\s*INFORMATION_REQUEST_URL/);
+  assert.match(sharedContact, /href=\{requestHref\}>réservez un RDV en cliquant ici/);
   assert.ok(enrollmentSection.includes('CPF ou France Travail ? Anticipez votre Identité Numérique.'));
   const firstSteps = apsPage.slice(apsPage.indexOf('const enrollmentSteps = ['), apsPage.indexOf("['03', 'Créez votre Identité Numérique'"));
   const intro = enrollmentSection.slice(0, enrollmentSection.indexOf('</header>'));
