@@ -51,9 +51,6 @@ export default async function Home() {
               <h1 id="home-hero-title" tabIndex={-1} data-home-hero-item>Votre futur métier mérite une formation <em>à la hauteur</em></h1>
               <div className={heroStyles.heroLocation} data-home-hero-item>
                 <nav className={heroStyles.heroCentres} aria-label="Nos centres de formation">
-                  <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.7" />
-                  </svg>
                   {locations.map(centre => (
                     <a key={centre.id} href={`#centre-${centre.planningKey}`}>{centre.shortName}</a>
                   ))}
