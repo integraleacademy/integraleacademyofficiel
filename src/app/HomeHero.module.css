@@ -48,7 +48,7 @@
 }
 .heroCentres a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 .heroCopy h1 {
-  position: relative; margin: clamp(1.125rem, 2vw, 2rem) 0 0;
+  position: relative; margin: .75rem 0 0;
   font-size: clamp(2rem, 8.7vw, 4.5rem); font-weight: 850;
   letter-spacing: -.055em; line-height: 1.035; text-wrap: balance;
 }
@@ -78,7 +78,7 @@
   100% { transform: scale(1); }
 }
 .heroCopy > p {
-  max-width: 53ch; margin: clamp(1.125rem, 2.4svh, 1.75rem) 0 0;
+  max-width: 53ch; margin: clamp(1.8rem, 3.8svh, 2.75rem) 0 0;
   color: #47515c; font-size: clamp(1rem, 1.22vw, 1.2rem); line-height: 1.58;
 }
 .heroCopy > p strong {
@@ -114,6 +114,9 @@
 .hero button:focus-visible, .hero a:focus-visible { outline: 2px solid rgb(var(--accent-strong)); outline-offset: 3px; }
 
 @media (min-width: 1024px) {
+  /* CatalogueHero also uses heroCopy, but only the homepage has the centre links. */
+  .hero .heroCopy h1 { margin-top: clamp(1.125rem, 2vw, 2rem); }
+  .hero .heroCopy > p { margin-top: clamp(1.125rem, 2.4svh, 1.75rem); }
   .heroComposition { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(2.25rem, 4vw, 4.75rem); }
   .heroCopy h1 { font-size: clamp(2.875rem, min(10cqw, 8.6svh), 5.25rem); }
 }
@@ -121,7 +124,8 @@
   .hero { padding-block: .85rem 2rem; }
   .heroCopy h1 { margin-top: .5rem; }
   .heroLocation > a { gap: .25rem; font-size: .8125rem; }
-  .heroCopy > p { margin-top: 1rem; }
+  .heroCopy > p { margin-top: 1.5rem; }
+  .hero .heroCopy > p { margin-top: 1rem; }
   .heroComposition { gap: .9rem; }
 }
 @media (max-width: 700px) {
