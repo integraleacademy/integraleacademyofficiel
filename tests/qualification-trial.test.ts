@@ -35,9 +35,11 @@ test('seul le domaine TEST intercepte le formulaire et seuls les paramètres de 
 test('toutes les branches CPF, France Travail, CNAPS et secourisme conservent leurs questions', () => {
   for (const formation of Object.keys(courses)) for (const cpf_consulte of ['OUI', 'NON']) for (const france_travail of ['OUI', 'NON']) {
     const steps = stepsFor({ formation, cpf_consulte, france_travail });
+    assert.deepEqual(steps[0].fields, ['nom', 'prenom', 'mail', 'mail_confirm', 'telephone']);
+    assert.deepEqual([...new Set(steps.map(step => step.group))], formation === 'DESP_VAE' ? [0, 1, 4] : [0, 1, 2, 3, 4]);
     assert.deepEqual(steps.flatMap(step => step.fields), [
-      'formation', ...(formation === 'DESP_VAE' ? [] : ['centre', 'dates']),
       'nom', 'prenom', 'mail', 'mail_confirm', 'telephone',
+      'formation', ...(formation === 'DESP_VAE' ? [] : ['centre', 'dates']),
       'cpf_consulte', ...(cpf_consulte === 'OUI' ? ['cpf_montant'] : []),
       'france_travail', france_travail === 'OUI' ? 'ft_refus_ok' : 'financement_perso', 'identite_numerique',
       ...(['A3P', 'APS'].includes(formation) ? ['cnaps_ok', 'garde_vue', 'titre_sejour'] : []),
@@ -117,6 +119,6 @@ test('un changement de formation ne mélange pas les questions spécifiques des 
   record(visits, { ...event, seq: 4, field: 'garde_vue' }, 4);
   const vtc = totals(visits, 5, 'VTC');
   assert.equal(vtc.opened, 1);
-  assert.deepEqual(vtc.rows.filter(row => row.views).map(row => row.field), ['centre', 'mail']);
+  assert.deepEqual(vtc.rows.filter(row => row.views).map(row => row.field), ['mail', 'centre']);
   assert.equal(totals(visits, 5, 'A3P').opened, 0);
 });

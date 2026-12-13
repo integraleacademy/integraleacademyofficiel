@@ -6,7 +6,7 @@ import { initialSelection, type Preset } from '@/lib/qualification/model';
 import { listSessions } from '@/lib/training-data';
 import { QualificationForm } from './QualificationForm';
 
-export const metadata = { title: 'Ma demande de formation', robots: { index: false, follow: false }, referrer: 'no-referrer' };
+export const metadata = { title: 'Parlez-nous de votre projet de formation', robots: { index: false, follow: false }, referrer: 'no-referrer' };
 
 export default async function TrialPage({ searchParams }: { searchParams: Promise<Preset> }) {
   if (!testOrigin((await headers()).get('host'))) notFound();

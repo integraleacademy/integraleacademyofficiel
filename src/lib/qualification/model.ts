@@ -19,14 +19,14 @@ export type DateChoice = {
 export type Preset = { formation?: string; session?: string; periode?: string; formule?: string };
 
 export const questions = {
-  formation: 'Formation choisie',
-  centre: 'Lieu de formation',
-  dates: 'Session ou date d’examen',
   nom: 'Nom',
   prenom: 'Prénom',
   mail: 'Adresse e-mail',
   mail_confirm: 'Confirmation de l’adresse e-mail',
   telephone: 'Numéro de téléphone',
+  formation: 'Formation choisie',
+  centre: 'Lieu de formation',
+  dates: 'Session ou date d’examen',
   cpf_consulte: 'Consultation du CPF',
   cpf_montant: 'Montant disponible sur le CPF',
   france_travail: 'Demande de financement à France Travail',
@@ -44,7 +44,7 @@ export type Field = keyof typeof questions;
 export const courseFields: readonly Field[] = ['centre', 'dates', 'ssiap_secourisme_valide', 'cnaps_ok', 'garde_vue', 'titre_sejour'];
 export type Answers = Partial<Record<Field, string>>;
 export const isField = (key: unknown): key is Field => typeof key === 'string' && Object.hasOwn(questions, key);
-export const groups = ['Formation', 'Coordonnées', 'Financement', 'Profil et devis', 'Vérification'];
+export const groups = ['Contact', 'Formation', 'Centre', 'Dates', 'Financement'];
 
 export const prompts: Partial<Record<Field, string>> = {
   cpf_consulte: 'Avez-vous consulté votre compte personnel de formation (CPF) ?',
@@ -64,30 +64,28 @@ export function stepsFor(a: Answers): Step[] {
   function add(group: number, key: Field, title = prompts[key] || questions[key], extra: Field[] = []) {
     steps.push({ group, key, title, fields: [key, ...extra] });
   }
-  add(0, 'formation', 'Quelle formation vous intéresse ?');
+  add(0, 'nom', 'Informations générales', ['prenom', 'mail', 'mail_confirm', 'telephone']);
+  add(1, 'formation', 'Formation souhaitée');
   if (a.formation !== 'DESP_VAE') {
-    add(0, 'centre', 'Où souhaitez-vous vous former ?');
-    add(0, 'dates', a.formation === 'VTC' ? 'Quel examen théorique visez-vous ?' : 'Quelle session vous convient ?');
+    add(2, 'centre', 'Où souhaitez-vous vous former ?');
+    add(3, 'dates', a.formation === 'VTC' ? 'Quel examen théorique visez-vous ?' : 'Dates de formation souhaitées');
   }
-  add(1, 'nom', 'Comment vous appelez-vous ?', ['prenom']);
-  add(1, 'mail', 'Quelle est votre adresse e-mail ?', ['mail_confirm']);
-  add(1, 'telephone', 'À quel numéro pouvons-nous vous joindre ?');
-  add(2, 'cpf_consulte');
-  if (a.cpf_consulte === 'OUI') add(2, 'cpf_montant', 'Quel montant est disponible sur votre CPF ?');
-  add(2, 'france_travail');
-  add(2, a.france_travail === 'OUI' ? 'ft_refus_ok' : 'financement_perso');
-  add(2, 'identite_numerique');
+  add(4, 'cpf_consulte');
+  if (a.cpf_consulte === 'OUI') add(4, 'cpf_montant', 'Quel montant est disponible sur votre CPF ?');
+  add(4, 'france_travail');
+  add(4, a.france_travail === 'OUI' ? 'ft_refus_ok' : 'financement_perso');
+  add(4, 'identite_numerique');
   if (a.formation === 'A3P' || a.formation === 'APS') {
-    add(3, 'cnaps_ok');
-    add(3, 'garde_vue');
-    add(3, 'titre_sejour');
+    add(4, 'cnaps_ok');
+    add(4, 'garde_vue');
+    add(4, 'titre_sejour');
   }
   if (a.formation === 'SSIAP' || a.formation === 'SSIAP3') {
-    add(3, 'ssiap_secourisme_valide', a.formation === 'SSIAP3'
+    add(4, 'ssiap_secourisme_valide', a.formation === 'SSIAP3'
       ? 'Avez-vous un PSC de moins de deux ans, un SST ou un PSE 1 en cours de validité ?'
       : 'Avez-vous un certificat SST ou PSC1 de moins de deux ans ?');
   }
-  add(3, 'souhaite_devis');
+  add(4, 'souhaite_devis');
   add(4, 'accord_transmission', 'Tout est correct ?');
   return steps;
 }
