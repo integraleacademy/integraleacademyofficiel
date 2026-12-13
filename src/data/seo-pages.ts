@@ -71,12 +71,6 @@ export const seoPages: Record<string, SeoPage> = {
     description: 'Formez-vous à la protection rapprochée avec le parcours A3P à Puget-sur-Argens : 328 heures hors examen, mises en situation, prérequis et financements.',
     label: 'Formation A3P', parent: '/formations-securite',
   },
-  '/formations-securite/cpsp': {
-    title: 'Formation CPSP – Chef de poste sécurité privée',
-    description: 'Découvrez la formation chef de poste en sécurité privée à Puget-sur-Argens : coordination d’équipe, consignes, suivi des prestations et encadrement de proximité.',
-    label: 'Formation CPSP', parent: '/formations-securite',
-    courseName: 'Formation CPSP – Chef de poste en sécurité privée',
-  },
   '/formations-securite/ssiap': {
     title: 'Formations SSIAP – Sécurité incendie',
     description: 'Choisissez votre parcours SSIAP à Puget-sur-Argens : SSIAP 1, 2 ou 3, recyclage et remise à niveau. Découvrez les métiers, prérequis et modalités.',

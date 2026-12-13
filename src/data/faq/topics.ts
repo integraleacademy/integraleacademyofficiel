@@ -11,7 +11,6 @@ export const faqTopics = [
   { id: 'parcours-alternance', label: 'Parcours sécurité en alternance', family: 'Sécurité', path: '/parcoursalternance' },
   { id: 'aps', label: 'APS · Agent de sécurité privée', family: 'Sécurité', path: '/formations-securite/aps' },
   { id: 'a3p', label: 'A3P · Protection rapprochée', family: 'Sécurité', path: '/formations-securite/a3p-apr' },
-  { id: 'cpsp', label: 'CPSP · Chef de poste en sécurité privée', family: 'Sécurité', path: '/formations-securite/cpsp' },
   { id: 'desp', label: 'DESP · Choisir son parcours', family: 'Sécurité', path: '/despvaeouinitial' },
   { id: 'desp-initial', label: 'DESP · Formation initiale', family: 'Sécurité', path: '/dirigeant' },
   { id: 'desp-vae', label: 'DESP · VAE', family: 'Sécurité', path: '/vaedirigeant' },

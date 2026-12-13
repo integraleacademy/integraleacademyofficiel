@@ -40,7 +40,13 @@ export function daysUntilParis(value: string | Date, referenceDate = new Date())
   return Math.ceil((toUtcMidnight(parisDateKey(new Date(value))) - toUtcMidnight(parisDateKey(referenceDate))) / 86400000);
 }
 
+// Les anciennes sessions restent disponibles dans l’administration uniquement.
+export function isWithdrawnTraining(slug?: string | null) {
+  return slug?.trim().toLowerCase() === 'cpsp';
+}
+
 export function isPublicUpcomingSession(session: PublicSessionLike) {
+  if (isWithdrawnTraining(session?.training?.slug)) return false;
   if (!session?.training?.isActive || session.status === 'HIDDEN' || !isPublishedCampus(session) || !session.startDate) return false;
   return parisDateKey(new Date(session.startDate)) >= parisDateKey();
 }

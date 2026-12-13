@@ -19,10 +19,10 @@ export const coreTrainingNavigation: TrainingMenuFamily[] = [
     label: 'Métiers de la sécurité', href: '/#formations-securite', icon: 'security', description: 'Surveillance, protection, incendie et secours',
     courses: [
       { label: 'APS – Agent de prévention et de sécurité', shortLabel: 'Agent de sécurité (APS)', href: '/formations-securite/aps' },
-      { label: 'A3P – Agent de protection physique des personnes', shortLabel: 'protection rapprochée (A3P)', href: '/formations-securite/a3p-apr' },
-      { label: 'DESP – Dirigeant d’entreprise de sécurité privée', shortLabel: 'direction (DESP)', href: '/despvaeouinitial' },
-      { label: 'SSIAP – Sécurité incendie', shortLabel: 'sécurité incendie (SSIAP)', href: '/formations-securite/ssiap' },
-      { label: 'SST – Sauveteur secouriste du travail', shortLabel: 'secourisme (SST)', href: '/formations-securite/sst' },
+      { label: 'A3P – Agent de protection physique des personnes', shortLabel: 'Protection rapprochée (A3P)', href: '/formations-securite/a3p-apr' },
+      { label: 'DESP – Dirigeant d’entreprise de sécurité privée', shortLabel: 'Direction (DESP)', href: '/despvaeouinitial' },
+      { label: 'SSIAP – Sécurité incendie', shortLabel: 'Sécurité incendie (SSIAP)', href: '/formations-securite/ssiap' },
+      { label: 'SST – Sauveteur secouriste du travail', shortLabel: 'Secourisme (SST)', href: '/formations-securite/sst' },
       { label: 'Parcours sécurité en alternance', href: '/parcoursalternance' },
     ],
   },
@@ -30,7 +30,7 @@ export const coreTrainingNavigation: TrainingMenuFamily[] = [
     label: 'BTS en alternance', href: '/#bts', icon: 'bts', description: 'Sept spécialités pour préparer un Bac +2',
     courses: btsHighlights.map(course => ({
       label: `${course.shortTitle} – ${course.title}`,
-      shortLabel: `${course.category.toLowerCase()} (${course.shortTitle.replace('BTS ', '')})`,
+      shortLabel: `${course.category} (${course.shortTitle.replace('BTS ', '')})`,
       href: course.slug,
     })),
   },

@@ -81,7 +81,6 @@ export default async function Home() {
             <SecurityTrainingGrid items={securityHighlights} />
             <div className={carouselStyles.footer}>
               <div className={carouselStyles.actions}>
-                <Link href="/formations-securite/cpsp" className={carouselStyles.secondary}>Chef de poste en sécurité privée (CPSP) <span aria-hidden="true">→</span></Link>
                 <Link href="/parcoursalternance" className={carouselStyles.secondary}>Parcours sécurité en alternance <span aria-hidden="true">→</span></Link>
                 <SecurityTrainingComparisonModal items={securityHighlights} className={carouselStyles.secondary} />
                 <Link href="/planning" className={carouselStyles.secondary}>Voir le planning <span aria-hidden="true">→</span></Link>

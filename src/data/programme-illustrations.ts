@@ -128,12 +128,6 @@ export const programmeIllustrations = {
     scene('ssiap-3/etude-plans', 'Une cheffe de service étudie un plan de bâtiment.'),
     scene('ssiap-3/budget-maintenance', 'Le service de sécurité prépare un dossier de maintenance.'),
   ],
-  'cpsp': [
-    scene('bts/mos-unifie-2026/manager', 'Un chef de poste et les agents de son équipe se réunissent sur le site.'),
-    scene('formation-scenes-manuel/aps-pc-pedagogique', 'Des agents étudient l’organisation du poste de sécurité.'),
-    scene('a3p/manuel/briefing', 'Une équipe fait le point lors d’un briefing de service.'),
-    scene('ssiap-2/compte-rendu', 'Un responsable transmet à sa hiérarchie un compte rendu de service.'),
-  ],
 } as const;
 
 const common = {
@@ -210,5 +204,4 @@ export const btsProgrammeIllustrations = {
 export const programmeOverviews = {
   a3p: scene('programmes-metiers/a3p/apercu', 'Une formatrice et quatre stagiaires en protection des personnes préparent un exercice dans une salle claire ouverte sur le campus.'),
   sst: scene('programmes-metiers/sst/apercu', 'Une formatrice accueille des salariés devant les mannequins et le matériel pédagogique de la formation SST.'),
-  cpsp: scene('programmes-metiers/cpsp/apercu', 'Une cheffe de poste rejoint une équipe en tenue professionnelle à l’entrée d’un poste de sécurité lumineux.'),
 };

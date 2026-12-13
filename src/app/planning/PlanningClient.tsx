@@ -103,7 +103,6 @@ const formationFilters: (PlanningFormationOption & {
     },
   },
   { key: 'poei', label: 'POEI sécurité privée', category: 'security', accent: 'green', slugs: ['poei'] },
-  { key: 'cpsp', label: 'Chef de poste', category: 'security', accent: 'blue', slugs: ['cpsp'] },
   { key: 'sst', label: 'SST', category: 'security', accent: 'green', slugs: ['sst'] },
   { key: 'parcoursalternance', label: 'Parcours sécurité en alternance', category: 'alternance', accent: 'blue', slugs: ['parcoursalternance'] },
   { key: 'bts', label: 'BTS', category: 'alternance', accent: 'violet', slugs: scheduledIntakes.filter(intake => intake.training.category === 'bts').map(intake => intake.training.slug) },
