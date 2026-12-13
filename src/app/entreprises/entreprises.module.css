@@ -252,6 +252,7 @@
 .coverLink { display: block; width: min(100%, 22rem); margin-inline: auto; }
 .coverLink img { display: block; width: 100%; height: auto; border-radius: .65rem; box-shadow: 0 15px 35px #18283d21; }
 .brochureText p { max-width: 50ch; margin: 1rem 0 1.5rem; }
+.brochureActions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.6rem; }
 .contactsSection { background: var(--cream); }
 .contactsSection .kicker { margin-bottom: .75rem; }
 .contactsGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
@@ -351,6 +352,7 @@
   .contactDetails { margin: 1rem 0; }
   .contactFooter { gap: .7rem; }
   .brochurePanel { grid-template-columns: 1fr; gap: 1.8rem; }
+  .brochureActions { justify-content: center; }
   .coverLink { max-width: 14rem; }
   .expertiseStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; }
   .expertiseStrip div:last-child { grid-column: 1 / -1; }

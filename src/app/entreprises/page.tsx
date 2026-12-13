@@ -428,8 +428,13 @@ export default function EntreprisesPage() {
         </a>
         <div className={styles.brochureText}>
           <h2 id="brochure-title">La brochure <em>entreprises</em></h2>
-          <p>Retrouvez les programmes, les calendriers et les simulations de coût des trois dispositifs dans un PDF de 20 pages. Remplissez le formulaire pour recevoir la brochure.</p>
-          <a href={INFORMATION_REQUEST_URL} target="_blank" rel="noopener noreferrer" className={styles.primaryButton} data-academy-action="brochure">Recevoir la brochure <Icon name="document" /><span className="sr-only"> (nouvel onglet)</span></a>
+          <p>Retrouvez les programmes, les calendriers et les simulations de coût des trois dispositifs dans un PDF de 20 pages.</p>
+          <div className={styles.brochureActions}>
+            <a href={INFORMATION_REQUEST_URL} target="_blank" rel="noopener noreferrer" className={styles.primaryButton} data-academy-action="brochure">Recevoir la brochure <Icon name="document" /><span className="sr-only"> (formulaire, nouvel onglet)</span></a>
+            <a className={styles.textLink} href={`mailto:${commercial.email}?subject=Brochure%20entreprises%20Int%C3%A9grale%20Academy`}>
+              <Icon name="email" />Écrire à Cassandre<span className="sr-only"> au sujet de la brochure entreprises</span>
+            </a>
+          </div>
         </div>
       </div>
     </aside>
@@ -442,7 +447,7 @@ export default function EntreprisesPage() {
             <h2 id="contacts-title">Parlons de <em>votre recrutement</em></h2>
             <p>Premier échange gratuit et sans engagement.</p>
           </div>
-          <TrainingActionLink href={INFORMATION_REQUEST_URL} className={styles.primaryButton}>Décrire mon besoin <Icon name="arrow" /></TrainingActionLink>
+          <TrainingActionLink href={INFORMATION_REQUEST_URL} className={styles.primaryButton}>Demande de formation <Icon name="arrow" /></TrainingActionLink>
         </div>
         <div className={styles.contactsGrid}>
           {contacts.map(contact => (
