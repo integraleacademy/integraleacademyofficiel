@@ -11,7 +11,7 @@ const relatedCourses: Record<string, { href: string; label: string } | undefined
   mos: { href: '/#bachelors', label: 'Explorer nos Bachelors en sécurité' },
 };
 
-export function CourseBrochureCard({ course, related, btsCode }: { course: string; btsCode?: Lowercase<BtsCode>; related?: { href: string; label: string } }) {
+export function CourseBrochureCard({ course, related, btsCode, requestHref = INFORMATION_REQUEST_URL }: { course: string; requestHref?: string; btsCode?: Lowercase<BtsCode>; related?: { href: string; label: string } }) {
   const brochure = courseBrochures[course];
   if (!brochure) return null;
   const relatedCourse = related ?? relatedCourses[course];
@@ -34,7 +34,7 @@ export function CourseBrochureCard({ course, related, btsCode }: { course: strin
               {icon} {brochure.referenceUrl ? 'Consulter le référentiel' : 'Ouvrir la brochure PDF'}<span className="sr-only"> (nouvel onglet)</span>
             </a>
           ) : (
-            <a href={INFORMATION_REQUEST_URL} target="_blank" rel="noopener noreferrer" className={styles.button} data-academy-action="brochure">
+            <a href={requestHref} target="_blank" rel="noopener noreferrer" className={styles.button} data-academy-action="brochure">
               {icon} Recevoir la brochure<span className="sr-only"> (formulaire dans un nouvel onglet)</span>
             </a>
           )}

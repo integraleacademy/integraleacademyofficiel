@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import postcss from 'postcss';
 
 const globals = readFileSync('src/app/globals.css', 'utf8');
 const layout = readFileSync('src/app/layout.tsx', 'utf8');
@@ -14,9 +15,27 @@ const contactCta = readFileSync('src/components/GlobalContactCTA.tsx', 'utf8');
 const homeCss = readFileSync('src/app/home.module.css', 'utf8');
 const vtcCss = readFileSync('src/app/vtc/vtc.module.css', 'utf8');
 
+// Chercher les propriétés sur le bon sélecteur, sans imposer l’ordre des déclarations.
+function rule(css, selector, media = '') {
+  const values = {};
+  postcss.parse(css).walkRules(block => {
+    if (!block.selectors.includes(selector)) return;
+    if ((block.parent.name === 'media' ? block.parent.params : '') !== media) return;
+    block.walkDecls(declaration => { values[declaration.prop] = declaration.value; });
+  });
+  return values;
+}
+
 test('les conteneurs mobiles utilisent toute la largeur utile sans débordement horizontal', () => {
-  assert.match(globals, /body \{[^}]*overflow-x: hidden;[^}]*overflow-x: clip;/);
-  assert.match(globals, /@media \(max-width: 640px\) \{[\s\S]*?width: min\(100% - 24px, 1320px\);[\s\S]*?padding-left: 0;[\s\S]*?padding-right: 0;/);
+  assert.equal(rule(globals, 'body')['overflow-x'], 'clip');
+  const root = rule(globals, ':root');
+  assert.match(root['--site-content-width'], /min\(100%,.*-\s*2\s*\*\s*var\(--site-gutter\)/);
+  assert.match(rule(globals, ':root', '(max-width: 900px)')['--site-gutter'], /^clamp\(20px,\s*4vw,\s*40px\)$/);
+  for (const selector of ['.page-container', '.content-container', '.section-inner']) {
+    const container = rule(globals, selector);
+    assert.equal(container.width, 'var(--site-content-width)', selector);
+    for (const prop of ['padding-left', 'padding-right', 'min-width']) assert.equal(container[prop], '0', selector);
+  }
 });
 
 test('une seule barre mobile est affichée selon le gabarit de page', () => {
@@ -60,10 +79,17 @@ test('les barres propres aux pages respectent aussi la zone sûre des téléphon
 });
 
 test('le header et son menu restent compacts et lisibles sur téléphone', () => {
-  assert.match(header, /h-\[44px\] w-\[46px\]/);
+  const root = rule(globals, ':root');
+  assert.equal(root['--site-header-logo-height'], '44px');
+  assert.ok(root['--site-header-height'].includes('var(--site-header-logo-height)'));
+  assert.ok(header.includes('h-[var(--site-header-logo-height)]'));
+  assert.ok(header.includes('w-[calc(var(--site-header-logo-height)*1.05)]'));
   assert.match(header, /text-\[11px\]/);
   assert.match(mobileMenu, /text-academy-ink/);
-  assert.match(mobileMenu, /max-h-\[calc\(100dvh-5rem\)\]/);
+  assert.ok(mobileMenu.includes('max-h-[calc(100dvh-var(--site-header-height)-1.5rem)]'));
+  assert.match(mobileMenu, /overflow-y-auto/);
+  assert.match(mobileMenu, /aria-expanded=\{isOpen\}/);
+  assert.match(mobileMenu, /min-h-11/);
   assert.match(mobileMenu, /overscroll-contain/);
 });
 
@@ -81,9 +107,17 @@ test('les éléments flottants ne se recouvrent plus et restent dans le viewport
 });
 
 test('les composants denses se réorganisent pour les petites largeurs', () => {
-  assert.match(assistant, /grid grid-cols-2 gap-2\.5 xl:grid-cols-5/);
-  assert.match(assistant, /last:col-span-2/);
-  assert.match(contactCta, /grid h-full w-full place-items-center/);
+  const panel = readFileSync('src/components/OrientationAssistant.module.css', 'utf8');
+  const contact = readFileSync('src/components/GlobalContactCTA.module.css', 'utf8');
+  assert.ok(assistant.includes('styles.formationList'));
+  assert.match(rule(panel, '.formationList')['grid-template-columns'], /^repeat\(2,/);
+  assert.match(rule(panel, '.formationList', '(max-width: 700px)')['grid-template-columns'], /^minmax\(0,\s*1fr\)$/);
+  assert.equal(rule(panel, '.actions', '(max-width: 700px)')['flex-direction'], 'column');
+  assert.equal(rule(panel, '.session', '(max-width: 380px)')['grid-template-columns'], '1fr');
+  for (const label of ['shortLabel', 'longLabel']) assert.ok(contactCta.includes('styles.' + label));
+  assert.equal(rule(contact, '.primaryButton .shortLabel', '(max-width: 640px)').display, 'inline');
+  assert.equal(rule(contact, '.primaryButton .longLabel', '(max-width: 640px)').display, 'none');
+  assert.equal(rule(contact, '.primaryButton .shortLabel', '(min-width: 641px)').display, 'none');
   assert.match(homeCss, /font-size:clamp\(2\.35rem,12vw,47px\)/);
   assert.match(homeCss, /@media\(max-width:420px\)\{\.heroActions\{grid-template-columns:1fr\}/);
   assert.match(vtcCss, /font-size:clamp\(2\.45rem,12vw,47px\)/);

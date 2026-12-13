@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { createRequire } from 'node:module';
+import { text } from 'node:stream/consumers';
+import React from 'react';
+import { prerenderToNodeStream } from 'react-dom/static';
+import 'tsx/cjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -10,12 +15,40 @@ const responsive = read('src/components/ResponsiveSectionLinks.tsx');
 const responsiveStyles = read('src/components/ResponsiveSectionLinks.module.css');
 const btsPage = read('src/components/BtsReferencePage.tsx');
 
-const pages = {
-  a3p: read('src/components/A3pReferencePage.tsx'),
-  vtc: read('src/app/vtc/page.tsx'),
-  despInitial: read('src/app/formations-securite/desp-initial/page.tsx'),
-  despVae: read('src/app/formations-securite/desp-vae/page.tsx'),
-};
+// Rendu serveur hors ligne. Les pages, sections et liens restent les vrais composants.
+// Ces doublures remplacent les ressources de Next et les lectures de données externes.
+const require = createRequire(import.meta.url);
+globalThis.React = React;
+require.extensions['.css'] = module => { module.exports = {}; };
+require.extensions['.webp'] = module => { module.exports = { src: '/image.webp', width: 800, height: 600 }; };
+for (const [file, method] of [
+  ['../src/lib/training-data.ts', 'listPublicSessions'],
+  ['../src/lib/planning-sessions.ts', 'loadPlanningSessions'],
+  ['../src/lib/google-reviews-data.ts', 'listPublicGoogleReviews'],
+]) {
+  const id = require.resolve(file);
+  require.cache[id] = { id, filename: id, loaded: true, exports: { [method]: async () => [] } };
+}
+
+const courses = [
+  ['A3P', 'TFP A3P', 'green', require('../src/components/A3pReferencePage.tsx').A3pReferencePage],
+  ['VTC', 'Chauffeur VTC', 'violet', require('../src/app/vtc/page.tsx').default],
+  ['DESP_INIT', 'DESP initial', 'orange', require('../src/app/formations-securite/desp-initial/page.tsx').default],
+  ['DESP_VAE', 'DESP en VAE', 'orange', require('../src/app/formations-securite/desp-vae/page.tsx').default],
+];
+
+const pages = [];
+for (const [code, title, theme, Page] of courses) {
+  const { prelude } = await prerenderToNodeStream(React.createElement(Page, { sessions: [] }), {
+    onError(error) { throw error; },
+  });
+  const html = await text(prelude);
+  const menu = html.match(/<nav\b[^>]*aria-label="Sommaire de la formation [^"]+"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+  const links = [...html.matchAll(/<a\b([^>]*?)>([\s\S]*?)<\/a>/g)].map(([, attrs, body]) => ({
+    attrs, href: attrs.match(/\bhref="([^"]+)"/)?.[1], label: body.replace(/<[^>]+>/g, '').trim(),
+  }));
+  pages.push({ code, title, theme, html, menu, links });
+}
 
 test('le nouveau sommaire reprend le comportement lisible et fixe de la page APS', () => {
   assert.match(navigation, /^'use client';/);
@@ -48,23 +81,24 @@ test('le nouveau sommaire reprend le comportement lisible et fixe de la page APS
 });
 
 test('A3P, VTC et les deux parcours DESP utilisent le même sommaire thématisé', () => {
-  assert.match(pages.a3p, /mark="A3P"[\s\S]*title="TFP A3P"[\s\S]*theme="green"/);
-  assert.match(pages.vtc, /mark="VTC"[\s\S]*title="Chauffeur VTC"[\s\S]*theme="violet"/);
-  assert.match(pages.despInitial, /mark="DESP"[\s\S]*title="DESP initial"[\s\S]*theme="orange"/);
-  assert.match(pages.despVae, /mark="DESP"[\s\S]*title="DESP en VAE"[\s\S]*theme="orange"/);
-
-  for (const page of Object.values(pages)) {
-    assert.match(page, /<TrainingSectionNavigation/);
-    assert.match(page, /overflow-x-clip|className=\{styles\.page\}/);
+  assert.match(read('src/components/TrainingReferenceLayout.module.css'), /\.page\s*\{[^}]*overflow-x:\s*clip/);
+  for (const { code, title, theme, html, menu } of pages) {
+    assert.ok(html.includes('data-course-theme="' + theme + '"'), code);
+    assert.ok(menu.includes('data-theme="' + theme + '"'), code);
+    assert.ok(menu.includes('aria-label="Sommaire de la formation ' + title + '"'), code);
+    assert.ok(menu.includes('>' + code.split('_')[0] + '<'), code);
+    assert.ok(menu.includes('>' + title + '<'), code);
   }
 });
 
-test('les sommaires des formations courtes pointent vers des rubriques présentes', () => {
-  for (const [name, page] of Object.entries(pages)) {
-    const hrefs = [...page.matchAll(/href: '(#[^']+)'/g)].map((match) => match[1]);
-    assert.ok(hrefs.length >= 8, `${name} doit proposer au moins huit rubriques`);
-    for (const href of hrefs) {
-      assert.ok(page.includes(`id="${href.slice(1)}"`) || href === '#dates-tarifs', `${name} : cible absente ${href}`);
+test('chaque rubrique des sommaires des formations courtes a une cible unique', () => {
+  for (const { code, html, menu } of pages) {
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+    const sections = new Set([...menu.matchAll(/\shref="#([^"]+)"/g)].map(match => match[1]));
+    assert.ok(sections.size >= 8, code + ' doit proposer au moins huit rubriques');
+    assert.ok(sections.has('dates-tarifs'), code);
+    for (const id of sections) {
+      assert.equal(ids.filter(value => value === id).length, 1, code + ' — #' + id);
     }
   }
 });
@@ -81,11 +115,40 @@ test('les pages BTS utilisent le sommaire de la fiche MOS avec des ancres propre
   assert.match(btsPage, /registrationHref="#admission"/);
 });
 
-test('les boutons des formations courtes ouvrent le formulaire de demande demandé', () => {
-  for (const [name, page] of Object.entries(pages)) {
-    assert.ok(
-      page.includes("https://assistance-alw9.onrender.com/demande-informations-formations"),
-      `${name} : formulaire d’inscription incorrect`,
-    );
+function checkRequest(link, code) {
+  assert.equal(link.href, '/demande-informations-formations?formation=' + code, link.label);
+  const { crmFormDestination } = require('../src/lib/google-ad-click.ts');
+  const target = crmFormDestination(new URL(link.href, 'https://integraleacademy.com').searchParams);
+  assert.equal(target.origin + target.pathname, 'https://assistance-alw9.onrender.com/demande-informations-formations');
+  assert.equal(target.searchParams.get('formation'), code);
+}
+
+test('les boutons d’inscription ouvrent le formulaire avec la formation choisie', () => {
+  for (const { code, links } of pages) {
+    const action = code === 'DESP_VAE' ? 'Démarrer mon dossier VAE' : 'Commencer mon inscription';
+    const button = links.find(link => link.label.startsWith(action));
+    assert.ok(button, code);
+    checkRequest(button, code);
   }
+});
+
+test('les demandes DESP VAE conservent le choix VAE, sans session imposée ni détour par le contact général', () => {
+  const { links, code } = pages.find(page => page.code === 'DESP_VAE');
+  for (const label of ['Recevoir le dossier', 'Démarrer mon dossier VAE', 'Je m’inscris', 'Faire étudier mon parcours',
+    'Recevoir la brochure', 'Demander des informations', 'Recevoir les prochaines dates', 'Étudier mon financement', 'Recevoir un devis VAE',
+    'Recevoir un devis VAE personnalisé', 'Réserver un RDV téléphonique', 'réservez un RDV en cliquant ici']) {
+    const buttons = links.filter(link => link.label.startsWith(label));
+    assert.ok(buttons.length, label);
+    for (const button of buttons) {
+      checkRequest(button, code);
+      assert.match(button.attrs, /target="_blank"/);
+      assert.match(button.attrs, /rel="noopener noreferrer"/);
+    }
+  }
+  assert.equal(links.filter(link => link.label === 'Recevoir un devis VAE').length, 2);
+  assert.equal(links.filter(link => link.label.startsWith('Faire étudier mon parcours')).length, 2);
+  assert.ok(!links.some(link => link.href?.startsWith('/contact')));
+  assert.ok(links.some(link => link.href === '#eligibilite'));
+  assert.ok(links.some(link => link.href === '/despvaeouinitial'));
+  assert.ok(links.some(link => link.href?.startsWith('tel:')));
 });
