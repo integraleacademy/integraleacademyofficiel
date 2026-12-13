@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import type { ComponentProps } from 'react';
+import React, { type ComponentProps } from 'react';
 import { trainingDatesHref } from '@/lib/training-session-action';
 
 export function TrainingSessionListLink({ onClick, ...props }: Omit<ComponentProps<typeof Link>, 'href'>) {
