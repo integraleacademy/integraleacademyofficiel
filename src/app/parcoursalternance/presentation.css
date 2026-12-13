@@ -7,9 +7,9 @@
 }
 /* Restore the reference typography and spacing inside the course only. */
 .parcours-alternance,
-.parcours-alternance :where(:not([data-admission-timeline], [data-admission-timeline] *)),
-.parcours-alternance :where(:not([data-admission-timeline], [data-admission-timeline] *))::before,
-.parcours-alternance :where(:not([data-admission-timeline], [data-admission-timeline] *))::after {
+.parcours-alternance :where(:not([data-admission-timeline], [data-admission-timeline] *, [data-film], [data-film] *)),
+.parcours-alternance :where(:not([data-admission-timeline], [data-admission-timeline] *, [data-film], [data-film] *))::before,
+.parcours-alternance :where(:not([data-admission-timeline], [data-admission-timeline] *, [data-film], [data-film] *))::after {
   all: revert;
 }
 .parcours-alternance {
@@ -45,11 +45,11 @@
 .parcours-alternance * {
   box-sizing: border-box;
 }
-.parcours-alternance a {
+.parcours-alternance a:where(:not([data-film] *)) {
   color: inherit;
   text-decoration: none;
 }
-.parcours-alternance button,
+.parcours-alternance button:where(:not([data-film] *)),
 .parcours-alternance input,
 .parcours-alternance textarea,
 .parcours-alternance select {

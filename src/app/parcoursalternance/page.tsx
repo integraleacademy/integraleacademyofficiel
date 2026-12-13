@@ -1,5 +1,6 @@
 import { CourseMotto } from '@/components/FirstStep';
 import { AdmissionTimeline } from '@/components/AdmissionTimeline';
+import { CourseFilm } from '@/components/CourseFilm';
 import type { Metadata } from 'next';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { Fragment } from 'react';
@@ -127,6 +128,7 @@ export default function ParcoursSecuriteAlternance() {
           </span>
         </div>
       </div>
+      <CourseFilm film="alternance" title="Parcours sécurité en alternance" />
       <section className="section wrap" id="parcours">
         <div className="section-heading">
           <div>

@@ -14,6 +14,7 @@ const videos = {
   aps: { id: 'E3Kni6Z5xvc', duration: '30 s', credit: 'Intégrale Academy · APS' },
   a3p: { id: 'huGhqeTQ2_c', duration: '32 s', credit: 'Intégrale Academy · A3P' },
   desp: { id: 'SOWfqWXRLuw', duration: '1 min 03', credit: 'Intégrale Academy · DESP' },
+  alternance: { id: 'NuGVO7Gfzo4', duration: '1 min 04', credit: 'Intégrale Academy · CFA', poster: '/images/illustrations-2026/parcours-pratique.webp' },
   neo: { id: 'sGZbgi0unGY', duration: '1 min 14', credit: 'Néo · Sacrés Français' },
 } as const;
 
@@ -33,7 +34,7 @@ function enableSound(player: YouTubePlayer) {
 export function CourseFilm(props: Props) {
   const { film, title, description } = props;
   const [unavailable, setUnavailable] = useState<Props['film'] | null>(null);
-  if (film === 'neo' || unavailable === film) return <YouTubeCourseFilm {...props} />;
+  if (film === 'neo' || film === 'alternance' || unavailable === film) return <YouTubeCourseFilm {...props} />;
 
   const video = film === 'desp' ? '/videos/desp/initiale-ou-vae.mp4?v=2' : `/videos/${film}/presentation.mp4?v=1`;
   return <LocalCourseFilm film={film} label={film.toUpperCase()} title={title} duration={videos[film].duration}
@@ -306,11 +307,16 @@ function YouTubeCourseFilm({ film, title, titleAccent, description }: Props) {
   const soundHint = !blocked && sound === 'off' && <span className={styles.soundHint}>Vidéo sans son ? Vous pouvez l’activer ici.</span>;
   const playerStage = (
     <div ref={stage} className={portrait ? `${styles.stage} ${reportage.video}` : styles.stage}>
+      {'poster' in video && (
+        <div className={styles.poster} aria-hidden="true">
+          <Image src={video.poster} alt="" fill sizes="(max-width: 760px) 94vw, (max-width: 1520px) 46vw, 680px" />
+        </div>
+      )}
       <div ref={mount} hidden={display !== 'player'} className={styles.player} />
       {display === 'player' && blocked && <PlayWithSound onClick={() => changeSound.current?.(true)} />}
       {display !== 'player' && (
         <a className={styles.poster} href={watchUrl} target="_blank" rel="noopener noreferrer" onClick={playFromPoster} aria-label={`Lire « ${fullTitle} »`}>
-          {!portrait && <Image src={`/images/course-videos/${film}.webp`} alt="" fill sizes="(max-width: 760px) 94vw, (max-width: 1520px) 46vw, 680px" />}
+          {!portrait && !('poster' in video) && <Image src={`/images/course-videos/${film}.webp`} alt="" fill sizes="(max-width: 760px) 94vw, (max-width: 1520px) 46vw, 680px" />}
           <span className={styles.play}>{playIcon}{display === 'unavailable' ? 'Lire sur YouTube' : 'Lire la vidéo'}</span>
         </a>
       )}
