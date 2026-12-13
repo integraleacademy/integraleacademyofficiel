@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from 'react';
-import { TrainingHeroSessionCard, trainingRegistrationUrl } from '@/components/TrainingHero';
+import { informationRequestHref } from '@/lib/contact-request';
+import { TrainingHeroSessionCard } from '@/components/TrainingHero';
 import type { TrainingDatesPricingSession } from '@/components/TrainingDatesPricingSection';
 import { directorPlanningLocations, nextSessionForLocation } from '@/lib/session-location-filter';
 import { despInitialAdminData } from '@/data/despInitial';
@@ -20,7 +21,7 @@ export function DespHeroSessions({ sessions, defaultPrice, rncp }: {
   return <TrainingHeroSessionCard
     session={session} sessionCount={sessions.length} theme="orange" defaultPrice={defaultPrice}
     defaultLocation={location.defaultLocation} assistantKey="desp"
-    registrationHref={trainingRegistrationUrl}
+    registrationHref={informationRequestHref({ formation: 'desp-initial', session: session?.id ? String(session.id) : undefined })}
     overviewControls={<div className={styles.locationChoices} role="group" aria-label="Lieu de la prochaine session DESP">
       {directorPlanningLocations.map(item => <button key={item.key} type="button" aria-pressed={location.key === item.key} onClick={() => setLocation(item)}>{item.label}</button>)}
     </div>}

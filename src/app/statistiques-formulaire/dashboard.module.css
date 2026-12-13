@@ -1,0 +1,37 @@
+.board { width:min(1040px,92%); margin:0 auto; padding-top:clamp(22px,5vw,54px); }
+.intro,.tools { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.intro { justify-content:space-between; }
+.intro h1,.panel h2 { font-weight:800; letter-spacing:-.035em; line-height:1.15; }
+.intro h1 { font-size:clamp(29px,4vw,40px); }
+.intro a,.tools select,.tools button { padding:10px 15px; border-radius:12px; font-size:15px; font-weight:700; min-height:46px; }
+.intro a { background:var(--accent); }
+.tools { margin:20px auto; font-size:14px; color:var(--muted); }
+.tools button,.tools select { background:white; color:var(--ink); border:1px solid #bec9d8; }
+.tools select { padding-right:22px; font-size:16px; }
+.cards { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin:24px 0; }
+.cards div { padding:18px; border-radius:18px; background:white; }
+.cards div:last-child { background:var(--ink); color:white; }
+.cards dt { font-size:14px; font-weight:650; }
+.cards dd { font-size:32px; font-weight:800; letter-spacing:-.04em; }
+.panel { background:white; border-radius:20px; padding:clamp(16px,3vw,34px); }
+.panel h2 { font-size:clamp(22px,3vw,27px); }
+.panel p,.notes { font-size:15px; color:var(--muted); }
+.panel p { margin:10px 0 22px; }
+.panel table { width:100%; text-align:right; font-size:15px; font-variant-numeric:tabular-nums; }
+.panel th,.panel td { padding:11px 6px; border-bottom:1px solid #e8ebf0; }
+.panel th:first-child { text-align:left; width:52%; }
+.panel thead { color:var(--muted); font-size:13px; }
+.panel tbody th { font-weight:550; }
+.panel [data-hit=true] span { padding:2px 6px; border-radius:5px; background:#ffedd1; color:#843f00; font-weight:800; }
+.notes { margin:24px 0; display:grid; gap:10px; font-size:14px; }
+@media(max-width:780px) {
+  .cards { grid-template-columns:repeat(2,1fr); gap:9px; }
+  .cards div { padding:14px; }
+  .cards div:last-child { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; }
+  .panel { padding:18px 10px; }
+  .panel table,.panel thead { font-size:12px; }
+  .panel th,.panel td { padding:10px 3px; overflow-wrap:anywhere; }
+  .panel th:first-child { width:39%; }
+  .tools { gap:8px; }
+  .tools select,.tools button { padding:8px; }
+}

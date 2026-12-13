@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 import { TrainingHeroSessionCard } from '@/components/TrainingHero';
 import { DespHeroSessions } from '@/components/DespHeroSessions';
-import { DESP_VAE_REQUEST_URL } from '@/lib/contact-request';
+import { DESP_VAE_REQUEST_URL, informationRequestHref } from '@/lib/contact-request';
 import { despArtwork } from '@/data/manualIllustrations';
 
 export function DespHero({ variant, title, subtitle, stats, sessions }: {
@@ -28,7 +28,7 @@ export function DespHero({ variant, title, subtitle, stats, sessions }: {
     title={title}
     tagline={isVae ? 'Faites reconnaître votre expérience' : 'Créez, reprenez, dirigez votre entreprise'}
     description={subtitle}
-    primaryAction={{ href: isVae ? DESP_VAE_REQUEST_URL : '/contact?formation=desp-initial', label: 'Recevoir le dossier →' }}
+    primaryAction={{ href: isVae ? DESP_VAE_REQUEST_URL : informationRequestHref({ formation: 'desp-initial' }), label: 'Recevoir le dossier →' }}
     additionalAction={<Link href="/despvaeouinitial" className="self-center text-sm font-bold text-orange-200 underline decoration-orange-300/50 underline-offset-4">Comparer initial et VAE →</Link>}
   >
     {isVae ? <TrainingHeroSessionCard

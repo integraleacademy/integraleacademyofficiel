@@ -7,6 +7,8 @@ import { isUpcomingCoursePath } from '@/data/upcoming-trainings';
 import { isCertificationProjectPath } from '@/lib/certification-project-paths';
 
 import Link from 'next/link';
+import { TrainingActionLink } from './TrainingActionLink';
+import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { usePathname } from 'next/navigation';
 
 const dedicatedCoursePages = new Set([
@@ -39,10 +41,11 @@ export function GlobalMobileCTA() {
   const path = pathname.replace(/\/+$/, '');
   const isContact = path === '/contact';
   const isBtsCatalogue = path === '/bts';
-  const InformationLink = isContact || isBtsCatalogue ? 'a' : Link;
+  const direct = pathname === '/' || path === '/formations-securite' || path === '/planning';
+  const InformationLink = isContact || isBtsCatalogue ? 'a' : direct ? TrainingActionLink : Link;
   const informationAction = isBtsCatalogue
     ? { href: ADMISSIONS_URL, label: 'Candidater' }
-    : { href: isContact ? '#demande' : '/contact', label: isContact ? 'Ma demande' : 'Informations' };
+    : { href: isContact ? '#demande' : direct ? INFORMATION_REQUEST_URL : '/contact', label: isContact ? 'Ma demande' : 'Informations' };
 
   if (pathname === '/club-partenaires' || isUpcomingCoursePath(pathname) || isCertificationProjectPath(pathname) || hasDedicatedMobileCta(pathname)) {
     return null;

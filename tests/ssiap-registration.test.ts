@@ -8,9 +8,9 @@ test('une session SSIAP 2 ou 3 conserve son niveau et sa période jusqu’à l�
   for (const course of ['ssiap-2', 'ssiap-3'] as const) {
     const href = ssiapRegistrationHref(session, undefined, course);
     const url = new URL(href, 'https://example.com');
-    assert.equal(url.pathname, '/contact');
-    assert.equal(url.hash, '#choix-ssiap');
-    assert.equal(url.searchParams.get('formation'), course);
+    assert.equal(url.pathname, '/demande-informations-formations');
+    assert.equal(url.hash, '');
+    assert.equal(url.searchParams.get('formation'), course === 'ssiap-2' ? 'SSIAP2' : 'SSIAP3');
     assert.equal(url.searchParams.get('session'), session.id);
     assert.equal(url.searchParams.get('periode'), 'Du 18/10/2027 au 01/12/2027');
     assert.equal(url.searchParams.has('formule'), false);
@@ -19,6 +19,6 @@ test('une session SSIAP 2 ou 3 conserve son niveau et sa période jusqu’à l�
 
 test('le parcours SSIAP 1 conserve sa formule SST', () => {
   const url = new URL(ssiapRegistrationHref({ ...session, title: 'SSIAP 1 avec SST' }), 'https://example.com');
-  assert.equal(url.searchParams.get('formation'), 'ssiap-1');
+  assert.equal(url.searchParams.get('formation'), 'SSIAP');
   assert.equal(url.searchParams.get('formule'), 'ssiap-1-sst');
 });

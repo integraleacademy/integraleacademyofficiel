@@ -11,6 +11,7 @@ import { TrainingProgramDownload } from '@/components/TrainingProgramDownload';
 import experience from './SsiapExperience.module.css';
 import { serializeCourseJsonLd } from '@/lib/seo';
 import Link from 'next/link';
+import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { TrainingHeroSessionCard } from '@/components/TrainingHero';
 import { TrainingReferencePage, TrainingReferenceHero, TrainingReferenceSection as Section } from './TrainingReferenceLayout';
 import { TrainingMissionCards } from './TrainingMissionCards';
@@ -32,6 +33,7 @@ import { ssiapArtwork } from '@/data/manualIllustrations';
 import { originalArtwork } from '@/data/originalArtwork';
 import { ssiapEditorialArtwork } from '@/data/siteIllustrations';
 
+const registrationForm = informationRequestHref({ formation: 'ssiap-1' });
 const contactHref = (subject = 'inscription') => `/contact?formation=ssiap-1&objet=${encodeURIComponent(subject)}`;
 
 const missions = [
@@ -94,7 +96,7 @@ function CTA({ href, children, variant = 'red', className = '' }: { href: string
     light: 'border border-academy-line bg-white dark:bg-[#202c39] text-academy-ink hover:bg-academy-bg',
     outline: 'border border-white/30 bg-white/5 text-white hover:bg-white/12',
   };
-  return <Link href={href} className={`inline-flex min-h-12 items-center justify-center rounded-full px-5 py-3 text-center text-sm font-black transition hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-red-300/55 ${styles[variant]} ${className}`}>{children}</Link>;
+  return <TrainingActionLink href={href} className={`inline-flex min-h-12 items-center justify-center rounded-full px-5 py-3 text-center text-sm font-black transition hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-red-300/55 ${styles[variant]} ${className}`}>{children}</TrainingActionLink>;
 }
 
 function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
@@ -133,7 +135,7 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
       />
     </TrainingReferenceHero>
 
-    <SsiapInitialNavigation label="SSIAP 1" />
+    <SsiapInitialNavigation course="ssiap-1" label="SSIAP 1" />
     <SsiapCourseFilm />
 
     <CourseJourney course="ssiap-1">
@@ -159,7 +161,7 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
     <SsiapInitialSections course="ssiap-1" label="SSIAP 1" capacity={12} admission={
       <Section id="admission" label="02 — Admission" title="Votre dossier est-il prêt pour le SSIAP 1 ?" tone="stone"
         intro="Notre équipe vérifie chaque pièce avant l’entrée en formation pour sécuriser votre admission et éviter toute mauvaise surprise le jour de l’examen.">
-        <TrainingAdmission course="ssiap-1" action={contactHref('vérification du dossier')}
+        <TrainingAdmission course="ssiap-1" action={registrationForm}
           points={prerequisites.map(([title, text]) => ({ title, content: <p>{text}</p> }))}
           lead={<><h3>Les prérequis,<br /><em>expliqués simplement</em></h3>
             <p className={shared.admissionSupport}><strong>Secourisme, aptitude médicale et expression écrite</strong></p></>}
@@ -216,13 +218,13 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
       <section id="inscription-financement" className={editorial.enrollment}><div id="inscription" className={editorial.wrap}>
         <p className={editorial.kicker}>09 — Inscription &amp; financement</p>
         <header className={editorial.intro}><div><h2><span>Du premier appel à votre entrée en formation.</span><span>Nous vous accompagnons de A à Z</span></h2>
-          <p><strong>Cinq étapes, un dossier maîtrisé</strong></p></div><CTA href={informationRequestHref({ formation: 'ssiap-1' })}>Commencer mon inscription →</CTA></header>
-        <AdmissionTimeline steps={enrollment} firstAction={<EnrollmentContact />} />
+          <p><strong>Cinq étapes, un dossier maîtrisé</strong></p></div><CTA href={registrationForm}>Commencer mon inscription →</CTA></header>
+        <AdmissionTimeline steps={enrollment} firstAction={<EnrollmentContact requestHref={registrationForm} />} />
         <article className={editorial.funding}>
           <div><p className={editorial.kicker}>Votre financement</p><h3>Simulez votre reste à charge</h3><p className="mt-3 text-sm">Estimez le montant restant après vos aides et votre CPF.</p></div>
           <div className={editorial.identity}><p>Vous envisagez d’utiliser votre CPF ?</p><p>Pour valider votre inscription sur Mon Compte Formation, préparez votre accès FranceConnect+.</p>
             <a href="https://www.moncompteformation.gouv.fr/espace-public/france-connect-comment-vous-inscrire-votre-formation" target="_blank" rel="noopener noreferrer">Consulter les démarches sur Mon Compte Formation →</a></div>
-          <div className={editorial.fundingActions}><CTA href={contactHref('financement SSIAP 1')}>Étudier mon financement →</CTA><CTA variant="outline" href="/financements#simulateur">Ouvrir le simulateur →</CTA></div>
+          <div className={editorial.fundingActions}><CTA href={registrationForm}>Étudier mon financement →</CTA><CTA variant="outline" href="/financements#simulateur">Ouvrir le simulateur →</CTA></div>
         </article>
         <TrainingFundingOptions options={[
           ['CPF', 'Selon éligibilité, mobilisez les droits disponibles sur votre compte.'],
@@ -263,6 +265,6 @@ export function SsiapReferencePage({ sessions }: { sessions: any[] }) {
     />
     <SsiapTestimonials />
     <div id="faq-ssiap"><FaqDirectoryLink embedded theme="red" /></div>
-    <SsiapInitialContact href={contactHref('rendez-vous téléphonique avec Cassandre MENARD')} />
+    <SsiapInitialContact href={registrationForm} />
   </TrainingReferencePage>;
 }

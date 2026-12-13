@@ -6,6 +6,10 @@ import navigation from '@/components/PageSectionNavigation.module.css';
 import { SsiapContactChoice } from '@/components/SsiapContactChoice';
 import Link from 'next/link';
 import { createPageMetadata } from '@/lib/seo';
+import { headers } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { testOrigin } from '@/lib/qualification/environment';
+import { isCampaignRequest } from '@/lib/qualification/entry';
 import { informationRequestHref } from '@/lib/contact-request';
 import { ADMISSIONS_URL, dmsApplicationUrl, titleAdmissionsEmail } from '@/data/admissions';
 import { upcomingCourseName, upcomingCoursePages } from '@/data/upcoming-trainings';
@@ -111,6 +115,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const params = await searchParams;
   const requestHref = informationRequestHref(params);
   const formation = (Array.isArray(params.formation) ? params.formation[0] : params.formation)?.toLowerCase() ?? '';
+  if (isCampaignRequest(params) && testOrigin((await headers()).get('host'))) {
+    redirect(informationRequestHref({ formation, session: params.session, formule: params.formule, periode: params.periode }));
+  }
   const initialInterest = contactInterest(formation, requestHref);
   const admissions = { href: ADMISSIONS_URL, label: 'Accéder aux admissions' };
   const selectedCourse = upcomingCoursePages.find(({ course }) => course.anchorId === formation);

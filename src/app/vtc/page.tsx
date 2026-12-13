@@ -29,7 +29,7 @@ import { TrainingSectionNavigation } from '@/components/TrainingSectionNavigatio
 import { VtcAutonomousEnrollmentBanner } from '@/components/VtcAutonomousEnrollmentBanner';
 import { courseJourneys } from '@/data/courseJourneys';
 import { vtcArtwork } from '@/data/manualIllustrations';
-import { vtcAppointmentHref, vtcCourse, vtcFormation, vtcFundingHref, vtcRegistrationHref } from '@/data/vtc';
+import { vtcAppointmentHref, vtcCourse, vtcFormation, vtcFundingHref } from '@/data/vtc';
 import { loadPlanningSessions } from '@/lib/planning-sessions';
 import { formatSessionNumericDate } from '@/lib/public-sessions';
 import { createPageMetadata } from '@/lib/seo';
@@ -42,8 +42,6 @@ const registrationForm = informationRequestHref({ formation: 'vtc' });
 
 export const metadata: Metadata = createPageMetadata('/vtc');
 
-const contactHref = (subject: string) => `/contact?formation=vtc&objet=${encodeURIComponent(subject)}`;
-const fundingHref = contactHref('Étude de financement formation VTC');
 const appointmentAction = { href: vtcAppointmentHref, label: 'Réservez un RDV téléphonique' };
 const practiceBooking = 'https://admissions.integraleconnect.com/vtc';
 const detailedProgram = 'https://www.canva.com/design/DAFhLhaNPtg/JTpC91OFj5kP1K96Zq7LGQ/view?utm_campaign=designshare&utm_content=DAFhLhaNPtg&utm_medium=link&utm_source=editor';
@@ -187,7 +185,7 @@ export default async function VtcPage() {
 
     <TrainingCourseSections
       admission={<Section id="admission" eyebrow="02 — Admission" title="Votre dossier est-il prêt pour la formation VTC ?" tone="stone">
-        <TrainingAdmission course="vtc" action={contactHref('Vérifier mes prérequis VTC')} actionLabel="Vérifier mon dossier"
+        <TrainingAdmission course="vtc" action={registrationForm} actionLabel="Vérifier mon dossier"
           lead={<><h3>Les prérequis<br /><em>à vérifier</em></h3><p>Notre équipe contrôle votre situation avec vous avant la constitution définitive du dossier.</p></>}
           note="Avant de vous inscrire, notre équipe vérifie avec vous les pièces de votre dossier."
           steps={<>Échange avec un conseiller formation Intégrale Academy <span>→</span> Vérification des prérequis <span>→</span> Inscription</>}
@@ -206,7 +204,7 @@ export default async function VtcPage() {
       campus={<TrainingReferenceCampus editorialId="ecole-vtc" title="Apprenez là où vous allez conduire"
         description="Les gares, les hôtels, les aéroports, les événements et les exigences d’une clientèle internationale font de notre territoire un cadre idéal pour apprendre le métier."
         groupLabel="Pratique sur la Côte d’Azur" groupSize="Nice · Cannes · Fréjus · Toulon" />}
-      brochure={<CourseBrochureCard course="vtc" />}
+      brochure={<CourseBrochureCard course="vtc" requestHref={registrationForm} />}
 
       program={<Section id="programme" eyebrow="04 — Programme" title="Les 7 matières de l’examen et la conduite en pratique"
         intro="Découvrez ce que vous étudierez dans chaque matière, puis les gestes que vous travaillerez avec votre formateur au volant.">
@@ -252,9 +250,9 @@ export default async function VtcPage() {
       dates={<TrainingDatesPricingSection id="dates-tarifs" eyebrow="07 — Dates & tarifs" title="Choisissez votre prochain examen"
         intro={<>{vtcCourse.examNotice} La théorie en ligne démarre dès votre inscription. <a className={styles.textLink} href={cmaCalendar}>Calendrier officiel CMA PACA 2027 (PDF)</a></>}
         compact theme="violet" sessions={sessions} initialSessionLimit={2} showSessionTitle={false} showSessionPrice={false} underlineDisclosure={false}
-        registrationHref={session => vtcRegistrationHref(session.id)} emptyTitle="Prochain examen à confirmer" emptyDescription="Contactez l’équipe pour connaître la prochaine date d’examen et la limite d’inscription." emptyAction={appointmentAction}
+        registrationHref={session => informationRequestHref({ formation: 'vtc', session: session.id ? String(session.id) : undefined })} emptyTitle="Prochain examen à confirmer" emptyDescription="Contactez l’équipe pour connaître la prochaine date d’examen et la limite d’inscription." emptyAction={appointmentAction}
         fundingSimulatorHref={vtcFundingHref} defaultPrice={vtcCourse.priceLabel} defaultLocation={vtcCourse.location}
-        priceDescription="Formule complète · Frais d’examen et véhicule double commande inclus" priceAction={{ href: fundingHref, label: 'Étudier mon financement' }}>
+        priceDescription="Formule complète · Frais d’examen et véhicule double commande inclus" priceAction={{ href: registrationForm, label: 'Étudier mon financement' }}>
         <details className={styles.offerDetails}><summary>Ce que comprend la formule et les options de pratique seule</summary>
           <dl className={styles.included}>{included.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
           <PracticeBooking />
@@ -262,7 +260,7 @@ export default async function VtcPage() {
       </TrainingDatesPricingSection>}
 
       enrollment={<>
-        <TrainingEnrollmentSection number="08" fundingAnchor="financer" simpleHeading title="Du premier appel à votre entrée en formation" registrationAnchor={null} fundingSimulatorHref={vtcFundingHref}
+        <TrainingEnrollmentSection requestHref={registrationForm} number="08" fundingAnchor="financer" simpleHeading title="Du premier appel à votre entrée en formation" registrationAnchor={null} fundingSimulatorHref={vtcFundingHref}
           intro="Choisissez votre examen et transmettez votre demande en ligne. Cassandre MENARD peut vous accompagner pour vérifier vos prérequis et préparer votre financement."
           steps={[
             { title: 'Planifiez votre premier RDV téléphonique', description: 'Choisissez avec Cassandre la date d’examen qui convient à votre projet.' },
@@ -275,7 +273,7 @@ export default async function VtcPage() {
           registration={{ href: registrationForm, label: 'Commencer mon inscription →' }} fundingTitle="Préparez votre financement"
           fundingNote={<><p>Vous souhaitez utiliser votre CPF ?</p><p>Vérifiez vos droits disponibles et préparez votre connexion FranceConnect+ pour valider le dossier.</p>
             <a href="#inscription">Accéder à l’inscription CPF en autonomie →</a><br /><Link href="/financements?formation=vtc">Comprendre les financements →</Link></>}
-          funding={{ href: fundingHref, label: 'Étudier mon financement' }}
+          funding={{ href: registrationForm, label: 'Étudier mon financement' }}
           options={[
             ['CPF', 'Mobilisez vos droits. Financement possible selon votre éligibilité et les règles applicables à votre dossier.'],
             ['France Travail', 'Présentez votre projet. Nous préparons avec vous les éléments utiles à transmettre à votre conseiller France Travail.'],
@@ -288,7 +286,7 @@ export default async function VtcPage() {
         intro="Vous savez toujours où vous en êtes et quelle est la prochaine étape." tone="paper">
         <div id="parcours" className={styles.outcome}>
           <div><p className={styles.label}>Votre parcours</p><h3>{vtcFormation.outcomes[0]}</h3><p>{courseJourneys.vtc.outcome.note}</p>
-            <TrainingReferenceAction href={contactHref('Recevoir le détail du parcours VTC')}>Recevoir le programme</TrainingReferenceAction></div>
+            <TrainingReferenceAction href={registrationForm}>Recevoir le programme</TrainingReferenceAction></div>
           <ol>{journey.map(([title, text]) => <li key={title}><h4>{title}</h4><p>{text}</p></li>)}</ol>
         </div>
       </Section>}
