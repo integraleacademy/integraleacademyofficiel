@@ -37,7 +37,6 @@ import styles from './ApsReferencePage.module.css';
 const apsCpfUrl = 'https://www.moncompteformation.gouv.fr/espace-prive/html/#/formation/recherche/84089988400026_CQPAPS2022/84089988400026_CQPAPS2022?contexteFormation=ACTIVITE_PROFESSIONNELLE';
 const identityNumeriqueUrl = 'https://lidentitenumerique.laposte.fr/';
 const apsRegistrationFormUrl = informationRequestHref({ formation: 'aps' });
-const apsContact = (subject = 'inscription') => `/contact?formation=aps&objet=${encodeURIComponent(subject)}`;
 
 const missions = [
   ['◉', 'Surveillance générale', 'Observer, prévenir et sécuriser les personnes, les biens et les espaces.', true],
@@ -258,10 +257,10 @@ export function ApsReferencePage({ sessions }: { sessions: any[] }) {
       description={<p>Préparez le TFP APS à Puget-sur-Argens pour travailler dans un magasin, sur un site industriel ou lors d’événements.</p>}
       illustration={{ src: '/images/aps/manuel/equipe.webp', alt: 'Deux agents de sécurité préparent leur ronde, illustration du manuel APS Intégrale Academy' }}
       caption="Observer, prévenir et protéger"
-      primaryAction={{ href: apsContact('démarrer mon projet'), label: 'Je démarre mon projet' }}
+      primaryAction={{ href: apsRegistrationFormUrl, label: 'Je démarre mon projet' }}
     ><HeroSession sessions={visibleSessions} /></TrainingReferenceHero>
 
-    <ApsSectionNavigation registrationHref="#dates-tarifs" />
+    <ApsSectionNavigation registrationHref={apsRegistrationFormUrl} />
 
 
     <CourseFilm film="aps" title="Devenir agent de sécurité" />
@@ -277,7 +276,7 @@ export function ApsReferencePage({ sessions }: { sessions: any[] }) {
     <TrainingCourseSections
       admission={
         <Section id="admission" eyebrow="02 — Admission" title={<>Votre dossier est-il prêt pour l’APS&nbsp;?</>} intro={<>Les conditions essentielles, une équipe pour vous guider et un dossier préparé ensemble.</>} tone="stone">
-          <ApsAdmission prerequisites={prerequisites} href={apsContact('autorisation préalable CNAPS (ministère de l’Intérieur)')} />
+          <ApsAdmission prerequisites={prerequisites} href={apsRegistrationFormUrl} />
         </Section>
       }
       immersion={
@@ -289,7 +288,7 @@ export function ApsReferencePage({ sessions }: { sessions: any[] }) {
         </Section>
       }
       campus={<ApsFacilitiesSections />}
-      brochure={<CourseBrochureCard course="aps" />}
+      brochure={<CourseBrochureCard course="aps" requestHref={apsRegistrationFormUrl} />}
       program={
         <Section id="programme" eyebrow="04 — Programme" title={<>Les 14 UV du programme officiel, sans raccourci</>} intro={<>Programme CPNEFP version V3.2 mis à jour le 23 juillet 2026 : 41 heures de socle de base et 134 heures de spécialité APS, soit 175 heures au total.</>}>
           <TrainingProgramDownload href="/documents/programme-aps.pdf" course="APS" theme="blue" className="mb-6 w-full sm:w-auto" />
@@ -343,7 +342,7 @@ export function ApsReferencePage({ sessions }: { sessions: any[] }) {
               </div>
               <CTA href={apsRegistrationFormUrl} variant="gold">Commencer mon inscription →</CTA>
             </header>
-            <AdmissionTimeline firstAction={<EnrollmentContact />} steps={enrollmentSteps.map(([number, title, description]) => ({
+            <AdmissionTimeline firstAction={<EnrollmentContact requestHref={apsRegistrationFormUrl} />} steps={enrollmentSteps.map(([number, title, description]) => ({
               title, description,
               action: number === '03' && <a href={identityNumeriqueUrl} target="_blank" rel="noopener noreferrer">Créer mon Identité Numérique</a>,
             }))} />
@@ -358,7 +357,7 @@ export function ApsReferencePage({ sessions }: { sessions: any[] }) {
               </div>
               <div className={editorial.fundingActions}>
                   <CTA href={apsCpfUrl} variant="blue" external>Consulter la formation sur Mon Compte Formation →</CTA>
-                  <CTA href={apsContact('étude de financement APS')} variant="light">Faire étudier mon financement</CTA>
+                  <CTA href={apsRegistrationFormUrl} variant="light">Faire étudier mon financement</CTA>
               </div>
             </article>
             <TrainingFundingOptions options={financingOptions} />
@@ -391,6 +390,6 @@ export function ApsReferencePage({ sessions }: { sessions: any[] }) {
       href={apsRegistrationFormUrl}
       assurances={['Sans engagement', 'Étude personnalisée', 'Réponse sur le CNAPS (ministère de l’Intérieur) et le financement']}
     />
-    <TrainingReferenceMobileBar label="Réserver ma place" />
+    <TrainingReferenceMobileBar href={apsRegistrationFormUrl} label="Réserver ma place" />
   </TrainingReferencePage>;
 }

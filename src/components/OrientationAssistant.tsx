@@ -6,7 +6,7 @@ import { ADMISSIONS_URL, ADMISSIONS_LINK_LABEL } from '@/data/admissions';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import Link from 'next/link';
 import Image from 'next/image';
-import { DESP_VAE_REQUEST_URL, INFORMATION_REQUEST_URL } from '@/lib/contact-request';
+import { DESP_VAE_REQUEST_URL, informationRequestHref } from '@/lib/contact-request';
 import { NextSessionSummary } from './NextSessionSummary';
 import { nextSessionForLocation, sessionMatchesLocation } from '@/lib/session-location-filter';
 import { planningSsiapCourse } from '@/lib/planning-ssiap';
@@ -41,19 +41,17 @@ type AssistantFormation = {
 
 function enrollmentHref(formation: AssistantFormation) {
   if (['bts','bachelors','masteres','titres-professionnels','parcoursalternance'].includes(formation.key)) return ADMISSIONS_URL;
-  if (formation.key === 'ssiap-2' || formation.key === 'ssiap-3') return `${formation.infoUrl}#dates-tarifs`;
-  if (formation.key === 'desp-vae') return DESP_VAE_REQUEST_URL;
-  return INFORMATION_REQUEST_URL;
+  return informationRequestHref({ formation: formation.key });
 }
 
 const calendlyDirigeantUrl = 'https://calendly.com/integraleacademy/dirigeant';
 const apsFormation = securityFormations.find(formation => formation.slug === '/formations-securite/aps');
 
 const formations: AssistantFormation[] = [
-  { key: 'aps', label: 'Agent de sécurité privée (APS)', artwork: '/images/planning-metiers/aps.webp', infoUrl: '/formations-securite/aps', rdvUrl: INFORMATION_REQUEST_URL, homeTitle: 'Agent de sécurité', homeSubtitle: 'APS · surveillance' },
-  { key: 'a3p', label: 'Agent de protection physique des personnes (A3P)', artwork: '/images/planning-metiers/a3p.webp', infoUrl: '/formations-securite/a3p-apr', rdvUrl: '/contact?formation=a3p&type=rdv', homeTitle: 'Agent de protection', homeSubtitle: 'A3P · APR' },
-  { key: 'desp', label: 'Dirigeant d’entreprise de sécurité (DESP)', artwork: '/images/planning-metiers/dirigeant.webp', infoUrl: '/despvaeouinitial', rdvUrl: '/contact?formation=desp&type=rdv', homeTitle: 'Dirigeant d’entreprise', homeSubtitle: 'Initial · VAE' },
-  { key: 'vtc', label: vtcCourse.label, artwork: '/images/planning-metiers/vtc.webp', infoUrl: '/vtc', rdvUrl: '/contact?formation=vtc&type=rdv', homeTitle: vtcCourse.label, homeSubtitle: 'Théorie · pratique' },
+  { key: 'aps', label: 'Agent de sécurité privée (APS)', artwork: '/images/planning-metiers/aps.webp', infoUrl: '/formations-securite/aps', rdvUrl: informationRequestHref({ formation: 'aps' }), homeTitle: 'Agent de sécurité', homeSubtitle: 'APS · surveillance' },
+  { key: 'a3p', label: 'Agent de protection physique des personnes (A3P)', artwork: '/images/planning-metiers/a3p.webp', infoUrl: '/formations-securite/a3p-apr', rdvUrl: informationRequestHref({ formation: 'a3p' }), homeTitle: 'Agent de protection', homeSubtitle: 'A3P · APR' },
+  { key: 'desp', label: 'Dirigeant d’entreprise de sécurité (DESP)', artwork: '/images/planning-metiers/dirigeant.webp', infoUrl: '/despvaeouinitial', rdvUrl: informationRequestHref({ formation: 'desp' }), homeTitle: 'Dirigeant d’entreprise', homeSubtitle: 'Initial · VAE' },
+  { key: 'vtc', label: vtcCourse.label, artwork: '/images/planning-metiers/vtc.webp', infoUrl: '/vtc', rdvUrl: informationRequestHref({ formation: 'vtc' }), homeTitle: vtcCourse.label, homeSubtitle: 'Théorie · pratique' },
   { key: 'bts', label: 'Un BTS en alternance', artwork: '/images/planning-metiers/bts.webp', infoUrl: '/bts', rdvUrl: '/contact?formation=bts&type=rdv', homeTitle: 'BTS en alternance', homeSubtitle: 'Alternance · diplôme' },
   ...upcomingFamilies.map(family => ({ key: family.id, label: family.label, artwork: family.items[0].imageSrc, infoUrl: `/#${family.id}`, rdvUrl: `/contact?formation=${family.id}`, homeTitle: family.label, homeSubtitle: family.level ?? 'Alternance' })),
   { key: 'parcoursalternance', label: 'Parcours sécurité en alternance', artwork: '/images/illustrations-2026/parcours-pratique.webp', infoUrl: '/parcoursalternance', rdvUrl: '/contact?formation=parcoursalternance', homeTitle: 'Sécurité en alternance', homeSubtitle: 'APS, A3P et SSIAP 1' },
@@ -63,9 +61,9 @@ const formations: AssistantFormation[] = [
 const contextualFormations: AssistantFormation[] = [
   { key: 'desp-vae', label: 'Dirigeant d’entreprise de sécurité privée par la VAE', artwork: '/images/planning-metiers/dirigeant.webp', infoUrl: '/vaedirigeant', rdvUrl: DESP_VAE_REQUEST_URL, homeTitle: 'DESP par la VAE', homeSubtitle: 'Expérience · accompagnement' },
   { key: 'sst', label: 'Sauveteur secouriste du travail (SST)', artwork: '/images/formation-scenes-manuel/sst-pedagogie.webp', infoUrl: '/formations-securite/sst', rdvUrl: '/contact?formation=sst&type=rdv', homeTitle: 'Secourisme au travail', homeSubtitle: 'SST' },
-  { key: 'ssiap-1', label: 'Agent de sécurité incendie (SSIAP 1)', artwork: '/images/ssiap-1/manuel/recyclage.webp', infoUrl: '/formations-securite/ssiap-1', rdvUrl: '/contact?formation=ssiap-1&type=rdv', homeTitle: 'SSIAP 1', homeSubtitle: 'Agent' },
-  { key: 'ssiap-2', label: 'Chef d’équipe de sécurité incendie (SSIAP 2)', artwork: '/images/planning-metiers/ssiap.webp', infoUrl: '/formations-securite/ssiap-2', rdvUrl: '/contact?formation=ssiap-2&type=rdv', homeTitle: 'SSIAP 2', homeSubtitle: 'Chef d’équipe' },
-  { key: 'ssiap-3', label: 'Chef de service de sécurité incendie (SSIAP 3)', artwork: '/images/planning-metiers/ssiap.webp', infoUrl: '/formations-securite/ssiap-3', rdvUrl: '/contact?formation=ssiap-3&type=rdv', homeTitle: 'SSIAP 3', homeSubtitle: 'Chef de service' },
+  { key: 'ssiap-1', label: 'Agent de sécurité incendie (SSIAP 1)', artwork: '/images/ssiap-1/manuel/recyclage.webp', infoUrl: '/formations-securite/ssiap-1', rdvUrl: informationRequestHref({ formation: 'ssiap-1' }), homeTitle: 'SSIAP 1', homeSubtitle: 'Agent' },
+  { key: 'ssiap-2', label: 'Chef d’équipe de sécurité incendie (SSIAP 2)', artwork: '/images/planning-metiers/ssiap.webp', infoUrl: '/formations-securite/ssiap-2', rdvUrl: informationRequestHref({ formation: 'ssiap-2' }), homeTitle: 'SSIAP 2', homeSubtitle: 'Chef d’équipe' },
+  { key: 'ssiap-3', label: 'Chef de service de sécurité incendie (SSIAP 3)', artwork: '/images/planning-metiers/ssiap.webp', infoUrl: '/formations-securite/ssiap-3', rdvUrl: informationRequestHref({ formation: 'ssiap-3' }), homeTitle: 'SSIAP 3', homeSubtitle: 'Chef de service' },
 ];
 const allFormations = [...formations, ...contextualFormations];
 
@@ -257,7 +255,7 @@ export function OrientationAssistant({initialFormationKey, initialStep, hideInfo
             <span className={styles.optionIcon}><AssistantIcon name="calendar" /></span>
             <span className={styles.choiceTitle}>Préparer mon inscription</span>
             <span className={styles.choiceDescription}>Être accompagné pour <br />rejoindre la formation.</span>
-            <span className={styles.choiceAction}>{selectedFormation.key === 'ssiap-2' || selectedFormation.key === 'ssiap-3' ? 'Dates et inscription' : 'Accéder au formulaire'} <AssistantIcon name="arrow" /></span>
+            <span className={styles.choiceAction}>Accéder au formulaire <AssistantIcon name="arrow" /></span>
           </TrainingActionLink>
         </div>}
 

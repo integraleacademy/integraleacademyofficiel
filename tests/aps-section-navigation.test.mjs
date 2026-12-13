@@ -58,7 +58,8 @@ test('le sommaire affiche uniquement les huit rubriques utiles avec les bons lib
 });
 
 test('le bouton d’inscription ouvre le formulaire demandé', () => {
-  assert.match(page, /const apsRegistrationFormUrl = 'https:\/\/assistance-alw9\.onrender\.com\/demande-informations-formations';/);
+  assert.ok(page.includes("const apsRegistrationFormUrl = informationRequestHref({ formation: 'aps' });"));
+  assert.ok(page.includes('<TrainingReferenceMobileBar href={apsRegistrationFormUrl}'));
   assert.match(page, /<ApsSectionNavigation registrationHref=\{apsRegistrationFormUrl\} \/>/);
   assert.match(navigation, /<TrainingSectionNavigation/);
   assert.match(navigation, /registrationHref=\{registrationHref\}/);

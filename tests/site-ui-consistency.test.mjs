@@ -1,7 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 const read = p => readFileSync(p, 'utf8');
+
+test('Les noms de famille de l’équipe restent en majuscules dans les textes et les libellés accessibles', () => {
+  const surname = /(?:Cassandre|Aurélie|Clément|Elsa|Yannice)\s+(M[ÉE]NARD|BAYARD-CHAUSSEZ|VAILLANT|DUQUESNE|LIBAULT)\b/giu;
+  for (const file of readdirSync('src', { recursive: true })) {
+    if (!/\.tsx?$/.test(file)) continue;
+    for (const [, name] of read(`src/${file}`).matchAll(surname)) {
+      assert.equal(name, name.toLocaleUpperCase('fr-FR'), `${file} — ${name}`);
+    }
+  }
+  assert.match(read('src/data/team-contacts.ts'), /lastName: 'BAYARD-CHAUSSEZ'/);
+});
 
 test('School, Contact and Financements use the same chapter navigation', () => {
   for (const file of ['src/app/ecole/SchoolExperience.tsx', 'src/app/contact/page.tsx', 'src/app/financements/page.tsx']) {

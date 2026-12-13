@@ -1,4 +1,5 @@
 import type { TrainingDatesPricingSession } from '@/components/TrainingDatesPricingSection';
+import { informationRequestHref } from './contact-request';
 import { formatSessionPeriod } from '@/lib/public-sessions';
 
 export type SsiapInitialCourse = 'ssiap-1' | 'ssiap-2' | 'ssiap-3';
@@ -24,10 +25,9 @@ export function importedSessionPrice(
 }
 
 export function ssiapRegistrationHref(session?: TrainingDatesPricingSession | null, formula?: SsiapFormula, course: SsiapInitialCourse = 'ssiap-1') {
-  const params = new URLSearchParams({ formation: course, objet: 'inscription' });
-  if (session?.id) params.set('session', String(session.id));
-  if (session?.startDate && session?.endDate) params.set('periode', formatSessionPeriod(session.startDate, session.endDate));
-  const selected = ssiapSessionFormula(session?.title) ?? formula;
-  if (course === 'ssiap-1' && selected) params.set('formule', selected);
-  return `/contact?${params.toString()}#choix-ssiap`;
+  return informationRequestHref({
+    formation: course, session: session?.id ? String(session.id) : undefined,
+    periode: session?.startDate && session?.endDate ? formatSessionPeriod(session.startDate, session.endDate) : undefined,
+    formule: ssiapSessionFormula(session?.title) ?? formula,
+  });
 }

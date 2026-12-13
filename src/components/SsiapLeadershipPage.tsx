@@ -61,8 +61,8 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
   const price = config.priceLabel ?? 'Sur devis';
   const next = sessions[0];
   const path = `/formations-securite/${level}`;
-  const contact = (subject: string) => `/contact?formation=${level}&objet=${encodeURIComponent(subject)}#choix-ssiap`;
-  const registration = (session?: TrainingDatesPricingSession) => session ? ssiapRegistrationHref(session, undefined, level) : contact('prochaines dates');
+  const request = informationRequestHref({ formation: level });
+  const registration = (session?: TrainingDatesPricingSession) => session ? ssiapRegistrationHref(session, undefined, level) : request;
   const admissionSteps = [
     { title: 'Échange avec un conseiller formation Intégrale Academy', description: null },
     { title: team ? 'Justificatifs SSIAP 1 et expérience' : 'Vérification de la voie d’accès', action: <a href="#admission">Consulter les prérequis</a> },
@@ -83,7 +83,7 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
       <TrainingHeroSessionCard session={next} sessionCount={sessions.length} theme="red" capacity={seats} defaultPrice={price} assistantKey={level} registrationHref={registration(next)} approval="Agrément SSIAP n°8323"
         facts={[{ label: 'Certification', value: certification, details: [role] }, { label: 'Durée et format', value: duration, details: [durationDetail, '100 % présentiel'] }, { label: 'Effectif', value: capacity, details: ['Apprentissage sur le terrain'] }]} />
     </TrainingReferenceHero>
-    <SsiapInitialNavigation label={label} />
+    <SsiapInitialNavigation course={level} label={label} />
     <TrainingPresentationFilm film={level} />
     <CourseJourney course={level}>
       <Section id="metier" label="01 — Le métier" title={<span id="missions">{team ? <>Encadrer les agents, <em>coordonner l’équipe</em></> : <>Diriger le service, <em>conseiller l’établissement</em></>}</span>} intro={config.intro}>
@@ -100,7 +100,7 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
     </CourseJourney>
     <SsiapInitialSections course={level} label={label} capacity={seats}
       admission={<Section id="admission" label="02 — Admission" title={`Votre dossier est-il prêt pour le ${label} ?`} tone="stone" intro="Chaque justificatif est contrôlé pour vous orienter vers le bon parcours et sécuriser votre entrée en formation.">
-        <TrainingAdmission course={level} action={contact('verification des prérequis')} actionLabel="Vérifier mes prérequis"
+        <TrainingAdmission course={level} action={request} actionLabel="Vérifier mes prérequis"
           points={prerequisites.map(item => ({ title: item.title, content: <p>{item.text}</p> }))}
           lead={<><h3>Les prérequis,<br /><em>expliqués simplement</em></h3><p className={shared.admissionSupport}><strong>{team ? 'Qualification, expérience, secourisme et aptitude médicale' : 'Deux voies d’accès et un secourisme à jour'}</strong></p></>}
           note="Vous ne savez pas si vos justificatifs sont suffisants ? L’équipe vérifie votre situation avant tout engagement."
@@ -142,11 +142,11 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
         showDeliveryPeriods deliveryMode="in-person" inPersonPeriodFallback={`${duration} en présentiel, hors examen et déplacements`}
         priceDescription={`${label} · ${duration} · formation en présentiel`} defaultLocation="Puget-sur-Argens"
         intro={next ? 'Consultez les dates de formation et d’examen, puis choisissez votre session. Notre équipe vérifie votre dossier avant de confirmer l’inscription.' : 'Demandez le prochain calendrier et votre devis à notre équipe.'}
-        registrationHref={registration} priceAction={{ href: contact('devis'), label: 'Demander un devis →' }} emptyAction={{ href: registration(), label: 'Recevoir les prochaines dates →' }} />}
+        registrationHref={registration} priceAction={{ href: request, label: 'Demander un devis →' }} emptyAction={{ href: registration(), label: 'Recevoir les prochaines dates →' }} />}
       enrollment={<TrainingEnrollmentSection number="09" title="Du premier appel à votre entrée en formation." intro={<strong>Cinq étapes, un dossier maîtrisé</strong>}
         steps={admissionSteps}
-        registration={{ href: informationRequestHref({ formation: level }), label: 'Commencer mon inscription →' }} fundingTitle="Simulez votre reste à charge" fundingNote="Votre conseiller formation Intégrale Academy étudie avec vous les aides possibles au regard de votre situation et de la session choisie."
-        funding={{ href: contact(`financement ${label}`), label: 'Étudier mon financement →' }} options={[
+        requestHref={request} registration={{ href: request, label: 'Commencer mon inscription →' }} fundingTitle="Simulez votre reste à charge" fundingNote="Votre conseiller formation Intégrale Academy étudie avec vous les aides possibles au regard de votre situation et de la session choisie."
+        funding={{ href: request, label: 'Étudier mon financement →' }} options={[
           ['CPF', 'Selon éligibilité, vérifiez l’offre disponible avec notre équipe.'], ['France Travail', 'Votre conseiller France Travail étudie votre demande de prise en charge.'], ['Employeur ou OPCO', 'Un devis permet à votre employeur d’étudier votre projet.'], ['Financement personnel', 'L’équipe vous précise les modalités de règlement.'],
         ]} />}
       outcomes={<Section id="debouches" label="10 — Débouchés & emploi" tone="paper" title={<>Travaillez, évoluez, <em>maintenez vos compétences</em></>} intro="Votre parcours vous prépare aux responsabilités correspondant à votre niveau SSIAP.">
@@ -157,6 +157,6 @@ export function SsiapLeadershipPage({ level, config, sessions, relatedCourses }:
       </Section>} />
     <SsiapTestimonials category={label} />
     <div id="faq-ssiap"><FaqDirectoryLink embedded theme="red" /></div>
-    <SsiapInitialContact href={contact('rendez-vous téléphonique avec Cassandre MENARD')} mobileLabel={next ? 'Réserver ma place' : 'Recevoir les dates'} />
+    <SsiapInitialContact href={request} mobileLabel={next ? 'Réserver ma place' : 'Recevoir les dates'} />
   </TrainingReferencePage>;
 }

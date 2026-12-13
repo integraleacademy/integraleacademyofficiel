@@ -27,7 +27,7 @@ export function SsiapBooking({ sessions }: { sessions: TrainingDatesPricingSessi
     intro="Choisissez votre formule, puis la session qui vous convient. Notre équipe vérifie votre dossier et confirme les dates avant votre inscription."
     priceDescription="Formation SSIAP 1 · examen final · option SST disponible (+250 €, soit 1 230 € avec SST)"
     registrationHref={session => ssiapRegistrationHref(session, formula)}
-    priceAction={{ href: '/contact?formation=ssiap-1&objet=financement%20SSIAP%201', label: 'Étudier mon financement →' }}
+    priceAction={{ href: ssiapRegistrationHref(null, formula), label: 'Étudier mon financement →' }}
     emptyAction={{ href: ssiapRegistrationHref(null, formula), label: 'Recevoir les prochaines dates →' }}
     sessionControls={<>
       <p className={styles.eyebrow}>Votre inscription · 01 / La formule</p>

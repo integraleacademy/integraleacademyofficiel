@@ -1,3 +1,5 @@
+import { redirect } from 'next/navigation';
+import { isCampaignRequest } from '@/lib/qualification/entry';
 import { SITE_ORIGIN } from '@/lib/site-urls';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { CampusFormationTags } from '@/components/CampusFormationTags';
@@ -111,6 +113,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const params = await searchParams;
   const requestHref = informationRequestHref(params);
   const formation = (Array.isArray(params.formation) ? params.formation[0] : params.formation)?.toLowerCase() ?? '';
+  if (isCampaignRequest(params)) {
+    const target = new URL(requestHref, SITE_ORIGIN);
+    target.searchParams.set('entree', 'contact');
+    redirect(target.pathname + target.search);
+  }
   const initialInterest = contactInterest(formation, requestHref);
   const admissions = { href: ADMISSIONS_URL, label: 'Accéder aux admissions' };
   const selectedCourse = upcomingCoursePages.find(({ course }) => course.anchorId === formation);

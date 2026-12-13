@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { informationRequestHref } from '@/lib/contact-request';
 import styles from './VtcAutonomousEnrollmentBanner.module.css';
 
 import { vtcCpfEnrollmentHref } from '@/data/vtc';
@@ -65,7 +66,7 @@ export function VtcAutonomousEnrollmentBanner() {
         <div className={styles.advisor}>
           <div className={styles.advisorCopy}>
             <h3>Vous préférez vous inscrire avec un conseiller formation Intégrale Academy ?</h3>
-            <p>Pour un financement personnel ou France Travail, <a href="/contact?formation=vtc"><u>contactez notre équipe VTC</u></a>.</p>
+            <p>Pour un financement personnel ou France Travail, <a href={informationRequestHref({ formation: 'vtc' })} target="_blank" rel="noopener noreferrer"><u>contactez notre équipe VTC</u></a>.</p>
           </div>
           <a className={styles.advisorPhone} href="tel:+33422470768" aria-label="Appeler un conseiller formation Intégrale Academy au 04 22 47 07 68">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">

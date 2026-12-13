@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
-import { SEPTEMBER_INTAKE, type ParcoursupSearch } from '@/data/admissions';
+import { SEPTEMBER_INTAKE, titleAdmissionsContact, type ParcoursupSearch } from '@/data/admissions';
 import { Apply, Arrow, ParcoursupLogo } from './AcademicCourseLayout';
 import { PlanningIcon, type PlanningIconName } from './PlanningIcon';
 import { TeamPortrait } from './TeamPortrait';
@@ -74,8 +74,11 @@ export function BtsAdmissionChoices({ code, shortName, applicationUrl, prerequis
 
       <article className={styles.alternative} id={parcoursup ? 'candidature-parcoursup' : `orientation-${code}`}>
         {parcoursup ? <div className={styles.brand}><ParcoursupLogo /></div> : <div className={styles.adviser}>
-          <TeamPortrait person="aurelie" size={80} sizes="44px" />
-          <span><strong>Aurélie Bayard-Chaussez</strong><small>{academic ? 'Service admissions' : 'Responsable des BTS'}</small></span>
+          <TeamPortrait person={titleAdmissionsContact.person} size={80} sizes="44px" />
+          <span>
+            <strong>{titleAdmissionsContact.firstName} <span className="inline-block">{titleAdmissionsContact.lastName}</span></strong>
+            <small>{academic ? titleAdmissionsContact.role : 'Responsable des BTS'}</small>
+          </span>
         </div>}
         <h3>{parcoursup ? 'Formulez votre vœu' : 'Parlez de votre projet avec Aurélie'}</h3>
         <div className={styles.links}>

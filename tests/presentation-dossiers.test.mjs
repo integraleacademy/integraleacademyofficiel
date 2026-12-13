@@ -81,7 +81,12 @@ test('les boutons brochure ouvrent le formulaire CRM et les dossiers sont retir√
   }
   const contact = readFileSync('src/lib/contact-request.ts', 'utf8');
   assert.ok(contact.includes("INFORMATION_REQUEST_URL = '/demande-informations-formations'"));
-  assert.match(brochureCard, /<a href=\{INFORMATION_REQUEST_URL\}/);
+  assert.match(brochureCard, /requestHref = INFORMATION_REQUEST_URL/);
+  assert.match(brochureCard, /<a href=\{requestHref\} target="_blank" rel="noopener noreferrer"/);
+  for (const [page, code] of [['A3pReferencePage', 'a3p-apr'], ['ApsReferencePage', 'aps']]) {
+    const source = readFileSync('src/components/' + page + '.tsx', 'utf8');
+    assert.ok(source.includes('<CourseBrochureCard course="' + code + '" requestHref={'));
+  }
   for (const route of ['/dossiersbts', '/dossiersfc']) assert.ok(contactCta.includes(`'${route}'`));
 });
 

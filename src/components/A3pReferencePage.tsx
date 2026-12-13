@@ -10,6 +10,7 @@ import { CourseJourney } from '@/components/CourseJourney';
 import { serializeCourseJsonLd } from '@/lib/seo';
 import { informationRequestHref } from '@/lib/contact-request';
 import Link from 'next/link';
+import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { TrainingHeroSessionCard } from '@/components/TrainingHero';
 import { TrainingAdmission, TrainingExamExperience, TrainingOfficialReferences } from './ApsExperienceSections';
 import { TrainingFundingOptions } from './TrainingFundingOptions';
@@ -39,7 +40,7 @@ function CTA({ href, children, variant = 'green', className = '' }: { href: stri
     outline: 'border border-white/25 bg-white/[.06] text-white hover:bg-white/12',
   };
 
-  return <Link href={href} className={`inline-flex min-h-12 items-center justify-center rounded-full px-5 py-3 text-center text-sm font-black transition hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-emerald-300/55 ${styles[variant]} ${className}`}>{children}</Link>;
+  return <TrainingActionLink href={href} className={`inline-flex min-h-12 items-center justify-center rounded-full px-5 py-3 text-center text-sm font-black transition hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-emerald-300/55 ${styles[variant]} ${className}`}>{children}</TrainingActionLink>;
 }
 
 function Label({ children }: { children: React.ReactNode }) {
@@ -47,8 +48,7 @@ function Label({ children }: { children: React.ReactNode }) {
 }
 
 function sessionRegistrationHref(session: any) {
-  if (!session?.id) return a3pContact('prochaine-session');
-  return `/contact?formation=a3p-apr&session=${encodeURIComponent(String(session.id))}`;
+  return informationRequestHref({ formation: a3pConfig.slug, session: session?.id ? String(session.id) : undefined });
 }
 
 const audiences = [
@@ -122,12 +122,12 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
       tagline="Apprenez le métier sur le terrain"
       description={<p>Préparez, organisez et sécurisez les déplacements de personnes exposées. Une formation réglementée, intensive et résolument tournée vers les réalités du terrain.</p>}
       illustration={a3pArtwork.protection} caption="Anticiper, sécuriser et protéger"
-      primaryAction={{ href: a3pContact('dossier-a3p'), label: 'Recevoir le dossier A3P →' }}
+      primaryAction={{ href: registrationFormUrl, label: 'Recevoir le dossier A3P →' }}
     >
       <TrainingHeroSessionCard
         session={sessions[0]} sessionCount={sessions.length} theme="green" defaultPrice={a3pConfig.priceLabel}
         defaultLocation={a3pConfig.location} assistantKey="a3p"
-        registrationHref={registrationFormUrl} examLabel="Examen final le"
+        registrationHref={sessionRegistrationHref(sessions[0])} examLabel="Examen final le"
         approval={`Agrément ADEF n° ${a3pConfig.adefApproval}`}
         facts={[
           { label: 'Certification', value: 'TFP A3P', details: ['Titre à finalité professionnelle', `${a3pConfig.level} · ${a3pConfig.rncp}`] },
@@ -141,7 +141,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
       mark="A3P"
       title="TFP A3P"
       items={a3pNavigationItems}
-      registrationHref="#dates-tarifs"
+      registrationHref={registrationFormUrl}
       theme="green"
     />
 
@@ -190,7 +190,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
       admission={
         <Section id="admission" label="02 — Admission" title={<>Votre dossier est-il prêt pour l’A3P&nbsp;?</>}
           intro="L’activité est réglementée. L’autorisation ou la carte CNAPS, l’honorabilité, le niveau B1 et, le cas échéant, la situation administrative sont vérifiés avant la rentrée." tone="stone">
-          <TrainingAdmission course="a3p" action={a3pContact('etude-profil')} actionLabel="Faire le point"
+          <TrainingAdmission course="a3p" action={registrationFormUrl} actionLabel="Faire le point"
             lead={<><h3>Votre projet.<br />Votre dossier.<br /><em>On s’en occupe ensemble</em></h3>
               <p className={experience.admissionSupport}><strong>Êtes-vous éligible à la formation A3P ?</strong></p>
               <p><strong>Candidature personnalisée · Votre profil est étudié individuellement</strong></p>
@@ -198,7 +198,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
             points={a3pPrerequisites.map(item => ({ title: item.title, content: <div className={styles.requirementCopy}>
               {item.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}{item.note && <p><strong>{item.note}</strong></p>}
             </div> }))}
-            afterPoints={<CTA href={a3pContact('verification-prerequis')} className="mt-6">Vérifier mes prérequis →</CTA>}
+            afterPoints={<CTA href={registrationFormUrl} className="mt-6">Vérifier mes prérequis →</CTA>}
           />
         </Section>
       }
@@ -221,7 +221,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
         </TrainingImmersionSection>
       }
       campus={<TrainingReferenceCampus editorialId="ecole-a3p" groupLabel="Par session A3P" />}
-      brochure={<CourseBrochureCard course="a3p-apr" />}
+      brochure={<CourseBrochureCard course="a3p-apr" requestHref={registrationFormUrl} />}
       program={
         <Section id="programme" label="05 — Programme" title={<>328 heures pour devenir <em>opérationnel</em></>} intro="Les neuf unités de valeur comprennent 41 h de socle de base et 287 h de spécialité A3P. Sur ces 328 heures hors examen, 92 h 50 sont consacrées à la pratique.">
           <section id="competences" className={styles.programSkills} aria-labelledby="a3p-competences-titre">
@@ -295,7 +295,7 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
           defaultLocation={a3pConfig.location}
           priceDescription={`Formation complète de ${a3pConfig.durationHours} · examen final`}
           registrationHref={sessionRegistrationHref}
-          priceAction={{ href: a3pContact('financement-a3p'), label: 'Étudier mon financement →' }}
+          priceAction={{ href: registrationFormUrl, label: 'Étudier mon financement →' }}
           emptyAction={{ href: a3pContact('alerte-session'), label: 'Recevoir les prochaines dates →' }}
         />
       }
@@ -308,15 +308,15 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
                 <h2><span>Du premier appel à votre entrée en formation.</span><span>Nous vous accompagnons de A à Z</span></h2>
                 <p><strong>Un parcours vérifié avant la rentrée</strong><br />L’admission tient compte des délais de financement et d’instruction CNAPS. Il est recommandé d’engager les démarches dès que votre projet est confirmé.</p>
               </div><CTA href={registrationFormUrl}>Commencer mon inscription →</CTA></header>
-              <AdmissionTimeline firstAction={<EnrollmentContact />} steps={a3pEnrollmentSteps.map(([number, title, description]) => ({
+              <AdmissionTimeline firstAction={<EnrollmentContact requestHref={registrationFormUrl} />} steps={a3pEnrollmentSteps.map(([number, title, description]) => ({
                 title, description,
-                action: number === '3' && <a href={a3pContact('financement-a3p')}>Étudier mon financement</a>,
+                action: number === '3' && <TrainingActionLink href={registrationFormUrl}>Étudier mon financement</TrainingActionLink>,
               }))} />
               <article className={editorial.funding}>
                 <div className={editorial.fundingTitle}><p className={editorial.kicker}>Votre financement</p><h3>Préparez votre financement</h3><p className="mt-3 text-sm text-white/80">Simulez votre reste à charge. Estimez le montant restant après vos aides et votre CPF.</p></div>
                 <div className={editorial.identity}><p>Vous envisagez d’utiliser votre CPF ?</p><p>Pour valider votre inscription sur Mon Compte Formation, préparez votre accès FranceConnect+.</p>
                   <a href="https://www.moncompteformation.gouv.fr/espace-public/france-connect-comment-vous-inscrire-votre-formation" target="_blank" rel="noopener noreferrer">Consulter les démarches sur Mon Compte Formation →</a></div>
-                <div className={editorial.fundingActions}><CTA href={a3pContact('financement-a3p')}>Faire étudier mon financement</CTA><CTA href="/financements#simulateur" variant="light">Ouvrir le simulateur →</CTA></div>
+                <div className={editorial.fundingActions}><CTA href={registrationFormUrl}>Faire étudier mon financement</CTA><CTA href="/financements#simulateur" variant="light">Ouvrir le simulateur →</CTA></div>
               </article>
               <TrainingFundingOptions options={[
                 ['CPF', 'Selon éligibilité, mobilisez les droits disponibles sur votre compte.'],
@@ -413,8 +413,8 @@ export function A3pReferencePage({ sessions }: { sessions: any[] }) {
     <TrainingReferenceContact
       schoolStyle
       description="Cassandre MENARD, Responsable commerciale, vérifie vos prérequis, vous présente les prochaines dates et étudie les solutions de financement adaptées à votre situation."
-      href={a3pContact('rdv-telephonique')}
+      href={registrationFormUrl}
     />
-    <TrainingReferenceMobileBar href={a3pContact('mobile-dossier-a3p')} label="Recevoir le dossier" />
+    <TrainingReferenceMobileBar href={registrationFormUrl} label="Recevoir le dossier" />
   </TrainingReferencePage>;
 }

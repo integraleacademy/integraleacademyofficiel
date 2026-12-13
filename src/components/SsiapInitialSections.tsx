@@ -1,3 +1,4 @@
+import { informationRequestHref } from '@/lib/contact-request';
 import type { ComponentProps } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -25,8 +26,8 @@ const navigationItems = [
   { label: 'FAQ', href: '#faq-ssiap' },
 ] as const;
 
-export function SsiapInitialNavigation({ label }: { label: string }) {
-  return <TrainingSectionNavigation mark="SSIAP" title={label} items={navigationItems} registrationHref="#dates-tarifs" theme="red" />;
+export function SsiapInitialNavigation({ label, course }: { label: string; course: SsiapInitialCourse }) {
+  return <TrainingSectionNavigation mark="SSIAP" title={label} items={navigationItems} registrationHref={informationRequestHref({ formation: course })} theme="red" />;
 }
 
 export function SsiapRoleComparison({ question, title, description, roles }: {
@@ -72,7 +73,7 @@ export function SsiapInitialSections({ course, label, capacity, ...sections }: C
         ]}
         extraFooter={<p className={styles.schoolCredit}>Photographies de notre centre de formation <Link href="/ecole#photos">Découvrir les autres espaces ↗</Link></p>} />
     </>}
-    brochure={<CourseBrochureCard course={course} />}
+    brochure={<CourseBrochureCard course={course} requestHref={informationRequestHref({ formation: course })} />}
     pack={<><p className={`${styles.eyebrow} page-container pt-8`}>Vos supports de formation</p>
       <IntegraleWelcomePack course={course} /><SsiapManualPreview course={course} /></>}
     references={
@@ -96,6 +97,6 @@ export function SsiapInitialContact({ href, mobileLabel = 'Réserver ma place' }
     <div id="contact-ssiap"><TrainingReferenceContact schoolStyle
       description="Cassandre MENARD, Responsable commerciale, vous aide à vérifier vos prérequis, choisir votre session et trouver la solution de financement adaptée."
       href={href} /></div>
-    <TrainingReferenceMobileBar href="#dates-tarifs" label={mobileLabel} />
+    <TrainingReferenceMobileBar href={href} label={mobileLabel} />
   </>;
 }

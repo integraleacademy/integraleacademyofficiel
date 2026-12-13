@@ -76,7 +76,7 @@ test('le parcours reprend précisément les cinq étapes du support commercial',
   assert.ok(apsPage.includes("const identityNumeriqueUrl = 'https://lidentitenumerique.laposte.fr/'"));
   assert.ok(enrollmentSection.includes('href={identityNumeriqueUrl}'));
   const sharedContact = readFileSync(new URL('../src/components/EnrollmentContact.tsx', import.meta.url), 'utf8');
-  assert.match(enrollmentSection, /<EnrollmentContact\s*\/>/);
+  assert.match(enrollmentSection, /<EnrollmentContact requestHref=\{apsRegistrationFormUrl\}\s*\/>/);
   assert.match(sharedContact, /href=\{contactInfo.phoneHref\}>Appeler le <bdi className="whitespace-nowrap">\{contactInfo.phone\}<\/bdi>/);
   assert.match(sharedContact, /requestHref\s*=\s*INFORMATION_REQUEST_URL/);
   assert.match(sharedContact, /href=\{requestHref\}>réservez un RDV en cliquant ici/);
@@ -92,6 +92,6 @@ test('le parcours reprend précisément les cinq étapes du support commercial',
 test('les actions d’inscription et de financement restent accessibles et sûres', () => {
   assert.ok(enrollmentSection.includes("href={apsRegistrationFormUrl}"));
   assert.ok(enrollmentSection.includes('href={apsCpfUrl} variant="blue" external'));
-  assert.ok(enrollmentSection.includes("apsContact('étude de financement APS')"));
+  assert.ok(enrollmentSection.includes('href={apsRegistrationFormUrl} variant="light">Faire étudier mon financement'));
   assert.match(apsPage, /target="_blank" rel="noopener noreferrer"/);
 });

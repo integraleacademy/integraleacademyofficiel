@@ -1,7 +1,8 @@
 import { TrainingActionLink } from '@/components/TrainingActionLink';
+import { employerContact, employerEmail } from '@/data/employer-contact';
 import { alternanceSessions, poeiSessions } from '@/data/employer-intakes';
 import { TrainingProgramExplorer } from '@/components/TrainingProgramExplorer';
-import { CatalogueHero } from '@/components/CatalogueHero';
+import Image from 'next/image';
 import navigation from '@/components/PageSectionNavigation.module.css';
 import { PageSectionNavigation } from '@/components/PageSectionNavigation';
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
@@ -25,23 +26,22 @@ const btsBudgets = [
   return { ...budget, total, hourly: total / btsHours };
 });
 
-type IconName = 'arrow' | 'check' | 'people' | 'target' | 'shield' | 'briefcase' | 'school' | 'fire' | 'calendar' | 'document' | 'drone' | 'camera' | 'phone' | 'email';
+type IconName = 'arrow' | 'check' | 'people' | 'shield' | 'briefcase' | 'school' | 'fire' | 'calendar' | 'document' | 'camera' | 'phone' | 'mobile' | 'email';
 
 function Icon({ name, className = '' }: { name: IconName; className?: string }) {
   const common = { className, viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': true } as const;
 
   if (name === 'check') return <svg {...common}><path d="m5 12.5 4.2 4L19 6.8" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2"/></svg>;
   if (name === 'people') return <svg {...common}><circle cx="9" cy="8" r="3" stroke="currentColor" strokeWidth="1.8"/><path d="M3.5 19v-2.2A4.8 4.8 0 0 1 8.3 12h1.4a4.8 4.8 0 0 1 4.8 4.8V19" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8"/><circle cx="17" cy="9" r="2.3" stroke="currentColor" strokeWidth="1.7"/><path d="M15.3 14.2h1.9a3.3 3.3 0 0 1 3.3 3.3V19" stroke="currentColor" strokeLinecap="round" strokeWidth="1.7"/></svg>;
-  if (name === 'target') return <svg {...common}><circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>;
   if (name === 'shield') return <svg {...common}><path d="M12 3.3 19 6v5.2c0 4.3-2.7 7.6-7 9.5-4.3-1.9-7-5.2-7-9.5V6l7-2.7Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.8"/><path d="m8.7 12.1 2.1 2 4.5-4.6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8"/></svg>;
   if (name === 'briefcase') return <svg {...common}><rect x="3.5" y="7" width="17" height="12" rx="2" stroke="currentColor" strokeWidth="1.8"/><path d="M9 7V5h6v2M3.5 11.5c4.6 2.2 12.4 2.2 17 0M10 13.5h4" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8"/></svg>;
   if (name === 'school') return <svg {...common}><path d="m3 9 9-5 9 5-9 5-9-5Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.8"/><path d="M7 11.3V16c2.8 2.1 7.2 2.1 10 0v-4.7M20.5 10v5" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8"/></svg>;
   if (name === 'fire') return <svg {...common}><path d="M13.2 3.5c.8 3-1.8 4.3-.5 6.5.6 1 1.7 1.4 2.3 2.5.7 1.2.4 3.1-.6 4.1.1-2-1.1-3.4-2.2-4.4.1 2.2-2.2 2.7-2.2 5 0 1.2.5 2.4 1.4 3.1-3.5-.3-6.1-2.7-6.1-6.1 0-4.7 4.7-6.4 7.9-10.7Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.8"/></svg>;
   if (name === 'calendar') return <svg {...common}><rect x="4" y="5.5" width="16" height="14" rx="2" stroke="currentColor" strokeWidth="1.8"/><path d="M8 3.5v4M16 3.5v4M4 9.5h16M8 13h2M14 13h2M8 16h2" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8"/></svg>;
   if (name === 'document') return <svg {...common}><path d="M7 3.5h7l3 3V20H7V3.5Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.8"/><path d="M14 3.5V7h3M9.5 11h5M9.5 14.5h5" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8"/></svg>;
-  if (name === 'drone') return <svg {...common}><path d="M8 12h8M12 9v6M8 12l-3-3M16 12l3-3M8 12l-3 3M16 12l3 3" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8"/><circle cx="4.5" cy="8.5" r="2.2" stroke="currentColor" strokeWidth="1.5"/><circle cx="19.5" cy="8.5" r="2.2" stroke="currentColor" strokeWidth="1.5"/><circle cx="4.5" cy="15.5" r="2.2" stroke="currentColor" strokeWidth="1.5"/><circle cx="19.5" cy="15.5" r="2.2" stroke="currentColor" strokeWidth="1.5"/></svg>;
   if (name === 'camera') return <svg {...common}><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3v11H4v-11Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.8"/><circle cx="12" cy="13" r="3.4" stroke="currentColor" strokeWidth="1.8"/></svg>;
   if (name === 'phone') return <svg {...common}><path d="M7.2 4.5 10 8.2 8.4 10c1.2 2.6 3 4.4 5.6 5.6l1.8-1.6 3.7 2.8-1.1 3c-.3.7-1 1.1-1.7 1-7-.8-12.7-6.5-13.5-13.5-.1-.7.3-1.4 1-1.7l3-1.1Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7"/></svg>;
+  if (name === 'mobile') return <svg {...common}><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" strokeWidth="1.8"/><path d="M11 18.5h2" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8"/></svg>;
   if (name === 'email') return <svg {...common}><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8"/></svg>;
   return <svg {...common}><path d="M5 12h13M13 7l5 5-5 5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.9"/></svg>;
 }
@@ -55,29 +55,30 @@ const heroBenefits = [
 ];
 
 const challenges = [
-  { number: '01', icon: 'people' as const, title: 'Recruter plus vite', text: 'Nous sourçons et préparons des candidats déjà engagés dans un parcours métier.' },
-  { number: '02', icon: 'target' as const, title: 'Maîtriser vos coûts', text: 'Aides, OPCO et dispositifs publics réduisent le coût d’intégration et de formation.' },
-  { number: '03', icon: 'shield' as const, title: 'Faire évoluer vos équipes', text: 'De l’agent polyvalent au futur chef d’équipe, chaque parcours vise l’opérationnel.' },
+  { title: 'Recruter plus vite', text: 'Nous sourçons et préparons des candidats déjà engagés dans un parcours métier.' },
+  { title: 'Maîtriser vos coûts', text: 'Aides, OPCO et dispositifs publics réduisent le coût d’intégration et de formation.' },
+  { title: 'Faire évoluer vos équipes', text: 'De l’agent polyvalent au futur chef d’équipe, chaque parcours vise l’opérationnel.' },
 ];
 
+const btsHourlyRange = `${euro(btsBudgets[0].hourly)} à ${euro(btsBudgets[1].hourly)} €/h`;
 const solutions = [
   {
-    id: 'alternance', tone: 'Cyan', label: 'Alternance', icon: 'shield' as const,
-    title: 'Parcours sécurité en alternance', value: '≈ 4 €/h', valueLabel: 'Coût employeur indicatif, charges et aides incluses',
-    points: ['Parcours d’un an', 'APS + A3P + SSIAP 1', 'Environ 1 100 h réelles travaillées', 'OPCO AKTO et aides mobilisables'],
-    ideal: 'Agent polyvalent, événementiel, sites sensibles et protection rapprochée.', cta: 'Voir le parcours alternance',
+    id: 'alternance', label: 'Sécurité en alternance', need: 'Former un agent polyvalent',
+    image: '/images/formation-scenes-manuel/aps-atelier-radio.webp',
+    duration: '1 an', rhythm: 'APS, A3P et SSIAP 1',
+    cost: '≈ 4 €/h', funding: 'Estimation après aides, charges incluses',
   },
   {
-    id: 'poei', tone: 'Green', label: 'Préparation à l’embauche', icon: 'briefcase' as const,
-    title: 'POEI sécurité privée', value: '100 %', valueLabel: 'Formation pré-embauche financée, sous réserve d’accord',
-    points: ['450 h de formation intensive', 'APS + SSIAP 1 et modules métier', 'Présélection des candidats', 'CDI ou CDD de 6 mois minimum à l’issue'],
-    ideal: 'Recrutement rapide, besoins massifs et agents formés avant la prise de poste.', cta: 'Découvrir la POEI',
+    id: 'poei', label: 'POEI sécurité privée', need: 'Former avant l’embauche',
+    image: '/images/aps/manuel/equipe.webp',
+    duration: '450 h', rhythm: 'Avant la prise de poste',
+    cost: 'Financement à 100 %', funding: 'Sous réserve de l’accord de France Travail',
   },
   {
-    id: 'bts-mos', tone: 'Mauve', label: 'Diplôme d’État', icon: 'school' as const,
-    title: 'BTS Management opérationnel de la sécurité', value: `${euro(btsHours, 0)} h`, valueLabel: 'Présence réelle en entreprise sur deux ans',
-    points: ['15 jours entreprise / 15 jours école', 'Été en entreprise, hors examens', 'Formation financée par OPCO AKTO', 'Futur chef d’équipe ou superviseur'],
-    ideal: 'Encadrement, exploitation, évolution interne et préparation de vos futurs managers.', cta: 'Explorer le BTS MOS',
+    id: 'bts-mos', label: 'BTS MOS', need: 'Préparer un chef d’équipe',
+    image: '/images/bts/mos-unifie-2026/manager.webp',
+    duration: '2 ans', rhythm: `${euro(btsHours, 0)} h en entreprise`,
+    cost: btsHourlyRange, funding: 'Estimation selon la rémunération et les aides',
   },
 ] as const;
 
@@ -96,10 +97,9 @@ const siteSkills = [
   { title: 'Événements & accueil du public', text: 'Participer au contrôle des accès, orienter les participants et faciliter la circulation du public.', image: '/images/aps/manuel/bagages.webp', alt: 'Un agent procède au contrôle des bagages à l’entrée d’un événement.' },
 ];
 
-const contacts = [
-  { portrait: 'cassandre' as const, name: 'Cassandre MENARD', role: 'Responsable commerciale', email: 'cassandre@integraleacademy.com', phone: '04 87 83 06 16', phoneHref: '+33487830616', mobile: '07 43 58 22 64', mobileHref: '+33743582264' },
-  { portrait: 'aurelie' as const, name: 'Aurélie BAYARD-CHAUSSEZ', role: 'Responsable des BTS · Relations clients', email: 'aurelie@integraleacademy.com', phone: '04 87 83 06 15', phoneHref: '+33487830615', mobile: '07 69 39 04 57', mobileHref: '+33769390457' },
-  { portrait: 'clement' as const, name: 'Clément VAILLANT', role: 'Directeur général', email: 'clement@integraleacademy.com' },
+const otherContacts = [
+  { name: 'Cassandre MENARD', role: 'Responsable commerciale', email: 'cassandre@integraleacademy.com', phone: '04 87 83 06 16', phoneHref: '+33487830616', mobile: '07 43 58 22 64', mobileHref: '+33743582264' },
+  { name: 'Clément VAILLANT', role: 'Directeur général', email: 'clement@integraleacademy.com' },
 ];
 
 const poeiProgram = [
@@ -131,77 +131,140 @@ const catalog = [
   { icon: 'briefcase' as const, title: 'Solutions employeurs', text: 'POEI, alternance sécurité, BTS MOS, sourcing et financement OPCO AKTO.' },
 ];
 
-
 export default function EntreprisesPage() {
   return <div className={`${styles.page} ${navigation.scope}`}>
-    <CatalogueHero size="full"
-      id="entreprises-title"
-      title={<>Recrutez et formez <em>vos équipes de sécurité</em></>}
-      description="Vous recrutez un agent, préparez une embauche ou formez un futur chef d’équipe ? Comparez nos trois parcours et échangez avec l’équipe qui accompagne votre entreprise."
-      artwork={{ src: '/images/aps/manuel/equipe.webp', alt: 'Deux agents de sécurité coordonnent le contrôle des accès à un site.' }}
-      actions={[{ label: 'Comparer les trois solutions', href: '#solutions' }, { label: 'Parler de mon recrutement', href: '#contact-entreprises' }]}
-    />
-    <PageSectionNavigation actionLabel="Contacter l’équipe" actionId="contact-entreprises" label="Entreprises" ariaLabel="Les solutions entreprises" chapters={[
+    <section className={styles.hero} data-page-hero aria-labelledby="entreprises-title">
+      <div className={`${styles.container} ${styles.heroInner}`}>
+        <div className={styles.heroCopy}>
+          <span className={styles.kicker}>Espace entreprises</span>
+          <h1 id="entreprises-title">Recrutez et formez <em>vos équipes de sécurité</em></h1>
+          <p>Vous cherchez un agent de sécurité ou un futur chef d’équipe ? Nous présélectionnons les candidats et vous accompagnons du financement à la prise de poste.</p>
+          <div className={styles.heroActions}>
+            <a className={styles.primaryButton} href="#solutions">Comparer les parcours <Icon name="arrow" /></a>
+            <a className={styles.secondaryButton} href="#contact-entreprises">Parler à {employerContact.firstName}</a>
+          </div>
+        </div>
+        <div className={styles.artwork}>
+          <Image src="/images/desp/manuel/management.webp" alt="Un responsable échange avec un agent de sécurité et une collaboratrice à l’entrée d’un site."
+            width={960} height={640} sizes="(max-width: 860px) 96vw, (min-width: 1500px) 700px, 45vw" priority />
+          <a className={styles.direct} href={employerContact.phoneHref}>
+            <TeamPortrait person={employerContact.person} size={54} />
+            <span><strong>{employerContact.firstName}</strong><small>{employerContact.role}</small></span>
+            <span className={styles.directNumber}>{employerContact.phone}</span>
+            <span className={styles.callIcon}><Icon name="phone" /></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <PageSectionNavigation actionLabel={`Contacter ${employerContact.firstName}`} actionId="contact-entreprises" label="Entreprises" ariaLabel="Les solutions entreprises" chapters={[
       ['solutions', 'Les solutions'], ['alternance', 'Alternance'], ['poei', 'POEI'], ['bts-mos', 'BTS MOS'],
-      ['accompagnement', 'Accompagnement'], ['brochure-entreprises', 'Brochure'], ['contact-entreprises', 'Vos contacts'],
+      ['accompagnement', 'Accompagnement'], ['brochure-entreprises', 'Brochure'], ['contact-entreprises', 'Votre contact'],
     ]} />
 
     <section id="solutions" className={styles.solutionsSection} aria-labelledby="solutions-title">
       <div className={styles.container}>
-        <div className={styles.sectionHeading}><span className={styles.sectionEyebrow}>À chaque besoin, sa solution</span><h2 id="solutions-title">Quelle solution pour <em>votre recrutement ?</em></h2><p>Un agent polyvalent, un recrutement avant embauche ou un futur chef d’équipe : choisissez le dispositif adapté à votre projet.</p></div>
-        <div className={styles.solutionsGrid}>{solutions.map((solution) => <article key={solution.id} className={`${styles.solutionCard} ${styles[`solution${solution.tone}`]}`}>
-          <div className={styles.solutionTop}><span className={styles.solutionLabel}>{solution.label}</span><Icon name={solution.icon} /></div>
-          <h3>{solution.title}</h3>
-          <div className={styles.solutionFigure}><strong>{solution.value}</strong><p>{solution.valueLabel}</p></div>
-          <ul>{solution.points.map((point) => <li key={point}><Icon name="check" />{point}</li>)}</ul>
-          <div className={styles.idealBox}><span>Idéal pour</span><p>{solution.ideal}</p></div>
-          <Link href={`#${solution.id}`}>{solution.cta}<Icon name="arrow" /></Link>
-        </article>)}</div>
+        <div className={styles.headingRow}>
+          <h2 id="solutions-title">Quel est <em>votre besoin ?</em></h2>
+          <a href="#brochure-entreprises" className={styles.textLink}><Icon name="document" />La brochure entreprises</a>
+        </div>
+        <ul className={styles.comparison} role="list">
+          {solutions.map(solution => (
+            <li key={solution.id} data-path={solution.id}>
+              <a href={`#${solution.id}`}>
+                <Image src={solution.image} alt="" width={144} height={96} sizes="(max-width: 640px) 76px, 144px" />
+                <span className={styles.need}><small>{solution.label}</small><strong>{solution.need}</strong></span>
+                <span className={styles.duration}><strong>{solution.duration}</strong><small>{solution.rhythm}</small></span>
+                <span className={styles.funding}><strong>{solution.cost}</strong><small>{solution.funding}</small></span>
+                <span className={styles.jump}><Icon name="arrow" /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
         <p className={styles.disclaimer}>Coûts et prises en charge indicatifs, à confirmer selon la situation du candidat, les aides en vigueur et l’accord du financeur.</p>
-        <aside className={styles.clubInvite} aria-labelledby="club-entreprises-title">
-          <div>
-            <h3 id="club-entreprises-title">Le Club Partenaires Intégrale Academy</h3>
-            <p>Rencontrez nos étudiants et d’autres employeurs, accueillez une visite d’entreprise ou proposez un atelier métier.</p>
+      </div>
+    </section>
+
+    <section id="alternance" className={styles.path} data-path="alternance" aria-labelledby="alternance-title">
+      <div className={styles.container}>
+        <div className={styles.pathGrid}>
+          <div className={styles.pathIntro}>
+            <span className={styles.kicker}>01 &nbsp; / &nbsp; Apprentissage · 1 an</span>
+            <h2 id="alternance-title">Parcours sécurité <em>en alternance</em></h2>
+            <p>Votre apprenti se forme à la surveillance, à la protection rapprochée et à la sécurité incendie. Il passe près de 1 100 h dans votre entreprise.</p>
+            <div className={styles.cost}>
+              <strong>≈ 4 €/h</strong>
+              <p>Soit <b>4 499 € pour une année complète</b>, charges incluses et après aides, selon les hypothèses de la simulation.</p>
+              <p className={styles.disclaimer}>Le financement par l’OPCO AKTO et les aides dépendent du profil de l’apprenti, de la taille de l’entreprise et des dispositifs en vigueur. Estimation personnalisée avant engagement.</p>
+            </div>
           </div>
-          <Link className={styles.primaryButton} href="/club-partenaires">Découvrir le Club Partenaires <Icon name="arrow" /></Link>
-        </aside>
+          <div>
+            <h3>Trois qualifications</h3>
+            <dl className={styles.facts}>
+              <div><dt>Agent de prévention et de sécurité</dt><dd>TFP APS · 175 h</dd></div>
+              <div><dt>Protection physique des personnes</dt><dd>TFP A3P · 328 h</dd></div>
+              <div><dt>Agent de sécurité incendie</dt><dd>SSIAP 1 · Formation et examen</dd></div>
+            </dl>
+            <h3>Calendriers des deux rentrées</h3>
+            {alternanceSessions.map(session => (
+              <details key={session.id} className={styles.programBlock}>
+                <summary>
+                  <Icon name="calendar" />
+                  <span><strong>{session.period}</strong><small>{session.name} · {euro(session.worked, 0)} h prévisionnelles en entreprise</small></span>
+                  <b aria-hidden="true">+</b>
+                </summary>
+                <div className={styles.sessionFigures}>
+                  {session.immersion && <span><strong>{euro(session.immersion, 0)} h</strong> d’immersion professionnelle</span>}
+                  <span><strong>4 499 €</strong> coût annuel employeur estimé</span>
+                  <span><strong>{euro(4499 / session.worked)} €/h</strong> coût horaire estimé</span>
+                </div>
+                <h4 className={styles.calendarTitle}>Le parcours, côté apprenti</h4>
+                <ol className={styles.timeline} aria-label="Calendrier de l’apprenti">
+                  {session.steps.map(step => (
+                    <li key={step.date}><small>{step.date}</small><strong>{step.title}</strong><p>{step.detail}</p></li>
+                  ))}
+                </ol>
+              </details>
+            ))}
+            <Link href="/parcoursalternance" className={styles.textLink}>Découvrir le parcours et la candidature des apprentis <Icon name="arrow" /></Link>
+          </div>
+        </div>
+        <div className={styles.sectionBottom}>
+          <p>Événementiel, hôtels de luxe, sites sensibles, surveillance humaine, événements sportifs, festivals et protection rapprochée. Les missions sont confiées selon les qualifications obtenues et les autorisations CNAPS délivrées.</p>
+          <a href="#contact-entreprises" className={styles.deviceButton}>Étudier mon recrutement <Icon name="arrow" /></a>
+        </div>
       </div>
     </section>
 
-    <section id="alternance" className={`${styles.deviceSection} ${styles.alternanceSection}`} aria-labelledby="alternance-title">
-      <div className={styles.honeycomb} aria-hidden="true" />
+    <section id="poei" className={styles.path} data-path="poei" aria-labelledby="poei-title">
       <div className={styles.container}>
-        <div className={styles.deviceHeading}><span>Dispositif 01 / 03</span><span>Former & fidéliser</span></div>
-        <div className={styles.detailHero}>
-          <div className={styles.detailCopy}><h2 id="alternance-title"><em>Parcours sécurité</em><br />en alternance</h2><p>Un an pour former un agent polyvalent et immédiatement opérationnel, en combinant APS, protection rapprochée et sécurité incendie.</p><div className={styles.pillList}><span>Contrat d’apprentissage · 1 an</span><span>3 qualifications</span><span>OPCO AKTO</span></div></div>
-          <div className={styles.costPanel}><span>Près de 1 100 h réelles en entreprise</span><strong>≈ 4 €<small>/ heure</small></strong><p><b>4 499 € pour une année complète</b>, charges incluses et après aides, selon les hypothèses de la simulation.</p><span className={styles.costCaption}>Selon le profil, la taille de l’entreprise et les aides en vigueur. Estimation personnalisée avant engagement.</span></div>
+        <div className={styles.pathGrid}>
+          <div className={styles.pathIntro}>
+            <span className={styles.kicker}>02 &nbsp; / &nbsp; Avant l’embauche</span>
+            <h2 id="poei-title">POEI <em>sécurité privée</em></h2>
+            <p>Vous préparez une ou plusieurs embauches ? La Préparation opérationnelle à l’emploi individuelle permet de former des demandeurs d’emploi aux missions que vous leur confierez.</p>
+            <div className={styles.cost}>
+              <strong>450 h de formation</strong>
+              <p>TFP APS, SSIAP 1 et modules métier. <b>12 places maximum</b> par session.</p>
+              <p className={styles.disclaimer}>Financement à 100 % sous réserve de validation du dossier et du devis par France Travail. Pour ce parcours, l’entreprise s’engage sur un CDI ou un CDD de 6 mois minimum à l’issue de la formation.</p>
+            </div>
+          </div>
+          <div>
+            <h3>Les sessions</h3>
+            <ul className={styles.dates}>
+              {poeiSessions.map(session => <li key={session.id}><Icon name="calendar" />{session.label}</li>)}
+            </ul>
+            <h3>Votre recrutement, accompagné</h3>
+            <ul className={styles.checklist}>
+              <li><Icon name="check" />Besoin et profils définis ensemble</li>
+              <li><Icon name="check" />Candidats sourcés et présélectionnés</li>
+              <li><Icon name="check" />Formation adaptée à vos missions</li>
+              <li><Icon name="check" />Intégration en entreprise accompagnée</li>
+            </ul>
+          </div>
         </div>
-        <div className={styles.qualificationGrid}>
-          <article><span className={styles.apsIcon}><Icon name="shield" /></span><div><strong>Agent de prévention et de sécurité</strong><small>TFP APS · 175 h</small></div></article>
-          <article><span className={styles.a3pIcon}><Icon name="people" /></span><div><strong>Protection physique des personnes</strong><small>TFP A3P · 328 h</small></div></article>
-          <article><span className={styles.fireIcon}><Icon name="fire" /></span><div><strong>Agent de sécurité incendie</strong><small>SSIAP 1 · Formation et examen</small></div></article>
-        </div>
-        <p className="mt-4"><Link href="/parcoursalternance" className="font-bold underline underline-offset-4">Découvrir le parcours et la candidature des apprentis <span aria-hidden="true">→</span></Link></p>
-        <div className={styles.timelineHeading}><span className={styles.ribbon}>Deux rentrées pour recruter en 2027</span><h3>La formation et le terrain<br />pour monter en compétences</h3><p>Une même architecture pédagogique, avec deux calendriers pour organiser vos recrutements.</p></div>
-        <div className={styles.sessionGrid}>{alternanceSessions.map((session) => <article key={session.name} className={styles.sessionCard}>
-          <header><span>{session.name}</span><h4>{session.period}</h4></header>
-          <ol className={styles.sessionTimeline}>{session.steps.map((step, index) => <li key={step.date}><span className={styles.timelineDot}>{String(index + 1).padStart(2, '0')}</span><div><small>{step.date}</small><strong>{step.title}</strong><p>{step.detail}</p></div></li>)}</ol>
-          <div className={styles.sessionFigures}>{session.immersion && <div><strong>{euro(session.immersion, 0)} h</strong><span>d’immersion professionnelle</span></div>}<div><strong>{euro(session.worked, 0)} h</strong><span>prévisionnelles en entreprise</span></div><div><strong>4 499 €</strong><span>coût annuel employeur estimé</span></div><div><strong>{euro(4499 / session.worked)} €/h</strong><span>coût horaire estimé</span></div></div>
-        </article>)}</div>
-        <div className={styles.sessionNote}><Icon name="shield" /><p><strong>Un parcours adapté à vos missions.</strong> Événementiel, hôtels de luxe, sites sensibles, surveillance humaine, événements sportifs, festivals et protection rapprochée. Les missions sont confiées selon les qualifications obtenues et les autorisations CNAPS délivrées.</p><a href="#contact-entreprises">Étudier mon recrutement <Icon name="arrow" /></a></div>
-      </div>
-    </section>
-
-    <section id="poei" className={`${styles.deviceSection} ${styles.poeiSection}`} aria-labelledby="poei-title">
-      <div className={styles.container}>
-        <div className={styles.deviceHeading}><span>Dispositif 02 / 03</span><span>Préparer & recruter</span></div>
-        <div className={styles.detailHero}>
-          <div className={styles.detailCopy}><h2 id="poei-title"><em>POEI</em><br />Sécurité privée</h2><p>Formez vos futurs collaborateurs avant leur prise de poste. La Préparation Opérationnelle à l’Emploi Individuelle prépare des demandeurs d’emploi aux besoins de votre entreprise.</p></div>
-          <aside className={styles.employerJourney}><span className={styles.ribbon}>Votre recrutement, accompagné</span><ul><li><Icon name="check" />Besoin et profils définis ensemble</li><li><Icon name="check" />Candidats sourcés et présélectionnés</li><li><Icon name="check" />Formation adaptée à vos missions</li><li><Icon name="check" />Intégration en entreprise accompagnée</li></ul></aside>
-        </div>
-        <div className={styles.poeiMetrics}><div><strong>450 h</strong><span>de formation intensive</span></div><div><strong>100 %</strong><span>formation financée*</span></div><div><strong>6 mois</strong><span>d’engagement d’embauche</span></div><div><strong>12 places</strong><span>maximum par session</span></div></div>
-        <details className={styles.programBlock} open>
-          <summary><span><Icon name="document" /><span><strong>Le programme complet</strong><small>10 modules · 450 heures de formation</small></span></span><b aria-hidden="true">+</b></summary>
+        <details className={styles.programBlock}>
+          <summary><Icon name="document" /><span><strong>Le programme complet</strong><small>10 modules · 450 heures de formation</small></span><b aria-hidden="true">+</b></summary>
           <div className={styles.programContent}>
             <TrainingProgramExplorer idPrefix="poei-programme" hours="450" overview="10 modules de formation"
               subtitle="Préparation opérationnelle à l’emploi"
@@ -212,91 +275,234 @@ export default function EntreprisesPage() {
                 duration: module.hours, description: module.text, delivery: 'POEI sécurité privée' }))} />
           </div>
         </details>
-        <div className={styles.sessionsBar}><span><Icon name="calendar" />Les sessions</span>{poeiSessions.map(session => <div key={session.id}><strong>{session.label}</strong></div>)}</div>
-        <div className={styles.siteSkillsHeading}><span className={styles.ribbon}>Des compétences pour vos sites</span><h3>Des agents préparés<br />à vos réalités de terrain</h3><p>Chaque environnement a ses contraintes, ses publics et ses priorités. Nous préparons les candidats à appliquer les consignes et à adopter la bonne posture professionnelle.</p></div>
-        <div className={styles.siteSkillsGrid}>{siteSkills.map((site) => <article key={site.title}><img src={site.image} alt={site.alt} width="1122" height="1402" loading="lazy" /><div><h4>{site.title}</h4><p>{site.text}</p></div></article>)}</div>
-        <aside className={styles.fireComplement}><img src="/images/ssiap-1/manuel/prevention.webp" alt="Un agent explique les consignes et le plan de sécurité incendie." width="1200" height="800" loading="lazy" /><div><span>Une compétence complémentaire</span><h4>La sécurité incendie</h4><p>Le SSIAP 1 prépare à la prévention incendie, à la surveillance des installations de sécurité et à l’assistance aux personnes en ERP et IGH. Les missions confiées respectent les qualifications et les autorisations de chaque agent.</p></div></aside>
-        <div className={styles.sectionBottom}><p className={styles.disclaimer}>* Financement à 100 % sous réserve de validation du dossier et du devis par France Travail. Pour ce parcours, l’entreprise s’engage sur un CDI ou un CDD de 6 mois minimum à l’issue de la formation.</p><a href="#contact-entreprises" className={styles.deviceButton}>Étudier une POEI <Icon name="arrow" /></a></div>
-      </div>
-    </section>
-
-    <section id="bts-mos" className={`${styles.deviceSection} ${styles.btsSection}`} aria-labelledby="bts-title">
-      <div className={styles.honeycomb} aria-hidden="true" />
-      <div className={styles.container}>
-        <div className={styles.deviceHeading}><span>Dispositif 03 / 03</span><span>Accompagner & faire évoluer</span></div>
-        <div className={styles.detailHero}>
-          <div className={styles.detailCopy}><h2 id="bts-title">Vos futurs chefs d’équipe.<br /><em>Le BTS MOS</em></h2><p>Deux ans pour former votre prochain encadrant en Management opérationnel de la sécurité, avec une présence longue et structurée dans votre entreprise.</p><div className={styles.pillList}><span>Chef d’équipe</span><span>Superviseur</span><span>Responsable d’exploitation</span></div></div>
-          <div className={styles.costPanel}><span>Coût horaire moyen estimé</span><strong className={styles.btsCostFigure}>{euro(btsBudgets[0].hourly)} à {euro(btsBudgets[1].hourly)} €<small>/ heure</small></strong><p>Selon la rémunération du candidat et les aides mobilisées.</p></div>
-        </div>
-        <div className={styles.btsMetrics}><div><strong>{euro(btsHours, 0)} h</strong><span>en entreprise sur 2 ans</span></div><div><strong>15 j / 15 j</strong><span>entreprise et école</span></div><div><strong>100 %</strong><span>en entreprise l’été, hors examens</span></div><div><strong>0 €*</strong><span>de frais de scolarité, sous réserve d’accord OPCO</span></div></div>
-        <div className={styles.yearsGrid}>
-          <article><span>Année 01</span><h3>Apprendre le métier.<br />Prendre sa place</h3><p>Septembre 2026 à mai 2027 : 15 jours en entreprise et 15 jours à l’école chaque mois.</p><p><b>Juin à août 2027 :</b> 100 % en entreprise.</p><strong>856 h <small>en entreprise</small></strong></article>
-          <article><span>Année 02</span><h3>Gagner en autonomie.<br />Préparer l’encadrement</h3><p>Septembre 2027 à mai 2028 : 15 jours en entreprise et 15 jours à l’école chaque mois. Juin 2028 : examens du BTS.</p><p><b>Juillet et août 2028 :</b> 100 % en entreprise.</p><strong>706 h <small>en entreprise</small></strong></article>
-        </div>
         <details className={styles.programBlock}>
-          <summary><span><Icon name="briefcase" /><span><strong>Comprendre le budget employeur</strong><small>Hypothèses de rémunération et de financement</small></span></span><b aria-hidden="true">+</b></summary>
-          <div className={styles.programContent}>
-            <div className={styles.costHypotheses}>{btsBudgets.map((budget) => <div key={budget.name}><span>{budget.name}</span><strong>{euro(budget.yearOne)} € / mois</strong><p>En première année, puis <b>{euro(budget.yearTwo)} € / mois</b> en deuxième année.</p><p>Coût total estimé sur 2 ans, après aide : <b>{euro(budget.total)} €</b>.</p><strong>{euro(budget.hourly)} €/h</strong></div>)}</div>
-            <p className={styles.disclaimer}>Simulation sur 24 mois et {euro(btsHours, 0)} h en entreprise (856 h + 706 h), avec une hypothèse d’aide de 4 500 € en première année. Les montants dépendent du profil de l’apprenti, de la rémunération et des aides applicables à la date du contrat. * Prise en charge des frais de scolarité sous réserve de l’accord de l’OPCO.</p>
+          <summary><Icon name="shield" /><span><strong>Les compétences selon votre site</strong><small>Bureaux, industrie, commerces, événements et sécurité incendie</small></span><b aria-hidden="true">+</b></summary>
+          <div className={styles.siteSkillsGrid}>
+            {siteSkills.map(site => (
+              <article key={site.title}>
+                <Image src={site.image} alt={site.alt} width={256} height={320} sizes="(max-width: 560px) 22vw, 128px" />
+                <div><h3>{site.title}</h3><p>{site.text}</p></div>
+              </article>
+            ))}
+            <article>
+              <Image src="/images/ssiap-1/manuel/prevention.webp" alt="Un agent explique les consignes et le plan de sécurité incendie." width={256} height={171} sizes="(max-width: 560px) 22vw, 128px" />
+              <div><h3>La sécurité incendie</h3><p>Le SSIAP 1 prépare à la prévention incendie, à la surveillance des installations de sécurité et à l’assistance aux personnes en ERP et IGH. Les missions confiées respectent les qualifications et les autorisations de chaque agent.</p></div>
+            </article>
           </div>
         </details>
-        <div className={styles.btsAdvantages}><div><Icon name="people" /><h3>Préparer vos futurs encadrants</h3><p>Encadrement des agents, transmission des consignes, plannings, qualité des prestations et relation client : votre alternant progresse au rythme de votre entreprise.</p></div><div><Icon name="shield" /><h3>Accompagner les démarches CNAPS</h3><p>Nous suivons les démarches nécessaires à l’obtention de la carte professionnelle. Les missions de sécurité sont confiées après délivrance des autorisations requises.</p></div><div><Icon name="document" /><h3>Simplifier le recrutement</h3><p>Contrat d’apprentissage, dossier OPCO et suivi de l’alternant : notre équipe coordonne les étapes avec vous.</p></div></div>
-        <div className={styles.comparisonTable} tabIndex={0} role="region" aria-label="Comparaison BTS MOS et recrutement classique">
-          <table><caption>Recruter aujourd’hui. Préparer votre encadrement de demain.</caption><thead><tr><th scope="col">Votre besoin</th><th scope="col">Alternant BTS MOS</th><th scope="col">Salarié classique</th></tr></thead><tbody><tr><th scope="row">Budget horaire</th><td>Environ 10 à 13 €/h selon simulation</td><td>15 à 20 €/h ou plus, repère indicatif de la brochure</td></tr><tr><th scope="row">Formation</th><td>BTS sur 2 ans, financement OPCO sous réserve d’accord</td><td>Formation et financements à étudier séparément</td></tr><tr><th scope="row">Évolution</th><td>Parcours vers les fonctions de chef d’équipe, superviseur et exploitation</td><td>Selon l’expérience, les compétences et le parcours du salarié</td></tr><tr><th scope="row">Accompagnement</th><td>Sourcing, démarches et suivi avec Intégrale Academy</td><td>Organisation du recrutement par l’employeur</td></tr></tbody></table>
+        <div className={styles.sectionBottom}>
+          <p>Précisez le nombre de postes, les missions et la date d’embauche souhaitée pour préparer votre échange avec l’équipe.</p>
+          <a href="#contact-entreprises" className={styles.deviceButton}>Étudier une POEI <Icon name="arrow" /></a>
         </div>
-        <div className={styles.sectionBottom}><p className={styles.disclaimer}>Un budget personnalisé est établi avec vous avant la mise en place du contrat.</p><a href="#contact-entreprises" className={styles.deviceButton}>Recruter un alternant BTS MOS <Icon name="arrow" /></a></div>
       </div>
     </section>
 
-    <section className={styles.challengesSection} aria-labelledby="challenges-title">
+    <section id="bts-mos" className={styles.path} data-path="bts-mos" aria-labelledby="bts-title">
       <div className={styles.container}>
-        <div className={styles.sectionHeading}><span className={styles.sectionEyebrow}>Vos enjeux, notre mission</span><h2 id="challenges-title">Des problématiques concrètes.<br /><em>Des solutions immédiates</em></h2><p>Recrutement difficile, turn-over, manque de profils qualifiés… Construisons ensemble une équipe qui répond aux réalités de votre terrain.</p></div>
-        <div className={styles.challengesGrid}>{challenges.map((challenge) => <article key={challenge.title} className={styles.challengeCard}>
-          <span className={styles.challengeIcon}><Icon name={challenge.icon} /></span><div><h3>{challenge.title}</h3><p>{challenge.text}</p></div>
-        </article>)}</div>
-        <div className={styles.expertiseStrip} aria-label="Nos professionnels formés">{expertise.map((item) => <div key={item.label}><strong>{item.count}</strong><span>{item.label}</span></div>)}</div>
-        <p className={styles.schoolLocation}>Notre siège : <strong>54, chemin du Carreou, 83480 Puget-sur-Argens</strong>. Entre Cannes et Saint-Tropez, avec un accès direct par l’autoroute A8.</p>
+        <div className={styles.pathGrid}>
+          <div className={styles.pathIntro}>
+            <span className={styles.kicker}>03 &nbsp; / &nbsp; Diplôme d’État · 2 ans</span>
+            <h2 id="bts-title">BTS MOS <em>en alternance</em></h2>
+            <p>Le BTS Management opérationnel de la sécurité prépare vos futurs chefs d’équipe, superviseurs et responsables d’exploitation en deux ans.</p>
+            <div className={styles.cost}>
+              <strong>{btsHourlyRange}</strong>
+              <p>Coût horaire moyen estimé selon la rémunération du candidat et les aides mobilisées.</p>
+              <p className={styles.disclaimer}>0 € de frais de scolarité sous réserve de l’accord de l’OPCO AKTO. Un budget personnalisé est établi avec vous avant la mise en place du contrat.</p>
+            </div>
+          </div>
+          <div>
+            <h3>{euro(btsHours, 0)} h en entreprise sur deux ans</h3>
+            <dl className={styles.facts}>
+              <div><dt>Rythme mensuel</dt><dd>15 jours en entreprise, 15 jours à l’école</dd></div>
+              <div><dt>En été</dt><dd>100 % en entreprise, hors examens</dd></div>
+            </dl>
+            <details className={styles.programBlock}>
+              <summary><Icon name="calendar" /><span><strong>Le calendrier sur deux ans</strong><small>856 h en première année, puis 706 h</small></span><b aria-hidden="true">+</b></summary>
+              <div className={styles.years}>
+                <div><h3>1<sup>re</sup> année · 856 h en entreprise</h3><p>De septembre 2026 à mai 2027, 15 jours en entreprise et 15 jours à l’école chaque mois. De juin à août 2027, 100 % en entreprise.</p></div>
+                <div><h3>2<sup>e</sup> année · 706 h en entreprise</h3><p>De septembre 2027 à mai 2028, 15 jours en entreprise et 15 jours à l’école chaque mois. Examens du BTS en juin 2028. En juillet et août 2028, 100 % en entreprise.</p></div>
+              </div>
+            </details>
+            <details className={styles.programBlock}>
+              <summary><Icon name="briefcase" /><span><strong>Comprendre le budget employeur</strong><small>Deux hypothèses de rémunération et de financement</small></span><b aria-hidden="true">+</b></summary>
+              <div className={styles.costHypotheses}>
+                {btsBudgets.map(budget => (
+                  <div key={budget.name}>
+                    <h3>{budget.name}</h3>
+                    <p>1<sup>re</sup> année · {euro(budget.yearOne)} €/mois</p>
+                    <p>2<sup>e</sup> année · {euro(budget.yearTwo)} €/mois</p>
+                    <p>Sur deux ans, après aide<br /><b>{euro(budget.total)} €</b></p>
+                    <strong>{euro(budget.hourly)} €/h</strong>
+                  </div>
+                ))}
+              </div>
+              <p className={styles.disclaimer}>Simulation sur 24 mois et {euro(btsHours, 0)} h en entreprise (856 h + 706 h), avec une hypothèse d’aide de {euro(btsAidAssumption, 0)} € en première année. Les montants dépendent du profil de l’apprenti, de la rémunération et des aides applicables à la date du contrat.</p>
+            </details>
+          </div>
+        </div>
+        <details className={styles.programBlock}>
+          <summary><Icon name="people" /><span><strong>Alternant BTS MOS ou salarié classique ?</strong><small>Comparer le budget, la formation, l’évolution et l’accompagnement</small></span><b aria-hidden="true">+</b></summary>
+          <div className={styles.comparisonTable}>
+            <table>
+              <caption className="sr-only">Comparaison BTS MOS et recrutement classique</caption>
+              <thead><tr><th scope="col">Votre besoin</th><th scope="col">Alternant BTS MOS</th><th scope="col">Salarié classique</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Budget horaire</th><td><b aria-hidden="true">Alternant BTS MOS</b>Environ 10 à 13 €/h selon simulation</td><td><b aria-hidden="true">Salarié classique</b>15 à 20 €/h ou plus, repère indicatif de la brochure</td></tr>
+                <tr><th scope="row">Formation</th><td><b aria-hidden="true">Alternant BTS MOS</b>BTS sur 2 ans, financement OPCO sous réserve d’accord</td><td><b aria-hidden="true">Salarié classique</b>Formation et financements à étudier séparément</td></tr>
+                <tr><th scope="row">Évolution</th><td><b aria-hidden="true">Alternant BTS MOS</b>Parcours vers les fonctions de chef d’équipe, superviseur et exploitation</td><td><b aria-hidden="true">Salarié classique</b>Selon l’expérience, les compétences et le parcours du salarié</td></tr>
+                <tr><th scope="row">Accompagnement</th><td><b aria-hidden="true">Alternant BTS MOS</b>Sourcing, démarches et suivi avec Intégrale Academy</td><td><b aria-hidden="true">Salarié classique</b>Organisation du recrutement par l’employeur</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details className={styles.programBlock}>
+          <summary><Icon name="shield" /><span><strong>Encadrement et démarches CNAPS</strong><small>Missions, carte professionnelle et suivi de l’alternant</small></span><b aria-hidden="true">+</b></summary>
+          <div className={styles.btsAdvantages}>
+            <div><Icon name="people" /><h3>Préparer vos futurs encadrants</h3><p>Encadrement des agents, transmission des consignes, plannings, qualité des prestations et relation client : votre alternant progresse au rythme de votre entreprise.</p></div>
+            <div><Icon name="shield" /><h3>Accompagner les démarches CNAPS</h3><p>Nous suivons les démarches nécessaires à l’obtention de la carte professionnelle.</p></div>
+            <div><Icon name="document" /><h3>Simplifier le recrutement</h3><p>Contrat d’apprentissage, dossier OPCO et suivi de l’alternant : notre équipe coordonne les étapes avec vous.</p></div>
+          </div>
+        </details>
+        <div className={styles.sectionBottom}>
+          <p>Les missions de sécurité sont confiées après délivrance des autorisations requises.</p>
+          <a href="#contact-entreprises" className={styles.deviceButton}>Recruter un alternant BTS MOS <Icon name="arrow" /></a>
+        </div>
       </div>
     </section>
 
     <section id="accompagnement" className={styles.supportSection} aria-labelledby="support-title">
       <div className={styles.container}>
-        <div className={styles.sectionHeading}><span className={styles.sectionEyebrow}>Un accompagnement de A à Z</span><h2 id="support-title">Vous vous concentrez sur le terrain.<br /><em>Nous simplifions le reste</em></h2><p>Depuis 2020, Intégrale Academy accompagne les entreprises de sécurité privée dans le recrutement, la formation et la montée en compétences de leurs équipes.</p></div>
-        <div className={styles.supportGrid}>{supportSteps.map((step) => <article key={step.number}><span>{step.number}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></article>)}</div>
-        <div className={styles.partnerCard}><div><span className={styles.ribbon}>Notre engagement</span><h3>Un partenaire.<br />Toute la filière sécurité</h3></div><ul>{heroBenefits.map((benefit) => <li key={benefit}><Icon name="check" />{benefit}</li>)}</ul></div>
-        <div className={styles.catalogHeading}><span className={styles.sectionEyebrow}>Au-delà du recrutement</span><h3>Maintenir et développer les compétences</h3></div>
-        <div className={styles.catalogGrid}>{catalog.map((item) => <article key={item.title}><Icon name={item.icon} /><h4>{item.title}</h4><p>{item.text}</p></article>)}</div>
-        <div className={styles.proofBar}><span><Icon name="check" />Qualiopi</span><span><Icon name="shield" />Autorisation CNAPS</span><span>France Travail</span><span>OPCO AKTO</span><span>Côte d’Azur · Paris</span></div>
+        <div className={styles.pathGrid}>
+          <div className={styles.pathIntro}>
+            <span className={styles.kicker}>L’accompagnement Intégrale Academy</span>
+            <h2 id="support-title">De la sélection <em>à la prise de poste</em></h2>
+            <p>Depuis 2020, Intégrale Academy accompagne les entreprises de sécurité privée dans le recrutement, la formation et la montée en compétences de leurs équipes.</p>
+            <a className={styles.primaryButton} href="#contact-entreprises">Parler de mon recrutement <Icon name="arrow" /></a>
+          </div>
+          <ol className={styles.steps} role="list">
+            {supportSteps.map(step => (
+              <li key={step.number}>
+                <span aria-hidden="true">{step.number}</span>
+                <div><h3>{step.title}</h3><p>{step.text}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <dl className={styles.expertiseStrip} aria-label="Nos professionnels formés">
+          {expertise.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.count}</dd></div>)}
+        </dl>
       </div>
     </section>
+    <section className={styles.partners} aria-labelledby="club-entreprises-title">
+      <div className={styles.container}>
+        <div className={styles.clubInvite}>
+          <div>
+            <h2 id="club-entreprises-title">Le Club <em>Partenaires</em></h2>
+            <p>Rencontrez nos étudiants et d’autres employeurs, accueillez une visite d’entreprise ou proposez un atelier métier.</p>
+          </div>
+          <Link className={styles.secondaryButton} href="/club-partenaires">Découvrir le Club Partenaires <Icon name="arrow" /></Link>
+        </div>
+        <details className={styles.programBlock}>
+          <summary><Icon name="people" /><strong>Nos engagements pour votre recrutement</strong><b aria-hidden="true">+</b></summary>
+          <div className={styles.commitments}>
+            <div>{challenges.map(challenge => <div key={challenge.title}><h3>{challenge.title}</h3><p>{challenge.text}</p></div>)}</div>
+            <ul className={styles.checklist}>{heroBenefits.map(benefit => <li key={benefit}><Icon name="check" />{benefit}</li>)}</ul>
+          </div>
+        </details>
+        <details className={styles.programBlock}>
+          <summary><Icon name="school" /><strong>Maintenir et développer les compétences de vos équipes</strong><b aria-hidden="true">+</b></summary>
+          <div className={styles.catalog}>
+            {catalog.map(item => <article key={item.title}><Icon name={item.icon} /><div><h3>{item.title}</h3><p>{item.text}</p></div></article>)}
+          </div>
+        </details>
+        <div className={styles.proofBar}><span>Qualiopi</span><span>Autorisation CNAPS</span><span>France Travail</span><span>OPCO AKTO</span><span>Côte d’Azur · Paris</span></div>
+      </div>
+    </section>
+
 
     <FaqDirectoryLink embedded id="diagnostic" theme="gold" />
     <aside id="brochure-entreprises" className={styles.brochureWrap} aria-labelledby="brochure-title">
       <div className={styles.brochurePanel}>
         <a href={INFORMATION_REQUEST_URL} target="_blank" rel="noopener noreferrer" className={styles.coverLink} aria-label="Demander la brochure entreprises (nouvel onglet)">
-          <img src="/images/entreprises/brochure-entreprises-2026-10.webp" alt="Couverture de la brochure entreprises Intégrale Academy." width="1050" height="799" loading="lazy" />
+          <Image sizes="(max-width: 640px) 65vw, 340px" src="/images/entreprises/brochure-entreprises-2026-10.webp" alt="Couverture de la brochure entreprises Intégrale Academy." width={640} height={487} loading="lazy" />
         </a>
         <div className={styles.brochureText}>
-          <h2 id="brochure-title">La brochure entreprises</h2>
+          <h2 id="brochure-title">La brochure <em>entreprises</em></h2>
           <p>Retrouvez les programmes, les calendriers et les simulations de coût des trois dispositifs dans un PDF de 20 pages.</p>
-          <a href={INFORMATION_REQUEST_URL} target="_blank" rel="noopener noreferrer" className={styles.primaryButton} data-academy-action="brochure">Recevoir la brochure <Icon name="document" /><span className="sr-only"> (nouvel onglet)</span></a>
+          <div className={styles.brochureActions}>
+            <a href={INFORMATION_REQUEST_URL} target="_blank" rel="noopener noreferrer" className={styles.primaryButton} data-academy-action="brochure">Recevoir la brochure <Icon name="document" /><span className="sr-only"> (formulaire, nouvel onglet)</span></a>
+            <a className={styles.textLink} href={employerEmail('Brochure entreprises Intégrale Academy')}>
+              <Icon name="email" />Écrire à {employerContact.firstName}<span className="sr-only"> au sujet de la brochure entreprises</span>
+            </a>
+          </div>
         </div>
       </div>
     </aside>
 
     <section id="contact-entreprises" className={styles.contactsSection} aria-labelledby="contacts-title">
       <div className={styles.container}>
-        <div className={styles.sectionHeading}><TrainingActionLink href={INFORMATION_REQUEST_URL} className={styles.sectionEyebrow}>Parlons de votre projet ↗</TrainingActionLink><h2 id="contacts-title">Vos prochains recrutements<br /><em>commencent ici</em></h2><p>Besoins ponctuels ou massifs, événementiel, sites sensibles, sécurité incendie ou protection rapprochée : construisons ensemble la solution adaptée à votre entreprise.</p></div>
-        <div className={styles.contactsGrid}>{contacts.map((contact) => <article key={contact.email} className={styles.contactCard}>
-          <div className={styles.contactPerson}><div className={styles.contactAvatar} aria-hidden="true"><TeamPortrait person={contact.portrait} size={61} className={styles.contactPortrait} /></div><div><h3>{contact.name}</h3><span>{contact.role}</span></div></div>
-          <address className={styles.contactDetails}>
-            {contact.phoneHref && <a href={`tel:${contact.phoneHref}`}><Icon name="phone" /><span><small>Ligne directe</small><strong>{contact.phone}</strong></span></a>}
-            {contact.mobileHref && <a href={`tel:${contact.mobileHref}`}><Icon name="phone" /><span><small>Portable</small><strong>{contact.mobile}</strong></span></a>}
-            <a href={`mailto:${contact.email}`}><Icon name="email" /><span><small>E-mail</small><strong>{contact.email}</strong></span></a>
-          </address>
-          <a href={`mailto:${contact.email}?subject=Projet%20de%20recrutement%20en%20entreprise`} className={styles.primaryButton}>Écrire à {contact.name.split(' ')[0]} <Icon name="arrow" /></a>
-        </article>)}</div>
-        <div className={styles.contactFooter}><span>Premier échange gratuit et sans engagement</span><a href="tel:+33422470768">Accueil : 04 22 47 07 68</a><a href="mailto:ecole@integraleacademy.com">ecole@integraleacademy.com</a></div>
+        <div className={styles.contactFeature}>
+          <div className={styles.contactIntro}>
+            <span className={styles.kicker}>Votre contact entreprises</span>
+            <h2 id="contacts-title">Parlons de <em>votre recrutement</em></h2>
+          </div>
+
+          <article className={styles.adviser} aria-labelledby="adviser-name">
+            <div className={styles.identity}>
+              <TeamPortrait person={employerContact.person} size={112} sizes="(max-width: 560px) 72px, 112px" />
+              <div>
+                <h3 id="adviser-name">{employerContact.firstName} <span>{employerContact.lastName}</span></h3>
+                <p>{employerContact.role} · Responsable des BTS</p>
+              </div>
+            </div>
+            <address className={styles.adviserLinks}>
+              <a href={employerContact.phoneHref}>
+                <span><Icon name="phone" />Ligne directe</span>
+                <strong>{employerContact.phone}</strong>
+              </a>
+              <a href={employerContact.mobileHref}>
+                <span><Icon name="mobile" />Portable</span>
+                <strong>{employerContact.mobile}</strong>
+              </a>
+              <a href={`mailto:${employerContact.email}`}>
+                <Icon name="email" />{employerContact.email}<Icon name="arrow" />
+              </a>
+            </address>
+          </article>
+
+          <div className={styles.contactWrite}>
+            <p>Quel poste souhaitez-vous pourvoir et à quelle date ? {employerContact.firstName} vous aide à choisir la formation et à étudier les financements possibles.</p>
+            <a className={styles.primaryButton} href={employerEmail('Projet de recrutement en entreprise')}>
+              <Icon name="email" />Écrire à {employerContact.firstName}
+            </a>
+            <small>Premier échange gratuit et sans engagement.</small>
+          </div>
+        </div>
+
+        <div className={styles.contactActions}>
+          <details className={styles.otherContacts}>
+            <summary><span>Autres contacts de l’école</span><b aria-hidden="true">+</b></summary>
+            <div className={styles.directory}>
+              <div>
+                <h3>Accueil</h3>
+                <a href="tel:+33422470768">04 22 47 07 68</a>
+                <a href="mailto:ecole@integraleacademy.com">ecole@integraleacademy.com</a>
+                <Link href="/contact">Contacter l’école <Icon name="arrow" /></Link>
+              </div>
+              {otherContacts.map(contact => (
+                <div key={contact.email}>
+                  <h3>{contact.name}</h3>
+                  <p>{contact.role}</p>
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                  {contact.phoneHref && <a href={`tel:${contact.phoneHref}`}>Ligne directe · {contact.phone}</a>}
+                  {contact.mobileHref && <a href={`tel:${contact.mobileHref}`}>Portable · {contact.mobile}</a>}
+                </div>
+              ))}
+            </div>
+            <p>Notre siège au <strong>54, chemin du Carreou, 83480 Puget-sur-Argens</strong>, entre Cannes et Saint-Tropez, avec un accès direct par l’autoroute A8.</p>
+          </details>
+          <TrainingActionLink href={INFORMATION_REQUEST_URL} className={styles.textLink}>Demande de formation <Icon name="arrow" /></TrainingActionLink>
+        </div>
       </div>
     </section>
   </div>;

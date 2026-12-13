@@ -11,6 +11,8 @@ const formationCodes: Record<string, string> = {
   vtc: 'VTC',
   desp: 'DESP_INIT',
   'desp-dssp': 'DESP_INIT',
+  dirigeant: 'DESP_INIT',
+  vaedirigeant: 'DESP_VAE',
   'desp-initial': 'DESP_INIT',
   desp_init: 'DESP_INIT',
   desp_initial: 'DESP_INIT',
@@ -18,12 +20,26 @@ const formationCodes: Record<string, string> = {
   desp_vae: 'DESP_VAE',
   ssiap: 'SSIAP',
   'ssiap-1': 'SSIAP',
+  ssiap2: 'SSIAP2',
+  ssiap3: 'SSIAP3',
   'ssiap-2': 'SSIAP2',
   'ssiap-3': 'SSIAP3',
 };
 
+export function formationCode(formation?: string) {
+  const key = (formation || '').toLowerCase();
+  return Object.hasOwn(formationCodes, key) ? formationCodes[key] : undefined;
+}
+
+export function courseRequestHref(path?: string | null) {
+  const page = path?.replace(/\/+$/, '');
+  if (!page || page === '/formations-securite/ssiap') return undefined;
+  const slug = page.split('/').pop();
+  return formationCode(slug) ? informationRequestHref({ formation: slug }) : undefined;
+}
+
 export function hasSessionRegistration(formation?: string) {
-  const code = formationCodes[(formation || '').toLowerCase()];
+  const code = formationCode(formation);
   return Boolean(code && code !== 'DESP_VAE');
 }
 
@@ -36,15 +52,15 @@ export const campaignKeys = [
 export function informationRequestHref(params: SearchParams = {}): string {
   const first = (value: SearchParams[string]) => Array.isArray(value) ? value[0] : value;
   const target = new URL(CRM_INFORMATION_REQUEST_URL);
-  const formation = formationCodes[(first(params.formation) || '').toLowerCase()];
+  const formation = formationCode(first(params.formation));
   if (formation) target.searchParams.set('formation', formation);
   const session = first(params.session) || '';
   if (hasSessionRegistration(first(params.formation)) && /^[\w-]{1,128}$/.test(session)) target.searchParams.set('session', session);
-  if (formation === 'SSIAP') {
+  if (formation?.startsWith('SSIAP')) {
     const period = first(params.periode) || '';
     const formula = first(params.formule);
     if (/^Du \d{2}\/\d{2}\/\d{4} au \d{2}\/\d{2}\/\d{4}$/.test(period)) target.searchParams.set('periode', period);
-    if (formula === 'ssiap-1' || formula === 'ssiap-1-sst') target.searchParams.set('formule', formula);
+    if (formation === 'SSIAP' && (formula === 'ssiap-1' || formula === 'ssiap-1-sst')) target.searchParams.set('formule', formula);
   }
   for (const key of campaignKeys) {
     const value = first(params[key]);

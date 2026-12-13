@@ -74,7 +74,7 @@ export function AnnouncedCourseAdmissions({ course, detail, name }: {
         steps={employerSteps} actionHref="#dates-tarifs" actionLabel="Voir les modalités de la rentrée" contactHref="#contact-formation" contactLabel="Échanger avec Aurélie"
         note={dms ? 'Les conditions d’accès au DESP et au SSIAP 3 sont vérifiées pour chaque dossier.' : course.certificationStatus} />}
       contact={<BtsQuestionsPanel id="contact-formation" audience={bachelor ? 'bachelor' : 'mastere'} emailHref={email} applicationUrl={action.href} actionLabel={action.label}>
-        Aurélie Bayard-Chaussez vous accompagne pour préparer votre candidature, vérifier les prérequis et discuter des missions proposées par un employeur.
+        {titleAdmissionsContact.name} vous accompagne pour préparer votre candidature, vérifier les prérequis et discuter des missions proposées par un employeur.
       </BtsQuestionsPanel>} />
   </div>;
 }

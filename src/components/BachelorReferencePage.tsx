@@ -85,6 +85,6 @@ export function BachelorReferencePage({ course, detail, images, jobs, campus, re
     {references}
     <AnnouncedCourseAdmissions course={course} detail={detail} name={name} />
     {reviews}<div id="questions-frequentes" className={styles.faq}><FaqDirectoryLink embedded theme="bts" /></div>
-    <AcademicAdmissionMobileActions phone={titleAdmissionsContact.phoneHref} adviserLabel="Appeler Aurélie Bayard-Chaussez, service admissions" applicationUrl={action.href} actionLabel={action.mobileLabel} />
+    <AcademicAdmissionMobileActions phone={titleAdmissionsContact.phoneHref} adviserLabel={`Appeler ${titleAdmissionsContact.name}, service admissions`} applicationUrl={action.href} actionLabel={action.mobileLabel} />
   </TrainingReferencePage></div>;
 }

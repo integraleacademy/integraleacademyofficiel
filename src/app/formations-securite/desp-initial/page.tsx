@@ -37,6 +37,7 @@ export const dynamic = 'force-dynamic';
 export const metadata = createPageMetadata('/dirigeant');
 
 const contactHref = '/contact?formation=desp-initial';
+const registrationForm = informationRequestHref({ formation: 'desp-initial' });
 const navigationItems = [
   { label: 'Métier', href: '#metier' },
   { label: 'Immersion', href: '#pratique' },
@@ -122,7 +123,7 @@ export default async function DespInitialPage(){
       mark="DESP"
       title="DESP initial"
       items={navigationItems}
-      registrationHref="#dates-tarifs"
+      registrationHref={registrationForm}
       theme="orange"
     />
 
@@ -139,11 +140,11 @@ export default async function DespInitialPage(){
         </details>
       </TrainingReferenceSection>
     </CourseJourney>
-    <ConversionStrip theme="orange" />
+    <ConversionStrip theme="orange" requestHref={registrationForm} />
     <TrainingCourseSections
       admission={
         <TrainingReferenceSection id="admission" eyebrow="02 — Admission" title="Votre dossier est-il prêt pour le DESP initial ?" tone="stone">
-          <TrainingAdmission course="desp-initial" action={contactHref} actionLabel="Faire vérifier mes prérequis"
+          <TrainingAdmission course="desp-initial" action={registrationForm} actionLabel="Faire vérifier mes prérequis"
             lead={<><h3>Quels sont les prérequis pour entrer en <em>DESP initial ?</em></h3><p>Chaque candidature est étudiée individuellement. Un entretien préalable permet de vérifier le niveau, l’expérience, la cohérence du projet et la capacité à suivre une formation intensive de niveau 5 (Bac +2).</p></>}
             points={[
               { title: 'À qui s’adresse la formation ?', content: <><BulletList items={audience} /><p>La formation ne s’adresse pas uniquement aux agents de sécurité expérimentés. Une expérience du secteur constitue un avantage, mais l’admission dépend de l’ensemble du profil et des conditions du certificateur.</p></> },
@@ -169,7 +170,7 @@ export default async function DespInitialPage(){
         </TrainingImmersionSection>
       }
       campus={<><CourseTeamBanner /><DespTrainingCentres id="ecole-desp-initial" /></>}
-      brochure={<CourseBrochureCard course="dirigeant" />}
+      brochure={<CourseBrochureCard course="dirigeant" requestHref={registrationForm} />}
       program={
         <TrainingReferenceSection id="programme" eyebrow="04 — Programme" title="Programme détaillé" tone="paper"
           intro="Retrouvez la répartition des 245 heures par thème, les mises en situation et les neuf épreuves de certification.">
@@ -207,17 +208,17 @@ export default async function DespInitialPage(){
       defaultLocation="Paris ou Puget-sur-Argens"
       priceDescription="Formation hybride de 245 heures · certification finale"
       benefits={['CPF', 'France Travail', 'Employeur / OPCO', 'Paiement échelonné']}
-      registrationHref={(session) => session.id ? `${contactHref}&session=${encodeURIComponent(String(session.id))}` : contactHref}
-      priceAction={{ href: `${contactHref}&objet=financement`, label: 'Étudier mon financement →' }}
+      registrationHref={session => informationRequestHref({ formation: 'desp-initial', session: session.id ? String(session.id) : undefined })}
+      priceAction={{ href: registrationForm, label: 'Étudier mon financement →' }}
       emptyAction={{ href: `${contactHref}&objet=alerte-planning`, label: 'Recevoir les prochaines dates →' }}
     />
       }
       enrollment={<>
         <TrainingEnrollmentSection number="08" title="Étapes d’inscription" steps={despEnrollmentSteps}
           intro="Préparez votre entrée en DESP initial avec un conseiller formation Intégrale Academy."
-          registration={{href: informationRequestHref({ formation: 'desp-initial' }), label: 'Commencer mon inscription'}}
+          requestHref={registrationForm} registration={{href: registrationForm, label: 'Commencer mon inscription'}}
           optionsHeading="Financements possibles" fundingTitle="Simulez votre reste à charge" fundingNote={<><p>Estimez le montant restant après vos aides et votre CPF.</p><p>Chaque solution est étudiée selon votre situation, l’offre active et les règles du financeur. Aucun financement n’est automatique.</p></>} options={despFinancingCards}
-          funding={{href: contactHref + '&objet=financement', label: 'Étudier le financement de mon DESP'}} />
+          funding={{href: registrationForm, label: 'Étudier le financement de mon DESP'}} />
         <AccessibilitySection />
       </>}
       outcomes={<>
@@ -232,8 +233,8 @@ export default async function DespInitialPage(){
     />
     <TrainingCourseTestimonials layout="home" copy={courseReviewCopy} category="DESP" />
     <div id="faq-desp-initial"><FaqDirectoryLink embedded theme="orange" /></div>
-    <TrainingReferenceContact schoolStyle description="Cassandre MENARD, Responsable commerciale, vous aide à préparer votre projet de création ou de reprise, vérifier les prérequis, choisir votre centre et étudier votre financement." href="/contact?formation=desp-initial&objet=rendez-vous" />
-    <TrainingReferenceMobileBar label="Recevoir les dates" />
+    <TrainingReferenceContact schoolStyle description="Cassandre MENARD, Responsable commerciale, vous aide à préparer votre projet de création ou de reprise, vérifier les prérequis, choisir votre centre et étudier votre financement." href={registrationForm} />
+    <TrainingReferenceMobileBar href={registrationForm} label="Recevoir les dates" />
   </TrainingReferencePage>
 }
 

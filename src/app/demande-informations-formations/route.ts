@@ -1,7 +1,7 @@
 import { createHmac, randomBytes } from 'node:crypto';
 import { audienceExcluded, publicOrigins } from '@/lib/audience';
 import { NextRequest, NextResponse } from 'next/server';
-import { AD_CHOICE_COOKIE, adSessionForRequest, AD_SESSION_COOKIE, crmFormDestination } from '@/lib/google-ad-click';
+import { AD_CHOICE_COOKIE, adSessionForRequest, AD_SESSION_COOKIE, crmFormDestination, readAdClick } from '@/lib/google-ad-click';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +16,18 @@ export function GET(request: NextRequest) {
     const signature = createHmac('sha256', key).update(`vtc-form-v1:${value}`).digest('hex');
     // Fragments are not sent in the CRM URL or in access logs.
     destination.hash = `vtc_form=${value}.${signature}`;
+  }
+  // A legacy ad can land on Contact before the candidate has seen the website banner.
+  // Keep the click in this browser only until the explicit choice on the final screen.
+  // No query parameter, server request to the CRM, tag or cookie contains this pending click.
+  const params = request.nextUrl.searchParams;
+  const incoming = readAdClick(params);
+  if (session === undefined && incoming && params.get('entree') === 'contact' &&
+      publicOrigins.includes(`https://${host.toLowerCase()}`) && !audienceExcluded(request.headers)) {
+    destination.searchParams.set('ia_ads', 'ask');
+    const fragment = new URLSearchParams(destination.hash.slice(1));
+    fragment.set('ia_pending', incoming.key + '.' + incoming.value);
+    destination.hash = fragment.toString();
   }
   return NextResponse.redirect(destination, {
     status: 302,

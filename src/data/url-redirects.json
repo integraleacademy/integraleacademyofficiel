@@ -27,7 +27,7 @@
   { "source": "/assistance", "destination": "https://assistance-alw9.onrender.com/" },
   { "source": "/rdvteldirigeant", "destination": "/demande-informations-formations?formation=DESP_INIT" },
   { "source": "/reservationrdvvtc", "destination": "/demande-informations-formations?formation=VTC" },
-  { "source": "/formulairevtc", "destination": "/demande-informations-formations" },
-  { "source": "/dossiervtc", "destination": "/demande-informations-formations" },
+  { "source": "/formulairevtc", "destination": "/demande-informations-formations?formation=VTC" },
+  { "source": "/dossiervtc", "destination": "/demande-informations-formations?formation=VTC" },
   { "source": "/pages-sitemap.xml", "destination": "/sitemap.xml" }
 ]
