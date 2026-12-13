@@ -22,7 +22,7 @@ export const questions = {
   nom: 'Nom',
   prenom: 'Prénom',
   mail: 'Adresse e-mail',
-  mail_confirm: 'Confirmation de l’adresse e-mail',
+  mail_confirm: 'Confirmation de l’e-mail',
   telephone: 'Numéro de téléphone',
   formation: 'Formation choisie',
   centre: 'Lieu de formation',
