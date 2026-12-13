@@ -1,3 +1,5 @@
+import { aurelie } from './team-contacts';
+
 export const ADMISSIONS_URL = 'https://admissions.integraleconnect.com/';
 export const ADMISSIONS_LINK_LABEL = "Complétez votre dossier d'inscription en cliquant ici";
 export function btsApplicationUrl(code?: string) {
@@ -41,8 +43,9 @@ export function higherStudyAdmissionAction(code: string, now = Date.now()) {
 }
 
 export const titleAdmissionsContact = {
-  person: 'aurelie' as const, name: 'Aurélie BAYARD-CHAUSSEZ', role: 'Service admissions',
-  phone: '04 87 83 06 15', phoneHref: 'tel:+33487830615', email: 'aurelie@integraleacademy.com',
+  ...aurelie,
+  name: `${aurelie.firstName} ${aurelie.lastName}`,
+  role: 'Service admissions',
 };
 
 export function titleAdmissionsEmail(subject: string) {

@@ -68,7 +68,7 @@ export function ProfessionalTitleAdmission({ code, name, detail, curriculum }: {
         actionHref={security ? cnaps : '#dates-tarifs'} actionLabel={security ? 'Consulter les démarches du CNAPS' : 'Voir les modalités de la rentrée'}
         note={security ? <>Pour exercer ensuite en sécurité privée, votre carte professionnelle doit couvrir l’activité exercée.</> : <>Vous pouvez déposer votre dossier pendant votre recherche. <a href={applicationUrl}>Accéder au portail des admissions.</a></>} />}
       contact={<BtsQuestionsPanel id="contact-formation" audience="title" emailHref={email} applicationUrl={applicationUrl}>
-        Aurélie Bayard-Chaussez, du service admissions, répond à vos questions sur le titre, votre dossier et la recherche d’un employeur.
+        {titleAdmissionsContact.name}, du service admissions, répond à vos questions sur le titre, votre dossier et la recherche d’un employeur.
       </BtsQuestionsPanel>} />
   </div>;
 }

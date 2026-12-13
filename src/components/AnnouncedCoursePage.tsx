@@ -147,7 +147,7 @@ export async function AnnouncedCoursePage({ family, course }: { family: Upcoming
     <GoogleReviewsSection reviews={reviews} copy={academicReviews} />
     <FaqDirectoryLink embedded id="questions-frequentes" topicId={project?.slug} theme={detail.theme === 'violet' ? 'violet' : 'blue'} />
     <div className={academic.page}>
-      <AcademicAdmissionMobileActions phone={titleAdmissionsContact.phoneHref} adviserLabel="Appeler Aurélie Bayard-Chaussez, service admissions" applicationUrl={action.href} actionLabel={action.mobileLabel} />
+      <AcademicAdmissionMobileActions phone={titleAdmissionsContact.phoneHref} adviserLabel={`Appeler ${titleAdmissionsContact.name}, service admissions`} applicationUrl={action.href} actionLabel={action.mobileLabel} />
     </div>
   </TrainingReferencePage>;
 }
