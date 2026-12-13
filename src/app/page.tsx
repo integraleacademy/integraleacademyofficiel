@@ -1,4 +1,3 @@
-import { birdContours } from '@/components/launch-bird';
 import { CompactGoogleRating } from '@/components/GoogleRatingBadge';
 import { createPageMetadata } from '@/lib/seo';
 import Link from 'next/link';
@@ -49,14 +48,7 @@ export default async function Home() {
         <div className={heroStyles.container}>
           <HomeHeroComposition>
             <div className={heroStyles.heroCopy}>
-              <h1 id="home-hero-title" tabIndex={-1} data-home-hero-item>Votre futur métier mérite une formation <em>à la hauteur</em>
-                <svg className={heroStyles.signature} viewBox="0 0 300 60" aria-hidden="true">
-                  <path d="M3 52Q115 37 210 45Q246 47 264 26" pathLength="1" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  <g><g transform="translate(258 -11) scale(.36)">
-                    {birdContours.map(path => <path key={path} d={path} fill="currentColor" />)}
-                  </g></g>
-                </svg>
-              </h1>
+              <h1 id="home-hero-title" tabIndex={-1} data-home-hero-item>Votre futur métier mérite une formation <em>à la hauteur</em></h1>
               <div className={heroStyles.heroLocation} data-home-hero-item>
                 <nav className={heroStyles.heroCentres} aria-label="Nos centres de formation">
                   <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">

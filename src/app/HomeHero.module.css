@@ -52,14 +52,8 @@
   38%, 56% { transform: scale(var(--home-height-zoom)); animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
   100% { transform: scale(1); }
 }
-.signature {
-  position: absolute; left: 0; bottom: -.37em; width: min(6.6em, 98%);
-  overflow: visible; pointer-events: none; color: #b47a1a;
-}
-.signature > path { stroke-dasharray: 1; }
-.signature > g { transform-origin: 50% 50%; transform-box: fill-box; }
 .heroCopy > p {
-  max-width: 53ch; margin: clamp(1.8rem, 3.8svh, 2.75rem) 0 0;
+  max-width: 53ch; margin: clamp(1.125rem, 2.4svh, 1.75rem) 0 0;
   color: #47515c; font-size: clamp(1rem, 1.22vw, 1.2rem); line-height: 1.58;
 }
 .heroCopy > p strong {
@@ -104,7 +98,7 @@
   .heroLocation > a { gap: .25rem; font-size: .8125rem; }
   .heroCentres { gap: .35rem; }
   .heroCentres a { font-size: .875rem; }
-  .heroCopy > p { margin-top: 1.5rem; }
+  .heroCopy > p { margin-top: 1rem; }
   .heroComposition { gap: .9rem; }
 }
 @media (max-width: 700px) {
@@ -125,17 +119,6 @@
   .heroLocation > a svg { width: 18px; }
   .heroCentres a { font-size: .79rem; }
   .familyLink { padding-inline: .28rem; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .heroCopy:not(:has([data-home-welcome-pending])) .signature > path { animation: ink .95s 1.05s both; }
-  .heroCopy:not(:has([data-home-welcome-pending])) .signature > g { animation: takeFlight .95s 1.05s both; }
-}
-@keyframes ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes takeFlight {
-  from { opacity: 0; translate: -262px 26px; rotate: 12deg; }
-  20% { opacity: 1; }
-  65% { translate: -68px 18px; rotate: 8deg; }
-  to { translate: 0; rotate: 0deg; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero *, .hero *::after { transition: none !important; }
