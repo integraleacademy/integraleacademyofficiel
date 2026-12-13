@@ -107,3 +107,16 @@ test('le compteur refuse les données libres, les réponses et les origines exte
   assert.ok(!summary.includes(id));
   assert.equal(JSON.parse(summary).active, 1);
 });
+
+test('un changement de formation ne mélange pas les questions spécifiques des deux parcours', () => {
+  const visits: Visits = {};
+  record(visits, event, 0);
+  record(visits, { ...event, seq: 2, field: 'mail' }, 1);
+  record(visits, { ...event, seq: 3, field: 'cnaps_ok' }, 2);
+  record(visits, { ...event, seq: 5, course: 'VTC', field: 'centre' }, 3);
+  record(visits, { ...event, seq: 4, field: 'garde_vue' }, 4);
+  const vtc = totals(visits, 5, 'VTC');
+  assert.equal(vtc.opened, 1);
+  assert.deepEqual(vtc.rows.filter(row => row.views).map(row => row.field), ['centre', 'mail']);
+  assert.equal(totals(visits, 5, 'A3P').opened, 0);
+});

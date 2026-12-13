@@ -64,8 +64,8 @@ export function Dashboard() {
           <table>
             <thead><tr><th>Question ou champ</th><th>Vus</th><th>En cours</th><th>Abandons</th><th>Taux</th></tr></thead>
             <tbody>{data.rows.map(row => <tr key={row.field} data-hit={row.exits > 0}>
-              <th scope="row">{questions[row.field]}</th><td>{row.views}</td><td>{row.active}</td>
-              <td><span>{row.exits}</span></td><td>{percent(row.exits, row.views)}</td>
+              <th scope="row">{questions[row.field]}</th><td data-label="Vus">{row.views}</td><td data-label="En cours">{row.active}</td>
+              <td data-label="Abandons"><span>{row.exits}</span></td><td data-label="Taux">{percent(row.exits, row.views)}</td>
             </tr>)}</tbody>
           </table>
         </div>

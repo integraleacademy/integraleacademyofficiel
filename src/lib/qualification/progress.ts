@@ -1,4 +1,4 @@
-import { isCourse, isField, questions, type Course, type Field } from './model';
+import { courseFields, isCourse, isField, questions, type Course, type Field } from './model';
 
 export const statsUrl = '/api/parcours-formation';
 export type VisitEvent = {
@@ -32,14 +32,15 @@ export function record(visits: Visits, event: VisitEvent, now: number) {
   const old = visits[id];
   // Beacon and keepalive requests can arrive in either order. Never reopen a finished form.
   if (old && (old.state === 'finish' || seq <= old.seq)) {
-    if (seq < old.seq && state === 'view' && !old.seen.includes(field)) old.seen.push(field);
+    if (seq < old.seq && state === 'view' && (old.course === course || !courseFields.includes(field)) && !old.seen.includes(field)) old.seen.push(field);
     return;
   }
   if (!old && Object.keys(visits).length >= capacity) {
     const oldest = Object.keys(visits).reduce((a, b) => visits[a].updated <= visits[b].updated ? a : b);
     delete visits[oldest];
   }
-  const seen = old?.seen ?? [];
+  // A change of course must not attribute an earlier CNAPS question to VTC, for example.
+  const seen = old && old.course !== course ? old.seen.filter(key => !courseFields.includes(key)) : old?.seen ?? [];
   if (!seen.includes(field)) seen.push(field);
   visits[id] = { seq, field, course, state, seen, updated: now };
 }

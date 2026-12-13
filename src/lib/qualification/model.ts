@@ -41,6 +41,7 @@ export const questions = {
   accord_transmission: 'Récapitulatif et accord de transmission',
 } as const;
 export type Field = keyof typeof questions;
+export const courseFields: readonly Field[] = ['centre', 'dates', 'ssiap_secourisme_valide', 'cnaps_ok', 'garde_vue', 'titre_sejour'];
 export type Answers = Partial<Record<Field, string>>;
 export const isField = (key: unknown): key is Field => typeof key === 'string' && Object.hasOwn(questions, key);
 export const groups = ['Formation', 'Coordonnées', 'Financement', 'Profil et devis', 'Vérification'];
@@ -105,7 +106,7 @@ export function withAnswer(a: Answers, key: Field, value: string): Answers {
   const next = { ...a, [key]: value };
   delete next.accord_transmission;
   if (key === 'formation') {
-    for (const field of ['centre', 'dates', 'ssiap_secourisme_valide', 'cnaps_ok', 'garde_vue', 'titre_sejour'] as const) delete next[field];
+    for (const field of courseFields) delete next[field];
   }
   if (key === 'centre') delete next.dates;
   if (key === 'cpf_consulte') delete next.cpf_montant;
