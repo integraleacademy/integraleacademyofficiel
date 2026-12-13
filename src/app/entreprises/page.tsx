@@ -1,4 +1,5 @@
 import { TrainingActionLink } from '@/components/TrainingActionLink';
+import { employerContact, employerEmail } from '@/data/employer-contact';
 import { alternanceSessions, poeiSessions } from '@/data/employer-intakes';
 import { TrainingProgramExplorer } from '@/components/TrainingProgramExplorer';
 import Image from 'next/image';
@@ -25,7 +26,7 @@ const btsBudgets = [
   return { ...budget, total, hourly: total / btsHours };
 });
 
-type IconName = 'arrow' | 'check' | 'people' | 'shield' | 'briefcase' | 'school' | 'fire' | 'calendar' | 'document' | 'camera' | 'phone' | 'email';
+type IconName = 'arrow' | 'check' | 'people' | 'shield' | 'briefcase' | 'school' | 'fire' | 'calendar' | 'document' | 'camera' | 'phone' | 'mobile' | 'email';
 
 function Icon({ name, className = '' }: { name: IconName; className?: string }) {
   const common = { className, viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': true } as const;
@@ -40,6 +41,7 @@ function Icon({ name, className = '' }: { name: IconName; className?: string }) 
   if (name === 'document') return <svg {...common}><path d="M7 3.5h7l3 3V20H7V3.5Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.8"/><path d="M14 3.5V7h3M9.5 11h5M9.5 14.5h5" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8"/></svg>;
   if (name === 'camera') return <svg {...common}><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3v11H4v-11Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.8"/><circle cx="12" cy="13" r="3.4" stroke="currentColor" strokeWidth="1.8"/></svg>;
   if (name === 'phone') return <svg {...common}><path d="M7.2 4.5 10 8.2 8.4 10c1.2 2.6 3 4.4 5.6 5.6l1.8-1.6 3.7 2.8-1.1 3c-.3.7-1 1.1-1.7 1-7-.8-12.7-6.5-13.5-13.5-.1-.7.3-1.4 1-1.7l3-1.1Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7"/></svg>;
+  if (name === 'mobile') return <svg {...common}><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" strokeWidth="1.8"/><path d="M11 18.5h2" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8"/></svg>;
   if (name === 'email') return <svg {...common}><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8"/></svg>;
   return <svg {...common}><path d="M5 12h13M13 7l5 5-5 5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.9"/></svg>;
 }
@@ -95,11 +97,9 @@ const siteSkills = [
   { title: 'Événements & accueil du public', text: 'Participer au contrôle des accès, orienter les participants et faciliter la circulation du public.', image: '/images/aps/manuel/bagages.webp', alt: 'Un agent procède au contrôle des bagages à l’entrée d’un événement.' },
 ];
 
-const commercial = { portrait: 'cassandre' as const, name: 'Cassandre MENARD', role: 'Responsable commerciale', email: 'cassandre@integraleacademy.com', phone: '04 87 83 06 16', phoneHref: '+33487830616', mobile: '07 43 58 22 64', mobileHref: '+33743582264' };
-const contacts = [
-  commercial,
-  { portrait: 'aurelie' as const, name: 'Aurélie BAYARD-CHAUSSEZ', role: 'Responsable des BTS · Relations clients', email: 'aurelie@integraleacademy.com', phone: '04 87 83 06 15', phoneHref: '+33487830615', mobile: '07 69 39 04 57', mobileHref: '+33769390457' },
-  { portrait: 'clement' as const, name: 'Clément VAILLANT', role: 'Directeur général', email: 'clement@integraleacademy.com' },
+const otherContacts = [
+  { name: 'Cassandre MENARD', role: 'Responsable commerciale', email: 'cassandre@integraleacademy.com', phone: '04 87 83 06 16', phoneHref: '+33487830616', mobile: '07 43 58 22 64', mobileHref: '+33743582264' },
+  { name: 'Clément VAILLANT', role: 'Directeur général', email: 'clement@integraleacademy.com' },
 ];
 
 const poeiProgram = [
@@ -141,25 +141,25 @@ export default function EntreprisesPage() {
           <p>Vous cherchez un agent de sécurité ou un futur chef d’équipe ? Nous présélectionnons les candidats et vous accompagnons du financement à la prise de poste.</p>
           <div className={styles.heroActions}>
             <a className={styles.primaryButton} href="#solutions">Comparer les parcours <Icon name="arrow" /></a>
-            <a className={styles.secondaryButton} href="#contact-entreprises">Parler à l’équipe</a>
+            <a className={styles.secondaryButton} href="#contact-entreprises">Parler à {employerContact.firstName}</a>
           </div>
         </div>
         <div className={styles.artwork}>
           <Image src="/images/desp/manuel/management.webp" alt="Un responsable échange avec un agent de sécurité et une collaboratrice à l’entrée d’un site."
             width={960} height={640} sizes="(max-width: 860px) 96vw, (min-width: 1500px) 700px, 45vw" priority />
-          <a className={styles.direct} href={`tel:${commercial.phoneHref}`}>
-            <TeamPortrait person={commercial.portrait} size={54} />
-            <span><strong>{commercial.name}</strong><small>{commercial.role}</small></span>
-            <span className={styles.directNumber}>{commercial.phone}</span>
+          <a className={styles.direct} href={employerContact.phoneHref}>
+            <TeamPortrait person={employerContact.person} size={54} />
+            <span><strong>{employerContact.firstName}</strong><small>{employerContact.role}</small></span>
+            <span className={styles.directNumber}>{employerContact.phone}</span>
             <span className={styles.callIcon}><Icon name="phone" /></span>
           </a>
         </div>
       </div>
     </section>
 
-    <PageSectionNavigation actionLabel="Contacter l’équipe" actionId="contact-entreprises" label="Entreprises" ariaLabel="Les solutions entreprises" chapters={[
+    <PageSectionNavigation actionLabel={`Contacter ${employerContact.firstName}`} actionId="contact-entreprises" label="Entreprises" ariaLabel="Les solutions entreprises" chapters={[
       ['solutions', 'Les solutions'], ['alternance', 'Alternance'], ['poei', 'POEI'], ['bts-mos', 'BTS MOS'],
-      ['accompagnement', 'Accompagnement'], ['brochure-entreprises', 'Brochure'], ['contact-entreprises', 'Vos contacts'],
+      ['accompagnement', 'Accompagnement'], ['brochure-entreprises', 'Brochure'], ['contact-entreprises', 'Votre contact'],
     ]} />
 
     <section id="solutions" className={styles.solutionsSection} aria-labelledby="solutions-title">
@@ -431,8 +431,8 @@ export default function EntreprisesPage() {
           <p>Retrouvez les programmes, les calendriers et les simulations de coût des trois dispositifs dans un PDF de 20 pages.</p>
           <div className={styles.brochureActions}>
             <a href={INFORMATION_REQUEST_URL} target="_blank" rel="noopener noreferrer" className={styles.primaryButton} data-academy-action="brochure">Recevoir la brochure <Icon name="document" /><span className="sr-only"> (formulaire, nouvel onglet)</span></a>
-            <a className={styles.textLink} href={`mailto:${commercial.email}?subject=Brochure%20entreprises%20Int%C3%A9grale%20Academy`}>
-              <Icon name="email" />Écrire à Cassandre<span className="sr-only"> au sujet de la brochure entreprises</span>
+            <a className={styles.textLink} href={employerEmail('Brochure entreprises Intégrale Academy')}>
+              <Icon name="email" />Écrire à {employerContact.firstName}<span className="sr-only"> au sujet de la brochure entreprises</span>
             </a>
           </div>
         </div>
@@ -441,34 +441,67 @@ export default function EntreprisesPage() {
 
     <section id="contact-entreprises" className={styles.contactsSection} aria-labelledby="contacts-title">
       <div className={styles.container}>
-        <div className={styles.headingRow}>
-          <div>
-            <span className={styles.kicker}>Vos contacts entreprises</span>
+        <div className={styles.contactFeature}>
+          <div className={styles.contactIntro}>
+            <span className={styles.kicker}>Votre contact entreprises</span>
             <h2 id="contacts-title">Parlons de <em>votre recrutement</em></h2>
-            <p>Premier échange gratuit et sans engagement.</p>
           </div>
-          <TrainingActionLink href={INFORMATION_REQUEST_URL} className={styles.primaryButton}>Demande de formation <Icon name="arrow" /></TrainingActionLink>
-        </div>
-        <div className={styles.contactsGrid}>
-          {contacts.map(contact => (
-            <article key={contact.email} className={styles.contactCard}>
-              <div className={styles.contactPerson}>
-                <TeamPortrait person={contact.portrait} size={70} />
-                <div><h3>{contact.name}</h3><span>{contact.role}</span></div>
+
+          <article className={styles.adviser} aria-labelledby="adviser-name">
+            <div className={styles.identity}>
+              <TeamPortrait person={employerContact.person} size={112} sizes="(max-width: 560px) 72px, 112px" />
+              <div>
+                <h3 id="adviser-name">{employerContact.firstName} <span>{employerContact.lastName}</span></h3>
+                <p>{employerContact.role} · Responsable des BTS</p>
               </div>
-              <address className={styles.contactDetails}>
-                {contact.phoneHref && <a href={`tel:${contact.phoneHref}`}><Icon name="phone" /><span>Ligne directe</span><strong>{contact.phone}</strong></a>}
-                {contact.mobileHref && <a href={`tel:${contact.mobileHref}`}><Icon name="phone" /><span>Portable</span><strong>{contact.mobile}</strong></a>}
-                <a href={`mailto:${contact.email}`}><Icon name="email" />{contact.email}</a>
-              </address>
-              <a href={`mailto:${contact.email}?subject=Projet%20de%20recrutement%20en%20entreprise`} className={styles.secondaryButton}>Écrire à {contact.name.split(' ')[0]} <Icon name="arrow" /></a>
-            </article>
-          ))}
+            </div>
+            <address className={styles.adviserLinks}>
+              <a href={employerContact.phoneHref}>
+                <span><Icon name="phone" />Ligne directe</span>
+                <strong>{employerContact.phone}</strong>
+              </a>
+              <a href={employerContact.mobileHref}>
+                <span><Icon name="mobile" />Portable</span>
+                <strong>{employerContact.mobile}</strong>
+              </a>
+              <a href={`mailto:${employerContact.email}`}>
+                <Icon name="email" />{employerContact.email}<Icon name="arrow" />
+              </a>
+            </address>
+          </article>
+
+          <div className={styles.contactWrite}>
+            <p>Quel poste souhaitez-vous pourvoir et à quelle date ? {employerContact.firstName} vous aide à choisir la formation et à étudier les financements possibles.</p>
+            <a className={styles.primaryButton} href={employerEmail('Projet de recrutement en entreprise')}>
+              <Icon name="email" />Écrire à {employerContact.firstName}
+            </a>
+            <small>Premier échange gratuit et sans engagement.</small>
+          </div>
         </div>
-        <div className={styles.contactFooter}>
-          <p>Notre siège au <strong>54, chemin du Carreou, 83480 Puget-sur-Argens</strong>, entre Cannes et Saint-Tropez, avec un accès direct par l’autoroute A8.</p>
-          <a href="tel:+33422470768">Accueil · 04 22 47 07 68</a>
-          <a href="mailto:ecole@integraleacademy.com">ecole@integraleacademy.com</a>
+
+        <div className={styles.contactActions}>
+          <details className={styles.otherContacts}>
+            <summary><span>Autres contacts de l’école</span><b aria-hidden="true">+</b></summary>
+            <div className={styles.directory}>
+              <div>
+                <h3>Accueil</h3>
+                <a href="tel:+33422470768">04 22 47 07 68</a>
+                <a href="mailto:ecole@integraleacademy.com">ecole@integraleacademy.com</a>
+                <Link href="/contact">Contacter l’école <Icon name="arrow" /></Link>
+              </div>
+              {otherContacts.map(contact => (
+                <div key={contact.email}>
+                  <h3>{contact.name}</h3>
+                  <p>{contact.role}</p>
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                  {contact.phoneHref && <a href={`tel:${contact.phoneHref}`}>Ligne directe · {contact.phone}</a>}
+                  {contact.mobileHref && <a href={`tel:${contact.mobileHref}`}>Portable · {contact.mobile}</a>}
+                </div>
+              ))}
+            </div>
+            <p>Notre siège au <strong>54, chemin du Carreou, 83480 Puget-sur-Argens</strong>, entre Cannes et Saint-Tropez, avec un accès direct par l’autoroute A8.</p>
+          </details>
+          <TrainingActionLink href={INFORMATION_REQUEST_URL} className={styles.textLink}>Demande de formation <Icon name="arrow" /></TrainingActionLink>
         </div>
       </div>
     </section>

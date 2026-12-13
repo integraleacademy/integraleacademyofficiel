@@ -68,7 +68,7 @@
 .secondaryButton { border: 1px solid #aeb1b0; color: var(--ink); }
 .deviceButton { color: white; background: var(--path-color); }
 .textLink { min-height: 2.8rem; gap: .55rem; padding: .4rem 0; color: var(--path-color); text-align: left; }
-.textLink:is(:hover, :focus-visible), .contactDetails a:hover, .contactFooter a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.textLink:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .22em; }
 :is(.primaryButton, .secondaryButton, .deviceButton):hover { background: var(--ink); color: white; border-color: var(--ink); }
 
 /* Opening spread and the same direct line as in the team directory. */
@@ -117,7 +117,7 @@
 /* Three needs on the same baseline. The entire row is a link. */
 .solutionsSection, .path, .supportSection, .partners, .brochureWrap, .contactsSection { padding-block: var(--section); }
 .solutionsSection { padding-top: clamp(2.75rem, 4vw, 4.25rem); }
-.headingRow, .sectionBottom, .clubInvite, .contactFooter {
+.headingRow, .sectionBottom, .clubInvite {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -253,28 +253,137 @@
 .coverLink img { display: block; width: 100%; height: auto; border-radius: .65rem; box-shadow: 0 15px 35px #18283d21; }
 .brochureText p { max-width: 50ch; margin: 1rem 0 1.5rem; }
 .brochureActions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.6rem; }
+/* One employer contact, with the school directory available on demand. */
 .contactsSection { background: var(--cream); }
-.contactsSection .kicker { margin-bottom: .75rem; }
-.contactsGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
-.contactCard {
-  display: flex;
-  flex-direction: column;
-  padding: clamp(1.25rem, 2vw, 2rem);
-  border-radius: 1.3rem;
-  background: #fffefa;
-  border: 1px solid #e6decb;
+.contactFeature {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1fr);
+  column-gap: 7%;
+  align-items: center;
 }
-.contactPerson { display: flex; align-items: center; gap: 1rem; min-height: 5.2rem; }
-.contactPerson img { width: 4.35rem; height: 4.35rem; }
-.contactPerson span, .contactDetails span { color: var(--muted); font-size: .94rem; }
-.contactDetails { margin: 1.45rem 0; font-style: normal; }
-.contactDetails a { display: flex; align-items: center; gap: .7rem; min-height: 3.25rem; border-top: 1px solid var(--rule); font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; }
-.contactDetails svg { color: var(--path-color); }
-.contactDetails strong { margin-left: auto; font-size: 1.06rem; }
-.contactCard .secondaryButton { margin-top: auto; }
-.contactFooter { font-size: .96rem; margin-top: 2rem; }
-.contactFooter p { flex: 1 1 40%; max-width: 64ch; }
-.contactFooter a { font-weight: 700; }
+.contactIntro { align-self: end; }
+.contactWrite { align-self: start; }
+.contactIntro h2 { margin: 1.15rem 0 1.2rem; font-size: clamp(2.8rem, 4.65vw, 4.8rem); }
+.contactIntro h2 em { display: block; }
+.contactWrite p { max-width: 46ch; font-size: clamp(1.05rem, 1.34vw, 1.23rem); }
+.contactWrite .primaryButton { margin-top: 1.6rem; padding-inline: 1.85rem; }
+.contactWrite small { display: block; margin-top: .75rem; color: var(--muted); font-size: .94rem; }
+.adviser {
+  grid-area: 1 / 2 / 3;
+  --divider: #ffffff36;
+  --gilt: #f5ca75;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2rem, 3.45vw, 3.55rem);
+  border-radius: 1.6rem 1.6rem 1.6rem 4rem;
+  background: var(--ink);
+  color: #fffefa;
+  box-shadow: 0 1.1rem 2.2rem -1.2rem #13233950;
+}
+.adviser::before, .adviser::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 52%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #f5ca7540;
+  top: 0;
+  right: 0;
+  transform: translate(60%, -60%);
+}
+.adviser::after { width: 58%; border-color: #f5ca7526; }
+.identity { display: flex; align-items: center; gap: clamp(1rem, 1.7vw, 1.6rem); }
+.identity img {
+  flex: none;
+  width: clamp(5rem, 7.5vw, 7rem);
+  height: auto;
+  outline: 1px solid #f5ca75a8;
+  outline-offset: 5px;
+}
+.identity h3 { font-size: clamp(1.6rem, 2.25vw, 2.3rem); font-weight: 780; line-height: 1.15; letter-spacing: -.042em; }
+.identity h3 span { display: inline-block; }
+.identity p { margin-top: .35rem; font-size: 1.02rem; color: #e2e8ef; }
+.adviserLinks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: 2rem; font-style: normal; }
+.adviserLinks a { border-top: 1px solid var(--divider); text-decoration: none; }
+.adviserLinks a:not(:last-child) { padding-block: 1.55rem; }
+.adviserLinks span, .adviserLinks a:last-child { display: flex; align-items: center; gap: .6rem; }
+.adviserLinks span { color: #e2e8ef; line-height: 1.4; font-weight: 530; }
+.adviserLinks svg { color: var(--gilt); }
+.adviserLinks strong { display: block; font-size: clamp(1.34rem, 2.1vw, 2rem); line-height: 1.15; letter-spacing: -.025em; margin-top: .5rem; }
+.adviserLinks a:last-child { grid-column: 1 / -1; padding-top: 1.4rem; font-weight: 620; font-size: clamp(1.05rem, 1.45vw, 1.33rem); }
+.adviserLinks a:last-child svg:last-child { margin-left: auto; margin-right: .35rem; transform: rotate(-45deg); }
+.adviserLinks a:is(:hover, :focus-visible) { color: var(--gilt); }
+.adviserLinks a:focus-visible { outline-color: var(--gilt); }
+.contactActions { position: relative; margin-top: clamp(2rem, 3.6vw, 3.4rem); border-top: 1px solid #d5cdba; padding-top: 1rem; }
+.contactActions > a { position: absolute; top: 1rem; right: 0; }
+.otherContacts > summary {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  width: fit-content;
+  min-height: 2.85rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 1.02rem;
+  font-weight: 680;
+}
+.otherContacts > summary::-webkit-details-marker { display: none; }
+.otherContacts > summary b { font-size: 1.45rem; line-height: 1; font-weight: 400; color: var(--gold); }
+.otherContacts[open] > summary b { transform: rotate(45deg); }
+.otherContacts > summary:hover, .directory a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: .25em; }
+.directory { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.65rem; margin-block: 1.75rem; }
+.directory h3 { margin-bottom: .35rem; }
+.directory a { display: flex; width: fit-content; gap: .4rem; align-items: center; padding-block: .3rem; font-weight: 600; overflow-wrap: anywhere; }
+.directory, .otherContacts > p { font-size: 1rem; }
+
+@media (max-width: 1060px) {
+  .contactFeature { grid-template-columns: minmax(0, .84fr) minmax(0, 1fr); column-gap: 4%; }
+  .adviser { padding: 2rem; }
+  .adviserLinks span { font-size: 1rem; }
+  .adviserLinks strong { font-size: 1.32rem; }
+  .directory { font-size: .93rem; gap: 1rem; }
+}
+@media (max-width: 860px) {
+  .contactFeature { grid-template-columns: minmax(0, 1fr); gap: 1.45rem; }
+  .contactIntro h2 { margin-bottom: 0; }
+  .contactIntro h2 em { display: inline; }
+  .contactWrite p { max-width: 60ch; }
+  .contactWrite .primaryButton { margin-top: 1.25rem; }
+  .adviser .identity h3 { font-size: 1.65rem; }
+  .adviser { grid-area: auto; border-bottom-left-radius: 2.75rem; }
+  .directory { grid-template-columns: 1fr; }
+  .directory > div + div { border-top: 1px solid #d5cdba; padding-top: 1.3rem; }
+  .directory a { min-height: 2.75rem; }
+}
+@media (max-width: 600px) {
+  .contactsSection { padding-block: 2rem; }
+  .contactIntro h2 { margin-top: .75rem; }
+  .contactIntro h2 em { display: block; }
+  .contactWrite p { font-size: 1rem; }
+  .contactWrite small { text-align: center; font-size: .89rem; }
+  .contactWrite .primaryButton { width: 100%; }
+  .adviser { padding: 1.45rem; border-radius: 1.35rem 1.35rem 1.35rem 2.5rem; }
+  .identity img { width: 4.4rem; outline-offset: 3px; }
+  .adviser .identity h3 { font-size: clamp(1.13rem, 4.7vw, 1.35rem); }
+  .identity p { font-size: .89rem; line-height: 1.4; }
+  .adviserLinks { margin-top: 1.3rem; }
+  .adviserLinks a:not(:last-child) { padding-block: 1.15rem; }
+  .adviserLinks span { gap: .3rem; font-size: .9rem; }
+  .adviserLinks svg { width: 1.1rem; height: 1.1rem; }
+  .adviserLinks strong { font-size: clamp(1rem, 4.55vw, 1.3rem); }
+  .adviserLinks a:last-child { font-size: .99rem; padding-top: 1rem; gap: .5rem; }
+  .contactActions { margin-top: 1.5rem; padding-top: .65rem; }
+  .contactActions > a { position: static; }
+  .otherContacts > p { margin-bottom: 1rem; }
+}
+@media (max-width: 375px) {
+  .adviser { padding: 1.1rem; }
+  .identity img { width: 3.45rem; }
+  .adviserLinks a:last-child { font-size: .9rem; }
+  .adviserLinks a:last-child svg:last-child { display: none; }
+}
 
 @media (min-width: 861px) and (max-width: 1180px) {
   .heroActions { gap: .6rem; margin-top: 1.4rem; }
@@ -283,12 +392,6 @@
   .directNumber { margin-left: 0; padding-inline-start: .7rem; font-size: .99rem; }
   .artwork > img { aspect-ratio: 1.27; }
   .pathGrid { column-gap: 4%; }
-  .contactsGrid { gap: .75rem; }
-  .contactCard { padding: 1rem; }
-  .contactPerson { gap: .7rem; }
-  .contactPerson img { width: 3.45rem; height: 3.45rem; }
-  .contactPerson h3 { font-size: 1.06rem; }
-  .contactDetails a { gap: .47rem; font-size: .93rem; }
 }
 @media (max-width: 990px) {
   .pathGrid { grid-template-columns: 1fr; }
@@ -296,12 +399,6 @@
   .pathIntro > p, .sectionBottom p { max-width: none; }
   .sectionBottom p { flex-basis: 100%; }
   .clubInvite > div { max-width: none; }
-  .contactsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .contactCard:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; align-items: center; }
-  .contactCard:last-child .contactPerson { grid-row: span 2; }
-  .contactCard:last-child .contactDetails { margin: 0; }
-  .contactCard:last-child .contactDetails a { border: 0; }
-  .contactFooter p { flex-basis: 100%; }
 }
 @media (max-width: 860px) {
   .page { font-size: 1rem; --section: 2.65rem; }
@@ -345,12 +442,7 @@
   .comparisonTable th { font-size: 1.1rem; padding-left: 0; }
   .comparisonTable td { border: 0; }
   .comparisonTable td b { display: block; font-size: .88rem; margin-bottom: .25rem; }
-  .contactsGrid, .catalog { grid-template-columns: 1fr; }
-  .contactCard:last-child { display: flex; align-items: stretch; }
-  .contactCard:last-child .contactDetails { margin: 1rem 0; }
-  .contactCard:last-child .contactDetails a { border-top: 1px solid var(--rule); }
-  .contactDetails { margin: 1rem 0; }
-  .contactFooter { gap: .7rem; }
+  .catalog { grid-template-columns: 1fr; }
   .brochurePanel { grid-template-columns: 1fr; gap: 1.8rem; }
   .brochureActions { justify-content: center; }
   .coverLink { max-width: 14rem; }
@@ -383,7 +475,7 @@
   .programBlock > summary svg { width: 1.25rem; height: 1.25rem; }
   .programBlock > summary b { width: 2rem; height: 2rem; }
   .sectionBottom { margin-top: 1.5rem; }
-  .sectionBottom .deviceButton, .partners .secondaryButton, .supportSection .primaryButton, .contactsSection .primaryButton, .brochureText .primaryButton { width: 100%; padding-inline: .85rem; }
+  .sectionBottom .deviceButton, .partners .secondaryButton, .supportSection .primaryButton, .brochureText .primaryButton { width: 100%; padding-inline: .85rem; }
   .costHypotheses, .years { grid-template-columns: 1fr; }
   .costHypotheses > div + div { border-top: 1px solid #79436840; padding-top: 1rem; }
   .siteSkillsGrid article { align-items: flex-start; gap: .85rem; }
@@ -391,7 +483,6 @@
   .siteSkillsGrid img { width: 24%; }
   .steps li { gap: 1rem; }
   .proofBar { gap: .55rem 1rem; font-size: .88rem; }
-  .contactFooter a { padding-block: .5rem; }
 }
 @media (max-width: 500px), (min-width: 861px) and (max-width: 1023px) {
   .direct { display: grid; grid-template-columns: auto 1fr auto; gap: .1rem .7rem; padding: .55rem .78rem; }
@@ -404,10 +495,6 @@
   .direct { margin-inline: 0; }
   .direct > img { width: 2.4rem; height: 2.4rem; }
   .comparison .funding { padding-left: .65rem; }
-  .contactPerson img { width: 3.4rem; height: 3.4rem; }
-  .contactDetails a { font-size: .91rem; gap: .35rem; }
-  .contactDetails strong { font-size: .98rem; }
-  .contactCard { padding: 1rem; }
 }
 
 @media (max-width: 362px) {
@@ -417,7 +504,7 @@
   .heroCopy h1 { margin-block: .8rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .direct, .callIcon, .primaryButton, .secondaryButton, .deviceButton, .textLink svg, .comparison a, .jump, .programBlock > summary b {
+  .adviserLinks a, .otherContacts > summary b, .direct, .callIcon, .primaryButton, .secondaryButton, .deviceButton, .textLink svg, .comparison a, .jump, .programBlock > summary b {
     transition: color .2s, background-color .2s, box-shadow .22s, transform .25s ease;
   }
   .direct:hover { transform: translateY(-3px); }
