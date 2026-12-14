@@ -8,10 +8,19 @@ import { PlanningIcon } from './PlanningIcon';
 import styles from './PresentationDossiers.module.css';
 
 function DossierCard({ dossier }: { dossier: PresentationDossier }) {
-  const { id, label, title, description, image, href, btsCode } = dossier;
+  const { id, label, title, description, image, href, btsCode, coverCalendar } = dossier;
   return <article id={id} data-dossier-card data-bts={btsCode} className={`${styles.card} ${btsCode ? identity.identity : ''}`}>
     <div className={styles.coverWell}>
-      <Image src={image} alt="" width={560} height={795} loading="lazy" sizes="(max-width: 520px) 76px, 138px" className={styles.cover} />
+      <span className={styles.cover}>
+        <Image src={image} alt="" width={560} height={795} loading="lazy" sizes="(max-width: 520px) 76px, 138px" />
+        {coverCalendar && <svg viewBox="0 0 540 766" aria-hidden="true">
+          <rect x="194" y="641" width="149" height="58" fill="#08162f" />
+          <text x="202" y="666" fontSize="21" fontWeight="bold" fill="#fff">
+            {coverCalendar.count ? coverCalendar.count + (coverCalendar.count === 1 ? ' session' : ' sessions') : 'Calendrier'}
+          </text>
+          <text x="202" y="689" fontSize="12" fill="#d6e4ef">{coverCalendar.count ? 'en ' + coverCalendar.years : 'en page 6'}</text>
+        </svg>}
+      </span>
     </div>
     <div className={styles.cardCopy}>
       <div className={styles.cardHeading}>

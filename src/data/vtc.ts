@@ -31,12 +31,12 @@ export function vtcRegistrationHref(sessionId?: string | number | null) {
 export const vtcExamSessions = [
   { deadline: '2026-09-11', theory: '2026-09-29', practical: '2026-10-26' },
   { deadline: '2026-11-20', theory: '2026-12-08', practical: '2027-01-04' },
-  { deadline: '2027-01-08', theory: '2027-01-26', practical: '2027-02-22' },
-  { deadline: '2027-03-05', theory: '2027-03-30', practical: '2027-04-26' },
-  { deadline: '2027-05-04', theory: '2027-05-25', practical: '2027-06-23' },
-  { deadline: '2027-07-02', theory: '2027-07-20', practical: '2027-08-23' },
-  { deadline: '2027-09-10', theory: '2027-09-28', practical: '2027-10-25' },
-  { deadline: '2027-11-19', theory: '2027-12-07', practical: '2028-01-03' },
+  { deadline: '2027-01-08', theory: '2027-01-26', practicalDeadline: '2027-02-05', practical: '2027-02-22' },
+  { deadline: '2027-03-05', theory: '2027-03-30', practicalDeadline: '2027-04-09', practical: '2027-04-26' },
+  { deadline: '2027-05-04', theory: '2027-05-25', practicalDeadline: '2027-06-04', practical: '2027-06-23' },
+  { deadline: '2027-07-02', theory: '2027-07-20', practicalDeadline: '2027-08-07', practical: '2027-08-23' },
+  { deadline: '2027-09-10', theory: '2027-09-28', practicalDeadline: '2027-10-08', practical: '2027-10-25' },
+  { deadline: '2027-11-19', theory: '2027-12-07', practicalDeadline: '2027-12-17', practical: '2028-01-03' },
 ] as const;
 
 const parisHour = new Intl.DateTimeFormat('en-GB', {

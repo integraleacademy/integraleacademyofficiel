@@ -30,6 +30,7 @@ export function toPublicSession(session: any) {
       deadline: session.vtcDates.deadline,
       theory: session.vtcDates.theory,
       practical: session.vtcDates.practical,
+      practicalDeadline: session.vtcDates.practicalDeadline,
     } : undefined,
     training: session.training ? {
       slug: session.training.slug,

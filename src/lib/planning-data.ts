@@ -1,5 +1,5 @@
-import { formatSessionPeriod } from './public-sessions';
-import { getUpcomingVtcExamSessions, isVtcRegistrationOpen, vtcCourse, vtcSessionTitle } from '@/data/vtc';
+import { formatSessionPeriod, parisDateKey } from './public-sessions';
+import { getUpcomingVtcExamSessions, isVtcRegistrationOpen, vtcCourse, vtcSessionTitle, vtcExamSessions } from '@/data/vtc';
 import { canonicalSiteHref } from '@/lib/site-urls';
 
 export function isBtsTraining(slug = '', category?: string | null) {
@@ -22,6 +22,16 @@ export function planningFormationHref(session: { training?: { slug?: string; pag
   return slug ? canonicalSiteHref('/formations-securite/' + slug) : '/formations-securite';
 }
 
+// The CMA sets a separate filing deadline for the practical exam. Never
+// extrapolate a deadline for a new or rescheduled exam pair.
+export function practicalFilingDate(theory?: Date | string, practical?: Date | string) {
+  if (!theory || !practical || Number.isNaN(+new Date(theory)) || Number.isNaN(+new Date(practical))) return;
+  const written = parisDateKey(new Date(theory));
+  const driving = parisDateKey(new Date(practical));
+  const cma = vtcExamSessions.find(row => row.theory === written && row.practical === driving);
+  return cma && 'practicalDeadline' in cma ? cma.practicalDeadline : undefined;
+}
+
 export function getVtcPlanningSessions(referenceDate = new Date(), managedSessions: any[] = []) {
   // VTC admin fields: start = registration deadline, end = theory, exam = practical.
   // An existing hidden/expired row must not revive a legacy hard-coded session.
@@ -33,7 +43,10 @@ export function getVtcPlanningSessions(referenceDate = new Date(), managedSessio
       scheduleKind: 'vtc-exam',
       showSeatsLeft: false,
       durationLabel: session.durationLabel || vtcCourse.durationHours + ' heures',
-      vtcDates: { deadline: session.startDate, theory: session.endDate, practical: session.examDate },
+      vtcDates: {
+        deadline: session.startDate, theory: session.endDate, practical: session.examDate,
+        practicalDeadline: session.vtcDates?.practicalDeadline ?? practicalFilingDate(session.endDate, session.examDate),
+      },
     }));
   return getUpcomingVtcExamSessions(referenceDate).map((dates) => ({
     id: 'vtc-exam-' + dates.theory,

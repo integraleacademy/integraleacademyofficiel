@@ -1,3 +1,4 @@
+import { removeSourceSignatures } from '../src/lib/pdf-edition';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { PDFArray, PDFContext, PDFDict, PDFDocument, PDFHexString, PDFName, PDFNumber, PDFObject, PDFPage, PDFRef, PDFStream } from 'pdf-lib';
@@ -68,21 +69,6 @@ function retargetPages(context: PDFContext, placements: Map<PDFObject, Placement
   }
   for (const root of Object.values(context.trailerInfo)) if (root) visit(root);
   for (const [ref] of context.enumerateIndirectObjects()) if (!reachable.has(ref)) context.delete(ref);
-}
-
-// A C2PA signature applies to the original bytes. Keep the other attachments,
-// including training authorizations, in the reading edition.
-function removeSourceSignatures(doc: PDFDocument) {
-  const isManifest = (ref: PDFObject) => doc.context.lookup(ref, PDFDict).get(name('AFRelationship')) === name('C2PA_Manifest');
-  const files = doc.catalog.lookupMaybe(name('AF'), PDFArray);
-  if (files) for (let i = files.size() - 1; i >= 0; i--) if (isManifest(files.get(i))) files.remove(i);
-  const names = doc.catalog.lookupMaybe(name('Names'), PDFDict)?.lookupMaybe(name('EmbeddedFiles'), PDFDict)?.lookupMaybe(name('Names'), PDFArray);
-  if (names) for (let i = names.size() - 2; i >= 0; i -= 2) {
-    if (isManifest(names.get(i + 1))) {
-      names.remove(i + 1);
-      names.remove(i);
-    }
-  }
 }
 
 async function makeSpreads(bytes: Uint8Array) {

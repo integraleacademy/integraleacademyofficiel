@@ -8,6 +8,7 @@ export type PresentationDossier = {
   title: string;
   description: string;
   image: string;
+  coverCalendar?: { count: number; years: string };
   href: `/documents/${string}.pdf` | `/documents/${string}.pdf#page=${number}`;
   btsCode?: Lowercase<BtsCode>;
 };

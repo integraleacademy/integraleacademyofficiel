@@ -12,6 +12,17 @@ const legacyHost = [{
 const nextConfig: NextConfig = {
   // Render runs `next start`, which uses the default server output.
   images: { ...imageWidths, loader: 'custom', loaderFile: './src/lib/static-image-loader.ts' },
+  // Preserve both links, including PDFs already linked from emails. These
+  // rewrites must run before Next serves the original layouts from public/.
+  async rewrites() {
+    return {
+      beforeFiles: ['/documents', '/documents/doubles-pages'].map(prefix => ({
+        source: prefix + '/brochure-:code(a3p|aps|ssiap-1|ssiap-3|desp|vtc)-2027.pdf',
+        destination: '/api/brochures-fc/:code',
+      })),
+      afterFiles: [], fallback: [],
+    };
+  },
   async redirects() {
     return [
       { source: '/34poissonniere', destination: 'https://www.integraleconnect.com/34poissonniere', permanent: true },
