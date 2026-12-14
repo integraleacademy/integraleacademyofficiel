@@ -1,0 +1,17 @@
+/* Fit the longer job title beside the same illustration size as the APS course. */
+@media (min-width: 1024px) {
+  .hero[data-page-hero] h1 { font-size: min(var(--site-title-size), 3.75vw); }
+}
+
+.information {
+  display: grid;
+  justify-items: center;
+  gap: .75rem;
+}
+.information a { width: 100%; }
+.information img { width: 7rem; height: 7rem; }
+
+/* The final journey card has two columns in its wide layout. */
+@container (min-width: 560px) {
+  .sheet [data-scene='3'] strong[data-long] { font-size: min(9cqi, 4.75rem); }
+}

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { espAd, espAdAssessments, espAdDomains } from '../src/data/esp-ad';
+import { journey, missions, situations } from '../src/app/certifications/esp-ad/parcours';
 import { questionsByTopic } from '../src/data/faq/catalogue';
 import { faqTopics } from '../src/data/faq/topics';
 import { coreTrainingNavigation } from '../src/data/navigation';
@@ -35,4 +36,17 @@ test('la FAQ ESP-AD est accessible depuis la fiche et par recherche avec ou sans
     assert.equal(findFaqGroups(questionsByTopic, undefined, q)[0]?.topic.id, espAd.slug);
   }
   assert.ok(questionsByTopic[espAd.slug].every(item => item.links?.some(link => link.href.startsWith(espAd.path))));
+});
+
+test('le parcours illustré ESP-AD reprend les quatre étapes APS et propose un contact sans inscription', () => {
+  assert.equal(journey.name, espAd.acronym);
+  assert.deepEqual(journey.steps.map(step => step.href), ['#acces', '#hybride', '#pratique', '#debouches']);
+  assert.deepEqual(journey.outcome.links.map(link => link[3]), ['#evaluation', '#debouches']);
+  assert.equal(journey.outcome.action.href, '#contact');
+  assert.doesNotMatch(JSON.stringify(journey), /inscription-financement|dates-tarifs|moncompteformation/i);
+  assert.equal(missions.length, 6);
+  assert.equal(situations.length, 3);
+  const images = [journey.opening.image, journey.practice.image, ...[...missions, ...situations].map(item => item.illustration)];
+  assert.equal(new Set(images.map(image => image.src)).size, images.length);
+  assert.ok(images.every(image => image.alt.trim()));
 });
