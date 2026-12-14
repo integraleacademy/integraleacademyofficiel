@@ -67,7 +67,7 @@ function ProjectSummary() {
         <dl data-session-details className={summary.facts} aria-label="Parcours envisagé">
           <div className={summary.fact}>
             <dt>Certification</dt>
-            <dd><strong>{espAd.acronym}</strong><span>Projet de titre à finalité professionnelle</span><small>Niveau 4 visé</small></dd>
+            <dd><strong>{espAd.acronym}</strong><span>Sécurité privée armée de catégorie&nbsp;D</span><small>Niveau 4 visé</small></dd>
           </div>
           <div className={summary.fact}>
             <dt>Durée prévue</dt>
@@ -139,23 +139,23 @@ export default function EspAdProjectPage() {
     <article className={`${project.project} ${styles.sheet}`} data-certification-project={espAd.slug}>
       <TrainingReferencePage theme="blue" className={aps.courseLayout}>
         <TrainingReferenceHero
-          id={espAd.slug} badge="ESP-AD · Projet de certification" className={styles.hero}
+          id={espAd.slug} badge="ESP-AD · En cours d’instruction par France compétences" className={styles.hero}
           heading={espAd.heading} accent={espAd.accent}
-          tagline="Un projet en cours d’instruction par France compétences"
-          description={<p>L’ESP-AD vise les métiers de la surveillance humaine et du gardiennage sur les sites où le port d’une arme de catégorie D est spécifiquement autorisé.</p>}
-          illustration={{ src: '/images/formation-scenes-manuel/aps-mission-surveillance.webp', alt: 'Une agente de sécurité observe les allées d’un centre commercial depuis la mezzanine.' }}
-          caption="La surveillance humaine" title="Projet ESP-AD"
+          tagline={espAd.equipment}
+          description={<p>{espAd.scope}</p>}
+          illustration={{ src: '/images/formation-scenes-manuel/esp-ad-mission.webp', alt: 'Deux agents de sécurité privée en mission dans un centre commercial, avec leur équipement de catégorie D à la ceinture.' }}
+          caption="La surveillance armée" title={espAd.acronym}
           primaryAction={{ href: '#competences', label: 'Explorer le programme' }}
           secondaryAction={{ href: contactInfo.phoneHref, label: 'Parler à un conseiller formation Intégrale Academy' }}>
           <ProjectSummary />
         </TrainingReferenceHero>
 
-        <TrainingSectionNavigation mark="ESP-AD" title="Sécurité privée" eyebrowLabel="Projet de titre" theme="blue"
+        <TrainingSectionNavigation mark="ESP-AD" title="Sécurité armée" eyebrowLabel="Projet de titre" theme="blue"
           items={chapters} registrationHref="#contact" registrationLabel="Nous contacter" ariaLabel="Sommaire du projet ESP-AD" />
 
         <IllustratedTrainingJourney content={journey}>
-          <Section id="metier" eyebrow="01 — Le métier" title="Au contact du public"
-            intro="L’équipier accueille les visiteurs, effectue des rondes et travaille en lien avec le poste de sécurité. Le dialogue tient une place centrale dans ses missions.">
+          <Section id="metier" eyebrow="01 — Le métier" title="Quelle différence entre l’APS et l’ESP-AD ?"
+            intro="L’accueil du public, les rondes et la prévention des conflits font partie des deux parcours. L’ESP-AD prépare aussi aux responsabilités liées au port d’armes de catégorie D en mission.">
             <TrainingMissionCards items={missions} />
             <div className={`${aps.liftCard} mt-8 grid gap-5 rounded-[2rem] border border-academy-line bg-white p-6 shadow-soft lg:grid-cols-[.7fr_1.3fr] lg:p-8`}>
               <div>
@@ -187,7 +187,7 @@ export default function EspAdProjectPage() {
           }
           immersion={
             <Section id="pratique" eyebrow="03 — Immersion terrain" title="Trois exemples de mises en situation" tone="dark"
-              intro="À l’accueil, dans le hall ou au poste de sécurité, que faut-il dire à un visiteur, aux secours ou à la personne qui prend la relève ?">
+              intro="Lors d’une mission armée, l’équipier doit pouvoir expliquer ses décisions. Au centre de formation, les stagiaires s’exercent aussi à dialoguer avec le public et à alerter les secours.">
               <TrainingPracticeCards columns={3} items={situations.map(({ icon, title, text, illustration }) => ({
                 icon, title, text,
                 visuals: [{ kind: illustration.src, illustration: (
@@ -206,7 +206,7 @@ export default function EspAdProjectPage() {
           brochure={null}
           program={
             <Section id="competences" eyebrow="04 — Programme envisagé" title="Six domaines d’activité"
-              intro="Le parcours prévoit 246 heures réparties entre les six domaines et 6 heures supplémentaires de cas pratiques pour préparer les épreuves.">
+              intro="Le quatrième domaine aborde notamment les armes de catégorie D. Aux 246 heures réparties entre les six domaines s’ajoutent 6 heures de cas pratiques pour préparer les épreuves.">
               <TrainingProgramExplorer units={espAdDomains} idPrefix={espAd.slug} hours="252"
                 overview="Heures de formation prévues, hors examen"
                 subtitle="Les exercices pratiques et les mises en situation se déroulent au centre de formation."
@@ -229,7 +229,7 @@ export default function EspAdProjectPage() {
               </div>
               <div className={experience.inPerson}>
                 <div><p className={experience.kicker}>À Puget-sur-Argens</p><h3><strong>174 h</strong> au centre de formation</h3></div>
-                <p><strong>Mises en situation</strong><span>Accueil, rondes et travail au poste de sécurité.</span></p>
+                <p><strong>Mises en situation</strong><span>Surveillance armée, accueil et travail au poste de sécurité.</span></p>
                 <p><strong>Cas pratiques</strong><span>Les 6 heures de préparation aux épreuves sont incluses dans le parcours.</span></p>
                 <a href="#pratique">Voir les ateliers <span aria-hidden="true">↑</span></a>
               </div>

@@ -58,10 +58,10 @@ const espAdSlide: TrainingCarouselItem = {
   title: espAd.title,
   slug: espAd.path,
   category: 'Projet de certification · Niveau 4 visé',
-  description: 'Accueillir le public, prévenir les conflits et assurer la surveillance d’un site dans le cadre d’une mission autorisée.',
+  description: espAd.scope,
   certificationStatus: RNCP_REVIEW_STATUS,
-  imageSrc: '/images/formation-scenes-manuel/aps-metier-site.webp',
-  imageAlt: 'Un agent de sécurité en ronde devant un immeuble de bureaux.',
+  imageSrc: '/images/formation-scenes-manuel/esp-ad-accueil.webp',
+  imageAlt: 'Un agent de sécurité privée équipé pour une mission armée à l’entrée d’un salon professionnel.',
   ctaLabel: 'Découvrir le projet ESP-AD',
   caption: <><span>Parcours envisagé</span><strong>252 h hors examen</strong></>,
 };

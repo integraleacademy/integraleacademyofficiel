@@ -3,6 +3,21 @@
   .hero[data-page-hero] h1 { font-size: min(var(--site-title-size), 3.75vw); }
 }
 
+/* Let the equipment remain visible under the title, before the actions on small screens. */
+@media (max-width: 700px) {
+  .hero[data-page-hero] :global([class*='heroGrid']) { gap: 0; }
+  .hero[data-page-hero] :global([class*='heroCopy']) { display: contents; }
+  .hero[data-page-hero] :global([class*='heroBadge']) { text-wrap: balance; }
+  .hero[data-page-hero] figure { margin-block: .5rem 1.125rem; }
+  .hero[data-page-hero] figure figcaption span:last-child { white-space: nowrap; }
+  .hero[data-page-hero] :global([class*='heroDescription']),
+  .hero[data-page-hero] [data-course-actions] { order: 1; }
+}
+
+@media (max-width: 370px) {
+  .hero[data-page-hero] h1 em { font-size: 10vw; }
+}
+
 .information {
   display: grid;
   justify-items: center;

@@ -5,11 +5,11 @@ import { originalArtwork } from '@/data/originalArtwork';
 export const journey = {
   id: 'parcours-esp-ad', name: espAd.acronym, theme: 'blue',
   eyebrow: 'Votre parcours · Projet ESP-AD',
-  heading: ['Du projet de formation', 'au métier d’équipier'],
+  heading: ['Votre parcours en', 'sécurité privée armée'],
   steps: [
     {
       label: 'Votre projet', title: 'Je débute dans la sécurité. Puis-je suivre ce parcours ?',
-      description: 'Le projet prévoit de reprendre les bases de la surveillance humaine et du gardiennage. Aucun diplôme en sécurité n’est exigé au départ.',
+      description: 'Oui. Le projet associe les bases de la surveillance humaine et du gardiennage aux responsabilités propres aux missions armées de catégorie D. Aucun diplôme en sécurité n’est exigé au départ.',
       link: 'Vérifier les prérequis', href: '#acces',
     },
     {
@@ -55,14 +55,14 @@ export const journey = {
 
 export const missions = [
   {
+    title: 'Effectuer une ronde en mission armée',
+    description: 'Sur un site où le port d’une arme de catégorie D est autorisé pour la mission, les équipiers effectuent leur ronde et signalent les anomalies au poste de sécurité.',
+    illustration: { src: '/images/formation-scenes-manuel/esp-ad-ronde.webp', alt: 'Deux équipiers de sécurité privée armés de catégorie D en ronde sur le parvis d’une entreprise.' },
+  },
+  {
     title: 'Accueillir les visiteurs',
     description: 'À l’entrée d’un site, l’équipier vérifie les accès et indique à chaque visiteur où se rendre.',
     illustration: originalArtwork['aps-mission-acces'],
-  },
-  {
-    title: 'Effectuer des rondes',
-    description: 'L’équipier parcourt les locaux et signale les anomalies constatées au poste de sécurité.',
-    illustration: originalArtwork['aps-mission-ronde'],
   },
   {
     title: 'Prévenir les accidents',
@@ -88,6 +88,11 @@ export const missions = [
 
 export const situations = [
   {
+    icon: '§', title: 'Un client demande une présence armée',
+    text: 'En groupe, vous étudiez la demande du client. Vous expliquez au formateur pourquoi cette demande ne suffit pas à autoriser le port d’une arme de catégorie D.',
+    illustration: { src: '/images/formation-scenes-manuel/esp-ad-atelier.webp', alt: 'Un formateur et deux stagiaires discutent d’une mission armée au centre de formation. Le matériel pédagogique est posé sur la table.' },
+  },
+  {
     icon: '⇥', title: 'Un visiteur conteste un refus d’accès',
     text: 'À l’entrée d’une salle de spectacle, un visiteur s’impatiente. L’agente écoute sa demande, lui explique la règle d’accès et l’oriente vers l’accueil de l’organisateur.',
     illustration: { src: '/images/formation-scenes-manuel/aps-mission-incident.webp', alt: 'Une agente de sécurité échange avec un visiteur à l’entrée d’une salle de spectacle.' },
@@ -96,10 +101,5 @@ export const situations = [
     icon: '✚', title: 'Une personne fait un malaise',
     text: 'Dans le hall d’une entreprise, une personne a besoin d’aide. L’équipe prévient les secours et les accueille sur place. L’agent consigne ensuite les faits et les horaires dans la main courante.',
     illustration: { src: '/images/formation-scenes-manuel/aps-mission-secours.webp', alt: 'Un agent accueille les secours dans le hall d’une entreprise.' },
-  },
-  {
-    icon: '✎', title: 'Une demande reste en attente',
-    text: 'Une entreprise de maintenance doit rappeler après votre départ. Vous laissez un message à la relève. Votre collègue vous explique qui doit rappeler, à quel sujet et à quel moment.',
-    illustration: { src: '/images/aps/experience/atelier-pc-securite.webp', alt: 'Une agente prend un appel au poste de sécurité.' },
   },
 ] as const;

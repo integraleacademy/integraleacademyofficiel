@@ -8,6 +8,11 @@ export const espAdFaq = [
     links: [{ href: espAd.path, label: 'Découvrir le projet ESP-AD' }],
   },
   {
+    q: 'Quelle est la différence entre l’APS et l’ESP-AD ?',
+    a: 'Les deux parcours abordent la surveillance humaine et le gardiennage. L’ESP-AD prévoit aussi les missions armées de catégorie D. Le projet cite les matraques, les tonfas et les aérosols incapacitants ou lacrymogènes. Il exclut les armes à feu.',
+    links: [{ href: `${espAd.path}#metier`, label: 'Découvrir les missions de sécurité privée armée' }],
+  },
+  {
     q: 'Faut-il déjà avoir le TFP APS pour suivre le parcours ESP-AD ?',
     a: 'Le projet ne prévoit pas de diplôme préalable en sécurité. Il inclut les bases de la surveillance humaine et du gardiennage. L’accès reste soumis aux conditions administratives du CNAPS.',
     links: [{ href: `${espAd.path}#acces`, label: 'Consulter les prérequis envisagés' }],

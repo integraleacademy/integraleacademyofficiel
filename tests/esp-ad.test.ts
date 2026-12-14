@@ -30,6 +30,20 @@ test('les six domaines et les six heures complémentaires totalisent 252 heures 
   assert.equal(espAdAssessments.length, 4);
 });
 
+test('la fiche ESP-AD distingue la surveillance armée de catégorie D dès sa présentation', () => {
+  assert.match(espAd.scope, /port d’une arme de catégorie D.*autorisé/);
+  assert.match(espAdDomains[0].title, /mission armée/);
+  assert.match(espAdDomains[3].title, /armes de catégorie D/i);
+  assert.equal(espAdDomains[3].duration, '52 h');
+  for (const word of ['matraques', 'tonfas', 'aérosols']) {
+    assert.ok(espAd.equipment.toLowerCase().includes(word));
+    assert.ok(espAdDomains[3].description.includes(word));
+    assert.equal(findFaqGroups(questionsByTopic, undefined, word)[0]?.topic.id, espAd.slug);
+  }
+  assert.match(missions[0].illustration.src, /esp-ad-ronde\.webp$/);
+  assert.match(situations[0].illustration.src, /esp-ad-atelier\.webp$/);
+});
+
 test('la FAQ ESP-AD est accessible depuis la fiche et par recherche avec ou sans tiret', () => {
   assert.equal(faqTopics.find(topic => topic.path === espAd.path)?.id, espAd.slug);
   for (const q of ['ESP-AD', 'esp ad', 'ESPAD', 'catégorie D']) {
