@@ -1,3 +1,5 @@
+import { espAd } from '../esp-ad';
+
 export const faqTopics = [
   { id: 'general', label: 'Choisir ma formation', family: 'Informations pratiques', path: '/' },
   { id: 'candidature', label: 'Candidature et inscription', family: 'Informations pratiques', path: '/faq?formation=candidature' },
@@ -10,6 +12,7 @@ export const faqTopics = [
   { id: 'cnaps', label: 'Autorisations et carte professionnelle CNAPS', family: 'Sécurité', path: '/faq?formation=cnaps' },
   { id: 'parcours-alternance', label: 'Parcours sécurité en alternance', family: 'Sécurité', path: '/parcoursalternance' },
   { id: 'aps', label: 'APS · Agent de sécurité privée', family: 'Sécurité', path: '/formations-securite/aps' },
+  { id: espAd.slug, label: 'ESP-AD · Sécurité privée armée de catégorie D (projet)', family: 'Sécurité', path: espAd.path },
   { id: 'a3p', label: 'A3P · Protection rapprochée', family: 'Sécurité', path: '/formations-securite/a3p-apr' },
   { id: 'desp', label: 'DESP · Choisir son parcours', family: 'Sécurité', path: '/despvaeouinitial' },
   { id: 'desp-initial', label: 'DESP · Formation initiale', family: 'Sécurité', path: '/dirigeant' },

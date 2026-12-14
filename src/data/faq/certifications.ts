@@ -1,3 +1,39 @@
+import { RNCP_REVIEW_STATUS } from '../certification-status';
+import { espAd } from '../esp-ad';
+
+export const espAdFaq = [
+  {
+    q: 'Le titre ESP-AD est-il déjà enregistré au RNCP ?',
+    a: `Non. Le projet « ${espAd.title} » vise le niveau 4. ${RNCP_REVIEW_STATUS} La décision sur l’enregistrement et le niveau reste à venir.`,
+    links: [{ href: espAd.path, label: 'Découvrir le projet ESP-AD' }],
+  },
+  {
+    q: 'Faut-il déjà avoir le TFP APS pour suivre le parcours ESP-AD ?',
+    a: 'Le projet ne prévoit pas de diplôme préalable en sécurité. Il inclut les bases de la surveillance humaine et du gardiennage. L’accès reste soumis aux conditions administratives du CNAPS.',
+    links: [{ href: `${espAd.path}#acces`, label: 'Consulter les prérequis envisagés' }],
+  },
+  {
+    q: 'Combien de temps durerait la formation ESP-AD ?',
+    a: 'Le programme prévoit 252 heures hors examen, dont 174 heures au centre de formation et 78 heures à distance. Les 6 heures de cas pratiques complémentaires sont comprises dans ce total.',
+    links: [{ href: `${espAd.path}#competences`, label: 'Explorer les six domaines d’activité' }],
+  },
+  {
+    q: 'Comment se déroulerait l’examen ESP-AD ?',
+    a: 'Le projet prévoit une étude de cas avec soutenance, deux mises en situation et un questionnaire individuel. Chaque candidat doit valider les six domaines et obtenir la mention « apte » aux quatre épreuves.',
+    links: [{ href: `${espAd.path}#evaluation`, label: 'Voir les quatre épreuves' }],
+  },
+  {
+    q: 'Le titre ESP-AD autoriserait-il à lui seul une mission armée ?',
+    a: 'Non. La qualification professionnelle, la carte professionnelle et l’autorisation administrative liée à la mission sont distinctes. Le projet concerne uniquement la catégorie D.',
+    links: [{ href: `${espAd.path}#debouches`, label: 'Découvrir les métiers visés' }],
+  },
+  {
+    q: 'Peut-on déjà s’inscrire à l’ESP-AD ou connaître les dates et le tarif ?',
+    a: 'La fiche présente le projet en cours d’instruction. Les inscriptions ne sont pas ouvertes sur cette fiche. L’école n’annonce encore ni date ni tarif pour ce projet.',
+    links: [{ href: `${espAd.path}#contact`, label: 'Contacter l’équipe au sujet de l’ESP-AD' }],
+  },
+];
+
 export const cpiaaFaq = [
   {
     q: 'La certification est-elle déjà enregistrée au RNCP ?',

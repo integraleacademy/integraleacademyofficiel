@@ -1,6 +1,8 @@
 "use client";
 
-import { TrainingCarousel } from './TrainingCarousel';
+import { espAd } from '@/data/esp-ad';
+import { RNCP_REVIEW_STATUS } from '@/data/certification-status';
+import { TrainingCarousel, type TrainingCarouselItem } from './TrainingCarousel';
 import styles from './TrainingCarousel.module.css';
 
 export type TrainingVisual = 'aps' | 'ssiap' | 'sst' | 'a3p' | 'desp';
@@ -50,13 +52,27 @@ const presentations: Record<TrainingVisual, { category: string; image: string; a
   },
 };
 
+// Display the project separately from the courses with sessions and prices.
+const espAdSlide: TrainingCarouselItem = {
+  shortTitle: espAd.acronym,
+  title: espAd.title,
+  slug: espAd.path,
+  category: 'Projet de certification · Niveau 4 visé',
+  description: 'Accueillir le public, prévenir les conflits et assurer la surveillance d’un site dans le cadre d’une mission autorisée.',
+  certificationStatus: RNCP_REVIEW_STATUS,
+  imageSrc: '/images/formation-scenes-manuel/aps-metier-site.webp',
+  imageAlt: 'Un agent de sécurité en ronde devant un immeuble de bureaux.',
+  ctaLabel: 'Découvrir le projet ESP-AD',
+  caption: <><span>Parcours envisagé</span><strong>252 h hors examen</strong></>,
+};
+
 export function SecurityTrainingGrid({ items }: { items: SecurityTrainingHighlight[] }) {
   return <TrainingCarousel
     label="Découvrir les formations en sécurité"
     tabListLabel="Choisir une formation en sécurité"
     previousLabel="Formation précédente"
     nextLabel="Formation suivante"
-    items={items.map((item) => ({
+    items={items.map<TrainingCarouselItem>((item) => ({
       ...item,
       category: presentations[item.visual].category,
       ctaLabel: `Découvrir la formation ${item.shortTitle}`,
@@ -71,6 +87,6 @@ export function SecurityTrainingGrid({ items }: { items: SecurityTrainingHighlig
         </dl>
       </>,
       caption: <><span>Prochaine session</span><strong>{item.nextSession}</strong>{item.places && <span>{[item.sessionCentre, item.places].filter(Boolean).join(' · ')}</span>}</>,
-    }))}
+    })).concat(espAdSlide)}
   />;
 }

@@ -5,7 +5,7 @@ import { a3pFaq } from '../a3p';
 import { despInitialFaq } from '../despInitial';
 import { despVaeFaq } from '../despVae';
 import { ssiap2Config, ssiap3Config, ssiapMaintenanceConfig } from '../ssiap-catalogue';
-import { cpiaaFaq, eiagFaq } from './certifications';
+import { cpiaaFaq, eiagFaq, espAdFaq } from './certifications';
 import { apsCourseFaq, despChoiceFaq, ssiapOverviewFaq, ssiap1Faq, sstFaq } from './security';
 import { btsMosFaq, btsMcoFaq, btsNdrcFaq, btsCiFaq, btsPiFaq, btsCgFaq, btsGpmeFaq } from './bts';
 import { businessFaq, employerQuestions, fundingFaq, vtcFaq, vtcOptions } from './practical';
@@ -31,6 +31,7 @@ export const questionsByTopic: Record<FaqTopic, readonly CatalogueQuestion[]> = 
   entreprises: [...employerQuestions, ...businessFaq],
   'parcours-alternance': alternanceFaq,
   aps: apsCourseFaq,
+  'esp-ad': espAdFaq,
   a3p: a3pFaq,
   desp: despChoiceFaq,
   'desp-initial': despInitialFaq,

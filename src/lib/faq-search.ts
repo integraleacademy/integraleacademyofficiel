@@ -7,6 +7,7 @@ function normalize(value: string) {
   return value.toLocaleLowerCase('fr').normalize('NFD').replace(/\p{M}/gu, '').replace(/œ/g, 'oe')
     .replace(/pas (?:encore )?(?:trouve )?d['’ ]entreprise/g, 'sans entreprise')
     .replace(/\bpole\s*emploi\b/g, 'france travail').replace(/francetravail/g, 'france travail')
+    .replace(/\bespad\b/g, 'esp ad')
     .replace(/ssiap\s*([123])/g, 'ssiap $1').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
