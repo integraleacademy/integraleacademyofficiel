@@ -36,7 +36,12 @@ export function sessionCalendar(session: PublicCalendarSession) {
   const location = String(session.location || 'Lieu à préciser');
   const address = /paris/i.test(location) ? `${PARIS_ADDRESS} · ${PARIS_LANDMARK}`
     : /puget|côte d.azur/i.test(location) ? PUGET_ADDRESS : '';
-  if (dms) {
+  const apprenticeship = alternanceSessions.find(entry => entry.id === session.id);
+  if (apprenticeship) {
+    for (const step of apprenticeship.steps) {
+      add(step.kind as PhaseKind, step.title, step.start, step.end, step.description);
+    }
+  } else if (dms) {
     for (const period of dmsPeriods) add(period.course === 'DESP' ? 'formation' : period.course ? 'centre' : 'entreprise',
       period.course ?? 'En entreprise', period.start, period.end, period.course ? `${period.hours} h · ${period.topic}` : 'Selon le planning de l’employeur.');
     for (const exam of dmsExams) add('examen', exam.label, exam.start, exam.end, 'Dates prévisionnelles à confirmer avec les jurys.');
@@ -56,7 +61,7 @@ export function sessionCalendar(session: PublicCalendarSession) {
   }
   phases.sort((a, b) => a.start.localeCompare(b.start));
   const title = String(session.training?.name || session.title || 'Session de formation');
-  const monthSteps = session.id === 'parcours-securite-juin-2027' ? alternanceSessions[1].steps : [];
+  const monthSteps: { date: string; title: string; detail: string }[] = [];
   const note = monthOnly ? [session.publicNotes, 'Le jour de rentrée, les dates de cours et les examens seront communiqués par l’école.'].filter(Boolean).join(' ')
     : vtc ? 'Les repères des épreuves indiquent la semaine annoncée. La convocation précise le jour de passage.'
     : [session.publicNotes, 'Les dates encadrent les périodes. Les jours et horaires de présence sont précisés sur la convocation ou par l’employeur.'].filter(Boolean).join(' ');

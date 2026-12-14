@@ -1,7 +1,9 @@
-export { ADMISSIONS_URL as applicationUrl } from './admissions';
+import { ADMISSIONS_URL } from './admissions';
+
+export const applicationUrl = ADMISSIONS_URL + 'parcoursalternance/candidature';
 
 export const parcoursAgeLimit = 29;
-export const brochureUrl = 'https://www.integraleconnect.com/parcoursalternance/brochure';
+export const brochureUrl = ADMISSIONS_URL + 'formulaireparcoursalternance/brochure';
 export const adviserPhone = 'tel:+33487830615';
 
 export const qualifications = [
@@ -38,19 +40,6 @@ export const qualifications = [
     skills: ["Prévenir le risque incendie.", "Contrôler les installations.", "Participer à l’évacuation et à l’assistance."],
     href: "/formations-securite/ssiap-1",
   },
-] as const;
-
-export const calendar = [
-  { period: "8 janvier au 11 février 2027", theme: "aps", title: "Tu prépares l’APS", description: "175 h de formation à la prévention et à la sécurité." },
-  { period: "12 février 2027", theme: "aps", title: "Examen APS", description: "Après réussite, tu peux demander ta carte professionnelle." },
-  { period: "13 février au 7 juin 2027", theme: "work", title: "Entreprise · période 1", description: "Tu rejoins ton entreprise selon son planning." },
-  { period: "8 juin au 4 août 2027", theme: "a3p", title: "Tu prépares l’A3P", description: "328 h de formation à la protection physique des personnes." },
-  { period: "5 août au 30 novembre 2027", theme: "work", title: "Entreprise · période 2", description: "Tu développes ton expérience avec ton employeur." },
-  { period: "1er au 14 décembre 2027", theme: "ssiap", title: "Tu prépares le SSIAP 1", description: "70 h de formation à la sécurité incendie et à l’assistance aux personnes." },
-  { period: "15 décembre 2027", theme: "ssiap", title: "Examen SSIAP 1", description: "Tu passes les épreuves du diplôme SSIAP 1." },
-  { period: "16 au 20 décembre 2027", theme: "a3p", title: "Révisions A3P", description: "Les révisions préparent la dernière épreuve de protection rapprochée." },
-  { period: "21 décembre 2027", theme: "a3p", title: "Examen A3P", description: "Tu passes ton examen avant le retour en entreprise." },
-  { period: "22 décembre 2027 au 8 janvier 2028", theme: "work", title: "Entreprise · période 3", description: "Tu retrouves ton employeur jusqu’à la fin du contrat." },
 ] as const;
 
 export const workplaces = [
@@ -93,8 +82,8 @@ export const entryConditions = [
     description: "Au moment de ta candidature à ce parcours.",
   },
   {
-    title: "Disponible toute l’année",
-    description: "De janvier à décembre 2027, à l’école et en entreprise.",
+    title: "Disponible pour ta promotion",
+    description: "Du 8 janvier 2027 au 8 janvier 2028 ou du 7 juin 2027 au 30 juin 2028.",
   },
   {
     title: "Permis B et mobilité",
@@ -127,8 +116,8 @@ export const documents = [
 
 export const commitments = [
   {
-    title: "T’engager pour un an",
-    description: "Organise ta disponibilité de janvier à décembre 2027 : cours, entreprise et examens.",
+    title: "Suivre le parcours complet",
+    description: "Prévois tes cours, tes examens et tes périodes en entreprise jusqu’à la fin de la promotion choisie.",
   },
   {
     title: "Être présent et ponctuel",
@@ -159,7 +148,7 @@ export const applicationSteps = [
   },
   {
     title: "On échange avec toi",
-    description: "Aurélie BAYARD-CHAUSSEZ étudie ta candidature avec l’équipe et te contacte pour vérifier les prérequis, les pièces et ta disponibilité sur un an.",
+    description: "Aurélie BAYARD-CHAUSSEZ étudie ta candidature avec l’équipe et te contacte pour vérifier les prérequis, les pièces et ta disponibilité pour la rentrée choisie.",
   },
   {
     title: "Tu rencontres les entreprises",
@@ -182,15 +171,15 @@ export const alternanceFaq = [
   },
   {
     q: "Quand est-ce que je commence à être payé ?",
-    a: "À la date de prise d’effet de ton contrat d’apprentissage, puis chaque mois pendant le contrat, y compris pendant les périodes de formation. Ton salaire dépend de ton âge, de ton parcours et de la convention collective. Les minima applicables en janvier 2027 seront précisés sur ton contrat.",
+    a: "À la date de prise d’effet de ton contrat d’apprentissage, puis chaque mois pendant le contrat, y compris pendant les périodes de formation. Ton salaire dépend de ton âge, de ton parcours et de la convention collective. Ton contrat précisera les minima applicables à ta date d’entrée.",
   },
   {
     q: "Où se déroulent les cours et les missions ?",
     a: "Tu te formes à Puget-sur-Argens, au 54 chemin du Carreou. Les entreprises peuvent être situées dans le Var et les Alpes-Maritimes, notamment à Cannes. Le permis B est requis pour ce parcours : il faut anticiper tes trajets et les horaires de l’entreprise.",
   },
   {
-    q: "Faut-il être disponible toute l’année 2027 ?",
-    a: "Oui, du 8 janvier 2027 au 8 janvier 2028 inclus. Tu t’engages pour les cours, les examens et les périodes en entreprise, avec présence, ponctualité et participation. La rubrique « Ton année » indique les périodes de cours, d’examen et d’entreprise pour cette promotion.",
+    q: "Quelles sont les dates des deux promotions ?",
+    a: "La promotion de janvier se déroule du 8 janvier 2027 au 8 janvier 2028. Celle de juin va du 7 juin 2027 au 30 juin 2028. Choisis une seule rentrée et prévois d’être disponible pour tous les cours, les examens et les périodes en entreprise de cette promotion.",
   },
   {
     q: "La carte professionnelle CNAPS est automatique ?",

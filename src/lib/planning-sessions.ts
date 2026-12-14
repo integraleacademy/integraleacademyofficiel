@@ -12,7 +12,10 @@ export async function loadPlanningSessions({ includeBts = true } = {}) {
   const sessions = all.filter(({ training }) =>
     training?.slug !== 'vtc' && (includeBts || !isBtsTraining(training?.slug, training?.category))
   ).filter(isPublicUpcomingSession).map(session => {
-    const intake = scheduledIntakes.find(entry => entry.training.slug === session.training?.slug || entry.training.pageUrl === session.training?.pageUrl);
+    const security = session.training?.slug === 'parcoursalternance' || session.training?.pageUrl === '/parcoursalternance';
+    const intake = scheduledIntakes.find(entry => security ? intakeMatchesSession(entry, session)
+      : entry.training.slug === session.training?.slug || entry.training.pageUrl === session.training?.pageUrl);
+    if (security && intake) return { ...session, ...intake };
     return intake || isBtsTraining(session.training?.slug, session.training?.category)
       ? { ...session, scheduleKind: intake?.scheduleKind ?? 'admissions', registrationUrl: intake?.registrationUrl ?? ADMISSIONS_URL }
       : session;

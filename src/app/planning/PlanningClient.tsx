@@ -2,6 +2,7 @@
 
 import { SessionCalendarLink } from '@/components/SessionCalendarLink';
 import { ADMISSIONS_URL } from '@/data/admissions';
+import { alternanceSessions } from '@/data/employer-intakes';
 import { scheduledIntakes } from '@/data/intakes';
 import { upcomingFamilies } from '@/data/upcoming-trainings';
 import { publicIntakePeriod } from '@/lib/planning-data';
@@ -272,6 +273,11 @@ function deliveryPeriodRows(session: Session): { label: string; value: string; i
 function IntakeAction({ session }: { session: Session }) {
   if (session.scheduleKind === 'employeur') return <a href="/entreprises#contact-entreprises">Parler de mon recrutement</a>;
   const href = session.registrationUrl || ADMISSIONS_URL;
+  const intake = alternanceSessions.find(entry => entry.id === session.id);
+  if (intake) return <>
+    <a href={intake.registrationUrl}>Candidater · {intake.name}</a>
+    <a href={intake.planningUrl} target="_blank" rel="noopener">Planning détaillé (PDF)</a>
+  </>;
   return <a href={href}>{href === ADMISSIONS_URL ? 'Déposer ma candidature' : 'Candidater'}</a>;
 }
 

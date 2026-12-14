@@ -21,6 +21,10 @@ test('les rentrées du catalogue et les deux promotions sécurité respectent le
   assert.equal(admissions.filter(s => s.training.slug === 'parcoursalternance').length, 2);
   assert.equal(admissions.length, september.length + 2);
   for (const session of admissions) {
+    if (session.training.slug === 'parcoursalternance') {
+      assert.equal(session.registrationUrl, ADMISSIONS_URL + 'parcoursalternance/candidature?session=' + session.id.replace('parcours-securite-', ''));
+      continue;
+    }
     const entry = announced.find(x => x.path === session.training.pageUrl);
     const expected = entry?.course.tabLabel === 'FPA' ? professionalTitleApplicationUrl('Formateur professionnel d’adultes (FPA)') : ADMISSIONS_URL;
     assert.equal(session.registrationUrl, expected, session.id);
@@ -28,12 +32,21 @@ test('les rentrées du catalogue et les deux promotions sécurité respectent le
   assert.equal(new Set(admissions.map(s => s.id)).size, admissions.length);
 });
 
-test('un mois de rentrée reste sans jour de présence et occupe un seul mois dans le planning', () => {
-  const june = scheduledIntakes.find(session => session.id === 'parcours-securite-juin-2027')!;
-  const model = sessionCalendar(toPublicSession(june));
-  assert.ok(model.monthSteps.length > 0);
-  assert.equal(model.phases.length, 0);
-  assert.equal(sessionCalendarPosition(june, Date.UTC(2027,6,1), Date.UTC(2027,9,1)), null);
+test('les calendriers de sécurité distinguent les rentrées et les examens', () => {
+  const january = scheduledIntakes.find(s => s.id === 'parcours-securite-janvier-2027')!;
+  const june = scheduledIntakes.find(s => s.id === 'parcours-securite-juin-2027')!;
+  const jan = sessionCalendar(toPublicSession(january));
+  const jun = sessionCalendar(toPublicSession(june));
+  assert.deepEqual([jun.start, jun.end, jun.monthOnly], ['2027-06-07', '2028-06-30', false]);
+  assert.ok(jan.phases.some(p => p.kind === 'entreprise' && p.start === '2027-06-21' && p.end === '2027-06-25'));
+  assert.deepEqual(jun.phases.filter(p => p.kind === 'examen').map(p => p.start), ['2027-07-12', '2028-06-23', '2028-06-30']);
+  assert.deepEqual(jun.phases.filter(p => p.label.startsWith('A3P')).map(p => [p.start,p.end]), [
+    ['2027-09-01', '2027-10-13'], ['2028-01-03', '2028-01-14'],
+  ]);
+  assert.ok(sessionCalendarPosition(june, Date.UTC(2027,6,1), Date.UTC(2027,9,1)));
+});
+
+test('un mois de rentrée reste sans jour de présence', () => {
   const september = scheduledIntakes.find(session => session.id === 'rentree-2027-bts-mos')!;
   assert.ok(september);
   const bts = sessionCalendar(toPublicSession(september));

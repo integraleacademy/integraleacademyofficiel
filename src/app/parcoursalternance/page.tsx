@@ -12,7 +12,6 @@ import {
   applicationUrl,
   parcoursAgeLimit,
   brochureUrl,
-  calendar,
   commitments,
   documents,
   entryConditions,
@@ -20,6 +19,7 @@ import {
   qualifications,
   workplaces,
 } from '@/data/parcours-alternance';
+import { alternanceSessions } from '@/data/employer-intakes';
 import { createPageMetadata } from '@/lib/seo';
 import './presentation.css';
 
@@ -47,7 +47,7 @@ export default function ParcoursSecuriteAlternance() {
       <section className="hero wrap">
         <div className="hero-copy">
           <p className="eyebrow">
-            <span className="live-dot"></span> RENTRÉE JANVIER 2027 · CÔTE D’AZUR
+            <span className="live-dot"></span> JANVIER OU JUIN 2027 · CÔTE D’AZUR
           </p>
           <h1>
             Apprends à protéger.
@@ -56,7 +56,7 @@ export default function ParcoursSecuriteAlternance() {
           </h1>
           <p className="intro">
             Tu as moins de {parcoursAgeLimit} ans ? Prépare{' '}
-            <strong>3 qualifications reconnues aux métiers de la sécurité en 1 an</strong>, gagne de l’expérience et
+            <strong>3 qualifications dans les métiers de la sécurité</strong>, gagne de l’expérience et
             touche un salaire pendant ton alternance.
           </p>
           <div className="hero-actions">
@@ -67,13 +67,13 @@ export default function ParcoursSecuriteAlternance() {
               Télécharger la brochure <span aria-hidden="true">↓</span>
             </a>
           </div>
-          <p className="micro">Quelques minutes pour te présenter. Notre équipe prend ensuite le relais.</p>
+          <p className="micro"><a href="#calendrier" className="intake-jump">Voir les plannings du 8 janvier et du 7 juin 2027 ↓</a></p>
           <div className="hero-proof">
             <span>
               <b>0 €</b> de frais de formation pour toi
             </span>
             <span>
-              <b>1 an</b> pour passer à l’action
+              <b>573 h</b> de formation
             </span>
           </div>
         </div>
@@ -134,7 +134,7 @@ export default function ParcoursSecuriteAlternance() {
           <div>
             <p className="eyebrow">UN PARCOURS, PLUSIEURS POSSIBILITÉS</p>
             <h2>
-              Une année pour apprendre.
+              Un parcours en alternance.
               <br />
               <em>Trois façons de protéger.</em>
             </h2>
@@ -272,7 +272,7 @@ export default function ParcoursSecuriteAlternance() {
             </table>
             <p className="salary-note">
               Ton salaire dépend de ton âge, de ton parcours et de la convention collective. Ces repères ne préjugent
-              pas de ton admission. Les règles et minima applicables en janvier 2027 seront précisés sur ton contrat.{' '}
+              pas de ton admission. Ton contrat précisera les règles et minima applicables à ta date d’entrée.{' '}
               <a
                 href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2918"
                 target="_blank"
@@ -286,46 +286,44 @@ export default function ParcoursSecuriteAlternance() {
       </section>
       <section className="section wrap calendar-section" id="calendrier">
         <div className="calendar-aside">
-          <p className="eyebrow">TON ANNÉE 2027, EN CLAIR</p>
-          <h2>
-            Un rythme.
-            <br />
-            Un engagement.
-            <br />
-            <em>Un vrai départ.</em>
-          </h2>
-          <p>
-            Ce parcours demande ta disponibilité <strong>du 8 janvier 2027 au 8 janvier 2028</strong>, pour les cours, les
-            examens et les périodes en entreprise.
-          </p>
-          <p><a href="/planning?formation=parcoursalternance&dates=toutes#sessions">Comparer les deux promotions</a></p>
+          <p className="eyebrow">CALENDRIERS 2027 ET 2028</p>
+          <h2>Choisis ta<br /><em>rentrée.</em></h2>
+          <p>Les deux promotions suivent 573 h de formation. Tu commences l’APS à distance, puis tu rejoins le centre de formation à Puget-sur-Argens.</p>
           <div className="commitment">
             <ExternalArrow />
-            <p>
-              <strong>Tu t’engages pour l’année complète.</strong>Ce n’est pas une formation de quelques semaines :
-              l’école et l’entreprise comptent sur ton assiduité.
-            </p>
+            <p><strong>Vérifie tes disponibilités.</strong>Tu t’engages pour toute la période choisie, y compris les examens et les périodes en entreprise.</p>
           </div>
-          <div className="experience">
-            <strong>1 106 h</strong>
-            <span>prévues en entreprise sur le parcours</span>
-          </div>
+          <a className="intake-jump" href="/planning?formation=parcoursalternance&dates=toutes#sessions">Comparer les deux promotions →</a>
         </div>
-        <div>
-          <ol className="timeline">
-            {calendar.map((phase, index) => (
-              <li key={phase.period} className={'phase phase--' + phase.theme}>
-                <span className="phase-number">{stepNumber(index)}</span>
-                <div>
-                  <span className="phase-period">{phase.period}</span>
-                  <h3>{phase.title}</h3>
-                  <p>{phase.description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        <div className="security-intakes">
+          {alternanceSessions.map(session => (
+            <article key={session.id} className="security-intake" id={session.key}>
+              <p className="eyebrow">PROMOTION DE {session.name.toUpperCase()}</p>
+              <h3>Du {session.period}</h3>
+              <p>{session.worked.toLocaleString('fr-FR')} h prévues en entreprise</p>
+              <div className="intake-actions">
+                <a className="button" href={session.registrationUrl}>Candidater <ExternalArrow /></a>
+                <a className="intake-jump" href={session.planningUrl} target="_blank" rel="noopener">Planning détaillé (PDF) ↓</a>
+              </div>
+              <details>
+                <summary>Cours et examens · {session.name}</summary>
+                <ol className="timeline">
+                  {session.steps.map((phase, index) => (
+                    <li key={phase.start} className={'phase phase--' + phase.theme}>
+                      <span className="phase-number">{stepNumber(index)}</span>
+                      <div>
+                        <span className="phase-period">{phase.period}</span>
+                        <h4>{phase.title}</h4>
+                        <p>{phase.description}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            </article>
+          ))}
           <p className="fineprint">
-            Les périodes sont indiquées dates incluses. Les jours travaillés en entreprise suivent le planning de l’employeur. Les missions dépendent des qualifications et autorisations obtenues.
+            Les dates sont incluses. Les jours travaillés en entreprise suivent le planning de l’employeur. Les missions dépendent des qualifications et autorisations obtenues.
           </p>
         </div>
       </section>
@@ -447,7 +445,7 @@ export default function ParcoursSecuriteAlternance() {
             </p>
           </div>
           <p className="fineprint">
-            Cette session s’adresse aux candidats de moins de {parcoursAgeLimit} ans. L’apprentissage est généralement accessible
+            Ce parcours s’adresse aux candidats de moins de {parcoursAgeLimit} ans. L’apprentissage est généralement accessible
             jusqu’à 29 ans révolus, avec des dérogations. L’admission reste soumise à l’étude du dossier, aux
             prérequis, aux autorisations nécessaires et à la mise en place du contrat.
           </p>
@@ -458,7 +456,7 @@ export default function ParcoursSecuriteAlternance() {
           <div>
             <p className="eyebrow">TA MOTIVATION SE VOIT AU QUOTIDIEN</p>
             <h2>
-              Une année pour avancer.
+              Pendant ton alternance.
               <br />
               <em>Six engagements pour réussir.</em>
             </h2>
@@ -479,7 +477,7 @@ export default function ParcoursSecuriteAlternance() {
       </section>
       <section className="section wrap" id="candidature">
         <AdmissionTimeline headingLevel={2} eyebrow="On avance ensemble" title="La suite ?" accent="On fait connaissance."
-          steps={applicationSteps} firstAction={<AdmissionsLink />} />
+          steps={applicationSteps} firstAction={<AdmissionsLink href={applicationUrl} />} />
         <details className="secondary-contact" id="confidentialite">
           <summary>
             Confidentialité des candidatures <span aria-hidden="true">+</span>
@@ -512,7 +510,7 @@ export default function ParcoursSecuriteAlternance() {
               <br />
               <em>Avant de te lancer.</em>
             </h2>
-            <p>Financement, entreprise, calendrier, démarches : les réponses pour préparer ton année sereinement.</p>
+            <p>Financement, entreprise, calendrier, démarches : les réponses pour préparer ton alternance.</p>
             <div className="faq-help">
               <div className="faq-help-heading">
                 <span className="adviser-avatar adviser-avatar-small">

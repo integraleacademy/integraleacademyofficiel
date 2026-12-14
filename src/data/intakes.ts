@@ -32,20 +32,14 @@ export const scheduledIntakes = [
       registrationUrl, training: { ...training, isActive: true },
     };
   }),
-  {
-    id: 'parcours-securite-janvier-2027', title: 'Parcours sécurité en alternance', scheduleKind: 'admissions', datePrecision: 'day',
-    startDate: '2027-01-08', endDate: '2028-01-08', location: 'Puget-sur-Argens',
-    durationLabel: '12 mois · 573 h de formation', publicNotes: 'APS, A3P et SSIAP 1, avec 1 106 h prévisionnelles en entreprise.',
-    status: 'OPEN', showSeatsLeft: false, registrationUrl: ADMISSIONS_URL,
+  ...alternanceSessions.map(session => ({
+    id: session.id, title: 'Parcours sécurité en alternance · ' + session.name,
+    scheduleKind: 'admissions', datePrecision: 'day', startDate: session.start, endDate: session.end,
+    location: 'Puget-sur-Argens', durationLabel: '573 h de formation',
+    publicNotes: `APS, A3P et SSIAP 1, avec ${session.worked.toLocaleString('fr-FR')} h prévisionnelles en entreprise.`,
+    status: 'OPEN', showSeatsLeft: false, registrationUrl: session.registrationUrl,
     training: { slug: 'parcoursalternance', pageUrl: '/parcoursalternance', name: 'Parcours sécurité en alternance', category: 'alternance', isActive: true },
-  },
-  {
-    id: 'parcours-securite-juin-2027', title: 'Parcours sécurité en alternance · Promotion de juin', scheduleKind: 'admissions', datePrecision: 'month',
-    startDate: '2027-06-01', endDate: '2028-06-30', location: 'Puget-sur-Argens', durationLabel: '12 mois',
-    publicNotes: `${alternanceSessions[1].worked.toLocaleString('fr-FR')} h prévisionnelles en entreprise. Calendrier de juin 2027 à juin 2028.`,
-    status: 'OPEN', showSeatsLeft: false, registrationUrl: ADMISSIONS_URL,
-    training: { slug: 'parcoursalternance', pageUrl: '/parcoursalternance', name: 'Parcours sécurité en alternance', category: 'alternance', isActive: true },
-  },
+  })),
   ...poeiSessions.map(session => ({
     id: session.id, title: 'POEI sécurité privée · ' + session.label, scheduleKind: 'employeur', datePrecision: 'day',
     startDate: session.startDate, endDate: session.endDate, location: 'Puget-sur-Argens', durationLabel: '450 h',

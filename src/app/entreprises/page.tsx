@@ -65,7 +65,7 @@ const solutions = [
   {
     id: 'alternance', label: 'Sécurité en alternance', need: 'Former un agent polyvalent',
     image: '/images/formation-scenes-manuel/aps-atelier-radio.webp',
-    duration: '1 an', rhythm: 'APS, A3P et SSIAP 1',
+    duration: '573 h de formation', rhythm: 'APS, A3P et SSIAP 1',
     cost: '≈ 4 €/h', funding: 'Estimation après aides, charges incluses',
   },
   {
@@ -189,7 +189,7 @@ export default function EntreprisesPage() {
       <div className={styles.container}>
         <div className={styles.pathGrid}>
           <div className={styles.pathIntro}>
-            <span className={styles.kicker}>01 &nbsp; / &nbsp; Apprentissage · 1 an</span>
+            <span className={styles.kicker}>01 &nbsp; / &nbsp; Apprentissage · 573 h de formation</span>
             <h2 id="alternance-title">Parcours sécurité <em>en alternance</em></h2>
             <p>Votre apprenti se forme à la surveillance, à la protection rapprochée et à la sécurité incendie. Il passe près de 1 100 h dans votre entreprise.</p>
             <div className={styles.cost}>
@@ -203,7 +203,7 @@ export default function EntreprisesPage() {
             <dl className={styles.facts}>
               <div><dt>Agent de prévention et de sécurité</dt><dd>TFP APS · 175 h</dd></div>
               <div><dt>Protection physique des personnes</dt><dd>TFP A3P · 328 h</dd></div>
-              <div><dt>Agent de sécurité incendie</dt><dd>SSIAP 1 · Formation et examen</dd></div>
+              <div><dt>Agent de sécurité incendie</dt><dd>SSIAP 1 · 70 h et examen</dd></div>
             </dl>
             <h3>Calendriers des deux rentrées</h3>
             {alternanceSessions.map(session => (
@@ -214,14 +214,14 @@ export default function EntreprisesPage() {
                   <b aria-hidden="true">+</b>
                 </summary>
                 <div className={styles.sessionFigures}>
-                  {session.immersion && <span><strong>{euro(session.immersion, 0)} h</strong> d’immersion professionnelle</span>}
                   <span><strong>4 499 €</strong> coût annuel employeur estimé</span>
                   <span><strong>{euro(4499 / session.worked)} €/h</strong> coût horaire estimé</span>
                 </div>
+                <a className={styles.textLink} href={session.planningUrl} target="_blank" rel="noopener">Planning détaillé · {session.name} (PDF) <Icon name="arrow" /></a>
                 <h4 className={styles.calendarTitle}>Le parcours, côté apprenti</h4>
                 <ol className={styles.timeline} aria-label="Calendrier de l’apprenti">
                   {session.steps.map(step => (
-                    <li key={step.date}><small>{step.date}</small><strong>{step.title}</strong><p>{step.detail}</p></li>
+                    <li key={step.start}><small>{step.period}</small><strong>{step.title}</strong><p>{step.description}</p></li>
                   ))}
                 </ol>
               </details>
