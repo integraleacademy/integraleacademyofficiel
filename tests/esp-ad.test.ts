@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { existsSync } from 'node:fs';
 import { espAd, espAdAssessments, espAdDomains } from '../src/data/esp-ad';
 import { journey, missions, situations } from '../src/app/certifications/esp-ad/parcours';
 import { questionsByTopic } from '../src/data/faq/catalogue';
@@ -44,6 +45,17 @@ test('la fiche ESP-AD distingue la surveillance armée de catégorie D dès sa p
   assert.match(situations[0].illustration.src, /esp-ad-atelier\.webp$/);
 });
 
+test('les six missions armées présentent chacune une scène ESP-AD distincte', () => {
+  assert.equal(missions.length, 6);
+  assert.equal(new Set(missions.map(mission => mission.title)).size, missions.length);
+  for (const { description, illustration } of missions) {
+    assert.match(description, /armé/i);
+    assert.match(illustration.src, /^\/images\/formation-scenes-manuel\/esp-ad-[a-z-]+\.webp$/);
+    assert.ok(existsSync(new URL('../public' + illustration.src, import.meta.url)), illustration.src);
+    assert.match(illustration.alt, /armé/i);
+  }
+});
+
 test('la FAQ ESP-AD est accessible depuis la fiche et par recherche avec ou sans tiret', () => {
   assert.equal(faqTopics.find(topic => topic.path === espAd.path)?.id, espAd.slug);
   for (const q of ['ESP-AD', 'esp ad', 'ESPAD', 'catégorie D']) {
@@ -58,7 +70,6 @@ test('le parcours illustré ESP-AD reprend les quatre étapes APS et propose un 
   assert.deepEqual(journey.outcome.links.map(link => link[3]), ['#evaluation', '#debouches']);
   assert.equal(journey.outcome.action.href, '#contact');
   assert.doesNotMatch(JSON.stringify(journey), /inscription-financement|dates-tarifs|moncompteformation/i);
-  assert.equal(missions.length, 6);
   assert.equal(situations.length, 3);
   const images = [journey.opening.image, journey.practice.image, ...[...missions, ...situations].map(item => item.illustration)];
   assert.equal(new Set(images.map(image => image.src)).size, images.length);

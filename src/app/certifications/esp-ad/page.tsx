@@ -154,9 +154,9 @@ export default function EspAdProjectPage() {
           items={chapters} registrationHref="#contact" registrationLabel="Nous contacter" ariaLabel="Sommaire du projet ESP-AD" />
 
         <IllustratedTrainingJourney content={journey}>
-          <Section id="metier" eyebrow="01 — Le métier" title="Quelle différence entre l’APS et l’ESP-AD ?"
-            intro="L’accueil du public, les rondes et la prévention des conflits font partie des deux parcours. L’ESP-AD prépare aussi aux responsabilités liées au port d’armes de catégorie D en mission.">
-            <TrainingMissionCards items={missions} />
+          <Section id="metier" eyebrow="01 — Le métier" title="Six exemples de missions armées"
+            intro="Lorsque les risques le justifient, l’équipier assure une surveillance renforcée pour protéger les personnes et les biens. Le port d’une arme de catégorie D exige une autorisation propre à la mission.">
+            <TrainingMissionCards items={missions} label="Mission armée" />
             <div className={`${aps.liftCard} mt-8 grid gap-5 rounded-[2rem] border border-academy-line bg-white p-6 shadow-soft lg:grid-cols-[.7fr_1.3fr] lg:p-8`}>
               <div>
                 <p className={experience.kicker}>À qui s’adresse le parcours ?</p>

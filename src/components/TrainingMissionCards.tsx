@@ -14,6 +14,6 @@ export type TrainingMissionCard = {
   landscapeFocus?: string;
 };
 
-export function TrainingMissionCards({ items }: { items: readonly TrainingMissionCard[] }) {
-  return <TrainingReferenceMissions items={items} />;
+export function TrainingMissionCards({ items, label }: { items: readonly TrainingMissionCard[]; label?: string }) {
+  return <TrainingReferenceMissions items={items} label={label} />;
 }
