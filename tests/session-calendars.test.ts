@@ -8,7 +8,8 @@ import { ADMISSIONS_URL, professionalTitleApplicationUrl } from '../src/data/adm
 import { upcomingCoursePages } from '../src/data/upcoming-trainings';
 import { btsHighlights } from '../src/data/bts-highlights';
 import { scheduledIntakes } from '../src/data/intakes';
-import { sessionCalendarPosition } from '../src/lib/planning-calendar';
+import { alternanceSessions } from '../src/data/employer-intakes';
+import { alternanceRanges, sessionCalendarPosition } from '../src/lib/planning-calendar';
 import { toPublicSession } from '../src/lib/public-session-data';
 import { sessionCalendar } from '../src/lib/session-calendar';
 import { createCalendarPdf } from '../src/lib/session-calendar-pdf';
@@ -39,11 +40,45 @@ test('les calendriers de sécurité distinguent les rentrées et les examens', (
   const jun = sessionCalendar(toPublicSession(june));
   assert.deepEqual([jun.start, jun.end, jun.monthOnly], ['2027-06-07', '2028-06-30', false]);
   assert.ok(jan.phases.some(p => p.kind === 'entreprise' && p.start === '2027-06-21' && p.end === '2027-06-25'));
-  assert.deepEqual(jun.phases.filter(p => p.kind === 'examen').map(p => p.start), ['2027-07-12', '2028-06-23', '2028-06-30']);
+  assert.deepEqual(jun.phases.filter(p => p.kind === 'examen').map(p => p.start), ['2027-07-12', '2028-04-28', '2028-06-30']);
   assert.deepEqual(jun.phases.filter(p => p.label.startsWith('A3P')).map(p => [p.start,p.end]), [
     ['2027-09-01', '2027-10-13'], ['2028-01-03', '2028-01-14'],
   ]);
+  assert.deepEqual(jun.phases.filter(p => p.label === 'Formation SSIAP 1').map(p => [p.start, p.end]),
+    [['2028-04-14', '2028-04-27']]);
+  assert.ok(jun.phases.some(p => p.kind === 'entreprise' && p.start === '2028-01-15' && p.end === '2028-04-13'));
+  assert.ok(jun.phases.some(p => p.kind === 'entreprise' && p.start === '2028-04-29' && p.end === '2028-06-25'));
   assert.ok(sessionCalendarPosition(june, Date.UTC(2027,6,1), Date.UTC(2027,9,1)));
+});
+
+test('les calendriers des deux promotions excluent les week-ends des cours et des examens', () => {
+  for (const intake of alternanceSessions) {
+    const ranges = alternanceRanges(intake.steps, intake.nonTeachingDates);
+    const scheduled = new Map<string,string>();
+    for (const range of ranges) {
+      for (let t = Date.parse(range.from); t <= Date.parse(range.to); t += 86400000) {
+        const key = new Date(t).toISOString().slice(0, 10);
+        assert.ok(!scheduled.has(key));
+        scheduled.set(key, range.kind);
+      }
+    }
+    for (const step of intake.steps) {
+      for (let t = Date.parse(step.start); t <= Date.parse(step.end); t += 86400000) {
+        const date = new Date(t);
+        const key = date.toISOString().slice(0, 10);
+        const free = [0,6].includes(date.getUTCDay()) || (intake.nonTeachingDates as string[]).includes(key);
+        if (step.kind === 'examen') assert.ok(!free);
+        assert.equal(scheduled.get(key), free || step.kind === 'examen' ? undefined : step.kind, key);
+      }
+    }
+    if (intake.key === 'juin-2027') {
+      const april = Array.from(scheduled).filter(([date, kind]) => date.startsWith('2028-04-') && kind === 'centre').map(([date]) => date.slice(-2));
+      assert.deepEqual(april, ['14', '18', '19', '20', '21', '24', '25', '26', '27']);
+      assert.equal(scheduled.get('2028-04-17'), undefined);
+      assert.equal(scheduled.get('2028-06-23'), 'entreprise');
+      assert.equal(scheduled.get('2028-06-26'), 'centre');
+    }
+  }
 });
 
 test('un mois de rentrée reste sans jour de présence', () => {

@@ -1,3 +1,4 @@
+import { alternanceDay } from './planning-calendar';
 import { CalendarPage, palette } from './calendar-pdf-page';
 import { holidayDates, onsiteCalendarLabel, type PhaseKind, type SessionCalendar } from './session-calendar';
 
@@ -76,7 +77,8 @@ export function drawMonth(page: CalendarPage, model: SessionCalendar, month: Dat
   const daySize = small ? 10.2 : 11.5;
   for (let day = 1; day <= count; day++) {
     const key = prefix + String(day).padStart(2, '0');
-    const phases = model.phases.filter(phase => phase.start <= key && key <= phase.end);
+    const phases = model.alternanceExclusions && !alternanceDay(key, model.alternanceExclusions)
+      ? [] : model.phases.filter(phase => phase.start <= key && key <= phase.end);
     const phase = phases.find(p => p.kind === 'examen') ?? phases[0];
     const style = phaseColors[phase?.kind ?? 'libre'];
     const index = offset + day - 1;

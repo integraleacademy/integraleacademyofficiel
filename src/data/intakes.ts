@@ -36,7 +36,7 @@ export const scheduledIntakes = [
     id: session.id, title: 'Parcours sécurité en alternance · ' + session.name,
     scheduleKind: 'admissions', datePrecision: 'day', startDate: session.start, endDate: session.end,
     location: 'Puget-sur-Argens', durationLabel: '573 h de formation',
-    publicNotes: `APS, A3P et SSIAP 1, avec ${session.worked.toLocaleString('fr-FR')} h prévisionnelles en entreprise.`,
+    publicNotes: `APS, A3P et SSIAP 1, avec ${session.worked.toLocaleString('fr-FR')} h prévisionnelles en entreprise. Aucun cours le samedi ni le dimanche.`,
     status: 'OPEN', showSeatsLeft: false, registrationUrl: session.registrationUrl,
     training: { slug: 'parcoursalternance', pageUrl: '/parcoursalternance', name: 'Parcours sécurité en alternance', category: 'alternance', isActive: true },
   })),

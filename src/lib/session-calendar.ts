@@ -68,6 +68,7 @@ export function sessionCalendar(session: PublicCalendarSession) {
   return {
     course, courseTitle: String(session.training?.title || ''), publicNotes: String(session.publicNotes || ''),
     title, sessionTitle: session.title && session.title !== title ? String(session.title) : '', location, address,
+    alternanceExclusions: apprenticeship?.nonTeachingDates,
     duration: String(session.durationLabel || ''), start, end, monthOnly, monthSteps, note, phases, vtc, dms,
     firstMonth: [start, ...phases.map(p => p.start)].filter(Boolean).sort()[0],
     lastMonth: [end, ...phases.map(p => p.end)].filter(Boolean).sort().at(-1)!,

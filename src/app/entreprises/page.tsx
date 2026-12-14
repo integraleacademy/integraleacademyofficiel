@@ -206,6 +206,7 @@ export default function EntreprisesPage() {
               <div><dt>Agent de sécurité incendie</dt><dd>SSIAP 1 · 70 h et examen</dd></div>
             </dl>
             <h3>Calendriers des deux rentrées</h3>
+            <p>Aucun cours le samedi ni le dimanche. Vous fixez les jours de présence en entreprise selon votre planning.</p>
             {alternanceSessions.map(session => (
               <details key={session.id} className={styles.programBlock}>
                 <summary>

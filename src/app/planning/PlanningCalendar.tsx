@@ -2,7 +2,8 @@
 
 import { publicIntakePeriod } from '@/lib/planning-data';
 import { useState } from 'react';
-import { calendarExtent, calendarMonth, calendarPosition, sessionCalendarPosition, sessionInCalendarWindow } from '@/lib/planning-calendar';
+import { alternanceSessions } from '@/data/employer-intakes';
+import { alternanceRanges, calendarExtent, calendarMonth, calendarPosition, sessionCalendarPosition, sessionInCalendarWindow } from '@/lib/planning-calendar';
 import { formatSessionDate, formatSessionPeriod, inPersonPeriods } from '@/lib/public-sessions';
 import { formatVtcDeadline, formatVtcExamDate, vtcRegistrationMessage } from '@/data/vtc';
 import styles from './planning.module.css';
@@ -39,6 +40,8 @@ export function PlanningCalendar({ sessions, onSelect, selectedId, themeForSessi
     </div>
     <div className={styles.calendarLegend} aria-label="Légende du calendrier">
       <span><i className={styles.remoteKey} />À distance</span><span><i className={styles.inPersonKey} />En présentiel</span><span><i className={styles.courseKey} />Formation</span><span><i className={styles.examKey}>E</i>Examen</span>
+      {visible.some(session => alternanceSessions.some(entry => entry.id === session.id)) &&
+        <span><i className={styles.employerKey} />Alternance · Entreprise selon le planning de l’employeur. Aucun cours le samedi ni le dimanche.</span>}
       {visible.some(session => session.scheduleKind === 'vtc-exam') && <span className={styles.vtcLegend}>VTC · I = inscription en formation, T = semaine de théorie, P = semaine de pratique</span>}
     </div>
     <div key={start} className={`${styles.calendarSheet} ${styles.resultEnter}`}>
@@ -51,13 +54,19 @@ export function PlanningCalendar({ sessions, onSelect, selectedId, themeForSessi
         const monthOnly = session.datePrecision === 'month';
         const period = monthOnly ? publicIntakePeriod(session) : formatSessionPeriod(session.startDate, session.endDate);
         const whole = sessionCalendarPosition(session, start, end)!;
-        const phases = isVtc ? [] : [
+        const intake = alternanceSessions.find(entry => entry.id === session.id);
+        const phases = intake ? alternanceRanges(intake.steps, intake.nonTeachingDates).map(range => ({
+          ...range, className: range.kind === 'entreprise' ? styles.employerPhase
+            : range.kind === 'distance' ? styles.remotePhase : styles.inPersonPhase,
+        })) : isVtc ? [] : [
           { label: 'À distance', from: session.remoteStartDate, to: session.remoteEndDate, className: styles.remotePhase },
           ...inPersonPeriods(session).map(period => ({
             label: 'En présentiel', from: period.start, to: period.end, className: styles.inPersonPhase,
           })),
         ].filter(phase => phase.from && phase.to);
-        const milestones = isVtc ? [
+        const milestones = intake ? intake.steps.filter(step => step.kind === 'examen').map(step => ({
+          code: 'E', date: step.start, label: step.title + ' le ' + formatSessionDate(step.start),
+        })) : isVtc ? [
           { code: 'I', date: session.startDate, label: 'Inscription en formation · ' + formatVtcDeadline(session.startDate) },
           { code: 'T', date: session.endDate, label: 'Examen théorique · ' + formatVtcExamDate(session.endDate) },
           { code: 'P', date: session.examDate, label: 'Examen pratique · ' + formatVtcExamDate(session.examDate) },
@@ -66,7 +75,7 @@ export function PlanningCalendar({ sessions, onSelect, selectedId, themeForSessi
           <span className={styles.calendarLabel}><strong><i />{title}</strong><small>{isVtc ? 'Inscription en formation · ' + formatVtcDeadline(session.startDate) : period}</small></span>
           <span className={styles.calendarTrack}>
             {months.map(month => <i key={month.date} className={styles.monthLine} style={{ left: month.left + '%' }} />)}
-            {!isVtc && <span className={monthOnly ? styles.intakeMonth : styles.courseBar} style={positionStyle(whole)} title={monthOnly ? 'Mois de rentrée · jour à préciser' : period} />}
+            {!isVtc && !intake && <span className={monthOnly ? styles.intakeMonth : styles.courseBar} style={positionStyle(whole)} title={monthOnly ? 'Mois de rentrée · jour à préciser' : period} />}
             {phases.map(phase => {
               const position = calendarPosition(phase.from, phase.to, start, end);
               return position ? <span key={phase.label + String(phase.from)} title={`${phase.label} · ${formatSessionPeriod(phase.from, phase.to)}`} className={`${styles.phase} ${phase.className}`} style={positionStyle(position)} /> : null;
@@ -75,7 +84,7 @@ export function PlanningCalendar({ sessions, onSelect, selectedId, themeForSessi
               const position = calendarPosition(date, date, start, end);
               if (!position) return null;
               const left = `clamp(14px, ${position.left + position.width / 2}%, calc(100% - 14px))`;
-              return <span key={code} className={styles.examMarker} data-milestone={code} style={{ left }} title={label}>{code}</span>;
+              return <span key={code + String(date)} className={styles.examMarker} data-milestone={code} style={{ left }} title={label}>{code}</span>;
             })}
           </span>
           <span className={styles.calendarRowArrow}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg></span>

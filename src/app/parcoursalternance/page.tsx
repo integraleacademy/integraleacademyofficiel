@@ -291,7 +291,7 @@ export default function ParcoursSecuriteAlternance() {
           <p>Les deux promotions suivent 573 h de formation. Tu commences l’APS à distance, puis tu rejoins le centre de formation à Puget-sur-Argens.</p>
           <div className="commitment">
             <ExternalArrow />
-            <p><strong>Vérifie tes disponibilités.</strong>Tu t’engages pour toute la période choisie, y compris les examens et les périodes en entreprise.</p>
+            <p><strong>Vérifie tes disponibilités.</strong>Aucun cours le samedi ni le dimanche. En entreprise, les jours travaillés dépendent du planning de ton employeur.</p>
           </div>
           <a className="intake-jump" href="/planning?formation=parcoursalternance&dates=toutes#sessions">Comparer les deux promotions →</a>
         </div>
@@ -323,7 +323,7 @@ export default function ParcoursSecuriteAlternance() {
             </article>
           ))}
           <p className="fineprint">
-            Les dates sont incluses. Les jours travaillés en entreprise suivent le planning de l’employeur. Les missions dépendent des qualifications et autorisations obtenues.
+            Les dates sont incluses. Les missions en entreprise dépendent des qualifications et autorisations obtenues.
           </p>
         </div>
       </section>

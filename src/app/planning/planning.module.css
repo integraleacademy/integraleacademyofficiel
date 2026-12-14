@@ -191,6 +191,7 @@
 .calendarLegend i { display: inline-block; width: 17px; height: 9px; border-radius: 3px; }
 .calendarLegend .remoteKey, .remotePhase { background: repeating-linear-gradient(135deg, #cbd5e1 0 2px, #64748b 2px 4px); }
 .calendarLegend .inPersonKey, .inPersonPhase { background: #e6ba5b; }
+.calendarLegend .employerKey, .employerPhase { background: #4aa69b; }
 .calendarLegend .courseKey, .courseBar { background: #b0b7c2; }
 .calendarLegend .examKey { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #fffaf0; color: #172233; font-size: 9px; font-weight: 800; font-style: normal; }
 .calendarSheet { overflow: hidden; border: 1px solid #e4dccd; border-radius: 20px; background: #faf6ed; color: #182435; }
