@@ -1,6 +1,7 @@
 'use client';
 
-import { confirmSiteRequest } from '@/components/SiteAudience';
+import { confirmSiteRequest, firstContactInput, startSiteRequest } from '@/components/SiteAudience';
+import { btsHighlights } from '@/data/bts-highlights';
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
@@ -17,6 +18,7 @@ type Props = {
 };
 
 export function BtsBrochureButton({ code, title, className, children }: Props) {
+  const course = btsHighlights.find(item => item.visual === code)?.slug;
   const name = `BTS ${code.toUpperCase()}`;
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -41,6 +43,7 @@ export function BtsBrochureButton({ code, title, className, children }: Props) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    startSiteRequest(event.currentTarget, 'bts_brochure', course);
     if (pending.current) return;
     pending.current = true;
     setSending(true);
@@ -56,7 +59,7 @@ export function BtsBrochureButton({ code, title, className, children }: Props) {
       if (!response.ok || !/^[a-f0-9]{32}$/.test(result.token || '')) {
         throw new Error(result.error || 'Votre demande n’a pas pu être confirmée. Réessayez dans un instant.');
       }
-      confirmSiteRequest('bts_brochure');
+      confirmSiteRequest('bts_brochure', course);
       window.location.assign(`/bts/brochure/merci?bts=${code}`);
     } catch (reason) {
       setError(reason instanceof Error && reason.name === 'Error' ? reason.message :
@@ -83,7 +86,7 @@ export function BtsBrochureButton({ code, title, className, children }: Props) {
         <div className={styles.body}>
           <h2 id={heading}>Recevoir <em>la brochure</em></h2>
           <p className={styles.intro}>Retrouvez le programme du BTS {title}, le rythme d’alternance et les débouchés dans votre boîte mail.</p>
-          <form onSubmit={submit} aria-busy={sending}>
+          <form onInput={firstContactInput('bts_brochure', course)} onSubmit={submit} aria-busy={sending}>
             <div className={styles.fields}>
               <label>Nom<input autoComplete="family-name" name="nom" required maxLength={80} placeholder="Votre nom" /></label>
               <label>Prénom<input autoComplete="given-name" name="prenom" required maxLength={80} placeholder="Votre prénom" /></label>

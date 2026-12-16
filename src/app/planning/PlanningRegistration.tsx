@@ -1,6 +1,7 @@
 'use client';
 
-import { confirmSiteRequest } from '@/components/SiteAudience';
+import { confirmSiteRequest, firstContactInput, startSiteRequest } from '@/components/SiteAudience';
+import { planningFormationHref } from '@/lib/planning-data';
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -25,6 +26,7 @@ export function PlanningRegistration({ session, onClose, returnLabel = 'Revenir 
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
   const action = planningRegistrationAction(session);
+  const course = planningFormationHref(session);
   useEffect(() => {
     requestId.current = crypto.randomUUID();
     const node = dialog.current;
@@ -36,6 +38,7 @@ export function PlanningRegistration({ session, onClose, returnLabel = 'Revenir 
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    startSiteRequest(event.currentTarget, 'planning', course);
     if (sending) return;
     const values = Object.fromEntries(new FormData(event.currentTarget));
     setSending(true); setError('');
@@ -43,7 +46,7 @@ export function PlanningRegistration({ session, onClose, returnLabel = 'Revenir 
       const response = await fetch('/api/planning/requests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...values, sessionId: session.id, requestId: requestId.current }) });
       const data = await response.json();
       if (!response.ok || !data.ok) throw new Error(data.error || 'La demande n’a pas pu être enregistrée.');
-      confirmSiteRequest('planning');
+      confirmSiteRequest('planning', course);
       setSuccess(true);
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Connexion interrompue. Réessayez.'); }
     finally { setSending(false); }
@@ -59,7 +62,7 @@ export function PlanningRegistration({ session, onClose, returnLabel = 'Revenir 
       <p>{session.location}</p>
       {session.scheduleKind === 'vtc-exam' ? <><p>Examen théorique le <strong>{formatSessionNumericDate(session.endDate)}</strong></p><p>Inscription avant le {formatSessionNumericDate(session.startDate)} à 12 h.</p><p>Formation complète · {session.priceLabel || vtcCourse.priceLabel}</p><p>Examen pratique · {formatVtcExamDate(session.examDate)}</p></> : <><p>{formatSessionPeriod(session.startDate, session.endDate)}</p>{session.examDate ? <p>Examen le {formatSessionDate(session.examDate)}</p> : null}</>}
     </div>
-    {success ? <div role="status"><p className="leading-7">Votre choix et vos coordonnées ont été transmis à notre équipe. Un conseiller formation Intégrale Academy vous recontactera pour vérifier les disponibilités, les prérequis et votre financement.</p><p className="mt-3 text-sm text-academy-muted">Votre inscription sera confirmée avec le centre de formation.</p><button type="button" onClick={onClose} className="mt-6 w-full rounded-full bg-academy-ink px-5 py-3 font-bold text-white">{returnLabel}</button></div> : <form onSubmit={submit} className="grid gap-4">
+    {success ? <div role="status"><p className="leading-7">Votre choix et vos coordonnées ont été transmis à notre équipe. Un conseiller formation Intégrale Academy vous recontactera pour vérifier les disponibilités, les prérequis et votre financement.</p><p className="mt-3 text-sm text-academy-muted">Votre inscription sera confirmée avec le centre de formation.</p><button type="button" onClick={onClose} className="mt-6 w-full rounded-full bg-academy-ink px-5 py-3 font-bold text-white">{returnLabel}</button></div> : <form onInput={firstContactInput('planning', course)} onSubmit={submit} className="grid gap-4">
       <p className="text-sm leading-6 text-academy-muted">Indiquez vos coordonnées pour être recontacté au sujet de cette session. Cette demande est sans engagement.</p>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-bold">Prénom<input name="firstName" autoComplete="given-name" required maxLength={80} className="mt-1 w-full rounded-xl border border-academy-line bg-academy-surface p-3 font-normal" /></label>

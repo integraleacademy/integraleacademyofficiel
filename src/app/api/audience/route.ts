@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { actions, audienceExcluded, confirmations, placements, publicOrigins, sources } from '@/lib/audience';
+import { actions, audienceExcluded, confirmations, courseConfirmations, isCoursePage, placements, publicOrigins, sources } from '@/lib/audience';
 import { audiencePage } from '@/lib/audience-pages';
 import { isAllowedAdminOrigin } from '@/lib/admin/request-origin';
 
@@ -27,7 +27,11 @@ function safeEvent(raw: Record<string, unknown>, agent: string) {
     const device = /iPad|Tablet|Android(?!.*Mobile)/i.test(agent) ? 'tablet' : /Mobile|iPhone|Android/i.test(agent) ? 'mobile' : 'desktop';
     return { kind, page, label, device, source };
   }
-  if (kind === 'lead' && member(confirmations, action)) return { kind, page, label, action };
+  if ((kind === 'lead' && member(confirmations, action)) || (kind === 'start' && member(courseConfirmations, action))) {
+    const course = typeof target === 'string' && audiencePage(target) && isCoursePage(target)
+      && (action === 'planning' || (action === 'bts_brochure' && target.startsWith('/bts/'))) ? target : '';
+    return { kind, page, label, action, target: course };
+  }
   if (kind === 'click' && member(actions, action) && member(placements, zone)) {
     const targetLabel = audiencePage(target);
     return { kind, page, label, action, zone, target: targetLabel ? target : '', targetLabel: targetLabel || '' };

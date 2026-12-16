@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { recordConversion } from '@/lib/google-ads-browser';
 import { usePathname } from 'next/navigation';
-import { arrivalSource, buttonAction, isVtcFormLink, linkAction, publicOrigins, type Confirmation, type Placement } from '@/lib/audience';
+import { arrivalSource, buttonAction, isCoursePage, isVtcFormLink, linkAction, matchesCourseForm, publicOrigins, type CourseConfirmation, type Confirmation, type Placement } from '@/lib/audience';
 
 let publicPaths = new Set<string>();
 const preference = 'ia_audience_off';
@@ -29,8 +29,31 @@ function withPresenceLock(task: () => Promise<void>) {
   return navigator.locks ? navigator.locks.request('ia-audience-presence', task) : task();
 }
 
-export function confirmSiteRequest(action: Confirmation) {
-  send({ kind: 'lead', action });
+const started = new WeakSet<HTMLFormElement>();
+
+// Only the public course path is needed for a brochure or session on a shared page.
+function formEvent(kind: 'start' | 'lead', action: Confirmation, course?: string) {
+  const target = course && publicPaths.has(course) && isCoursePage(course) ? course : '';
+  send({ kind, action, target });
+}
+
+export function startSiteRequest(form: HTMLFormElement, action: CourseConfirmation, course?: string) {
+  if (started.has(form)) return;
+  started.add(form);
+  formEvent('start', action, course);
+}
+
+export function firstContactInput(action: CourseConfirmation, course?: string) {
+  return (event: React.FormEvent<HTMLFormElement>) => {
+    const input = event.target;
+    if (event.isTrusted && input instanceof HTMLInputElement && input.type !== 'hidden' && input.value.trim()) {
+      startSiteRequest(event.currentTarget, action, course);
+    }
+  };
+}
+
+export function confirmSiteRequest(action: Confirmation, course?: string) {
+  formEvent('lead', action, course);
   // These callbacks run only when the corresponding lead API has acknowledged the request.
   if (['planning', 'visit', 'chat', 'bts_brochure'].includes(action)) recordConversion('lead');
 }
@@ -54,17 +77,21 @@ function trackClick(event: MouseEvent) {
   if (control instanceof HTMLAnchorElement) {
     const url = new URL(control.href, location.href);
     if (!['http:', 'https:', 'mailto:', 'tel:'].includes(url.protocol)) return;
-    const vtcForm = isVtcFormLink(location.pathname, url) && !disabledByBrowser() && !optedOut();
-    if (event.type === 'auxclick' && (!vtcForm || event.button !== 1)) return;
-    if (vtcForm) {
+    const page = location.pathname.replace(/\/+$/, '') || '/';
+    const allowed = publicPaths.has(page) && !disabledByBrowser() && !optedOut();
+    const vtcForm = allowed && isVtcFormLink(page, url);
+    const courseForm = allowed && matchesCourseForm(page, url);
+    if (event.type === 'auxclick' && (event.button !== 1 || !(vtcForm || courseForm))) return;
+    if (vtcForm || courseForm) {
       // These links open the normal CRM handoff in a new tab. Tag only an actual activation.
       const original = control.getAttribute('href')!;
-      url.searchParams.set('suivi_vtc', '1');
+      if (vtcForm) url.searchParams.set('suivi_vtc', '1');
+      else url.searchParams.set('suivi_formation', page);
       const tagged = url.href;
       control.href = tagged;
       window.setTimeout(() => { if (control.href === tagged) control.setAttribute('href', original); }, 0);
     }
-    const action = vtcForm ? 'vtc_form' : linkAction(url, marker, url.origin === location.origin && url.pathname === location.pathname);
+    const action = vtcForm ? 'vtc_form' : courseForm ? 'course_form' : linkAction(url, marker, url.origin === location.origin && url.pathname === location.pathname);
     const path = url.pathname.replace(/\/+$/, '') || '/';
     const target = publicOrigins.includes(url.origin) && publicPaths.has(path) ? path : '';
     send({ kind: 'click', action, zone, target });
@@ -143,7 +170,7 @@ export function AudiencePreference() {
   useEffect(() => { setOff(optedOut()); setBrowser(disabledByBrowser()); }, []);
   return <div data-audience-ignore>
     <p>Intégrale Academy compte les pages vues, les clics et les demandes confirmées. Pour compter une seule fois les visiteurs qui reviennent et mesurer le nombre de visiteurs en ligne, le site utilise un cookie aléatoire réservé à sa propre mesure d’audience (ia_audience_visitor). Il expire 365 jours après sa création.</p>
-    <p>Une page visible signale sa présence toutes les 45 secondes. Le compteur en ligne couvre les deux dernières minutes. La plateforme conserve la dernière présence sous des identifiants distincts pour le site et pour chaque page. Les statistiques sont conservées 395 jours. Pour le formulaire VTC, une référence temporaire propre au clic permet de compter les demandes commencées et reçues par le CRM. Seuls des totaux sont transmis au tableau de bord. Les réponses aux formulaires et les identifiants publicitaires sont exclus de cette mesure.</p>
+    <p>Une page visible signale sa présence toutes les 45 secondes. Le compteur en ligne couvre les deux dernières minutes. La plateforme conserve la dernière présence sous des identifiants distincts pour le site et pour chaque page. Les statistiques sont conservées 395 jours. Pour chaque formation, nous comptons la première saisie de coordonnées et les demandes confirmées. Pour le formulaire de renseignements, une référence temporaire propre au clic permet de rapprocher ces deux étapes dans le CRM. Seuls des totaux sont transmis au tableau de bord. Les réponses aux formulaires et les identifiants publicitaires sont exclus de cette mesure.</p>
     {browser ? <p>Votre navigateur a désactivé cette mesure.</p> :
       <label className="mt-2 inline-flex items-center gap-2"><input type="checkbox" checked={off} onChange={event => {
         const next = event.target.checked;

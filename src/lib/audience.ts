@@ -1,11 +1,15 @@
+import { formationCode, INFORMATION_REQUEST_URL } from './contact-request';
+
 export const publicOrigins = ['https://integraleacademy.com', 'https://www.integraleacademy.com'];
 export const sources = ['direct', 'google', 'search', 'social', 'partner', 'other', 'internal'] as const;
 export const placements = ['header', 'footer', 'menu', 'floating', 'dialog', 'form', 'content'] as const;
 export const actions = [
   'navigation', 'information', 'phone', 'email', 'appointment', 'application', 'brochure',
-  'vtc_form', 'session', 'calendar', 'funding', 'download', 'maps', 'video', 'social', 'external',
+  'vtc_form', 'course_form', 'session', 'calendar', 'funding', 'download', 'maps', 'video', 'social', 'external',
   'program', 'prices', 'faq', 'whatsapp', 'section', 'menu', 'filter', 'carousel', 'submit', 'button',
 ] as const;
+export const courseConfirmations = ['bts_brochure', 'planning', 'chat'] as const;
+export type CourseConfirmation = typeof courseConfirmations[number];
 export const confirmations = ['bts_brochure', 'planning', 'visit', 'partnership', 'chat'] as const;
 export type Action = typeof actions[number];
 export type Confirmation = typeof confirmations[number];
@@ -15,6 +19,18 @@ export type Source = typeof sources[number];
 export function isVtcFormLink(page: string, url: URL) {
   return page.replace(/\/+$/, '') === '/vtc' && publicOrigins.includes(url.origin)
     && url.pathname === '/demande-informations-formations' && url.searchParams.get('formation') === 'VTC';
+}
+
+export function isCoursePage(page: string) {
+  return ['/vtc', '/dirigeant', '/vaedirigeant', '/parcoursalternance'].includes(page)
+    || (page !== '/formations-securite/ssiap' && /^\/(?:formations-securite|bts|bachelors|masteres|titres-professionnels)\/[a-z0-9-]+$/.test(page));
+}
+
+// Only sign a public detail page. Keep the existing dedicated VTC series separate.
+export function matchesCourseForm(page: string, url: URL) {
+  if (!isCoursePage(page) || page === '/vtc' || !publicOrigins.includes(url.origin) || url.pathname !== INFORMATION_REQUEST_URL) return false;
+  const code = url.searchParams.get('formation');
+  return !code || code === formationCode(page.split('/').pop());
 }
 
 export function audienceExcluded(headers: Headers) {

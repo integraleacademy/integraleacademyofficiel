@@ -1,6 +1,6 @@
 'use client';
 
-import { confirmSiteRequest } from '@/components/SiteAudience';
+import { confirmSiteRequest, firstContactInput, startSiteRequest } from '@/components/SiteAudience';
 
 import { FormEvent, useEffect, useRef, useState } from 'react';
 
@@ -83,6 +83,7 @@ export function AIChatWidget() {
 
   async function handleLeadSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    startSiteRequest(event.currentTarget, 'chat');
     const form = event.currentTarget;
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
@@ -137,7 +138,7 @@ export function AIChatWidget() {
             ))}
 
             {showLeadForm && !leadSent ? (
-              <form onSubmit={handleLeadSubmit} className="rounded-2xl border border-academy-gold/45 bg-white p-3 text-xs shadow-card dark:border-academy-gold/50 dark:bg-stone-800">
+              <form onInput={firstContactInput('chat')} onSubmit={handleLeadSubmit} className="rounded-2xl border border-academy-gold/45 bg-white p-3 text-xs shadow-card dark:border-academy-gold/50 dark:bg-stone-800">
                 <p className="font-black text-academy-ink dark:text-white">Être rappelé par l’équipe</p>
                 <p className="mt-1 text-[11px] text-stone-500 dark:text-stone-300">Formulaire court — un conseiller formation Intégrale Academy revient vers vous.</p>
                 <div className="mt-3 grid grid-cols-2 gap-2">

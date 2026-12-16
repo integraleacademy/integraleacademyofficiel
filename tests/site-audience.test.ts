@@ -68,3 +68,22 @@ test('presence counts only a returned first-party cookie and never renews it', a
   const forget = await DELETE(new Request(origin + '/api/audience', { method: 'DELETE', headers: { origin } }));
   assert.match(forget.headers.get('set-cookie')!, /Max-Age=0$/);
 });
+
+test('native starts and confirmations are scoped to a public course without contact data', async t => {
+  const prior = process.env.SITE_AUDIENCE_INGEST_KEY;
+  process.env.SITE_AUDIENCE_INGEST_KEY = 'fixture';
+  t.after(() => { if (prior === undefined) delete process.env.SITE_AUDIENCE_INGEST_KEY; else process.env.SITE_AUDIENCE_INGEST_KEY = prior; });
+  const calls: object[] = [];
+  t.mock.method(globalThis, 'fetch', async (_url: string, init: RequestInit) => {
+    calls.push(JSON.parse(String(init.body))); return new Response(null, { status: 204 });
+  });
+  const raw = { kind: 'start', page: '/bts', target: '/bts/mco', action: 'bts_brochure' };
+  assert.equal((await POST(event({ ...raw, email: 'never-forward' }))).status, 204);
+  assert.deepEqual(calls[0], { ...raw, label: (calls[0] as {label: string}).label });
+  assert.equal((await POST(event({ ...raw, kind: 'lead', target: '/bts/mco?private' }))).status, 204);
+  assert.equal((calls[1] as {target: string}).target, '');
+  for (const action of ['crm_course', 'crm_vtc', 'visit']) {
+    assert.equal((await POST(event({ ...raw, action }))).status, 400);
+  }
+  assert.equal(calls.length, 2);
+});
