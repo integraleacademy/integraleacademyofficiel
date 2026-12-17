@@ -55,10 +55,10 @@ export function TrainingSectionNavigation({
     const originalScrollMargins = new Map(
       sections.map((section) => [section, section.style.scrollMarginTop]),
     );
+    const header = document.querySelector<HTMLElement>('.site-header');
     const getAnchorOffset = () => {
       const navStyle = window.getComputedStyle(nav);
       if (navStyle.position !== 'sticky') {
-        const header = document.querySelector<HTMLElement>('.site-header');
         return (header?.offsetHeight ?? 0) + 12;
       }
       const parsedTop = Number.parseFloat(navStyle.top);
@@ -94,7 +94,8 @@ export function TrainingSectionNavigation({
     let animationFrame = 0;
     const updateActiveSection = () => {
       const navBounds = navRef.current?.getBoundingClientRect();
-      const stickyOffset = navBounds && navBounds.top <= 80 ? navBounds.bottom + 12 : 0;
+      const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+      const stickyOffset = navBounds && navBounds.top <= headerBottom + 1 ? navBounds.bottom + 12 : 0;
       const viewportOffset = Math.min(window.innerHeight * .3, 260);
       const activationLine = Math.max(stickyOffset, viewportOffset);
       // Nearest preceding chapter, or the first one if still in the introduction.

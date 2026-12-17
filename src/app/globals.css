@@ -61,7 +61,8 @@
     --site-heading-size: calc(clamp(2rem, 1.3rem + 2vw, 3.5rem) * var(--site-desktop-scale));
     --site-section-nav-height: 0px;
     --site-header-logo-height: 44px;
-    --site-header-height: calc(var(--site-header-logo-height) + .75rem + 1px);
+    --site-contact-height: 2.75rem;
+    --site-header-height: calc(var(--site-contact-height) + var(--site-header-logo-height) + .75rem + 1px);
   }
 
   /* Compute the frame at each scale boundary, so its visible edges line up. */
@@ -472,7 +473,6 @@
 .site-header #mobile-navigation :is(a, button):focus-visible { outline-color: #9d6a11; }
 @media (min-width: 1280px) and (max-width: 1439px) {
   .site-header nav[aria-label="Navigation principale"] > a { padding-inline: .55rem; }
-  .site-header > div > div > div > a { padding-inline: .85rem; }
 }
 @media (max-width: 1023px) {
   main form :is(input:not([type="checkbox"],[type="radio"]), select, textarea) { font-size: max(16px, 1rem); }
