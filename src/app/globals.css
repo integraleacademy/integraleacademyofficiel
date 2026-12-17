@@ -61,7 +61,7 @@
     --site-heading-size: calc(clamp(2rem, 1.3rem + 2vw, 3.5rem) * var(--site-desktop-scale));
     --site-section-nav-height: 0px;
     --site-header-logo-height: 44px;
-    --site-contact-height: 2.75rem;
+    --site-contact-height: 0px;
     --site-header-height: calc(var(--site-contact-height) + var(--site-header-logo-height) + .75rem + 1px);
   }
 
@@ -88,6 +88,10 @@
       --site-title-size: calc(clamp(2.75rem, min(1.7rem + 2.8vw, 7svh), 5rem) * var(--site-desktop-scale));
       --site-heading-size: calc(clamp(2.25rem, min(1.3rem + 2vw, 5.4svh), 3.5rem) * var(--site-desktop-scale));
     }
+  }
+
+  @media (min-width: 1280px) {
+    :root { --site-contact-height: 2.75rem; }
   }
 
   html { font-size: 100%; scroll-behavior: smooth; background: rgb(var(--background)); color: rgb(var(--text-main)); }
