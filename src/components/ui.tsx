@@ -248,14 +248,16 @@ export function Header() {
             <span className="text-white">INTÉGRALE</span><span className="ml-1 text-academy-gold sm:ml-1.5">ACADEMY</span>
           </span>
         </Link>
-        <nav className="hidden items-center justify-center gap-1 text-sm font-bold xl:flex" aria-label="Navigation principale">
-          {navigation.map(item => 'children' in item
-            ? <DesktopTrainingDropdown key={item.label} label={item.label}/>
-            : <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-white/80 transition hover:bg-white/10 hover:text-academy-gold focus:bg-white/10 focus:text-academy-gold">{item.label}</Link>
-          )}
-          <HeaderContactAction placement="menu" />
-        </nav>
-        <div className="hidden xl:flex"><HeaderContactAction placement="actions" /></div>
+        <div className={`${headerStyles.desktop} hidden xl:flex`}>
+          <nav className="flex items-center font-bold" aria-label="Navigation principale">
+            {navigation.map(item => 'children' in item
+              ? <DesktopTrainingDropdown key={item.label} label={item.label}/>
+              : <Link key={item.href} href={item.href} className="rounded-full py-2 text-white/80 transition hover:bg-white/10 hover:text-academy-gold focus:bg-white/10 focus:text-academy-gold">{item.label}</Link>
+            )}
+            <HeaderContactAction placement="menu" />
+          </nav>
+          <HeaderContactAction placement="actions" />
+        </div>
         <div className="flex xl:hidden"><MobileHeaderMenu/></div>
       </div>
     </header>
