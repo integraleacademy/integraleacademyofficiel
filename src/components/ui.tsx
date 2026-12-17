@@ -253,8 +253,9 @@ export function Header() {
             ? <DesktopTrainingDropdown key={item.label} label={item.label}/>
             : <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-white/80 transition hover:bg-white/10 hover:text-academy-gold focus:bg-white/10 focus:text-academy-gold">{item.label}</Link>
           )}
+          <HeaderContactAction placement="menu" />
         </nav>
-        <div className="hidden xl:flex"><HeaderContactAction hasPhoneLink/></div>
+        <div className="hidden xl:flex"><HeaderContactAction placement="actions" /></div>
         <div className="flex xl:hidden"><MobileHeaderMenu/></div>
       </div>
     </header>

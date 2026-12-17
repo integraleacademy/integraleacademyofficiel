@@ -67,11 +67,12 @@ export function MobileHeaderMenu() {
         ) : (
           <Link key={item.href} href={item.href} onClick={closeMenu} className="rounded-2xl px-4 py-3 font-semibold hover:text-academy-gold-strong">{item.label}</Link>
         ))}
+        <HeaderContactAction placement="menu" onClick={closeMenu} />
       </nav>
       <div className="mt-3 grid gap-2">
         <Link className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-academy-ink ring-1 ring-academy-line transition hover:-translate-y-0.5 hover:bg-stone-50" href={contactInfo.phoneHref} onClick={closeMenu}>Appeler le {contactInfo.phone}</Link>
         {!isContactPage && <TrainingActionLink className="inline-flex items-center justify-center rounded-full bg-academy-ink px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-black" href={courseRequestHref(pathname) ?? '/contact'} onClick={closeMenu}>Demander des informations</TrainingActionLink>}
-        <HeaderContactAction hasPhoneLink onClick={closeMenu} />
+        <HeaderContactAction placement="actions" onClick={closeMenu} />
       </div>
     </div> : null}
   </div>;
