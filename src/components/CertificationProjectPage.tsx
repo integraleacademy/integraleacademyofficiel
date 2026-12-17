@@ -11,7 +11,9 @@ import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
 import experience from './ApsExperience.module.css';
 import styles from './CertificationProjectPage.module.css';
 
-export function certificationProjectMetadata(project: CertificationProject): Metadata {
+type ProjectIdentity = Pick<CertificationProject, 'acronym' | 'title' | 'description'> & { slug: string };
+
+export function certificationProjectMetadata(project: ProjectIdentity): Metadata {
   const title = `${project.acronym} — ${project.title}`;
   const pageUrl = new URL(`/certifications/${project.slug}`, SITE_ORIGIN);
   return {

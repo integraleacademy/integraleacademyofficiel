@@ -1,3 +1,4 @@
+import { espAd } from './esp-ad';
 import { btsHighlights } from './bts-highlights';
 import { upcomingCourseName, upcomingCoursePath, upcomingFamilies, type TrainingStatus } from './upcoming-trainings';
 
@@ -24,6 +25,7 @@ export const coreTrainingNavigation: TrainingMenuFamily[] = [
       { label: 'SSIAP – Sécurité incendie', shortLabel: 'Sécurité incendie (SSIAP)', href: '/formations-securite/ssiap' },
       { label: 'SST – Sauveteur secouriste du travail', shortLabel: 'Secourisme (SST)', href: '/formations-securite/sst' },
       { label: 'Parcours sécurité en alternance', href: '/parcoursalternance' },
+      { label: `${espAd.acronym} – ${espAd.title} (projet)`, shortLabel: 'ESP-AD (projet)', href: espAd.path },
     ],
   },
   {

@@ -162,7 +162,17 @@ export function TrainingReferenceCampus({
 type CourseAdviser = { person: TeamMemberId; name: string; role: string; phone: string; phoneHref: string };
 const defaultAdviser: CourseAdviser = { person: 'cassandre', name: 'Cassandre MENARD', role: 'Responsable commerciale', phone: '04 22 47 07 68', phoneHref: 'tel:0422470768' };
 
-export function TrainingReferenceContact({ description, title, href, headingEnd = 'vers votre futur métier', appointmentLabel = 'Réserver un RDV téléphonique →', additionalActions, assurances = [], portraitMedallion = false, schoolStyle = false, adviser = defaultAdviser }: { description: ReactNode; title?: string; href: string; headingEnd?: string; appointmentLabel?: string; additionalActions?: ReactNode; assurances?: readonly string[]; portraitMedallion?: boolean; schoolStyle?: boolean; adviser?: CourseAdviser }) {
+export function TrainingReferenceContact({
+  description, title, href, headingEnd = 'vers votre futur métier',
+  appointmentLabel = 'Réserver un RDV téléphonique →', appointmentNewTab, additionalActions,
+  topics = ['Choisir son parcours', 'Préparer son dossier', 'Étudier son financement'], assurances = [],
+  portraitMedallion = false, schoolStyle = false, adviser = defaultAdviser,
+}: {
+  description: ReactNode; title?: string; href: string; headingEnd?: string;
+  appointmentLabel?: string; appointmentNewTab?: boolean; additionalActions?: ReactNode;
+  topics?: readonly string[]; assurances?: readonly string[];
+  portraitMedallion?: boolean; schoolStyle?: boolean; adviser?: CourseAdviser;
+}) {
   const heading = <>
     <p className={schoolStyle ? editorial.schoolLabel : reference.eyebrow}>Une question sur votre projet ?</p>
     <h2 id="course-contact-title" className={schoolStyle ? editorial.schoolTitle : reference.sectionTitle}>
@@ -173,7 +183,7 @@ export function TrainingReferenceContact({ description, title, href, headingEnd 
     <div className={schoolStyle ? editorial.description : reference.intro}>{title && <p className="mb-3 font-bold">{title}</p>}{description}</div>
     <p className={schoolStyle ? editorial.support : reference.small}>Notre équipe vous accompagne pour choisir la formation adaptée à votre projet et vous aider à concrétiser votre avenir professionnel.</p>
     <div className={schoolStyle ? editorial.assurances : reference.supportPills}>
-      {['Choisir son parcours', 'Préparer son dossier', 'Étudier son financement', ...assurances].map(item => <span key={item}>{item}</span>)}
+      {[...topics, ...assurances].map(item => <span key={item}>{item}</span>)}
     </div>
     <Link href="/ecole#equipe" className={schoolStyle ? editorial.teamLink : reference.textLink}>Rencontrer les personnes qui vous accompagnent <span aria-hidden="true">↗︎</span></Link>
   </>;
@@ -183,7 +193,7 @@ export function TrainingReferenceContact({ description, title, href, headingEnd 
     <h3>{adviser.name}</h3>
     <p className={schoolStyle ? editorial.adviserRole : undefined}>{adviser.role} — Intégrale Academy</p>
   </>;
-  const appointment = <TrainingReferenceAction href={href}>{appointmentLabel}</TrainingReferenceAction>;
+  const appointment = <TrainingReferenceAction href={href} newTab={appointmentNewTab}>{appointmentLabel}</TrainingReferenceAction>;
   const reassurance = <small>Échange gratuit et sans engagement</small>;
 
   if (schoolStyle) return (

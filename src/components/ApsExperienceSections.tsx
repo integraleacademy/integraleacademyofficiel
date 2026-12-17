@@ -96,7 +96,7 @@ type OfficialReferencesProps = {
   level?: string; registryCode: string; registryLabel?: string; id?: string; url: string; facts: string[][]; conditions: string[];
   profession: string; professionNote: string; stats?: string[][]; caption?: string; supplement?: ReactNode;
   statsNote?: string; detailsTitle: string; details: ReactNode;
-  certificateLabel?: string; sourceLabel?: string; conditionsLabel?: string; statsTitle?: string; alias?: string;
+  sectionLabel?: string; certificateLabel?: string; sourceLabel?: string; conditionsLabel?: string; statsTitle?: string; alias?: string;
 };
 
 function CertificateSeal() {
@@ -109,7 +109,7 @@ export function TrainingOfficialReferences(props: OfficialReferencesProps) {
   const headingId = `${props.course}-references-title`;
   return <section id={props.id ?? "reperes-rncp"} aria-labelledby={headingId} className={styles.references}>
     <div className="page-container" id={props.alias}>
-      <div className={styles.referencesHeading}><div><p className={styles.kicker}>{props.number} — Repères officiels</p><h2 id={headingId}>{props.title}</h2></div><p>{props.intro}</p></div>
+      <div className={styles.referencesHeading}><div><p className={styles.kicker}>{props.number} — {props.sectionLabel ?? 'Repères officiels'}</p><h2 id={headingId}>{props.title}</h2></div><p>{props.intro}</p></div>
       <div className={styles.referenceOverview}>
         <article className={styles.certificateCard}>
           <div className={styles.certificateHeading}><span className={styles.certificateSeal}><CertificateSeal /></span><div><p className={styles.kicker}>{props.certificateLabel ?? 'Certification professionnelle'}</p><h3>{props.qualification}</h3></div>{props.level && <span className={styles.level}>{props.level}</span>}</div>
