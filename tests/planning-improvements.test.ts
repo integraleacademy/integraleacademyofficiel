@@ -4,12 +4,26 @@ import { formatSplitInPersonPeriod, inPersonPeriods, validateInPersonSplit } fro
 import { getSessionSeatAvailability } from '../src/lib/session-seat-availability';
 import { toPublicSession } from '../src/lib/public-session-data';
 import { planningMonths, sessionMatchesMonth } from '../src/lib/planning-filters';
+import { isTrainingLinkVisible, isVisibleOnPlanning } from '../src/lib/planning-visibility';
 import { planningRegistrationAction, validatePlanningRequest } from '../src/lib/planning-registration';
 import { getVtcPlanningSessions, isBtsTraining, planningSsiapCourse } from '../src/lib/planning-data';
 import { ssiapPlanningCourses, ssiapPlanningContactHref } from '../src/lib/planning-ssiap';
 import { directorPlanningLocations, sessionMatchesLocation } from '../src/lib/session-location-filter';
 
 import { formatVtcExamDate, vtcRegistrationMessage } from '../src/data/vtc';
+
+test('le planning exclut la POEI et le parcours sécurité en alternance, sans masquer les autres formations', () => {
+  const slugs = ['aps', 'poei', 'a3p-apr', 'parcoursalternance', 'ssiap-1', 'bts-mos', 'bachelor-dms'];
+  assert.deepEqual(slugs.filter(slug => isVisibleOnPlanning({ slug })), ['aps', 'a3p-apr', 'ssiap-1', 'bts-mos', 'bachelor-dms']);
+  for (const href of ['/entreprises#poei', '/parcoursalternance']) {
+    assert.equal(isTrainingLinkVisible('/planning', href), false);
+    assert.equal(isTrainingLinkVisible('/planning/', href), false);
+    assert.equal(isTrainingLinkVisible('/', href), true);
+    assert.equal(isTrainingLinkVisible('/entreprises', href), true);
+  }
+  assert.equal(isTrainingLinkVisible('/planning', '/entreprises'), true);
+  assert.equal(isTrainingLinkVisible('/planning', '/bts'), true);
+});
 
 test('la date limite de formation VTC correspond à la semaine de la théorie, y compris au changement d’année', () => {
   const [session] = getVtcPlanningSessions(new Date('2026-11-18T09:15:00Z'));

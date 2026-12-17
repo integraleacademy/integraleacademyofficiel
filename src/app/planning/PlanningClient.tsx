@@ -102,9 +102,7 @@ const formationFilters: (PlanningFormationOption & {
       description: 'Préparer les épreuves théorique et pratique',
     },
   },
-  { key: 'poei', label: 'POEI sécurité privée', category: 'security', accent: 'green', slugs: ['poei'] },
   { key: 'sst', label: 'SST', category: 'security', accent: 'green', slugs: ['sst'] },
-  { key: 'parcoursalternance', label: 'Parcours sécurité en alternance', category: 'alternance', accent: 'blue', slugs: ['parcoursalternance'] },
   { key: 'bts', label: 'BTS', category: 'alternance', accent: 'violet', slugs: scheduledIntakes.filter(intake => intake.training.category === 'bts').map(intake => intake.training.slug) },
   ...upcomingFamilies.map(family => ({
     key: family.id, label: family.label,

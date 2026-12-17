@@ -1,6 +1,7 @@
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { HeaderContactAction } from './HeaderContactAction';
 import { FooterFundingLink } from './FooterFundingLink';
+import { FooterTrainingLinks } from './FooterTrainingLinks';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { CampusFormationTags } from './CampusFormationTags';
 import { PARIS_ADDRESS, PUGET_ADDRESS, PARIS_LANDMARK } from '@/data/locations';
@@ -286,7 +287,8 @@ export function Footer(){
         <nav className={footerStyles.navigation} aria-label="Navigation du pied de page">
           {footerLinks.map(group=><div className={footerStyles.navGroup} key={group.title}>
             <h2 className={footerStyles.heading}>{group.title}</h2>
-            <ul>{group.links.map(([label,href])=><li key={href}>{group.title === 'Financements' ? <FooterFundingLink href={href}>{label}</FooterFundingLink> : <Link href={href}>{label}</Link>}</li>)}</ul>
+            {group.title === 'Formations' ? <FooterTrainingLinks links={group.links} /> :
+              <ul>{group.links.map(([label,href])=><li key={href}>{group.title === 'Financements' ? <FooterFundingLink href={href}>{label}</FooterFundingLink> : <Link href={href}>{label}</Link>}</li>)}</ul>}
           </div>)}
         </nav>
 
