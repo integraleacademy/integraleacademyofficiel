@@ -74,13 +74,14 @@
 
   .desktop { align-items: center; justify-content: flex-end; gap: 1.5rem; }
   .desktop > nav {
+    --link-padding: .5rem;
     flex: none;
     gap: clamp(.375rem, 2vw - 1.25rem, .875rem);
-    margin-inline: -.5rem;
+    margin-inline: calc(-1 * var(--link-padding));
   }
   .desktop > nav > a,
   .desktop > nav > div > button {
-    padding-inline: .5rem;
+    padding-inline: var(--link-padding);
     font-size: clamp(1rem, 1.1vw, 1.0625rem);
     white-space: nowrap;
   }
@@ -92,4 +93,11 @@
     text-align: center;
     text-wrap: balance;
   }
+}
+
+/* Leave room for the separate admissions button on smaller laptops. */
+@media (min-width: 1280px) and (max-width: 1399px) {
+  .desktop { gap: 1rem; }
+  .desktop > nav:not(:only-child) { --link-padding: .375rem; gap: 0; }
+  .desktop > a { padding-inline: .625rem; }
 }

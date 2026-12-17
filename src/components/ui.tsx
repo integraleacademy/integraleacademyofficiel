@@ -206,11 +206,12 @@ export const appointmentFormUrl = INFORMATION_REQUEST_URL;
 
 function BrandSigle({ placement }: { placement: 'header' | 'footer' }){
   const size = placement === 'header'
-    ? 'h-[var(--site-header-logo-height)] w-[calc(var(--site-header-logo-height)*1.05)]'
+    ? 'h-[var(--site-header-logo-height)] w-[calc(var(--site-header-logo-height)*1.05)] xl:h-[calc(var(--site-header-logo-height)*1.3)] xl:w-[calc(var(--site-header-logo-height)*1.3*1.05)]'
     : 'h-[48px] w-[51px]';
+  const imageSizes = '(max-width: 767px) 144px, 192px';
 
   return <span className={`relative block shrink-0 overflow-hidden ${size}`} aria-hidden="true">
-    <Image src="/images/logo.png" alt="" width={5906} height={1772} sizes="(max-width: 767px) 144px, 192px" priority={placement === 'header'} className="absolute left-0 top-0 h-full w-auto max-w-none object-contain"/>
+    <Image src="/images/logo.png" alt="" width={5906} height={1772} sizes={placement === 'header' ? `(min-width: 1280px) 234px, ${imageSizes}` : imageSizes} priority={placement === 'header'} className="absolute left-0 top-0 h-full w-auto max-w-none object-contain"/>
   </span>
 }
 
@@ -244,7 +245,7 @@ export function Header() {
         <HeaderContactBar/>
         <Link href="/" aria-label="Retour à l’accueil Intégrale Academy" className={`${headerStyles.brand} group flex min-w-0 w-fit items-center gap-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-academy-gold sm:gap-3`}>
           <BrandSigle placement="header"/>
-          <span className="min-w-0 whitespace-nowrap text-[11px] font-black tracking-[.06em] sm:text-[15px] sm:tracking-[.08em] xl:text-[calc(20px*var(--site-desktop-scale))]">
+          <span className="min-w-0 whitespace-nowrap text-[11px] font-black tracking-[.06em] sm:text-[15px] sm:tracking-[.08em] xl:text-[calc(25px*var(--site-desktop-scale))]">
             <span className="text-white">INTÉGRALE</span><span className="ml-1 text-academy-gold sm:ml-1.5">ACADEMY</span>
           </span>
         </Link>
