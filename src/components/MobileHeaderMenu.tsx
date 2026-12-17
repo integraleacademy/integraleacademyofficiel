@@ -57,7 +57,7 @@ export function MobileHeaderMenu() {
       </svg>
       {isOpen ? 'Fermer' : 'Menu'}
     </button>
-    {isOpen ? <div id="mobile-navigation" className="fixed inset-x-3 top-[calc(var(--site-header-height)+.5rem)] max-h-[calc(100dvh-var(--site-header-height)-1.5rem)] w-auto overflow-y-auto overscroll-contain rounded-3xl bg-academy-surface p-4 text-academy-ink shadow-soft ring-1 ring-academy-line sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-3 sm:max-h-[80vh] sm:w-[min(22rem,calc(100vw-2rem))]">
+    {isOpen ? <div id="mobile-navigation" className="fixed inset-x-3 top-[calc(var(--site-header-height)+.5rem)] max-h-[calc(100dvh-var(--site-header-height)-1.5rem)] w-auto overflow-y-auto overscroll-contain rounded-3xl bg-academy-surface p-4 text-academy-ink shadow-soft ring-1 ring-academy-line sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-3 sm:w-[min(22rem,calc(100vw-2rem))]">
       <nav className="grid gap-2" aria-label="Navigation mobile">
         {navigation.map(item => 'children' in item ? (
           <div key={item.label} className="rounded-2xl bg-academy-bg/60 p-2">
@@ -67,11 +67,12 @@ export function MobileHeaderMenu() {
         ) : (
           <Link key={item.href} href={item.href} onClick={closeMenu} className="rounded-2xl px-4 py-3 font-semibold hover:text-academy-gold-strong">{item.label}</Link>
         ))}
+        <HeaderContactAction placement="menu" onClick={closeMenu} />
       </nav>
       <div className="mt-3 grid gap-2">
         <Link className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-academy-ink ring-1 ring-academy-line transition hover:-translate-y-0.5 hover:bg-stone-50" href={contactInfo.phoneHref} onClick={closeMenu}>Appeler le {contactInfo.phone}</Link>
         {!isContactPage && <TrainingActionLink className="inline-flex items-center justify-center rounded-full bg-academy-ink px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-black" href={courseRequestHref(pathname) ?? '/contact'} onClick={closeMenu}>Demander des informations</TrainingActionLink>}
-        <HeaderContactAction hasPhoneLink onClick={closeMenu} />
+        <HeaderContactAction placement="actions" onClick={closeMenu} />
       </div>
     </div> : null}
   </div>;

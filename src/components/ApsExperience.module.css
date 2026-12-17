@@ -253,10 +253,10 @@
 .programTabs > button, .panelNavigation button, .slideControls button { min-height: 44px; }
 
 /* Each APS unit grows with its own text. The list scrolls independently. */
-.program:is([data-program-explorer='aps-uv'],[data-program-explorer='a3p-uv']) .programBody { align-items:start; }
-.program:is([data-program-explorer='aps-uv'],[data-program-explorer='a3p-uv']) .programDetail { display:block; align-self:start; }
-.program:is([data-program-explorer='aps-uv'],[data-program-explorer='a3p-uv']) .programPanel[hidden] { display:none; }
-.program:is([data-program-explorer='aps-uv'],[data-program-explorer='a3p-uv']) .panelNavigation { margin-top:0; }
+.program:is([data-program-explorer='aps-uv'],[data-program-explorer='a3p-uv'],[data-program-explorer='esp-ad']) .programBody { align-items:start; }
+.program:is([data-program-explorer='aps-uv'],[data-program-explorer='a3p-uv'],[data-program-explorer='esp-ad']) .programDetail { display:block; align-self:start; }
+.program:is([data-program-explorer='aps-uv'],[data-program-explorer='a3p-uv'],[data-program-explorer='esp-ad']) .programPanel[hidden] { display:none; }
+.program:is([data-program-explorer='aps-uv'],[data-program-explorer='a3p-uv'],[data-program-explorer='esp-ad']) .panelNavigation { margin-top:0; }
 
 /* Animate only the content swap inside the already-existing UV explorer. */
 @keyframes academyProgramDetailIn {

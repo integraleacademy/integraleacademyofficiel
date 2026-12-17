@@ -1,8 +1,12 @@
+import Image from 'next/image';
+import { espAd } from '@/data/esp-ad';
+import { RNCP_REVIEW_STATUS } from '@/data/certification-status';
 import { TrainingReferenceCampus } from '@/components/TrainingReferenceLayout';
 import { createPageMetadata } from '@/lib/seo';
 import { VisualSection } from '@/components/visuals';
 import {
   ArtDirectionVisual,
+  Button,
   ChatGptAgentBanner,
   FormationCard,
   Hero,
@@ -57,6 +61,15 @@ export default function Page() {
               />
             ))}
           </div>
+          <aside className="mt-8 flex flex-wrap items-center gap-6 rounded-3xl border border-academy-line bg-academy-surface p-6 sm:flex-nowrap" aria-labelledby="esp-ad-project">
+            <Image src={espAd.logo} width={100} height={100} alt="Logo du projet ESP-AD" className="rounded-2xl" />
+            <div className="grow">
+              <p className="text-sm font-bold text-academy-gold-strong">Projet de certification · Niveau 4 visé</p>
+              <h2 id="esp-ad-project" className="mt-2 text-xl font-black">{espAd.acronym} – {espAd.title}</h2>
+              <p className="mt-2 text-sm leading-6 text-academy-muted">{RNCP_REVIEW_STATUS}</p>
+            </div>
+            <Button href={espAd.path}>Découvrir le projet</Button>
+          </aside>
         </section>
       </VisualSection>
       <TrainingReferenceCampus compact />

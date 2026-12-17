@@ -14,6 +14,7 @@ import { MobileHeaderMenu } from '@/components/MobileHeaderMenu';
 import { DesktopTrainingDropdown } from '@/components/DesktopTrainingDropdown';
 import { navigation } from '@/data/navigation';
 import compactHeroStyles from '@/components/CompactHero.module.css';
+import headerStyles from '@/components/SiteHeader.module.css';
 import footerStyles from '@/components/Footer.module.css';
 
 export type UiAccent = 'gold' | 'blue' | 'green' | 'orange' | 'red' | 'violet';
@@ -67,8 +68,8 @@ export function VerifiedBadge(){
 }
 
 function SocialIcon({ label }: { label: string }){
-  if(label==='Facebook') return <span className="font-black" aria-hidden="true">f</span>;
-  if(label==='LinkedIn') return <span className="text-[0.68rem] font-black" aria-hidden="true">in</span>;
+  if(label==='Facebook') return <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="currentColor"><path d="M21 12a9 9 0 1 0-10.4 8.9v-6.3H8.3V12h2.3v-2c0-2.3 1.4-3.6 3.5-3.6 1 0 2.1.2 2.1.2v2.3H15c-1.2 0-1.6.7-1.6 1.5V12H16l-.4 2.6h-2.2v6.3A9 9 0 0 0 21 12Z"/></svg>;
+  if(label==='LinkedIn') return <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="currentColor" fillRule="evenodd"><path d="M5 3.5h14A1.5 1.5 0 0 1 20.5 5v14a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5Zm2.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm-1.3 4H9V18H6.2Zm4.4 0h2.6v1.2c.4-.7 1.3-1.4 2.6-1.4 2.7 0 3.2 1.7 3.2 4V18h-2.7v-4.1c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.2V18h-2.7Z"/></svg>;
   if(label==='Instagram') return <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="16.5" cy="7.5" r="1" fill="currentColor"/></svg>;
   return <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true"><path d="M7 18.4 4.8 19l.6-2.2A7.7 7.7 0 1 1 7 18.4Z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/><path d="M9.1 8.4c-.2.3-.6.8-.5 1.6.1 1.5 1.8 3.5 3.7 4.4.9.4 1.5.3 1.9.1l.9-1.1-1.9-.9-.7.8c-1.2-.4-2.2-1.4-2.7-2.6l.8-.8-.9-1.9-.6.4Z" fill="currentColor"/></svg>;
 }
@@ -205,16 +206,63 @@ export const appointmentFormUrl = INFORMATION_REQUEST_URL;
 
 function BrandSigle({ placement }: { placement: 'header' | 'footer' }){
   const size = placement === 'header'
-    ? 'h-[var(--site-header-logo-height)] w-[calc(var(--site-header-logo-height)*1.05)]'
+    ? 'h-[var(--site-header-logo-height)] w-[calc(var(--site-header-logo-height)*1.05)] xl:h-[calc(var(--site-header-logo-height)*1.3)] xl:w-[calc(var(--site-header-logo-height)*1.3*1.05)]'
     : 'h-[48px] w-[51px]';
+  const imageSizes = '(max-width: 767px) 144px, 192px';
 
   return <span className={`relative block shrink-0 overflow-hidden ${size}`} aria-hidden="true">
-    <Image src="/images/logo.png" alt="" width={5906} height={1772} sizes="(max-width: 767px) 144px, 192px" priority={placement === 'header'} className="absolute left-0 top-0 h-full w-auto max-w-none object-contain"/>
+    <Image src="/images/logo.png" alt="" width={5906} height={1772} sizes={placement === 'header' ? `(min-width: 1280px) 234px, ${imageSizes}` : imageSizes} priority={placement === 'header'} className="absolute left-0 top-0 h-full w-auto max-w-none object-contain"/>
   </span>
 }
 
-export function Header(){
-  return <header className="site-header sticky top-0 z-50 border-b border-white/15 bg-[linear-gradient(90deg,#40506a_0%,#344259_48%,#2b384d_100%)] text-white shadow-[0_7px_24px_rgba(17,32,55,.14)]"><div className="page-container flex items-center justify-between gap-2 px-0 py-1.5"><Link href="/" aria-label="Retour à l’accueil Intégrale Academy" className="group flex min-w-0 shrink items-center gap-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-academy-gold sm:gap-3"><BrandSigle placement="header"/><span className="min-w-0 whitespace-nowrap text-[11px] font-black tracking-[.06em] sm:text-[15px] sm:tracking-[.08em] xl:text-[calc(20px*var(--site-desktop-scale))]"><span className="text-white">INTÉGRALE</span><span className="ml-1 text-academy-gold sm:ml-1.5">ACADEMY</span></span></Link><nav className="hidden items-center gap-1 text-sm font-bold xl:flex" aria-label="Navigation principale">{navigation.map(item=>'children' in item?<DesktopTrainingDropdown key={item.label} label={item.label}/>:<Link key={item.href} href={item.href} className="rounded-full px-3 py-2 text-white/80 transition hover:bg-white/10 hover:text-academy-gold focus:bg-white/10 focus:text-academy-gold">{item.label}</Link>)}</nav><div className="hidden items-center gap-2 xl:flex"><div className="flex items-center gap-2"><HeaderContactAction><Button href={contact.phoneHref} variant="ghost">Appeler</Button></HeaderContactAction></div></div><div className="flex shrink-0 items-center gap-2 xl:hidden"><MobileHeaderMenu/></div></div></header>
+function HeaderContactBar() {
+  return (
+    <div className={headerStyles.contact} role="group" aria-label="Contacter Intégrale Academy">
+      <a className={headerStyles.phone} href={contact.phoneHref} aria-label={`Appeler le ${contact.phone}`}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92Z"/>
+        </svg>
+        {contact.phone}
+      </a>
+      <span className={headerStyles.hours}>{contact.hours}</span>
+      <div className={headerStyles.networks}>
+        {contact.socialLinks.map(social => (
+          <a key={social.href} href={social.href} data-network={social.label} target="_blank" rel="noopener noreferrer"
+            aria-label={`${social.label} · ${social.handle}`} title={`${social.label} · ${social.handle}`}>
+            <SocialIcon label={social.label}/>
+            <span className={headerStyles.networkLabel}>{social.label}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function Header() {
+  return (
+    <header className="site-header sticky top-0 z-50 border-b border-white/15 bg-[linear-gradient(90deg,#40506a_0%,#344259_48%,#2b384d_100%)] text-white shadow-[0_7px_24px_rgba(17,32,55,.14)]">
+      <div className={`page-container ${headerStyles.frame}`}>
+        <HeaderContactBar/>
+        <Link href="/" aria-label="Retour à l’accueil Intégrale Academy" className={`${headerStyles.brand} group flex min-w-0 w-fit items-center gap-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-academy-gold sm:gap-3`}>
+          <BrandSigle placement="header"/>
+          <span className="min-w-0 whitespace-nowrap text-[11px] font-black tracking-[.06em] sm:text-[15px] sm:tracking-[.08em] xl:text-[calc(25px*var(--site-desktop-scale))]">
+            <span className="text-white">INTÉGRALE</span><span className="ml-1 text-academy-gold sm:ml-1.5">ACADEMY</span>
+          </span>
+        </Link>
+        <div className={`${headerStyles.desktop} hidden xl:flex`}>
+          <nav className="flex items-center font-bold" aria-label="Navigation principale">
+            {navigation.map(item => 'children' in item
+              ? <DesktopTrainingDropdown key={item.label} label={item.label}/>
+              : <Link key={item.href} href={item.href} className="rounded-full py-2 text-white/80 transition hover:bg-white/10 hover:text-academy-gold focus:bg-white/10 focus:text-academy-gold">{item.label}</Link>
+            )}
+            <HeaderContactAction placement="menu" />
+          </nav>
+          <HeaderContactAction placement="actions" />
+        </div>
+        <div className="flex xl:hidden"><MobileHeaderMenu/></div>
+      </div>
+    </header>
+  );
 }
 export function Footer(){
   const footerLinks=[

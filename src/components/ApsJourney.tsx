@@ -60,7 +60,12 @@ export type IllustratedJourneyContent = {
   opening: { image: { src: string; alt: string }; heading: Pair; note: string };
   study: { value: string; label: Pair; panels: readonly [Pair, Pair] };
   practice: { heading: Pair; image: { src: string; alt: string }; note: string };
-  outcome: { code: string; role: Pair; links: readonly [readonly [string, string, string, string], readonly [string, string, string, string]] };
+  outcome: {
+    code: string; role: Pair;
+    links: readonly [readonly [string, string, string, string], readonly [string, string, string, string]];
+    heading?: Pair;
+    action?: { href: string; label: string };
+  };
 };
 
 const aps: IllustratedJourneyContent = {
@@ -110,15 +115,17 @@ function JourneyVisual({ content, index, onNext }: { content: IllustratedJourney
     <CardNextAction onNext={onNext} label={steps[3].label} />
   </div>;
 
+  const [start, end] = outcome.heading ?? ['Du titre', 'au premier poste'];
+  const action = outcome.action ?? { href: '#inscription-financement', label: 'Préparer mon inscription' };
   return <div className={`${styles.card} ${styles.futureCard}`}>
     <div className={styles.futureOrbit} aria-hidden="true" />
     <CardHeader label="Votre prochain chapitre" />
-    <p className={styles.futureHeading}>Du titre<br /><span>au premier poste</span></p>
+    <p className={styles.futureHeading}>{start}<br /><span>{end}</span></p>
     <div className={styles.destination}><strong data-long={outcome.code.length > 3 || undefined}>{outcome.code}<span><Icon kind="rise" /></span></strong><p>{outcome.role[0]}<br />{outcome.role[1]}</p></div>
     <div className={styles.futureSteps}>
       {outcome.links.map(([label, title, text, href]) => <Link key={href} href={href}><span>{label}<Icon kind="rise" /></span><strong>{title}</strong><small>{text}</small></Link>)}
     </div>
-    <CardAction href="#inscription-financement">Préparer mon inscription</CardAction>
+    <CardAction href={action.href}>{action.label}</CardAction>
   </div>;
 }
 
