@@ -14,13 +14,13 @@ import { toPublicSession } from '../src/lib/public-session-data';
 import { sessionCalendar } from '../src/lib/session-calendar';
 import { createCalendarPdf } from '../src/lib/session-calendar-pdf';
 
-test('les rentrées du catalogue et les deux promotions sécurité respectent le canal de candidature de chaque formation', () => {
+test('les rentrées du catalogue et les trois promotions sécurité respectent le canal de candidature de chaque formation', () => {
   const admissions = scheduledIntakes.filter(session => session.scheduleKind === 'admissions');
   const september = admissions.filter(session => session.startDate.startsWith('2027-09'));
   const announced = upcomingCoursePages.filter(({ course }) => course.status === 'SEPTEMBRE 2027');
   assert.deepEqual(september.map(s => s.training.pageUrl).sort(), [...btsHighlights.map(bts => bts.slug), ...announced.map(x => x.path)].sort());
-  assert.equal(admissions.filter(s => s.training.slug === 'parcoursalternance').length, 2);
-  assert.equal(admissions.length, september.length + 2);
+  assert.equal(admissions.filter(s => s.training.slug === 'parcoursalternance').length, 3);
+  assert.equal(admissions.length, september.length + 3);
   for (const session of admissions) {
     if (session.training.slug === 'parcoursalternance') {
       assert.equal(session.registrationUrl, ADMISSIONS_URL + 'parcoursalternance/candidature?session=' + session.id.replace('parcours-securite-', ''));
@@ -38,6 +38,19 @@ test('les calendriers de sécurité distinguent les rentrées et les examens', (
   const june = scheduledIntakes.find(s => s.id === 'parcours-securite-juin-2027')!;
   const jan = sessionCalendar(toPublicSession(january));
   const jun = sessionCalendar(toPublicSession(june));
+  const february = scheduledIntakes.find(s => s.id === 'parcours-securite-fevrier-2027')!;
+  const feb = sessionCalendar(toPublicSession(february));
+  assert.deepEqual([feb.start, feb.end], ['2027-02-04', '2028-02-04']);
+  assert.deepEqual(feb.phases.slice(0, 4).map(p => [p.kind, p.start, p.end]), [
+    ['distance', '2027-02-04', '2027-02-15'],
+    ['centre', '2027-02-16', '2027-03-10'],
+    ['examen', '2027-03-11', '2027-03-11'],
+    ['entreprise', '2027-03-12', '2027-06-06'],
+  ]);
+  assert.deepEqual(feb.phases.slice(4, -1), jan.phases.slice(4, -1));
+  assert.equal(feb.phases.at(-1)?.end, feb.end);
+  assert.equal(alternanceSessions.find(s => s.id === february.id)?.planningUrl,
+    ADMISSIONS_URL + 'parcoursalternance/planning/fevrier-2027.pdf');
   assert.deepEqual([jun.start, jun.end, jun.monthOnly], ['2027-06-07', '2028-06-30', false]);
   assert.ok(jan.phases.some(p => p.kind === 'entreprise' && p.start === '2027-06-21' && p.end === '2027-06-25'));
   assert.deepEqual(jun.phases.filter(p => p.kind === 'examen').map(p => p.start), ['2027-07-12', '2028-04-28', '2028-06-30']);
@@ -51,7 +64,7 @@ test('les calendriers de sécurité distinguent les rentrées et les examens', (
   assert.ok(sessionCalendarPosition(june, Date.UTC(2027,6,1), Date.UTC(2027,9,1)));
 });
 
-test('les calendriers des deux promotions excluent les week-ends des cours et des examens', () => {
+test('les calendriers des trois promotions excluent les week-ends des cours et des examens', () => {
   for (const intake of alternanceSessions) {
     const ranges = alternanceRanges(intake.steps, intake.nonTeachingDates);
     const scheduled = new Map<string,string>();

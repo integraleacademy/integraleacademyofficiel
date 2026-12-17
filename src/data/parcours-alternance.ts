@@ -83,7 +83,7 @@ export const entryConditions = [
   },
   {
     title: "Disponible pour ta promotion",
-    description: "Du 8 janvier 2027 au 8 janvier 2028 ou du 7 juin 2027 au 30 juin 2028.",
+    description: "Du 8 janvier 2027 au 8 janvier 2028, du 4 février 2027 au 4 février 2028 ou du 7 juin 2027 au 30 juin 2028.",
   },
   {
     title: "Permis B et mobilité",
@@ -178,8 +178,8 @@ export const alternanceFaq = [
     a: "Tu te formes à Puget-sur-Argens, au 54 chemin du Carreou. Les entreprises peuvent être situées dans le Var et les Alpes-Maritimes, notamment à Cannes. Le permis B est requis pour ce parcours : il faut anticiper tes trajets et les horaires de l’entreprise.",
   },
   {
-    q: "Quelles sont les dates des deux promotions ?",
-    a: "La promotion de janvier se déroule du 8 janvier 2027 au 8 janvier 2028. Celle de juin va du 7 juin 2027 au 30 juin 2028. Choisis une seule rentrée et prévois d’être disponible pour tous les cours, les examens et les périodes en entreprise de cette promotion.",
+    q: "Quelles sont les dates des trois promotions ?",
+    a: "Tu peux commencer le 8 janvier 2027 et terminer le 8 janvier 2028, ou commencer le 4 février 2027 et terminer le 4 février 2028. Ces deux promotions ont des dates d’APS différentes et suivent ensemble l’A3P et le SSIAP 1. La troisième promotion se déroule du 7 juin 2027 au 30 juin 2028. Prévois d’être disponible pendant toute la durée du parcours choisi.",
   },
   {
     q: "La carte professionnelle CNAPS est automatique ?",

@@ -58,7 +58,7 @@ export const seoPages: Record<string, SeoPage> = {
   },
   '/parcoursalternance': {
     title: 'Sécurité en alternance dans le Var – APS, A3P et SSIAP 1',
-    description: 'Prépare l’APS, l’A3P et le SSIAP 1 à Puget-sur-Argens. Rentrées le 8 janvier ou le 7 juin 2027. Consulte les plannings et candidate en alternance.',
+    description: 'Prépare l’APS, l’A3P et le SSIAP 1 à Puget-sur-Argens. Rentrées les 8 janvier, 4 février et 7 juin 2027. Consulte les plannings et candidate en alternance.',
     label: 'Parcours sécurité en alternance', parent: '/formations-securite', courseName: 'Parcours sécurité en alternance',
   },
   '/formations-securite/aps': {

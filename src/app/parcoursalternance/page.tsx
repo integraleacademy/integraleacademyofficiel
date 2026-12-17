@@ -47,7 +47,7 @@ export default function ParcoursSecuriteAlternance() {
       <section className="hero wrap">
         <div className="hero-copy">
           <p className="eyebrow">
-            <span className="live-dot"></span> JANVIER OU JUIN 2027 · CÔTE D’AZUR
+            <span className="live-dot"></span> JANVIER, FÉVRIER OU JUIN 2027 · CÔTE D’AZUR
           </p>
           <h1>
             Apprends à protéger.
@@ -67,7 +67,7 @@ export default function ParcoursSecuriteAlternance() {
               Télécharger la brochure <span aria-hidden="true">↓</span>
             </a>
           </div>
-          <p className="micro"><a href="#calendrier" className="intake-jump">Voir les plannings du 8 janvier et du 7 juin 2027 ↓</a></p>
+          <p className="micro"><a href="#calendrier" className="intake-jump">Voir les plannings des 8 janvier, 4 février et 7 juin 2027 ↓</a></p>
           <div className="hero-proof">
             <span>
               <b>0 €</b> de frais de formation pour toi
@@ -288,12 +288,12 @@ export default function ParcoursSecuriteAlternance() {
         <div className="calendar-aside">
           <p className="eyebrow">CALENDRIERS 2027 ET 2028</p>
           <h2>Choisis ta<br /><em>rentrée.</em></h2>
-          <p>Les deux promotions suivent 573 h de formation. Tu commences l’APS à distance, puis tu rejoins le centre de formation à Puget-sur-Argens.</p>
+          <p>Chaque promotion suit 573 h de formation. Tu commences l’APS à distance, puis tu rejoins le centre de formation à Puget-sur-Argens.</p>
           <div className="commitment">
             <ExternalArrow />
             <p><strong>Vérifie tes disponibilités.</strong>Aucun cours le samedi ni le dimanche. En entreprise, les jours travaillés dépendent du planning de ton employeur.</p>
           </div>
-          <a className="intake-jump" href="/planning?formation=parcoursalternance&dates=toutes#sessions">Comparer les deux promotions →</a>
+          <a className="intake-jump" href="/planning?formation=parcoursalternance&dates=toutes#sessions">Comparer les trois promotions →</a>
         </div>
         <div className="security-intakes">
           {alternanceSessions.map(session => (
