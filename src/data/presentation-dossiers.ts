@@ -64,7 +64,7 @@ export const professionalPresentationDossiers = [
     image: '/images/dossiers/vtc-2027.webp',
     href: '/documents/brochure-vtc-2027.pdf',
   },
-] satisfies readonly PresentationDossier[];
+] as const satisfies readonly PresentationDossier[];
 
 export const btsPresentationDossiers: PresentationDossier[] = btsHighlights.map(course => ({
   id: course.visual, btsCode: course.visual, label: course.shortTitle,
