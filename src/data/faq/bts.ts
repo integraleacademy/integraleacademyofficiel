@@ -1,3 +1,5 @@
+import { contactInfo } from '../locations';
+
 export const btsMosFaq = [
   {
     q: 'Puis-je candidater juste après le bac ?',
@@ -85,7 +87,7 @@ export const btsMcoFaq = [
   },
   {
     q: 'Qui contacter pour parler du BTS ?',
-    a: 'Pour parler du BTS MCO, demandez Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, au standard de l’école, le 04 22 47 07 68, du lundi au vendredi de 9 h à 17 h. Vous pouvez aussi choisir « BTS » sur la page Contact.\n\n' +
+    a: `Pour parler du BTS MCO, appelez le ${contactInfo.phone} et demandez Aurélie BAYARD-CHAUSSEZ, Responsable des BTS. ${contactInfo.phoneHoursMessage} Vous pouvez aussi choisir « BTS » sur la page Contact.\n\n` +
       'Si vous avez déjà une piste d’alternance, préparez le nom de l’enseigne et quelques exemples de missions. Si vous hésitez encore avec le BTS NDRC, expliquez si vous préférez gérer l’activité d’un point de vente ou aller chercher et développer une clientèle.',
   },
 ];
@@ -136,7 +138,7 @@ export const btsNdrcFaq = [
   },
   {
     q: 'Qui contacter pour parler du BTS ?',
-    a: 'Demandez à échanger avec Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, au standard d’Intégrale Academy, le 04 22 47 07 68. L’équipe est joignable du lundi au vendredi de 9 h à 17 h. Vous pouvez également choisir le parcours « BTS » sur la page Contact.\n\n' +
+    a: `Appelez le ${contactInfo.phone} et demandez à échanger avec Aurélie BAYARD-CHAUSSEZ, Responsable des BTS. ${contactInfo.phoneHoursMessage} Vous pouvez également choisir le parcours « BTS » sur la page Contact.\n\n` +
       'Pour préparer votre échange, précisez la rentrée visée et le type de poste qui vous attire, par exemple commercial terrain ou conseiller à distance. Si vous avez déjà une offre d’alternance, les missions décrites permettront de vérifier son intérêt pour le BTS NDRC.',
   },
 ];
@@ -182,7 +184,7 @@ export const btsCiFaq = [
   },
   {
     q: 'Qui contacter pour parler du BTS ?',
-    a: 'Pour connaître les possibilités sur une rentrée donnée, contactez Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, par le standard au 04 22 47 07 68, du lundi au vendredi de 9 h à 17 h. Vous pouvez également sélectionner « BTS » sur la page Contact.\n\n' +
+    a: `Pour connaître les possibilités sur une rentrée donnée, appelez le ${contactInfo.phone} et demandez Aurélie BAYARD-CHAUSSEZ, Responsable des BTS. ${contactInfo.phoneHoursMessage} Vous pouvez également sélectionner « BTS » sur la page Contact.\n\n` +
       'Précisez les langues que vous étudiez, le format envisagé et la rentrée souhaitée. Si vous possédez déjà une proposition d’alternance, indiquez si l’entreprise intervient en import, en export, dans les transports ou dans les achats internationaux.',
   },
 ];
@@ -233,7 +235,7 @@ export const btsPiFaq = [
   },
   {
     q: 'Qui contacter pour parler du BTS ?',
-    a: 'Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, peut vous renseigner sur le BTS Professions immobilières. Appelez le standard de l’école au 04 22 47 07 68, du lundi au vendredi de 9 h à 17 h, ou sélectionnez « BTS » sur la page Contact.\n\n' +
+    a: `Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, peut vous renseigner sur le BTS Professions immobilières. Appelez le ${contactInfo.phone} ou sélectionnez « BTS » sur la page Contact. ${contactInfo.phoneHoursMessage}\n\n` +
       'Si une agence vous propose un contrat, précisez son activité principale et vos futures missions. Pour une première orientation, indiquez plutôt ce qui vous intéresse entre la vente, la gestion des locations et le travail de syndic, ainsi que votre préférence entre campus et visioconférence.',
   },
 ];
@@ -284,7 +286,7 @@ export const btsCgFaq = [
   },
   {
     q: 'Qui contacter pour parler du BTS ?',
-    a: 'Pour toute question sur le BTS CG, demandez Aurélie BAYARD-CHAUSSEZ, Responsable des BTS, au standard d’Intégrale Academy, le 04 22 47 07 68. Le standard est ouvert du lundi au vendredi de 9 h à 17 h. Vous pouvez également passer par le choix « BTS » sur la page Contact.\n\n' +
+    a: `Pour toute question sur le BTS CG, appelez le ${contactInfo.phone} et demandez Aurélie BAYARD-CHAUSSEZ, Responsable des BTS. ${contactInfo.phoneHoursMessage} Vous pouvez également passer par le choix « BTS » sur la page Contact.\n\n` +
       'Précisez votre formation actuelle et l’environnement de travail que vous recherchez, par exemple un cabinet comptable ou le service financier d’une entreprise. Si vous avez déjà trouvé un employeur, préparez aussi un descriptif des tâches qu’il envisage de vous confier.',
   },
 ];

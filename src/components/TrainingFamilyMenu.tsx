@@ -1,7 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Fragment, useId } from 'react';
+import { isTrainingLinkVisible } from '@/lib/planning-visibility';
 import { announcedTrainingNavigation, coreTrainingNavigation, trainingNavigation, type TrainingMenuFamily } from '@/data/navigation';
 import { TrainingStatusBadge } from './TrainingStatusBadge';
 import styles from './TrainingFamilyMenu.module.css';
@@ -82,9 +84,14 @@ function AnnouncedFamily({ family, onNavigate }: FamilyProps) {
 
 export function TrainingFamilyMenu({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate: () => void }) {
   const id = useId();
+  const pathname = usePathname();
+  const families = (mobile ? trainingNavigation : coreTrainingNavigation).map(family => ({
+    ...family,
+    courses: family.courses.filter(course => isTrainingLinkVisible(pathname, course.href)),
+  }));
 
   if (mobile) return <div className={styles.mobileFamilies}>
-    {trainingNavigation.map(family => <details key={family.href} name={id}>
+    {families.map(family => <details key={family.href} name={id}>
       <summary className={styles.family}><FamilyCard family={family} /></summary>
       <div className={styles.mobileList}><CourseList family={family} onNavigate={onNavigate} /></div>
     </details>)}
@@ -93,7 +100,7 @@ export function TrainingFamilyMenu({ mobile = false, onNavigate }: { mobile?: bo
   return (
     <div role="group" aria-label="Familles de formations" className={styles.overview}>
       <div className={styles.primary}>
-        {coreTrainingNavigation.map(family => <PrimaryFamily key={family.href} family={family} onNavigate={onNavigate} />)}
+        {families.map(family => <PrimaryFamily key={family.href} family={family} onNavigate={onNavigate} />)}
       </div>
       {announcedTrainingNavigation.map(family => <AnnouncedFamily key={family.href} family={family} onNavigate={onNavigate} />)}
     </div>

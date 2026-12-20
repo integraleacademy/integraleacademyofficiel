@@ -4,7 +4,7 @@ import { importedSessionPrice, ssiapRegistrationHref, ssiapSessionFormula } from
 import { informationRequestHref } from '../src/lib/contact-request';
 import { SITE_ORIGIN } from '../src/lib/site-urls';
 import imageLoader from '../src/lib/static-image-loader';
-import { PARIS_ADDRESS, contactInfo } from '../src/data/locations';
+import { PARIS_ADDRESS, contactInfo, phoneSchedule } from '../src/data/locations';
 
 test('les formules et dates SSIAP suivent le candidat jusqu’au formulaire', () => {
   for (const [title, formula] of [['SSIAP 1 avec SST', 'ssiap-1-sst'], ['SSIAP 1 sans SST', 'ssiap-1']] as const) {
@@ -31,7 +31,14 @@ test('les images du site ont des variantes statiques et les médias dynamiques g
   assert.match(imageLoader({ src:'/images/logo.png',width:256 }), /^\/responsive-images\/[0-9a-f]{16}-256\.webp$/);
   assert.equal(imageLoader({src:'/api/photo/123', width:640}), '/api/photo/123');
   assert.equal(PARIS_ADDRESS,'34 rue Poissonnière, 75002 Paris');
-  assert.equal(contactInfo.hours,'Du lundi au vendredi de 9 h à 17 h');
+});
+
+test('les horaires affichés et ceux du contact téléphonique couvrent le lundi au samedi', () => {
+  assert.equal(contactInfo.hours, 'Du lundi au samedi de 08h00 à 20h00');
+  assert.equal(contactInfo.phoneHoursMessage, 'Le secrétariat téléphonique est ouvert du lundi au samedi de 08h00 à 20h00.');
+  assert.deepEqual(phoneSchedule.dayOfWeek, ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']);
+  assert.equal(phoneSchedule.opens, '08:00');
+  assert.equal(phoneSchedule.closes, '20:00');
 });
 
 test('le calendrier Excel conserve le bon tarif de la session avec SST', () => {

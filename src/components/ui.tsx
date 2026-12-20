@@ -1,6 +1,7 @@
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { HeaderContactAction } from './HeaderContactAction';
 import { FooterFundingLink } from './FooterFundingLink';
+import { FooterTrainingLinks } from './FooterTrainingLinks';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { CampusFormationTags } from './CampusFormationTags';
 import { PARIS_ADDRESS, PUGET_ADDRESS, PARIS_LANDMARK } from '@/data/locations';
@@ -224,7 +225,7 @@ function HeaderContactBar() {
         </svg>
         {contact.phone}
       </a>
-      <span className={headerStyles.hours}>{contact.hours}</span>
+      <span className={headerStyles.hours}>Secrétariat téléphonique · {contact.hours}</span>
       <div className={headerStyles.networks}>
         {contact.socialLinks.map(social => (
           <a key={social.href} href={social.href} data-network={social.label} target="_blank" rel="noopener noreferrer"
@@ -286,14 +287,15 @@ export function Footer(){
         <nav className={footerStyles.navigation} aria-label="Navigation du pied de page">
           {footerLinks.map(group=><div className={footerStyles.navGroup} key={group.title}>
             <h2 className={footerStyles.heading}>{group.title}</h2>
-            <ul>{group.links.map(([label,href])=><li key={href}>{group.title === 'Financements' ? <FooterFundingLink href={href}>{label}</FooterFundingLink> : <Link href={href}>{label}</Link>}</li>)}</ul>
+            {group.title === 'Formations' ? <FooterTrainingLinks links={group.links} /> :
+              <ul>{group.links.map(([label,href])=><li key={href}>{group.title === 'Financements' ? <FooterFundingLink href={href}>{label}</FooterFundingLink> : <Link href={href}>{label}</Link>}</li>)}</ul>}
           </div>)}
         </nav>
 
         <aside className={footerStyles.contact} aria-labelledby="footer-contact-title">
           <h2 id="footer-contact-title" className={footerStyles.heading}><TrainingActionLink href={INFORMATION_REQUEST_URL}>Parlons de votre projet</TrainingActionLink></h2>
           <a href="tel:0422470768" className={footerStyles.phone}>{contact.phone}</a>
-          <p className={footerStyles.hours}>Standard téléphonique · {contact.hours}</p>
+          <p className={footerStyles.hours}>{contact.phoneHoursMessage}</p>
           <TrainingActionLink href={INFORMATION_REQUEST_URL} className={footerStyles.contactLink}>Nous contacter <span aria-hidden="true">↗</span></TrainingActionLink>
         </aside>
       </div>

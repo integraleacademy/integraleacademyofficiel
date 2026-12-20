@@ -3,6 +3,7 @@ import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { courseBrochures } from '@/data/course-brochures';
 import styles from './CourseBrochure.module.css';
 import { BtsBrochureButton } from './BtsBrochureButton';
+import { BrochureCalendarLabel } from './BrochureCalendarLabel';
 import type { BtsCode } from '@/data/btsRhythms';
 
 const relatedCourses: Record<string, { href: string; label: string } | undefined> = {
@@ -45,6 +46,7 @@ export function CourseBrochureCard({ course, related, btsCode, requestHref = INF
         <div className={styles.art} aria-hidden="true">
           <div className={styles.book}>
             <Image src={brochure.cover} alt="" width={600} height={850} sizes="(max-width: 560px) 25vw, (max-width: 900px) 19vw, 190px" />
+            {['aps', 'a3p-apr', 'ssiap-1', 'ssiap-3'].includes(course) && <BrochureCalendarLabel />}
           </div>
         </div>
       </div>

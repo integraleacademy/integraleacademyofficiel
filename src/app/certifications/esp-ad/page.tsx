@@ -280,7 +280,7 @@ export default function EspAdProjectPage() {
         <FaqDirectoryLink embedded id="faq-projet" theme="blue" />
         <div id="contact">
           <TrainingReferenceContact schoolStyle title="Une question sur l’ESP-AD ?"
-            description={`${contactInfo.hours}, un conseiller formation Intégrale Academy répond à vos questions sur le parcours envisagé. Les inscriptions ne sont pas ouvertes sur cette fiche.`}
+            description={`${contactInfo.phoneHoursMessage} Vous pouvez demander à échanger avec un conseiller formation Intégrale Academy sur le parcours envisagé. Les inscriptions ne sont pas ouvertes sur cette fiche.`}
             adviser={{ person: 'cassandre', name: 'Cassandre MENARD', role: 'Responsable commerciale', phone: contactInfo.phone, phoneHref: contactInfo.phoneHref }}
             href={contactInfo.whatsappHref} appointmentLabel="Écrire sur WhatsApp ↗" appointmentNewTab
             topics={['Vérifier les prérequis', 'Comprendre le programme', 'Suivre le projet']} />

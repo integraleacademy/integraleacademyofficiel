@@ -2,14 +2,14 @@
 title: Coordonnées et liens utiles
 category: contact
 tags: contact, téléphone, adresse, horaires, liens
-updated: 2026-11-25
+updated: 2026-12-20
 ---
 
 Téléphone : 04 22 47 07 68.
 
 Email : contact par formulaire.
 
-Horaires : du lundi au vendredi de 9 h à 17 h.
+Le secrétariat téléphonique est ouvert du lundi au samedi de 08h00 à 20h00.
 
 École principale : Puget-sur-Argens / Côte d’Azur, 54 chemin du Carreou - ZI du Carreou, 83480 Puget-sur-Argens.
 
