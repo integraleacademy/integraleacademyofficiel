@@ -1,4 +1,4 @@
-import { locations, socialLinks } from '@/data/locations';
+import { locations, phoneSchedule, socialLinks } from '@/data/locations';
 import { SITE_ORIGIN } from '@/lib/site-urls';
 import { ORGANIZATION_ID, WEBSITE_ID, SITE_NAME, serializeJsonLd } from '@/lib/seo';
 import { seoPages } from '@/data/seo-pages';
@@ -14,7 +14,7 @@ export function OrganizationSeo() {
       sameAs: socialLinks.filter((link) => link.label === 'Facebook' || link.label === 'Instagram').map((link) => link.href),
       contactPoint: { '@type': 'ContactPoint', telephone: '+33422470768', contactType: 'Admissions et informations', availableLanguage: ['French'], hoursAvailable: {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '17:00',
+        ...phoneSchedule,
       } },
     },
     { '@type': 'WebSite', '@id': WEBSITE_ID, name: SITE_NAME, url: SITE_ORIGIN, inLanguage: 'fr-FR', publisher: { '@id': ORGANIZATION_ID } },

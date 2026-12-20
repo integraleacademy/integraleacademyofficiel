@@ -83,7 +83,7 @@ export const applicationQuestions = [
   },
   {
     q: 'À qui parler si j’hésite entre plusieurs parcours ?',
-    a: 'Appelez le standard au ' + contactInfo.phone + ' du lundi au vendredi de 9 h à 17 h. Pour un BTS ou une recherche d’entreprise, demandez Aurélie, responsable des BTS. Pour une formation professionnelle ou un financement, Cassandre, responsable commerciale, pourra vous orienter. Précisez le métier que vous aimeriez exercer.',
+    a: `Appelez le ${contactInfo.phone}. ${contactInfo.phoneHoursMessage} Pour un BTS ou une recherche d’entreprise, demandez Aurélie, responsable des BTS. Pour une formation professionnelle ou un financement, Cassandre, responsable commerciale, pourra vous orienter. Précisez le métier que vous aimeriez exercer.`,
     links: [{ href: '/contact#coordonnees', label: 'Téléphone, WhatsApp et e-mail' }],
   },
 ];

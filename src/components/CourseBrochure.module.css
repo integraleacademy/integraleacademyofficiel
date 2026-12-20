@@ -49,6 +49,7 @@
   box-shadow: 2px 1px #d3cbb9, 4px 2px #fffcf2, 6px 3px #b0aa9c, 8px 5px #f8f3e6, 13px 13px 22px #1c393e60;
 }
 .book img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.book svg { position: absolute; inset: 0; width: 100%; height: 100%; font-family: Arial, sans-serif; }
 .book::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 3px 0 3px #15202150; border-left: 2px solid #ffffff40; }
 @media (max-width: 660px) {
   .band { grid-template-columns: minmax(0, 1fr) 26%; }

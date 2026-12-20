@@ -26,7 +26,7 @@ export default async function FaqPage({ searchParams }: { searchParams: Promise<
         <div className={styles.bandActions}>
           <a className={styles.contactButton} href="/contact#demande">Contacter l’équipe <span aria-hidden="true">↗︎</span></a>
           <a className={styles.standard} href={contactInfo.phoneHref}>{contactInfo.phone}</a>
-          <span>{contactInfo.hours}</span>
+          <span>Secrétariat téléphonique<br />{contactInfo.hours}</span>
           <TrainingActionLink className={styles.callback} href={INFORMATION_REQUEST_URL}>Prendre un RDV téléphonique</TrainingActionLink>
         </div>
       </div>

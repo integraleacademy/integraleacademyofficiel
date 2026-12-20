@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { brochureSpreadHref, type PresentationDossier } from '@/data/presentation-dossiers';
 import identity from './BtsIdentity.module.css';
 import { PlanningIcon } from './PlanningIcon';
+import { BrochureCalendarLabel } from './BrochureCalendarLabel';
 import styles from './PresentationDossiers.module.css';
 
 function DossierCard({ dossier }: { dossier: PresentationDossier }) {
@@ -13,13 +14,7 @@ function DossierCard({ dossier }: { dossier: PresentationDossier }) {
     <div className={styles.coverWell}>
       <span className={styles.cover}>
         <Image src={image} alt="" width={560} height={795} loading="lazy" sizes="(max-width: 520px) 76px, 138px" />
-        {coverCalendar && <svg viewBox="0 0 540 766" aria-hidden="true">
-          <rect x="194" y="641" width="149" height="58" fill="#08162f" />
-          <text x="202" y="666" fontSize="21" fontWeight="bold" fill="#fff">
-            {coverCalendar.count ? coverCalendar.count + (coverCalendar.count === 1 ? ' session' : ' sessions') : 'Calendrier'}
-          </text>
-          <text x="202" y="689" fontSize="12" fill="#d6e4ef">{coverCalendar.count ? 'en ' + coverCalendar.years : 'en page 6'}</text>
-        </svg>}
+        {coverCalendar && <BrochureCalendarLabel calendar={coverCalendar} />}
       </span>
     </div>
     <div className={styles.cardCopy}>

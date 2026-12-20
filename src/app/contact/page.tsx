@@ -145,7 +145,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
               {heroAction && <TrainingActionLink href={heroAction.href} className={school.button}>{heroAction.label} <Arrow /></TrainingActionLink>}
               <a href={phoneHref} className={styles.heroPhone}>
                 <ContactIcon name="phone" />
-                <span><strong>{contact.phone}</strong><small>{contact.hours}</small></span>
+                <span><strong>{contact.phone}</strong><small>Secrétariat téléphonique<br />{contact.hours}</small></span>
               </a>
             </div>
             <a href="#demande" className={styles.heroTeam}>
@@ -167,7 +167,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         <div className={`${school.container} ${styles.channelGrid}`}>
           <a href={phoneHref} className={styles.channel}>
             <span className={styles.channelIcon}><ContactIcon name="phone" /></span>
-            <span className={styles.channelCopy}><span className={styles.channelLabel}>Appelez-nous</span><strong>{contact.phone}</strong><span>{contact.hours}</span></span>
+            <span className={styles.channelCopy}><span className={styles.channelLabel}>Secrétariat téléphonique</span><strong>{contact.phone}</strong><span>{contact.hours}</span></span>
             <Arrow diagonal />
           </a>
           <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className={styles.channel}>

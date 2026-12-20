@@ -176,8 +176,8 @@ export function ContactExperience({ initialInterest = 'undecided', actions, hour
             </TrainingActionLink>}
             {interest === 'bachelors' && !action?.courseName && <Link href={dmsApplicationUrl} className={school.textLink}>Admissions Bachelor DMS <Icon name="arrow" /></Link>}
             <div className={styles.directContact}>
-              <a href={contactInfo.phoneHref} aria-label={`Appeler le standard au ${contactInfo.phone}`}>
-                <Icon name="phone" /><span><small>Standard Intégrale Academy</small>{contactInfo.phone}</span><Icon name="diagonal" />
+              <a href={contactInfo.phoneHref} aria-label={`Appeler le secrétariat téléphonique au ${contactInfo.phone}`}>
+                <Icon name="phone" /><span><small>Secrétariat téléphonique</small>{contactInfo.phone}</span><Icon name="diagonal" />
               </a>
               {!isBts && <a href={schoolEmailHref} aria-label="Écrire à l’équipe par e-mail" className={styles.mailButton}><Icon name="mail" /></a>}
             </div>
