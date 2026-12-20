@@ -16,13 +16,21 @@ export const locations: Location[] = [
   },
 ];
 
+export const phoneSchedule = {
+  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+  opens: '08:00',
+  closes: '20:00',
+};
+const hours = `Du lundi au samedi de ${phoneSchedule.opens.replace(':', 'h')} à ${phoneSchedule.closes.replace(':', 'h')}`;
+
 export const contactInfo = {
   phone: '04 22 47 07 68',
   phoneHref: 'tel:+33422470768',
   email: 'Contact par formulaire',
   whatsapp: '07 44 30 45 27',
   whatsappHref: 'https://wa.me/33744304527',
-  hours: 'Du lundi au vendredi de 9 h à 17 h',
+  hours,
+  phoneHoursMessage: `Le secrétariat téléphonique est ouvert ${hours.toLowerCase()}.`,
 };
 
 export const socialLinks = [

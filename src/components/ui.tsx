@@ -225,7 +225,7 @@ function HeaderContactBar() {
         </svg>
         {contact.phone}
       </a>
-      <span className={headerStyles.hours}>{contact.hours}</span>
+      <span className={headerStyles.hours}>Secrétariat téléphonique · {contact.hours}</span>
       <div className={headerStyles.networks}>
         {contact.socialLinks.map(social => (
           <a key={social.href} href={social.href} data-network={social.label} target="_blank" rel="noopener noreferrer"
@@ -295,7 +295,7 @@ export function Footer(){
         <aside className={footerStyles.contact} aria-labelledby="footer-contact-title">
           <h2 id="footer-contact-title" className={footerStyles.heading}><TrainingActionLink href={INFORMATION_REQUEST_URL}>Parlons de votre projet</TrainingActionLink></h2>
           <a href="tel:0422470768" className={footerStyles.phone}>{contact.phone}</a>
-          <p className={footerStyles.hours}>Standard téléphonique · {contact.hours}</p>
+          <p className={footerStyles.hours}>{contact.phoneHoursMessage}</p>
           <TrainingActionLink href={INFORMATION_REQUEST_URL} className={footerStyles.contactLink}>Nous contacter <span aria-hidden="true">↗</span></TrainingActionLink>
         </aside>
       </div>
