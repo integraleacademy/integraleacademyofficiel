@@ -810,6 +810,21 @@
     padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
     backdrop-filter: blur(12px);
   }
+  .parcours-alternance .mobile-apply:has(.button + .button) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-inline: 10px;
+  }
+  .parcours-alternance .mobile-apply:has(.button + .button) .button {
+    padding-inline: 6px;
+    font-size: 14px;
+  }
+  .parcours-alternance .mobile-apply:has(.button + .button) .button:first-child {
+    background: #14283f;
+    color: #fff;
+    border-color: #14283f;
+  }
   .parcours-alternance .mobile-apply .button {
     display: flex;
     padding: 14px;

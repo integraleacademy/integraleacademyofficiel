@@ -61,3 +61,16 @@ test('Une seule demande, créneaux par conseillère, annulation et expiration',(
   assert.deepEqual(freeSlots(entries,'cassandre',[first]),[first]);
   addTicket(entries,r);prune(entries,4*3600000+1);assert.equal(entries.size,0);
 });
+
+import { track, counts } from '../src/lib/rdv/progress.ts';
+
+test('Un compteur par étape et par essai, sans données de contact',()=>{
+  const visits=new Map();
+  const id='22222222-2222-4222-8222-222222222222';
+  for(const step of ['project','info','slots','contact','slots','contact','calendar','cancelled'])track(visits,id,'sms',step,1);
+  track(visits,'bad','web','project',1);
+  const v=counts(visits,10);
+  assert.deepEqual([v.sms,v.opened,v.web,v.slots,v.contact,v.booked,v.cancelled],[1,1,0,1,1,1,1]);
+  assert.ok(!JSON.stringify(v).includes(id));
+  assert.equal(counts(visits,5*3600_000).opened,0);
+});

@@ -35,6 +35,11 @@ export function QualificationForm({ initial, dates, formula, unavailable }: Prop
   const areas = course === 'DESP_INIT' ? ['paris', 'cote_azur'] as const : ['cote_azur'] as const;
   const byCampus = dates.filter(row => row.course === course && row.campus === answers.centre);
   const options = byCampus.filter(row => !filter || !row.formula || filter === row.formula);
+  const rdvParams = new URLSearchParams();
+  if (course) rdvParams.set('formation', course);
+  if (session) rdvParams.set('session', session.id);
+  if (answers.centre) rdvParams.set('lieu', answers.centre.replace('_','-'));
+  const rdvLink = rdvParams.size ? '/rdv?' + rdvParams.toString() : '/rdv';
   const groupSteps = steps.filter(s => s.group === step.group);
   const position = groupSteps.indexOf(step);
   const visibleGroups = [...new Set(steps.map(item => item.group))];
@@ -148,6 +153,7 @@ export function QualificationForm({ initial, dates, formula, unavailable }: Prop
           <h1><span className={styles.sparkle} aria-hidden="true">✨</span> Parlez-nous de votre <span>projet de formation</span></h1>
           <p className={styles.lead}>Prenons 2 minutes pour faire connaissance <span aria-hidden="true">🤝</span></p>
           <p className={styles.purpose}>Toutes ces informations vont nous permettre d’assurer un meilleur traitement et un meilleur suivi de votre demande.</p>
+          {!complete && <a className={styles.link} href={rdvLink}>Vous préférez échanger par téléphone ? Choisir mon créneau →</a>}
         </div>
 
         <section ref={card} className={styles.card} aria-labelledby="question-title">
@@ -162,7 +168,8 @@ export function QualificationForm({ initial, dates, formula, unavailable }: Prop
             <div aria-hidden="true">✓</div>
             <h2 id="question-title" tabIndex={-1} ref={title}>Simulation terminée</h2>
             <p>Votre demande {course && courses[course][0]} a été vérifiée. Aucune fiche n’a été créée dans le CRM. Aucun message ni aucune conversion publicitaire n’ont été envoyés.</p>
-            <a className={styles.primary} href="/statistiques-formulaire">Consulter les statistiques →</a>
+            <a className={styles.primary} href={rdvLink}>Choisir mon RDV téléphonique →</a>
+            <a className={styles.link} href="/statistiques-formulaire">Consulter les statistiques du formulaire →</a>
             <a className={styles.link} href="/demande-informations-formations">Recommencer un essai</a>
           </div> : <div key={step.key} data-question={step.key}>
             <div className={styles.panel}>

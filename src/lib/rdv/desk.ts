@@ -1,6 +1,6 @@
 import type { Agent, summary } from './model';
 type Ticket = {
-  ref: string; created: number; agent: Agent; slot: string; emailKey: string; phoneKey: string;
+  ref: string; visit?: string; created: number; agent: Agent; slot: string; emailKey: string; phoneKey: string;
   source: 'web' | 'sms'; mode:'priority'|'calendar'|'callback'; data: ReturnType<typeof summary>;
 };
 export type Register = Map<string,Ticket>;

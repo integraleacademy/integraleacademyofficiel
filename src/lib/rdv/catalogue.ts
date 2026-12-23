@@ -62,8 +62,8 @@ export async function publishedDates():Promise<Session[]> {
   for(const s of rows){
     if (!s.id || !s.startDate || !s.training || ['HIDDEN','COMING_SOON'].includes(s.status)) continue;
     const slug=String(s.training.slug || '');
-    const key=slug==='ssiap'?'SSIAP':formationCode(slug) || (slug.includes('recyclage') || slug.includes('remise-a-niveau')?'RECYCLAGE':'');
-    const item=catalogue.find(c=>c.code===key || c.path===s.training?.pageUrl);
+    const key=slug==='ssiap1'?'SSIAP':slug==='apr'?'A3P':formationCode(slug) || (slug.includes('recyclage') || slug.includes('remise-a-niveau')?'RECYCLAGE':'');
+    const item=catalogue.find(c=>c.code===key || c.path===s.training?.pageUrl || c.code==='bts/'+slug.replace(/^bts-/,''));
     if(!item || ['DESP_VAE','DESP','ORIENTATION'].includes(item.code))continue;
     const start=parisDateKey(new Date(s.startDate));
     if(start<parisDateKey())continue;

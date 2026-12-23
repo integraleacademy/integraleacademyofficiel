@@ -50,8 +50,9 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
   const [byPass,setByPass]=useState(false);
   const anchor=useRef<HTMLDivElement>(null);
   const pending=useRef(false);
+  const visit=useRef('');
   const item=courses.find(c=>c.code===p.course);
-  const agent=item?.agent || (group==='BTS en alternance'?'aurelie':'cassandre');
+  const agent=item?.agent || courses.find(c=>c.group===group)?.agent || 'cassandre';
   const adviser=agents[agent];
   const options=item?optionsFor(item,p.place,dates):[];
   const session=item?resolveSession(item,p,dates):undefined;
@@ -74,6 +75,12 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
     }catch{setLoadError(true)}
   },[]);
   useEffect(()=>{setKnown(readRef());void load()},[load]);
+  const phase=step!=='project'?step:support?'support':info&&item?'info':p.place===other?'locations':'project';
+  useEffect(()=>{
+    if(phase==='success'||!window.crypto?.randomUUID)return;
+    visit.current ||= crypto.randomUUID();
+    void post({action:'track',visit:visit.current,source,step:phase}).catch(()=>{});
+  },[phase,source]);
   function go(to:Step) {
     setStep(to);setError('');setConsent(false);
     requestAnimationFrame(()=>{anchor.current?.focus({preventScroll:true});anchor.current?.scrollIntoView({block:'start'})});
@@ -88,6 +95,7 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
       place:c?.places.length===1&&c.places[0]===flexible?flexible:'',funding:'unknown'});
   }
   function start(){
+    visit.current='';
     setSlot('');setDay('');setP(initial);setMore(false);setByPass(false);setContact(anonymous);
     go('project');void load();
   }
@@ -104,7 +112,7 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
     if(!correctContact(name,email,phone)){setError('Vérifiez votre nom, votre e-mail et votre numéro de téléphone avec son indicatif.');return}
     pending.current=true;setBusy(true);setError('');
     try{
-      const answer=await post({action:'reserve',project:p,slot:callback?'':slot,source,consent,name:name.trim(),email:email.trim(),phone:cleanPhone(phone)});
+      const answer=await post({action:'reserve',visit:visit.current,project:p,slot:callback?'':slot,source,consent,name:name.trim(),email:email.trim(),phone:cleanPhone(phone)});
       if(answer.receipt){
         setReceipt(answer.receipt);keepRef(answer.receipt.ref);setKnown(answer.receipt.ref);go('success');
       }else if(answer.error==='busy'){
@@ -143,7 +151,7 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
   const label=step==='success'?'Confirmation':step==='contact'?'Coordonnées':step==='slots'?'Horaire':'Projet';
   return <section className={s.surface} aria-labelledby="titre-rdv">
     <div className={s.wrap}>
-      <div className={s.trial}><span><b>Site de test</b> · Aucun appel, SMS ou RDV réel</span><Link href="/rdv/standard">Tester le standard →</Link></div>
+      <div className={s.trial}><span><b>Site de test</b> · Aucun appel, SMS ou RDV réel</span><div className={s.links}><Link href="/rdv/suivi">Suivi des essais</Link><Link href="/rdv/standard">Tester le standard →</Link></div></div>
       <div className={s.layout}>
         <aside className={s.intro}>
           <div className={s.eyebrow}>RDV téléphonique</div>
@@ -247,9 +255,7 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
             <div className={s.hours} role="group" aria-label="Heure du RDV téléphonique">
               {slots.filter(v=>v.startsWith(activeDay)).map(v=><button key={v} type="button" aria-pressed={slot===v} onClick={()=>setSlot(v)}>{slotTime(v)}</button>)}
             </div>
-            {session&&slot&&slot.slice(0,10)>=session.start?
-              <div className={s.notice}>Ce créneau arrive après la date limite. Choisissez un horaire plus tôt ou modifiez votre session.</div>:
-              <button type="button" disabled={!slot} className={s.primary} onClick={()=>go('contact')}>Continuer {slot?'à '+slotTime(slot):''} →</button>}
+            <button type="button" disabled={!slot} className={s.primary} onClick={()=>go('contact')}>Continuer {slot?'à '+slotTime(slot):''} →</button>
             <button type="button" className={s.subtle} onClick={()=>go('project')}>← Modifier mon projet</button>
           </div>}
           {step==='contact'&&item&&<form className={s.form} onSubmit={send}>
@@ -263,7 +269,7 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
             <label className={s.agree}><input type="checkbox" checked={consent} required onChange={e=>setConsent(e.target.checked)}/>
               <span>Je valide cet essai avec des coordonnées fictives. Aucun SMS ni e-mail ne sera envoyé.</span></label>
             <button className={s.primary} disabled={busy} type="submit">{busy?'Validation…':callback?'Valider ma demande de rappel':'Confirmer mon RDV téléphonique'}</button>
-            <button type="button" className={s.subtle} disabled={busy} onClick={()=>go(showCalendar?'slots':'project')}>← Retour</button>
+            <button type="button" className={s.subtle} disabled={busy} onClick={()=>go(callback?'project':'slots')}>← Retour</button>
           </form>}
           {step==='success'&&receipt&&<div className={s.form}>
             <h2>{receipt.slot?'RDV d’essai confirmé':'Demande d’essai enregistrée'}</h2>
@@ -285,6 +291,7 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
             <details className={s.details}><summary>Aperçu du SMS</summary><p>{receipt.slot?'Intégrale Academy · '+receipt.data.conseillere+' vous appellera le '+describeSlot(receipt.slot)+' (heure de Paris) pour votre projet de formation.':'Intégrale Academy · Votre demande de rappel a été enregistrée. Nous vous contacterons pour faire le point sur votre projet.'}</p></details>
             <button type="button" className={s.secondary} disabled={busy} onClick={()=>manage('cancel')}>Annuler cet essai</button>
             <button type="button" className={s.subtle} disabled={busy} onClick={start}>Tester un autre parcours →</button>
+            <Link className={s.inline} href="/rdv/suivi">Suivre les essais de réservation →</Link>
           </div>}
           {error&&<p role="alert" className={s.notice}>{error}</p>}
         </div>

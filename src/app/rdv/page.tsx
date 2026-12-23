@@ -25,7 +25,8 @@ export default async function Page({searchParams}:{searchParams:Promise<Query>})
     place:selected?.place || (c?.places.includes(place)?place:c?.places.length===1 && c.places[0]===flexible?flexible:''),
     when:selected?.id||'',funding:'unknown'};
   const cur=c?.code||input;
-  const group=cur==='bts'?'BTS en alternance':cur==='INCENDIE'?'Sécurité privée et incendie':'';
+  const group=cur==='bts'?'BTS en alternance':cur==='INCENDIE'?'Sécurité privée et incendie':
+    ['bachelors','masteres','titres-professionnels'].includes(cur) ? catalogue.find(entry=>entry.path.startsWith('/'+cur+'/'))?.group||'' : '';
   return <CallJourney key={[cur,requested,initial.reason,place,get('source')].join('|')} initial={initial}
     source={get('source')==='sms'?'sms':'web'} courses={catalogue} dates={dates}
     group={group} missing={!!requested&&!selected}/>;

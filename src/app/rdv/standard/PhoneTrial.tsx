@@ -40,6 +40,7 @@ export function PhoneTrial(){
           <strong>Intégrale Academy</strong><p>Choisissez l’heure de votre RDV téléphonique gratuit avec une conseillère formation Intégrale Academy.</p>
           <Link className={s.inline} href="/rdv?source=sms">Choisir mon créneau →</Link>
         </div>}
+        <Link className={s.inline} href="/rdv/suivi">Voir les statistiques des essais →</Link>
         <Link className={s.subtle} href="/contact#coordonnees">Autre demande · coordonnées du secrétariat</Link>
       </div></div>
     </div>
