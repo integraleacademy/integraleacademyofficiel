@@ -18,7 +18,8 @@ export const vtcCourse = {
 
 export const vtcCpfEnrollmentHref = 'https://assistance-alw9.onrender.com/inscriptions';
 export const vtcFundingHref = '/financements?formation=vtc#simulateur';
-export const vtcAppointmentHref = 'https://calendly.com/integraleacademy/chauffeurvtc';
+export const vtcAppointmentHref = process.env.NEXT_PUBLIC_IA_TEST_BOOKING === 'yes'
+  ? '/rdv?formation=VTC' : 'https://calendly.com/integraleacademy/chauffeurvtc';
 
 export function vtcRegistrationHref(sessionId?: string | number | null) {
   if (!sessionId) return vtcAppointmentHref;

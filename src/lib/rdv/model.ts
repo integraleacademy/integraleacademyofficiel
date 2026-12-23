@@ -6,7 +6,7 @@ export type Course = {
 };
 export type Session = {
   id: string; code: string; place: string; start: string; label: string; price: string;
-  detail: string; full: boolean;
+  detail: string; full: boolean; formula?: string;
 };
 export type RequestData = {
   course: string; reason: string; place: string; when: string; funding: string; france: string;

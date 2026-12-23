@@ -81,7 +81,7 @@ export async function publishedDates():Promise<Session[]> {
         'Au centre du '+formatSessionNumericDate(s.inPersonStartDate)+' au '+formatSessionNumericDate(s.inPersonEndDate) : '',
       s.examDate?'Examen le '+formatSessionNumericDate(s.examDate):'',
     ].filter(Boolean).join(' · ');
-    const row={id:String(s.id),code:item.code,place,start,label,price:price(s.priceLabel,s.priceCents)||item.price||'',detail,full:computedSeats(s)===0};
+    const row={id:String(s.id),code:item.code,place,start,label,price:price(s.priceLabel,s.priceCents)||item.price||'',detail,formula,full:computedSeats(s)===0};
     result.push(row);
     if(item.code==='DESP_INIT')result.push({...row,code:'DESP',label:'Initial · '+label});
   }

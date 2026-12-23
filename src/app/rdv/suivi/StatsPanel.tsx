@@ -42,7 +42,7 @@ export function StatsPanel(){
             {Object.entries({
               'Formulaires ouverts':v.opened,'Depuis le site':v.web,'Depuis le SMS simulé':v.sms,
               'Dates et tarifs consultés':v.info,'Suivi d’un dossier':v.support,'Recherche d’un autre lieu':v.locations,
-              'Agenda ouvert':v.slots,'Étape des coordonnées':v.contact,'RDV confirmés avec horaire':v.booked,
+              'Formulaires validés avant RDV':v.contact,'Agenda ouvert':v.slots,'RDV confirmés avec horaire':v.booked,
               'Rappels prioritaires':v.priority,'Rappels sans créneau disponible':v.callback,'Essais annulés après confirmation':v.cancelled,
             }).map(([label,n])=><div key={label} style={{gridTemplateColumns:'minmax(0,1fr) auto'}}><dt>{label}</dt><dd>{n}</dd></div>)}
           </dl></div>

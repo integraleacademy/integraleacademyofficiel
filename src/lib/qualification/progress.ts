@@ -18,7 +18,7 @@ export function validEvent(value: unknown): value is VisitEvent {
     Number.isSafeInteger(event.seq) && event.seq > 0 && event.seq < 100000 &&
     (event.course === null || isCourse(event.course)) && isField(event.field) &&
     (event.state === 'view' || event.state === 'leave' ||
-      (event.state === 'finish' && event.field === 'accord_transmission' && event.course !== null));
+      (event.state === 'finish' && event.field === 'accord_transmission'));
 }
 
 export function prune(visits: Visits, now: number) {

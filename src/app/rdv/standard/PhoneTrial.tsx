@@ -4,7 +4,7 @@ import { useState,useEffect } from 'react';
 import { TeamPortrait } from '@/components/TeamPortrait';
 import s from '../rdv.module.css';
 
-const intro='Bienvenue chez Intégrale Academy. Vous avez une question sur une formation, son financement ou votre inscription ? Choisissez gratuitement le jour et l’heure de votre rendez-vous téléphonique. Pour recevoir le lien par SMS, tapez 1. Pour toute autre demande, restez en ligne.';
+const intro='Bienvenue chez Intégrale Academy. Vous avez une question sur une formation, son financement ou votre inscription ? Complétez notre formulaire pour choisir gratuitement le jour et l’heure de votre rendez-vous téléphonique. Pour recevoir le lien par SMS, tapez 1. Pour toute autre demande, restez en ligne.';
 export function PhoneTrial(){
   const [sms,setSms]=useState(false);
   const [audio,setAudio]=useState(false);
@@ -37,8 +37,8 @@ export function PhoneTrial(){
         {failed&&<div className={s.hint}>Lecture vocale indisponible sur cet appareil.</div>}
         <button type="button" className={s.primary} onClick={()=>{if(playing)listen();setSms(true)}}>Taper 1 · Recevoir le lien</button>
         {sms&&<div role="status" className={s.info}><small>SMS de démonstration · aucun envoi</small>
-          <strong>Intégrale Academy</strong><p>Choisissez l’heure de votre RDV téléphonique gratuit avec une conseillère formation Intégrale Academy.</p>
-          <Link className={s.inline} href="/rdv?source=sms">Choisir mon créneau →</Link>
+          <strong>Intégrale Academy</strong><p>Complétez le formulaire sur votre projet de formation, puis choisissez l’heure de votre RDV téléphonique gratuit.</p>
+          <Link className={s.inline} href="/rdv?source=sms">Compléter le formulaire →</Link>
         </div>}
         <Link className={s.inline} href="/rdv/suivi">Voir les statistiques des essais →</Link>
         <Link className={s.subtle} href="/contact#coordonnees">Autre demande · coordonnées du secrétariat</Link>

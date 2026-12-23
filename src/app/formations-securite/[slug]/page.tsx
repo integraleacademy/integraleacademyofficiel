@@ -1,3 +1,4 @@
+import { bookingTrial } from '@/lib/rdv/link';
 import { AdmissionTimeline } from '@/components/AdmissionTimeline';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { EnrollmentContact } from '@/components/EnrollmentContact';
@@ -230,7 +231,7 @@ function ApsEnrollmentShowcase(){
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">
           <a href="tel:0422470768" className={primaryCtaClass}>Appeler</a>
-          <a href="https://calendly.com/integraleacademy/aps" className={lightCtaClass}>Prendre un RDV téléphonique</a>
+          <a href={bookingTrial?'/rdv?formation=APS':'https://calendly.com/integraleacademy/aps'} className={lightCtaClass}>Prendre un RDV téléphonique</a>
         </div>
       </div>
       <div className="rounded-[2rem] bg-white/95 p-5 text-academy-ink shadow-[0_28px_90px_rgba(0,0,0,.28)] ring-1 ring-white/20 sm:p-6 md:p-7">
@@ -241,7 +242,7 @@ function ApsEnrollmentShowcase(){
             <p className="mt-4 flex-1 text-sm font-semibold leading-7 text-academy-muted">{item.text}</p>
             {item.step==='01'&&<div className="mt-6 flex flex-col gap-3">
               <a href="tel:0422470768" className={darkCtaClass}>Appeler</a>
-              <a href="https://calendly.com/integraleacademy/aps" className={primaryCtaClass}>Prendre un RDV téléphonique</a>
+              <a href={bookingTrial?'/rdv?formation=APS':'https://calendly.com/integraleacademy/aps'} className={primaryCtaClass}>Prendre un RDV téléphonique</a>
             </div>}
             {item.step==='03'&&<div className="mt-6 flex flex-col gap-3">
               <a href="https://lidentitenumerique.laposte.fr/" className={primaryCtaClass}>Créer mon Identité Numérique</a>
