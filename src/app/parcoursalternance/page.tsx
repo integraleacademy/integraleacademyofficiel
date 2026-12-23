@@ -1,3 +1,4 @@
+import { bookingTrial } from '@/lib/rdv/link';
 import { CourseMotto } from '@/components/FirstStep';
 import { AdmissionTimeline } from '@/components/AdmissionTimeline';
 import { CourseFilm } from '@/components/CourseFilm';
@@ -660,6 +661,7 @@ export default function ParcoursSecuriteAlternance() {
         </div>
       </section>
       <div className="mobile-apply" data-fixed-actions="course">
+        {bookingTrial && <a className="button" href="/rdv?formation=ALTERNANCE">Être rappelé</a>}
         <a className="button" href={applicationUrl}>
           Je candidate <ExternalArrow />
         </a>

@@ -1,5 +1,6 @@
 'use client';
 
+import { bookingTrial, bookingHref } from '@/lib/rdv/link';
 import { SessionCalendarLink } from '@/components/SessionCalendarLink';
 import { ADMISSIONS_URL } from '@/data/admissions';
 import { scheduledIntakes } from '@/data/intakes';
@@ -294,6 +295,7 @@ function SessionCard({
       <p>{session.location}{session.durationLabel && ` · ${session.durationLabel}`}</p>{session.publicNotes && <p>{session.publicNotes}</p>}
       {session.datePrecision === 'month' && <small>Le jour de rentrée sera précisé par l’école.</small>}
     </div><div className={styles.intakeActions}><IntakeAction session={session} />
+      {bookingTrial && session.scheduleKind === 'admissions' && <Link prefetch={false} href={bookingHref(planningFormationHref(session),session.id)}>RDV téléphonique</Link>}
       <Link href={planningFormationHref(session)}>Découvrir la formation</Link></div>
   </article>;
 
@@ -381,6 +383,7 @@ function SessionCard({
 
         <div className="flex flex-wrap gap-2 lg:flex-col">
           <SessionCalendarLink session={session} />
+          {bookingTrial && <Link prefetch={false} href={bookingHref(planningFormationHref(session),session.id)} className="inline-flex items-center justify-center rounded-full bg-academy-gold px-4 py-3 text-center text-sm font-bold text-academy-ink">Être rappelé gratuitement</Link>}
           <Link
             href={planningFormationHref(session)}
             className="planning-neutral-action inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-black transition hover:-translate-y-0.5"
@@ -739,7 +742,7 @@ export function PlanningClient({ initialSessions, initialLocation = 'all', reque
       {registrationSession ? <PlanningRegistration session={registrationSession} onClose={closeSessionDialog} /> : null}
 
       <div data-fixed-actions="planning" className="fixed inset-x-3 bottom-[calc(.75rem+env(safe-area-inset-bottom))] z-40 grid grid-cols-3 gap-2 rounded-[1.5rem] border border-white/70 bg-white/92 p-2 shadow-[0_18px_60px_rgba(17,17,17,.18)] backdrop-blur md:hidden">
-        <Link href="tel:0422470768" className="rounded-2xl bg-[#101a29] px-3 py-3 text-center text-xs font-black text-white">Appeler</Link>
+        <Link href={bookingTrial ? bookingHref(selectedSession ? planningFormationHref(selectedSession) : '',selectedSession?.id) : 'tel:0422470768'} className="rounded-2xl bg-[#101a29] px-3 py-3 text-center text-xs font-black text-white">{bookingTrial ? 'Être rappelé' : 'Appeler'}</Link>
         <Link href="/contact?motif=alerte-planning" className="rounded-2xl border border-academy-line bg-white px-3 py-3 text-center text-xs font-black text-academy-ink">Alerte</Link>
         <button type="button" onClick={() => selectedSession ? openRegistration(selectedSession) : showFormationDates('all')} className="planning-neutral-action rounded-2xl px-3 py-3 text-center text-xs font-black">{selectedSession ? 'Ma session' : 'Les dates'}</button>
       </div>

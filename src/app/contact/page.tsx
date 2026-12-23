@@ -1,3 +1,4 @@
+import { bookingTrial, bookingHref } from '@/lib/rdv/link';
 import { SITE_ORIGIN } from '@/lib/site-urls';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { CampusFormationTags } from '@/components/CampusFormationTags';
@@ -131,7 +132,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     'titres-professionnels': admissions,
     parcoursalternance: admissions,
   };
-  const heroAction = actions[initialInterest];
+  const heroAction = actions[initialInterest] || (bookingTrial ? {href: bookingHref('/' + (formation || initialInterest)), label:'Être rappelé gratuitement'} : undefined);
 
   return (
     <ContactMotion className={`${school.page} ${styles.page} ${navigation.scope}`}>

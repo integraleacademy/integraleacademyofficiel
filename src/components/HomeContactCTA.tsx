@@ -1,3 +1,4 @@
+import { bookingTrial } from '@/lib/rdv/link';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import Link from 'next/link';
 import { TeamPortrait } from '@/components/TeamPortrait';
@@ -57,7 +58,7 @@ export function HomeContactCTA() {
             <div className={styles.appointment}>
               <p>Un premier échange pour y voir clair.</p>
               <span>Choisissez votre créneau, nous prenons le temps de vous conseiller.</span>
-              <TrainingActionLink href={appointmentFormUrl} className={styles.primaryButton}>
+              <TrainingActionLink href={bookingTrial ? '/rdv' : appointmentFormUrl} className={styles.primaryButton}>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3v4m8-4v4M4 10h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /><path d="m9 15 2 2 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 <span>Prendre un RDV téléphonique</span>
                 <ArrowIcon />

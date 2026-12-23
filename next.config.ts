@@ -11,6 +11,10 @@ const legacyHost = [{
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  env: {
+    NEXT_PUBLIC_IA_TEST_BOOKING: process.env.RENDER_SERVICE_ID === 'srv-d9agfonavr4c73b46u1g'
+      || !!process.env.STAGING_PUBLIC_CONTENT_PARTS || process.env.NODE_ENV === 'development' ? 'yes' : 'no',
+  },
   images: { ...imageWidths, loader: 'custom', loaderFile: './src/lib/static-image-loader.ts' },
   async redirects() {
     return [

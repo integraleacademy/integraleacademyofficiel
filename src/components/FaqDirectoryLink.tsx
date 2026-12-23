@@ -12,6 +12,7 @@ type Props = { embedded?: boolean; compact?: boolean; id?: string; topicId?: Faq
 
 export function FaqDirectoryLink({ embedded = false, compact = false, id, topicId, theme = 'gold' }: Props) {
   const path = usePathname()?.replace(/\/+$/, '') || '/';
+  if (path === '/rdv' || path.startsWith('/rdv/')) return null;
   if ((!embedded && (isBtsCoursePath(path) || isUpcomingCoursePath(path) || path === '/centres' || path === '/club-partenaires')) || path === '/faq' || path === '/gestion' || path.startsWith('/admin')) return null;
   const topic = faqTopics.find(item => topicId ? item.id === topicId : item.path === path);
   if (!embedded && topic && topic.id !== 'bts') return null;

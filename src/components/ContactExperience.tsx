@@ -1,5 +1,6 @@
 'use client';
 
+import { bookingTrial, bookingHref } from '@/lib/rdv/link';
 import { dmsApplicationUrl } from '@/data/admissions';
 import { upcomingFamilies } from '@/data/upcoming-trainings';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
@@ -118,9 +119,9 @@ export function ContactExperience({ initialInterest = 'undecided', actions, hour
           </div>
           <div className={styles.adviserLinks} aria-label="Parler avec notre équipe">
             {visibleAdvisers.map(person => (
-              <a key={person.name} href={contactInfo.phoneHref} aria-label={`Parler avec ${person.name}, ${person.role}, via le standard`}>
+              <a key={person.name} href={bookingTrial ? bookingHref('/' + (interest === 'undecided' && person === advisers.bts ? 'bts' : interest)) : contactInfo.phoneHref} aria-label={bookingTrial ? `Prendre un RDV téléphonique avec ${person.name}` : `Parler avec ${person.name}, ${person.role}, via le standard`}>
                 <Avatar bts={person === advisers.bts} />
-                <span><strong>Parler avec {person.name}</strong><small>{person.role}</small></span>
+                <span><strong>{bookingTrial ? 'RDV avec' : 'Parler avec'} {person.name}</strong><small>{person.role}</small></span>
                 <Icon name="phone" />
               </a>
             ))}

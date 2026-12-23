@@ -1,5 +1,6 @@
 'use client';
 
+import { bookingTrial, bookingHref } from '@/lib/rdv/link';
 import { usePathname } from 'next/navigation';
 import { btsHighlights } from '@/data/bts-highlights';
 import { ADMISSIONS_LINK_LABEL, ADMISSIONS_URL, btsApplicationUrl } from '@/data/admissions';
@@ -18,6 +19,7 @@ export function HeaderContactAction({ placement, onClick }: { placement: 'menu' 
   const admissions = bts || announced || path === '/parcoursalternance';
 
   if (placement === 'menu') {
+    if (bookingTrial) return <TrainingActionLink href={bookingHref(path)} onClick={onClick} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-academy-gold px-4 font-bold text-academy-ink xl:hidden">RDV téléphonique</TrainingActionLink>;
     if (admissions) return null;
     return (
       <TrainingActionLink

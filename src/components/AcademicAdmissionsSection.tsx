@@ -1,3 +1,5 @@
+import { bookingTrial } from '@/lib/rdv/link';
+import { CallbackLink } from '@/components/CallbackLink';
 import { CourseMotto } from '@/components/FirstStep';
 import type { ReactNode } from 'react';
 import { homeEditorialArtwork } from '@/data/siteIllustrations';
@@ -32,7 +34,7 @@ export function AcademicAdmissionMobileActions({ phone, adviserLabel, applicatio
   phone: string; adviserLabel: string; applicationUrl: string; actionLabel?: string;
 }) {
   return <div data-fixed-actions="course" className={styles.mobileActions}>
-    <a href={phone} aria-label={adviserLabel}>Appeler Aurélie</a>
+    {bookingTrial ? <CallbackLink>RDV avec Aurélie</CallbackLink> : <a href={phone} aria-label={adviserLabel}>Appeler Aurélie</a>}
     <Apply href={applicationUrl}>{actionLabel}</Apply>
   </div>;
 }

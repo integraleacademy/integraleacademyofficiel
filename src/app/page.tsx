@@ -1,3 +1,4 @@
+import { bookingTrial } from '@/lib/rdv/link';
 import { CompactGoogleRating } from '@/components/GoogleRatingBadge';
 import { createPageMetadata } from '@/lib/seo';
 import Link from 'next/link';
@@ -58,6 +59,10 @@ export default async function Home() {
                 <CompactGoogleRating href="#avis-google" />
               </div>
               <p data-home-hero-item><strong>Faites le premier pas vers votre futur métier !</strong> Découvrez nos formations en sécurité, VTC et BTS en alternance. Selon le parcours, formez-vous à Puget-sur-Argens, à Paris ou à distance.</p>
+              {bookingTrial && <div className={heroStyles.callback} data-home-hero-item>
+                <Link href="/rdv" prefetch={false}>Être rappelé gratuitement <span aria-hidden="true">→</span></Link>
+                <span>15 min · Sans engagement</span>
+              </div>}
               <HomeHeroFamilyLinks />
               <div className={heroStyles.heroProofs} data-home-hero-item aria-label="Points forts d’Intégrale Academy">
                 <span>Formations réglementées</span>

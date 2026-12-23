@@ -1,3 +1,5 @@
+import { bookingTrial } from '@/lib/rdv/link';
+import { CallbackLink } from '@/components/CallbackLink';
 import { FirstStep } from '@/components/FirstStep';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import { TrainingSchoolWelcome } from './TrainingCampusVisit';
@@ -74,7 +76,7 @@ export function TrainingReferenceHero({ id, badge, heading, accent, title, tagli
           <h1 id={`${id}-title`}>{heading}<br /><em>{accent}</em></h1>
           <p className={reference.heroTagline}>{tagline}</p>
           <div className={`${reference.heroDescription} ${styles.description}`}>{description}</div>
-          <div className={reference.actions} data-course-actions><TrainingReferenceAction href={primaryAction.href} newTab={primaryAction.newTab}>{primaryAction.label}</TrainingReferenceAction><TrainingReferenceAction href={secondaryAction.href} newTab={secondaryAction.newTab} outline>{secondaryAction.label}</TrainingReferenceAction>{additionalAction}</div>
+          <div className={reference.actions} data-course-actions><TrainingReferenceAction href={primaryAction.href} newTab={primaryAction.newTab}>{primaryAction.label}</TrainingReferenceAction>{bookingTrial && /^(tel:|https:\/\/calendly\.com\/|\/demande-informations-formations)/.test(secondaryAction.href) ? <CallbackLink className={`${styles.action} ${styles.outline}`}>Être rappelé gratuitement</CallbackLink> : <TrainingReferenceAction href={secondaryAction.href} newTab={secondaryAction.newTab} outline>{secondaryAction.label}</TrainingReferenceAction>}{additionalAction}</div>
           {highlights.length > 0 && <div className={reference.heroHighlights}>{highlights.map(item => <span key={item}>✓ {item}</span>)}</div>}
         </div>
         <figure className={reference.heroArtwork}>
@@ -193,7 +195,9 @@ export function TrainingReferenceContact({
     <h3>{adviser.name}</h3>
     <p className={schoolStyle ? editorial.adviserRole : undefined}>{adviser.role} — Intégrale Academy</p>
   </>;
-  const appointment = <TrainingReferenceAction href={href} newTab={appointmentNewTab}>{appointmentLabel}</TrainingReferenceAction>;
+  const appointment = bookingTrial && /rdv|rendez-vous/i.test(appointmentLabel)
+    ? <CallbackLink className={`${styles.action} ${styles.primary}`}>Prendre un RDV téléphonique →</CallbackLink>
+    : <TrainingReferenceAction href={href} newTab={appointmentNewTab}>{appointmentLabel}</TrainingReferenceAction>;
   const reassurance = <small>Échange gratuit et sans engagement</small>;
 
   if (schoolStyle) return (
@@ -223,5 +227,5 @@ export function TrainingReferenceContact({
 export function TrainingReferenceMobileBar({
   href = '#dates-tarifs', label = 'Voir les dates & tarifs', phoneHref = defaultAdviser.phoneHref, phoneLabel = 'Appeler', contactAction = { href: phoneHref, label: phoneLabel },
 }: { href?: string; label?: string; phoneHref?: string; phoneLabel?: string; contactAction?: Pick<Action, 'href' | 'label'> }) {
-  return <div data-fixed-actions="course" className={styles.mobileBar}><a href={contactAction.href} className={styles.action}>{contactAction.label}</a><TrainingReferenceAction href={href}>{label}</TrainingReferenceAction></div>;
+  return <div data-fixed-actions="course" className={styles.mobileBar}>{bookingTrial && /^(tel:|https:\/\/calendly\.com\/|\/demande-informations-formations)/.test(contactAction.href) ? <CallbackLink className={styles.action}>Être rappelé</CallbackLink> : <a href={contactAction.href} className={styles.action}>{contactAction.label}</a>}<TrainingReferenceAction href={href}>{label}</TrainingReferenceAction></div>;
 }

@@ -1,3 +1,5 @@
+import { bookingTrial } from '@/lib/rdv/link';
+import { CallbackLink } from '@/components/CallbackLink';
 import { ViewportVideo } from './ViewportVideo';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -58,6 +60,7 @@ export function DespChoiceReferencePage() {
             <p className={styles.eyebrow}>Dirigeant d’entreprise de sécurité privée (DESP)</p>
             <h1 id="choix-desp-title">Formation initiale <em>ou VAE&nbsp;?</em></h1>
             <p className={styles.intro}>La formation initiale et la validation des acquis de l’expérience (VAE) visent le même titre. Quel parcours correspond à votre situation&nbsp;?</p>
+            {bookingTrial && <CallbackLink className={styles.videoLink}>Choisir mon parcours avec une conseillère →</CallbackLink>}
             <a className={styles.videoLink} href="#presentation-video"><span aria-hidden="true">▶</span> Comprendre la différence en vidéo <small>1 min 03</small></a>
           </header>
           <div className={styles.choices}>

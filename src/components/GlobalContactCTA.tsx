@@ -1,5 +1,6 @@
 'use client';
 
+import { bookingTrial, bookingHref } from '@/lib/rdv/link';
 import { isBtsCoursePath } from '@/lib/bts-paths';
 
 import { isUpcomingCoursePath } from '@/data/upcoming-trainings';
@@ -13,7 +14,7 @@ import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from
 import { appointmentFormUrl } from '@/components/ui';
 import styles from './GlobalContactCTA.module.css';
 
-const hiddenPathPrefixes = ['/admin', '/login', '/connexion', '/espace', '/mon-compte', '/dashboard'];
+const hiddenPathPrefixes = ['/rdv', ...(bookingTrial ? ['/demande-informations'] : []), '/admin', '/login', '/connexion', '/espace', '/mon-compte', '/dashboard'];
 
 function CalendarIcon() {
   return <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true"><path d="M7 3v3M17 3v3M4.5 9.2h15M6.5 5h11A2.5 2.5 0 0 1 20 7.5v10A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-10A2.5 2.5 0 0 1 6.5 5Z" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="3"/></svg>;
@@ -46,7 +47,7 @@ export function GlobalContactCTA() {
     : 'Responsable commerciale — Intégrale Academy';
   const directPhoneHref = isBts ? 'tel:+33487830615' : 'tel:+33422470768';
   const directPhoneLabel = isBts ? '04 87 83 06 15' : '04 22 47 07 68';
-  const primaryContactHref = isBts ? 'mailto:aurelie@integraleacademy.com?subject=Question%20sur%20un%20BTS' : appointmentFormUrl;
+  const primaryContactHref = bookingTrial ? bookingHref(pathname || '/') : isBts ? 'mailto:aurelie@integraleacademy.com?subject=Question%20sur%20un%20BTS' : appointmentFormUrl;
   const shellRef = useRef<HTMLDivElement | null>(null);
   const frameRef = useRef<number | null>(null);
   const [visiblePathname, setVisiblePathname] = useState<string | null>(null);
@@ -150,9 +151,9 @@ export function GlobalContactCTA() {
 
                 <div className={`${styles.revealItem} mt-6 grid gap-3 xl:grid-cols-[1.18fr_.82fr]`} style={{ '--delay': '480ms' } as CSSProperties}>
                   <TrainingActionLink href={primaryContactHref} className={`${styles.primaryButton} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-gold`}>
-                    {isBts ? <EmailIcon /> : <CalendarIcon />}
-                    <span className={styles.longLabel}>{isBts ? 'Écrire à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS' : 'Réserver un RDV téléphonique'}</span>
-                    <span className={styles.shortLabel}>{isBts ? 'Écrire à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS' : 'Réserver un RDV téléphonique'}</span>
+                    {isBts && !bookingTrial ? <EmailIcon /> : <CalendarIcon />}
+                    <span className={styles.longLabel}>{isBts && !bookingTrial ? 'Écrire à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS' : 'Réserver un RDV téléphonique'}</span>
+                    <span className={styles.shortLabel}>{isBts && !bookingTrial ? 'Écrire à Aurélie BAYARD-CHAUSSEZ, Responsable des BTS' : 'Réserver un RDV téléphonique'}</span>
                     <span className={styles.arrow} aria-hidden="true">→</span>
                   </TrainingActionLink>
                   <a href={directPhoneHref} className={`${styles.secondaryButton} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-academy-gold`}>
