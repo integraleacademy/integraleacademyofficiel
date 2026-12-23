@@ -19,6 +19,8 @@ export function track(visits:Visits,id:string,source:Source,step:Step,now:number
     visit={since:now,source,seen:new Set<Step>(['project'])};
     visits.set(id,visit);
   }
+  if(step==='calendar')visit.seen.add('slots');
+  if(step==='calendar'||step==='callback'||step==='priority')visit.seen.add('contact');
   visit.seen.add(step);
 }
 export function counts(visits:Visits,now:number){

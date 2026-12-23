@@ -79,4 +79,7 @@ test('Un compteur par étape et par essai, sans données de contact',()=>{
   assert.deepEqual([v.sms,v.opened,v.web,v.slots,v.contact,v.booked,v.cancelled],[1,1,0,1,1,1,1]);
   assert.ok(!JSON.stringify(v).includes(id));
   assert.equal(counts(visits,5*3600_000).opened,0);
+  track(visits,id,'sms','calendar',5*3600_001);
+  const completed=counts(visits,5*3600_002);
+  assert.deepEqual([completed.sms,completed.slots,completed.contact,completed.booked],[1,1,1,1]);
 });

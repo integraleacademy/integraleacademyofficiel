@@ -36,7 +36,7 @@ export function StatsPanel(){
         {v&&<>
           <div className={s.info}>
             <strong className="text-3xl">{rate}</strong>
-            <p>{v.slots? v.booked+' RDV confirmés sur '+v.slots+' essais ayant ouvert l’agenda.':'Aucun agenda ouvert pour le moment.'}</p>
+            <p>{v.slots? v.booked+' RDV confirmé'+(v.booked>1?'s':'')+' sur '+v.slots+' essai'+(v.slots>1?'s':'')+' avec ouverture de l’agenda.':'Aucun agenda ouvert pour le moment.'}</p>
           </div>
           <div className={s.details}><dl>
             {Object.entries({

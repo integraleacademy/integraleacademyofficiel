@@ -51,6 +51,7 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
   const anchor=useRef<HTMLDivElement>(null);
   const pending=useRef(false);
   const visit=useRef('');
+  const [awaitingRestart,setAwaitingRestart]=useState(false);
   const item=courses.find(c=>c.code===p.course);
   const agent=item?.agent || courses.find(c=>c.group===group)?.agent || 'cassandre';
   const adviser=agents[agent];
@@ -77,15 +78,16 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
   useEffect(()=>{setKnown(readRef());void load()},[load]);
   const phase=step!=='project'?step:support?'support':info&&item?'info':p.place===other?'locations':'project';
   useEffect(()=>{
-    if(phase==='success'||!window.crypto?.randomUUID)return;
+    if(phase==='success'||awaitingRestart||!window.crypto?.randomUUID)return;
     visit.current ||= crypto.randomUUID();
     void post({action:'track',visit:visit.current,source,step:phase}).catch(()=>{});
-  },[phase,source]);
+  },[phase,source,awaitingRestart]);
   function go(to:Step) {
     setStep(to);setError('');setConsent(false);
     requestAnimationFrame(()=>{anchor.current?.focus({preventScroll:true});anchor.current?.scrollIntoView({block:'start'})});
   }
   function change(part:Partial<RequestData>){
+    setAwaitingRestart(false);
     setError('');setMore(false);setByPass(false);setDay('');setSlot('');
     setP(prev=>({...prev,...part}));
   }
@@ -95,6 +97,7 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
       place:c?.places.length===1&&c.places[0]===flexible?flexible:'',funding:'unknown'});
   }
   function start(){
+    setAwaitingRestart(false);
     visit.current='';
     setSlot('');setDay('');setP(initial);setMore(false);setByPass(false);setContact(anonymous);
     go('project');void load();
@@ -102,6 +105,7 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
   function projectNext(e:FormEvent){
     e.preventDefault();
     if(support||info||!item||!agendas||p.place===other)return;
+    setAwaitingRestart(false);
     if(route==='later'&&!byPass){setByPass(true);return}
     go(callback?'contact':'slots');
   }
@@ -136,6 +140,8 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
         setReceipt(result.receipt);go('success');
       }else if(result.error==='expired'||result.cancelled){
         keepRef('');setKnown('');setReceipt(undefined);start();
+        // Returning automatically after a cancellation is not a new visitor from the SMS.
+        setAwaitingRestart(true);
         setError(result.cancelled?'Essai annulé. Le créneau est à nouveau libre.':'Cet essai a expiré.');
       }else setError('Cet essai est momentanément inaccessible.');
     }catch{setError('Connexion interrompue. Réessayez.')}
@@ -156,7 +162,7 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
         <aside className={s.intro}>
           <div className={s.eyebrow}>RDV téléphonique</div>
           <h1 id="titre-rdv">Être rappelé <em>gratuitement</em></h1>
-          <p>Choisissez votre horaire. Votre conseillère formation Intégrale Academy vous appelle directement.</p>
+          <p>{agendas&&urgent&&step!=='success'?'Votre session approche. Demandez un rappel prioritaire à votre conseillère formation Intégrale Academy.':'Choisissez votre horaire. Votre conseillère formation Intégrale Academy vous appelle directement.'}</p>
           <div className={s.person}>
             <TeamPortrait person={showAdviser} size={80} alt="" />
             <div><strong>{agents[showAdviser]}</strong><span>{showAdviser==='aurelie'?'Admissions et alternance':'Formations professionnelles'}</span></div>
@@ -165,7 +171,7 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
         </aside>
         <div className={s.card} ref={anchor} tabIndex={-1}>
           <div className={s.track} aria-label={'Étape en cours · '+label}>
-            {['Projet',...(callback&&agendas&&step!=='project'||step==='success'&&receipt&&!receipt.slot?[]:['Horaire']),'Coordonnées'].map((v,i)=>
+            {['Projet',...((step==='success'?receipt?.slot:!agendas||!callback)?['Horaire']:[]),'Coordonnées'].map((v,i)=>
               <span key={v} aria-current={label===v?'step':undefined} data-done={step==='success'||step==='contact'&&v!=='Coordonnées'||step==='slots'&&v==='Projet'}><i>{i+1}</i>{v}</span>)}
           </div>
           {known&&step!=='success'&&<button type="button" className={s.inline} disabled={busy} onClick={()=>manage('view')}>Retrouver mon dernier essai →</button>}
