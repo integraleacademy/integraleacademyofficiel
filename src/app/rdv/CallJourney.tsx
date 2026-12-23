@@ -26,7 +26,7 @@ function Dates({item,dates}:{item:Course;dates:Session[]}){
   return <div className={s.info}>
     <h3>Dates et tarifs</h3>
     {item.note && <p>{item.note}</p>}
-    {dates.length>0?<ul className={s.dates}>{dates.slice(0,5).map(d=><li key={d.id}>
+    {dates.length>0?<ul className={s.dates}>{dates.slice(0,8).map(d=><li key={d.id}>
       <div><strong>{d.label}</strong><small>{[d.place!==flexible?d.place:'',d.detail,d.full?'Complet':''].filter(Boolean).join(' · ')}</small></div>
       <b>{d.price || 'Tarif sur demande'}</b>
     </li>)}</ul>:<p>{item.code==='DESP_VAE'?'Calendrier individuel':item.agent==='aurelie'?'Rentrée à préciser':'Dates sur demande'} · {item.price||'Tarif à confirmer'}</p>}
@@ -193,11 +193,19 @@ export function CallJourney({courses,dates,initial,source,missing,group}:Props) 
               <div className={s.links}><Link href="/contact#coordonnees">Coordonnées du secrétariat →</Link></div>
             </div>}
             {info&&item&&<>
-              <Dates item={item} dates={dates.filter(d=>d.code===item.code)}/>
+              {item.places.includes(areas.paris)&&item.places.includes(areas.puget)&&<label>Dans quel centre ?
+                <select value={item.places.includes(p.place)?p.place:''} onChange={e=>change({place:e.target.value,when:''})}>
+                  <option value="">Tous les centres</option>
+                  {item.places.map(place=><option key={place}>{place}</option>)}
+                </select>
+              </label>}
+              {p.place===areas.paris&&p.course.startsWith('DESP')&&<p className={s.campus}>Centre de Paris · 34 rue Poissonnière, 75002 Paris</p>}
+              <Dates item={item} dates={options}/>
               <button type="button" className={s.secondary} onClick={()=>change({reason:'advice'})}>J’ai aussi une question</button>
             </>}
             {item&&!advisoryOnly&&<>
               {item.note&&<p className={s.hint}>{item.note}</p>}
+              {p.place===areas.paris&&p.course.startsWith('DESP')&&<p className={s.campus}>Centre de Paris · 34 rue Poissonnière, 75002 Paris</p>}
               <div className={s.pair}>
                 {!(item.places.length===1&&item.places[0]===flexible)&&<label>Où vous former ?
                   <select value={p.place} required onChange={e=>change({place:e.target.value,when:''})}>

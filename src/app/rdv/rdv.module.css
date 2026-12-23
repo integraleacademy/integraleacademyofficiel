@@ -67,6 +67,9 @@
 .details dt{color:var(--muted)}
 .details dd{font-weight:650}
 .details p{margin-block:10px}
+.campus{font-size:14px;line-height:1.55;border-left:3px solid #d59d37;padding:4px 0 4px 12px;color:#213e5e;font-weight:700}
+.form select{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trial .links{margin:0}
 @media(max-width:900px){
  .wrap{width:min(620px,93%)}
  .layout{grid-template-columns:minmax(0,1fr);gap:18px}

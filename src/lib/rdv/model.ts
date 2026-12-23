@@ -32,6 +32,14 @@ export const france: Record<string, string> = {
 export const other = 'Une autre ville';
 export const flexible = 'À définir ensemble';
 export const areas = { paris: 'Paris 2ᵉ', puget: 'Puget-sur-Argens', remote: 'À distance', video: 'Visioconférence', coast: 'Côte d’Azur' };
+// The programme code selects the course. Its public URL may instead point to a comparison page.
+export function courseForPlanning(courses: Course[], code: string, pageUrl: string, slug: string) {
+  const match=courses.find(c=>c.code===code);
+  if(match)return match;
+  const byPage=courses.find(c=>c.path===pageUrl);
+  if(byPage?.code==='DESP')return courses.find(c=>c.code==='DESP_INIT');
+  return byPage || courses.find(c=>c.code==='bts/'+slug.replace(/^bts-/,''));
+}
 export function optionsFor(item: Course, place: string, sessions: Session[]) {
   return sessions.filter(s => s.code === item.code && (place === flexible || place === other || !place ||
     s.place === flexible || s.place === place || (place === areas.video && item.group === 'BTS en alternance')));

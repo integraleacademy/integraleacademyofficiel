@@ -10,7 +10,7 @@ import { loadPlanningSessions } from '@/lib/planning-sessions';
 import { computedSeats, formatSessionNumericDate, formatSessionPeriod, parisDateKey } from '@/lib/public-sessions';
 import { sessionMatchesLocation } from '@/lib/session-location-filter';
 import { ssiapSessionFormula } from '@/lib/ssiap-registration';
-import { areas, flexible, type Course, type Session } from './model';
+import { areas, courseForPlanning, flexible, type Course, type Session } from './model';
 
 const security = 'Sécurité privée et incendie';
 const hybrid = '5 semaines à distance, puis 2 semaines au centre de formation à Paris 2ᵉ ou à Puget-sur-Argens.';
@@ -63,7 +63,7 @@ export async function publishedDates():Promise<Session[]> {
     if (!s.id || !s.startDate || !s.training || ['HIDDEN','COMING_SOON'].includes(s.status)) continue;
     const slug=String(s.training.slug || '');
     const key=slug==='ssiap1'?'SSIAP':slug==='apr'?'A3P':formationCode(slug) || (slug.includes('recyclage') || slug.includes('remise-a-niveau')?'RECYCLAGE':'');
-    const item=catalogue.find(c=>c.code===key || c.path===s.training?.pageUrl || c.code==='bts/'+slug.replace(/^bts-/,''));
+    const item=courseForPlanning(catalogue,key,String(s.training.pageUrl||''),slug);
     if(!item || ['DESP_VAE','DESP','ORIENTATION'].includes(item.code))continue;
     const start=parisDateKey(new Date(s.startDate));
     if(start<parisDateKey())continue;
@@ -76,7 +76,11 @@ export async function publishedDates():Promise<Session[]> {
     const period=month?new Date(s.startDate).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'Europe/Paris'}):
       vtc?'Théorie le '+formatSessionNumericDate(s.endDate):s.endDate?formatSessionPeriod(s.startDate,s.endDate):'Le '+formatSessionNumericDate(s.startDate);
     const label=period+(formula ? (formula==='ssiap-1-sst'?' · avec SST':' · sans SST'):'');
-    const detail=vtc?'Inscription avant le '+formatSessionNumericDate(s.startDate):s.examDate?'Examen le '+formatSessionNumericDate(s.examDate):'';
+    const detail=vtc?'Inscription avant le '+formatSessionNumericDate(s.startDate):[
+      item.code==='DESP_INIT' && s.inPersonStartDate && s.inPersonEndDate ?
+        'Au centre du '+formatSessionNumericDate(s.inPersonStartDate)+' au '+formatSessionNumericDate(s.inPersonEndDate) : '',
+      s.examDate?'Examen le '+formatSessionNumericDate(s.examDate):'',
+    ].filter(Boolean).join(' · ');
     const row={id:String(s.id),code:item.code,place,start,label,price:price(s.priceLabel,s.priceCents)||item.price||'',detail,full:computedSeats(s)===0};
     result.push(row);
     if(item.code==='DESP_INIT')result.push({...row,code:'DESP',label:'Initial · '+label});

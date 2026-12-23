@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { areas, other, optionsFor, questionsComplete, resolveSession, routeFor, summary, correctContact, cleanPhone } from '../src/lib/rdv/model.ts';
+import { areas, other, courseForPlanning, optionsFor, questionsComplete, resolveSession, routeFor, summary, correctContact, cleanPhone } from '../src/lib/rdv/model.ts';
 import { addTicket, freeSlots, publicReceipt, prune } from '../src/lib/rdv/desk.ts';
 import { slotsAfter } from '../src/lib/rdv/timetable.ts';
 
@@ -10,6 +10,12 @@ const paris={id:'P1',code:course.code,start:'2027-01-04',place:areas.paris,label
 const calendar=[{...paris,id:'V',place:areas.puget},{...paris,id:'FULL',full:true},paris,{...paris,id:'P2',start:'2027-03-08'}];
 const first=slotsAfter('cassandre','2026-12-23')[0];
 
+test('La fiche DESP / DSSP du planning pointe sur la comparaison sans masquer les sessions initiales',()=>{
+  const courses=[{code:'DESP',path:'/despvaeouinitial'},{code:'DESP_INIT',path:'/dirigeant'},{code:'DESP_VAE',path:'/vaedirigeant'}];
+  assert.equal(courseForPlanning(courses,'DESP_INIT','/despvaeouinitial','desp-dssp').code,'DESP_INIT');
+  assert.equal(courseForPlanning(courses,'','/despvaeouinitial','desp').code,'DESP_INIT');
+  assert.equal(courseForPlanning(courses,'DESP_VAE','/despvaeouinitial','desp-vae').code,'DESP_VAE');
+});
 test('Initial à Paris, aucune confusion avec le Var ou la VAE',()=>{
   assert.equal(questionsComplete(course,project,calendar),true);
   assert.deepEqual(optionsFor(course,areas.paris,calendar).map(d=>d.id),['FULL','P1','P2']);
