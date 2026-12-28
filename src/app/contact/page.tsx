@@ -121,12 +121,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const initialInterest = contactInterest(formation, requestHref);
   const admissions = { href: ADMISSIONS_URL, label: 'Accéder aux admissions' };
   const selectedCourse = upcomingCoursePages.find(({ course }) => course.anchorId === formation);
-  const studyName = selectedCourse && ['bachelors', 'masteres'].includes(selectedCourse.family.id)
+  const studyName = formation === 'bachelor-eirc' ? 'Projet EIRC' : selectedCourse && ['bachelors', 'masteres'].includes(selectedCourse.family.id)
     ? `${selectedCourse.family.singular} ${upcomingCourseName(selectedCourse.family, selectedCourse.course)}` : undefined;
-  const studyEnquiry = studyName ? { courseName: studyName, href: titleAdmissionsEmail(`Modalités de candidature – ${studyName}`), label: 'Écrire aux admissions' } : undefined;
+  const studyEnquiry = formation === 'bachelor-eirc'
+    ? { courseName: 'Projet EIRC', href: titleAdmissionsEmail('Renseignements sur le projet EIRC'), label: 'Se renseigner sur le projet EIRC' }
+    : studyName ? { courseName: studyName, href: titleAdmissionsEmail(`Modalités de candidature – ${studyName}`), label: 'Écrire aux admissions' } : undefined;
   const actions: ContactActions = {
     bts: admissions,
-    bachelors: formation === 'bachelor-dms' ? { href: dmsApplicationUrl, label: 'Accéder aux admissions du Bachelor DMS', courseName: 'Bachelor DMS' } : (initialInterest === 'bachelors' && studyEnquiry) || { href: `mailto:${email}?subject=Informations%20sur%20les%20bachelors`, label: 'Écrire au sujet des bachelors' },
+    bachelors: formation === 'bachelor-dms' ? { href: dmsApplicationUrl, label: 'Accéder aux admissions du Bachelor DMS', courseName: 'Bachelor DMS' } : (initialInterest === 'bachelors' && studyEnquiry) || { href: `mailto:${email}?subject=Informations%20sur%20le%20Bachelor%20DMS%20ou%20le%20projet%20EIRC`, label: 'Écrire au sujet du Bachelor DMS ou du projet EIRC' },
     masteres: (initialInterest === 'masteres' && studyEnquiry) || { href: `mailto:${email}?subject=Informations%20sur%20les%20mast%C3%A8res%20IA`, label: 'Écrire au sujet des mastères' },
     'titres-professionnels': admissions,
     parcoursalternance: admissions,

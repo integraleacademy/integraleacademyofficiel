@@ -13,12 +13,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ fami
   const detail = announcedCourseContent[entry.course.anchorId];
   const guide = higherStudyGuide(entry.course.anchorId);
   if (!guide) return new Response(null, { status: 404 });
-  const name = `${entry.family.singular} ${upcomingCourseName(entry.family, entry.course)}`;
+  const eirc = entry.course.anchorId === 'bachelor-eirc';
+  const name = eirc ? `Projet ${upcomingCourseName(entry.family, entry.course)}` : `${entry.family.singular} ${upcomingCourseName(entry.family, entry.course)}`;
   const units = higherStudyUnits(detail, guide);
-  const groups = detail.project ? [units.slice(0, 2), units.slice(2)] : [units];
-  const { sheet, download, bold, normal, navy, teal, body } = await createProgrammePdf(name, `Intégrale Academy   |   ${detail.mark}   |   Rentrée prévue en septembre 2027`, groups.length + 1);
+  const groups = eirc ? [units.slice(0, 2), units.slice(2, 4), units.slice(4)] : detail.project ? [units.slice(0, 2), units.slice(2)] : [units];
+  const { sheet, download, bold, normal, navy, teal, body } = await createProgrammePdf(name, eirc ? 'Intégrale Academy   |   Projet EIRC   |   Titre non enregistré au RNCP' : `Intégrale Academy   |   ${detail.mark}   |   Rentrée prévue en septembre 2027`, groups.length + 1);
   groups.forEach((group, index) => {
-    const page = sheet('PROGRAMME DE FORMATION', index + 1);
+    const page = sheet(eirc ? 'PROJET DE PROGRAMME' : 'PROGRAMME DE FORMATION', index + 1);
     page.text(`${detail.mark}   /   ${detail.level}`, 10, bold, teal);
     page.gap(5);
     page.text(index === 0 ? name : 'Suite du programme', 21, bold, navy);
@@ -27,14 +28,26 @@ export async function GET(request: Request, { params }: { params: Promise<{ fami
     page.text(entry.course.certificationStatus ?? '', 10, bold, teal);
     for (const unit of group) {
       page.gap(12);
-      page.text(`${unit.number}   /   ${unit.title}`, 14, bold, navy);
+      page.text(`${unit.number}   /   ${unit.title}${eirc ? ' · ' + unit.duration : ''}`, 14, bold, navy);
       page.gap(3); page.text(unit.description ?? '');
       for (const item of unit.items) { page.text('•  ' + item, 10.1, normal, body, 6); }
       page.gap(3); page.text('En pratique', 10, bold, teal); page.text(unit.exercise);
-      page.gap(3); page.text(detail.project ? 'Évaluation envisagée' : 'Exemple de livrable', 10, bold, teal);
+      page.gap(3); page.text(eirc || detail.project ? 'Évaluation envisagée' : 'Exemple de livrable', 10, bold, teal);
       page.text(unit.delivery.replace(/^Livrable illustratif · /, ''));
     }
   });
+  if (eirc) {
+    const last = sheet('CONDITIONS ENVISAGÉES', groups.length + 1);
+    last.text('Projet EIRC', 21, bold, navy);
+    last.gap(8); last.text(entry.course.certificationStatus ?? '', 11, bold, teal);
+    last.gap(8); last.text(guide.atSchool);
+    for (const [label, text] of [...detail.admission, ...detail.exam.parts]) {
+      last.gap(10); last.text(label, 12, bold, navy); last.gap(3); last.text(text);
+    }
+    last.gap(10); last.text(detail.exam.validation);
+    last.gap(12); last.text(`Renseignements   |   ${titleAdmissionsContact.phone}   |   ${titleAdmissionsContact.email}`, 10, bold, teal);
+    return download(slug);
+  }
   const last = sheet('ALTERNANCE ET ADMISSION', groups.length + 1);
   last.text('Préparer votre parcours', 22, bold, navy);
   last.gap(10); last.text('Au centre de formation', 13, bold, teal); last.text(guide.atSchool);

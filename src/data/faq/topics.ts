@@ -33,7 +33,7 @@ export const faqTopics = [
   { id: 'bts-gpme', label: 'BTS GPME · Gestion de la PME', family: 'BTS en alternance', path: '/bts/gpme' },
   { id: 'bts-cg', label: 'BTS CG · Comptabilité et gestion', family: 'BTS en alternance', path: '/bts/comptabilite-gestion' },
   { id: 'bachelor-dms', label: 'Bachelor DMS · Management de la sécurité', family: 'Bachelors et mastères', path: '/bachelors/dms' },
-  { id: 'bachelor-eirc', label: 'Bachelor EIRC · Renseignement sur les cybermenaces', family: 'Bachelors et mastères', path: '/bachelors/eirc' },
+  { id: 'bachelor-eirc', label: 'Projet EIRC · Renseignement sur les cybermenaces', family: 'Projets de certification', path: '/bachelors/eirc' },
   { id: 'titres-professionnels', label: 'Choisir un titre professionnel', family: 'Titres professionnels', path: '/faq?formation=titres-professionnels' },
   { id: 'tp-paie', label: 'Gestionnaire de paie', family: 'Titres professionnels', path: '/titres-professionnels/gestionnaire-de-paie' },
   { id: 'tp-rh', label: 'Assistant ressources humaines', family: 'Titres professionnels', path: '/titres-professionnels/assistant-ressources-humaines' },

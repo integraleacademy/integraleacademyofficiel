@@ -12,7 +12,7 @@ export type SeoPage = {
 };
 
 const projectSummaries: Record<string, string> = {
-  'bachelor-eirc': 'Bachelor EIRC, investigation numérique et cybermenaces.',
+  'bachelor-eirc': 'EIRC, investigation et renseignement sur les cybermenaces.',
   'mastere-chef-de-produit-ia': 'Mastère en pilotage de produits IA et automatisation à Paris et à Puget-sur-Argens.',
   'mastere-ingenierie-ia-generative': 'Mastère en conception d’applications d’IA générative à Paris et à Puget-sur-Argens.',
 };
@@ -21,9 +21,11 @@ const projectSummaries: Record<string, string> = {
 export const seoPages: Record<string, SeoPage> = {
   ...Object.fromEntries(upcomingCoursePages.map(({ family, course, path }) => {
     const name = upcomingCourseName(family, course);
-    const title = `${family.singular} ${name}`;
+    const title = course.anchorId === 'bachelor-eirc' ? `Projet ${name}` : `${family.singular} ${name}`;
     let description = course.description;
-    if (course.status === 'PROCHAINEMENT') {
+    if (course.anchorId === 'bachelor-eirc') {
+      description = course.certificationStatus ?? course.description;
+    } else if (course.status === 'PROCHAINEMENT') {
       description = `${name} à Puget-sur-Argens. Découvrez le programme, les épreuves et les débouchés de ce titre professionnel en préparation.`;
     } else if (course.anchorId === 'tp-formateur-professionnel-adultes') {
       description = `${name} à Puget-sur-Argens dès septembre 2027, en apprentissage ou en formation continue. Programme, examen et candidature en ligne.`;

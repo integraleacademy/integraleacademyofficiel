@@ -4,7 +4,7 @@ import { RNCP_REVIEW_STATUS } from '../certification-status';
 import { upcomingCourseName, upcomingCoursePages } from '../upcoming-trainings';
 
 const dms = { href: '/bachelors/dms#admission', label: 'Consulter les admissions du Bachelor DMS' };
-const eirc = { href: '/bachelors/eirc', label: 'Voir le Bachelor EIRC' };
+const eirc = { href: '/bachelors/eirc', label: 'Voir le projet EIRC' };
 const cpiaa = { href: '/masteres/chef-de-produit-ia', label: 'Voir le mastère Chef de produit IA' };
 const eiag = { href: '/masteres/ingenierie-ia-generative', label: 'Voir le mastère Ingénierie de l’IA générative' };
 const titres = { href: '/#titres-professionnels', label: 'Comparer les titres professionnels' };
@@ -34,19 +34,19 @@ export const dmsQuestions = [
 
 export const eircQuestions = [
   {
-    q: 'À quel métier prépare le Bachelor EIRC ?',
-    a: 'Vous vous orientez vers l’analyse des cybermenaces pour aider une organisation à se protéger. Le travail consiste à recouper des informations, reconstituer la chronologie d’un incident et rédiger une synthèse compréhensible pour les équipes de sécurité.',
+    q: 'Quel métier vise le projet EIRC ?',
+    a: 'L’expert en investigation et renseignement sur les cybermenaces vérifie des alertes, reconstitue les faits et conseille la direction sur les moyens de protéger ses activités. Il coordonne aussi la veille avec les organisations partenaires.',
     links: [eirc],
   },
   {
-    q: 'Le Bachelor EIRC a-t-il déjà un numéro RNCP ?',
-    a: 'Le projet vise le niveau 6 (bac +3). ' + RNCP_REVIEW_STATUS + ' La fiche du parcours indique son statut. Si une reconnaissance est indispensable pour votre projet, vérifiez l’enregistrement au moment de votre candidature.',
+    q: 'Le titre EIRC est-il enregistré au RNCP ?',
+    a: 'Non. Intégrale Academy prépare un projet de certification qui vise le niveau 7. Ce niveau n’est pas acquis. L’ouverture du parcours et son calendrier restent à confirmer.',
     links: [eirc],
   },
   {
-    q: 'Comment préparer ma candidature au Bachelor EIRC ?',
-    a: 'La rentrée est annoncée pour septembre 2027. Présentez à l’équipe vos études, vos expériences en informatique, en veille ou en analyse, ainsi qu’un exemple de travail dont vous pouvez expliquer les conclusions. La fiche du bachelor permet de demander les conditions d’entrée et le calendrier de candidature.',
-    links: [{ href: '/bachelors/eirc#admission', label: 'Demander les modalités de candidature EIRC' }],
+    q: 'Quelles conditions d’entrée sont envisagées pour le parcours EIRC ?',
+    a: 'Le projet prévoit une certification de niveau 6 dans un domaine pertinent ou une expérience professionnelle significative de niveau équivalent. L’examen du dossier, un test et un entretien permettront de vérifier les acquis. La VAE suit une procédure distincte.',
+    links: [{ href: '/bachelors/eirc#admission', label: 'Consulter les conditions envisagées pour EIRC' }],
   },
 ];
 

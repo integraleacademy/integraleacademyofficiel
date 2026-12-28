@@ -127,14 +127,14 @@ export default async function Home() {
             <div className="page-container">
               <div className={carouselStyles.heading}>
                 <h2 id={`${family.id}-heading`}>{family.label}</h2>
-                <p>{[family.level, family.location].filter(Boolean).join(' · ')}</p>
+                {(family.level || family.location) && <p>{[family.level, family.location].filter(Boolean).join(' · ')}</p>}
               </div>
               <TrainingCarousel
                 visualFirst={family.id === 'bachelors' || family.id === 'titres-professionnels'}
-                label={`Découvrir nos ${family.label.toLowerCase()}`}
-                tabListLabel={`Choisir un ${family.singular.toLowerCase()}`}
-                previousLabel={`${family.singular} précédent`}
-                nextLabel={`${family.singular} suivant`}
+                label={family.id === 'bachelors' ? family.label : `Découvrir nos ${family.label.toLowerCase()}`}
+                tabListLabel={family.id === 'bachelors' ? 'Choisir un parcours' : `Choisir un ${family.singular.toLowerCase()}`}
+                previousLabel={family.id === 'bachelors' ? 'Parcours précédent' : `${family.singular} précédent`}
+                nextLabel={family.id === 'bachelors' ? 'Parcours suivant' : `${family.singular} suivant`}
                 items={family.items.map(course => ({
                   ...course,
                   ctaLabel: upcomingDiscoveryLabel(family, course),

@@ -31,17 +31,17 @@ export type UpcomingFamily = {
 
 export const upcomingFamilies: UpcomingFamily[] = [
   {
-    id: 'bachelors', label: 'Bachelors', singular: 'Bachelor', level: 'Bac +3',
+    id: 'bachelors', label: 'Bachelor DMS et projet EIRC', singular: 'Bachelor',
     items: [
       {
         anchorId: 'bachelor-eirc', shortTitle: 'EIRC', title: 'Expert en investigation et renseignement sur les cybermenaces', tabLabel: 'EIRC',
-        description: 'Recouper des indices numériques, retracer un incident et transmettre aux équipes de sécurité les informations qui les aideront à réagir.',
+        description: 'Évaluer la crédibilité d’une alerte, reconstituer un incident et conseiller la direction sur les mesures à prendre pour maintenir ses services.',
         imageSrc: '/images/formations-annoncees/bachelor-eirc.webp',
         imageAlt: 'Un analyste reconstitue la chronologie d’un incident au tableau avec une collègue munie d’une tablette.',
-        status: 'SEPTEMBRE 2027',
+        status: 'PROCHAINEMENT',
         topics: ['Évaluer la fiabilité des sources qui signalent une menace.', 'Reconstituer la chronologie d’un incident à partir des traces disponibles.', 'Rédiger une synthèse pour les équipes chargées de protéger l’organisation.'],
-        jobs: ['Analyste en renseignement sur les cybermenaces', 'Chargé de veille en cybersécurité', 'Analyste d’investigation numérique'],
-        certificationStatus: `Niveau 6 visé (Bac +3). ${RNCP_REVIEW_STATUS}`,
+        jobs: ['Analyste du renseignement sur les cybermenaces', 'Expert en analyse de la menace', 'Consultant en investigation numérique et réponse à incident chargé d’une mission de renseignement', 'Responsable de mission d’analyse des cybermenaces'],
+        certificationStatus: 'Projet de certification visant le niveau 7. Le titre EIRC n’est pas enregistré au RNCP. L’ouverture du parcours reste à confirmer.',
       },
       {
         anchorId: 'bachelor-dms', shortTitle: 'DMS', title: 'Direction et management de la sécurité', tabLabel: 'DMS',
@@ -139,6 +139,7 @@ export function upcomingCourseName(family: UpcomingFamily, course: UpcomingCours
 }
 
 export function upcomingDiscoveryLabel(family: UpcomingFamily, course: UpcomingCourse) {
+  if (course.anchorId === 'bachelor-eirc') return 'Découvrir le projet EIRC';
   const name = family.id === 'bachelors' ? course.shortTitle : upcomingCourseName(family, course);
   return `Découvrir le ${family.singular.toLowerCase()} ${name}`;
 }

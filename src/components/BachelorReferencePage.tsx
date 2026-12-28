@@ -1,3 +1,4 @@
+import { TrainingProgramExplorer } from './TrainingProgramExplorer';
 import { AnnouncedCourseAdmissions } from './AnnouncedCourseAdmissions';
 import { AcademicAdmissionMobileActions } from './AcademicAdmissionsSection';
 import { HigherStudyProgram, HigherStudyAlternance, HigherStudyExam } from './HigherStudySections';
@@ -34,7 +35,44 @@ const missionNotes = {
 
 type Props = { course: UpcomingCourse; detail: CourseContent; images: AnnouncedCourseArt; jobs: string[]; campus: ReactNode; references: ReactNode; reviews: ReactNode };
 
+function EircProject({ course, detail, images, jobs }: Pick<Props, 'course' | 'detail' | 'images' | 'jobs'>) {
+  return <div data-academic-course className={`${identity.page} ${styles.page}`}><TrainingReferencePage theme="blue">
+    <TrainingReferenceHero className={styles.mosHero} id={course.anchorId} badge={`Projet de certification · ${detail.level}`}
+      heading="EIRC" accent={course.title} title="Le projet EIRC" tagline={detail.tagline} illustration={images.hero} caption="Vérifier une alerte et en mesurer les conséquences"
+      description={<><p><strong>{course.certificationStatus}</strong></p><p>{course.description}</p></>}
+      primaryAction={{ href: '#programme', label: 'Explorer les cinq blocs' }} secondaryAction={{ href: '#admission', label: 'Conditions envisagées' }}
+      additionalAction={<a href={contactInfo.phoneHref} className={styles.heroAdviser}>Appeler le <bdi className="whitespace-nowrap">{contactInfo.phone}</bdi> <Arrow /></a>}>
+      <AcademicSummary name="Projet EIRC" lead="5" caption="blocs de compétences à l’étude"
+        facts={[['Formation prévue', '700 h', '462 h en présentiel et 238 h à distance'], ['Épreuves en supplément', '21 h', 'Cinq cas individuels'], ['Ouverture', 'À confirmer', 'Calendrier prévisionnel à définir']]}>
+        <p>Le niveau 7 est celui que vise le projet. Il ne fait l’objet d’aucune reconnaissance à ce jour.</p>
+        <a href="/api/programmes/bachelors/eirc">Télécharger le projet de programme (PDF) ↓</a>
+      </AcademicSummary>
+    </TrainingReferenceHero>
+    <section id="metier" className={styles.section}><div className={styles.container}>
+      <Heading label="01 / Le métier" title={<>Une alerte circule.<br /><span>Faut-il interrompre le service ?</span></>}
+        text="Trois publications reprennent le même signalement. L’expert remonte à la source, confronte les faits aux observations internes et explique à la direction ce qu’elle risque en maintenant ou en interrompant son activité." />
+      <div className={styles.careers}><p className={styles.eyebrow}>Environnements de travail</p><p>{detail.settings}</p>
+        <Disclosure title="Quels métiers le projet vise-t-il ?"><List items={jobs} /></Disclosure></div>
+    </div></section>
+    <section id="programme" className={`${styles.section} ${styles.tinted}`}><div className={styles.container}>
+      <Heading label="02 / Projet de programme" title={<>Les cinq blocs<br /><span>de compétences</span></>} text="Chaque bloc part d’une décision professionnelle. Choisissez un bloc pour voir la situation proposée, les travaux attendus et la durée envisagée." />
+      <TrainingProgramExplorer units={detail.units} idPrefix="eirc" menuTitle="Les blocs" tabListLabel="Blocs envisagés" hours="700" overview="de formation envisagées" subtitle="hors épreuves"
+        facts={[['En présentiel', '462 h'], ['À distance', '238 h'], ['Épreuves', '21 h supplémentaires']]} />
+    </div></section>
+    <section id="examen" className={styles.section}><div className={styles.container}>
+      <Heading label="03 / Évaluation" title="Comment les compétences seraient-elles évaluées ?" text={detail.exam.validation} />
+      {detail.exam.parts.map(([title, text]) => <Disclosure key={title} title={title}><p>{text}</p></Disclosure>)}
+    </div></section>
+    <section id="admission" className={`${styles.section} ${styles.tinted}`}><div className={styles.container}>
+      <Heading label="04 / Accès envisagé" title="À qui s’adresserait le parcours ?" text={course.certificationStatus} />
+      {detail.admission.map(([title, text]) => <Disclosure key={title} title={title}><p>{text}</p></Disclosure>)}
+      <div className={styles.careers}><h3>Une question sur le projet EIRC ?</h3><p><a href="/contact?formation=bachelor-eirc#demande">Contacter l’équipe</a> ou appeler le <a href={contactInfo.phoneHref}>{contactInfo.phone}</a>.</p></div>
+    </div></section>
+  </TrainingReferencePage></div>;
+}
+
 export function BachelorReferencePage({ course, detail, images, jobs, campus, references, reviews }: Props) {
+  if (course.anchorId === 'bachelor-eirc') return <EircProject course={course} detail={detail} images={images} jobs={jobs} />;
   const dms = course.shortTitle === 'DMS';
   const name = `Bachelor ${course.shortTitle}`;
   const action = higherStudyAdmissionAction(course.anchorId);

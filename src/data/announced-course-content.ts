@@ -33,7 +33,7 @@ function unit(number: string, title: string, description: string, items: string[
 }
 
 const eirc: CourseContent = {
-  theme: 'blue', mark: 'EIRC', level: 'Niveau 6 visé (Bac +3)', tagline: 'De l’indice numérique à la décision de sécurité',
+  theme: 'blue', mark: 'EIRC', level: 'Niveau 7 visé', tagline: 'De l’indice numérique à la décision de sécurité',
   missions: [
     ['Vérifier un signalement', 'L’analyste distingue les faits observés, la qualité de leurs sources et les points qui demandent encore une vérification.'],
     ['Éclairer l’équipe de défense', 'Il remet les événements dans l’ordre et explique leur portée aux personnes chargées de protéger l’organisation.'],
@@ -46,12 +46,18 @@ const eirc: CourseContent = {
     example("Présenter une chronologie", "Deux équipes donnent des horaires différents pour le même incident. Construisez une frise et indiquez les points qui restent à vérifier.", "Chronologie commentée", ["Écart", "Horaires des signalements"], ["Vérification", "Source de chaque heure"], ["Livrable", "Frise annotée"]),
   ],
   units: [
-    unit('01', 'Qualifier les sources', 'Apprécier la fiabilité d’une information avant de l’utiliser.', ['Identifier son origine et sa date.', 'Comparer avec une source indépendante.'], 'Livrable illustratif · fiche de veille'),
-    unit('02', 'Reconstituer un incident', 'Organiser les observations disponibles dans une chronologie défendable.', ['Distinguer observation et interprétation.', 'Signaler les écarts entre les traces.'], 'Livrable illustratif · chronologie commentée'),
-    unit('03', 'Transmettre le renseignement', 'Adapter une conclusion au destinataire chargé de prendre une décision.', ['Hiérarchiser les éléments significatifs.', 'Expliquer les incertitudes restantes.'], 'Livrable illustratif · note de situation'),
+    unit('01', 'Organiser la collecte et vérifier la fiabilité des alertes', 'Un réseau de transport doit décider si sa billetterie peut rester ouverte.', ['Vérifier l’origine des alertes en français et en anglais.', 'Mesurer les erreurs du classement automatisé et définir les contrôles humains.'], 'Épreuve envisagée de 4 h 30 · Plan de collecte et carte des sources révisée', '140 h'),
+    unit('02', 'Évaluer une menace et fixer les priorités de surveillance', 'Deux hôtels signalent des incidents. Un groupe en revendique la responsabilité.', ['Comparer les faits à deux explications possibles.', 'Préciser le degré de confiance et les conséquences d’une erreur.'], 'Épreuve envisagée de 4 h 30 · Avis argumenté sur la menace et priorités de surveillance', '154 h'),
+    unit('03', 'Conduire une investigation numérique et préserver les éléments de preuve', 'Une organisation doit évaluer le montant de paiements contestés.', ['Vérifier le mandat et l’intégrité des copies.', 'Recouper les relevés, reconstituer les faits et expliquer les incertitudes.'], 'Épreuve envisagée de 4 h 20 · Rapport d’investigation et chiffrage des paiements contestés', '182 h'),
+    unit('04', 'Conseiller la cellule de crise sur les alertes et la continuité des services', 'Un réseau de soins doit revoir ses priorités après une baisse de sa capacité d’accueil.', ['Examiner les obligations de signalement.', 'Comparer les options de continuité et adapter les messages aux destinataires.'], 'Épreuve envisagée de 3 h 20 · Note de décision et messages adaptés aux équipes', '98 h'),
+    unit('05', 'Piloter une veille partagée entre plusieurs organisations', 'Plusieurs industriels souhaitent mettre en commun leurs alertes.', ['Négocier les règles de partage et protéger les informations sensibles.', 'Évaluer les résultats du dispositif et arbitrer les dépenses.'], 'Épreuve envisagée de 4 h 20 · Plan de déploiement révisé et règles de partage', '126 h'),
   ],
-  admission: [['Votre parcours', 'Présentez vos études et vos expériences en informatique, en veille ou en analyse. L’école précisera les prérequis à l’ouverture.'], ['Votre projet', 'Indiquez le type de poste ou d’équipe cyber que vous souhaitez rejoindre.']],
-  exam: { metric: '6', label: 'Niveau visé', parts: [['Les travaux du métier', 'Une chronologie argumentée et une synthèse de renseignement illustrent les productions travaillées.'], ['Les modalités de validation', 'L’école communiquera les épreuves, leurs durées et les critères d’évaluation à l’ouverture du parcours.']], validation: 'Le niveau 6 (Bac +3) est visé, sous réserve de la décision de France compétences.' },
+  admission: [
+    ['Parcours antérieur', 'Le projet prévoit une certification de niveau 6 en informatique, systèmes et réseaux, cybersécurité, investigation numérique, renseignement, sécurité ou défense, ou une expérience professionnelle significative de niveau équivalent dans ces domaines.'],
+    ['Évaluation des acquis à l’entrée', 'Sur dossier, test de positionnement et entretien, la commission vérifierait les acquis en informatique et réseaux et la capacité à exploiter une documentation technique en anglais.'],
+    ['Validation des acquis de l’expérience', 'Le projet prévoit une voie distincte pour la VAE, sans les conditions d’entrée en formation. Le jury examinerait les preuves apportées pour chaque bloc demandé.'],
+  ],
+  exam: { metric: '7', label: 'Niveau visé', parts: [['Les épreuves prévues', 'Chaque bloc ferait l’objet d’une épreuve individuelle sur un cas fictif indépendant, en présentiel et hors ligne. Les cinq épreuves totaliseraient 19 heures de production et 2 heures de soutenance.'], ['L’évaluation des travaux', 'Deux professionnels extérieurs examineraient chaque travail. Un jury distinct se prononcerait sur les blocs présentés.']], validation: 'Le projet prévoit la validation des cinq blocs sans compensation. Le seuil de 80 % des critères par bloc est arrondi au point supérieur. Il faut satisfaire au moins un critère par compétence et les deux pour chaque compétence critique, sans faute éliminatoire.' },
   jobs: [], settings: 'Cellules de veille, équipes de réponse aux incidents et services chargés de la sécurité des systèmes d’information.',
 };
 

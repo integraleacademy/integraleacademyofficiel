@@ -408,10 +408,10 @@
       ]
     },
     "bachelor-eirc": {
-      "label": "Bachelor EIRC",
+      "label": "Projet EIRC",
       "fullName": "Investigation et renseignement sur les cybermenaces",
       "title": "Enquêter sur un incident numérique",
-      "series": "BACHELOR · CYBERSÉCURITÉ",
+      "series": "PROJET · CYBERSÉCURITÉ",
       "heroImage": "fiches-diplomes/eirc/hero.webp",
       "scenes": [
         {
