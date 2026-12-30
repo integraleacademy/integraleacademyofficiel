@@ -1,3 +1,4 @@
+import { deliveryRecap } from './delivery-recap';
 import fontkit from '@pdf-lib/fontkit';
 import { PDFDocument, PageSizes, type PDFImage } from 'pdf-lib';
 import { readFile } from 'node:fs/promises';
@@ -23,19 +24,17 @@ type Stage = { label: string; date: string; kind: PhaseKind };
 type Fact = { name: string; value: string };
 
 function sessionOrganisation(model: SessionCalendar) {
-  // A dated recap from the public listing can also carry the duration of each stage.
-  // Omit it from the notes only when all four dates match the actual calendar.
-  const recap = /^(?:e-learning|distanciel) du (\d{2}\/\d{2}\/\d{4}) au (\d{2}\/\d{2}\/\d{4})(?: \(([^()]+)\))?\s*·\s*présentiel du (\d{2}\/\d{2}\/\d{4}) au (\d{2}\/\d{2}\/\d{4})(?: \(([^()]+)\))?\.?$/i.exec(model.publicNotes.trim());
+  // Dates always come from the same phases as the coloured grid. Only reuse
+  // duration labels if both periods match the timetable exactly.
+  const recap = deliveryRecap(model.publicNotes);
   const distance = model.phases.filter(p => p.kind === 'distance');
   const centre = model.phases.filter(p => p.kind === 'centre');
-  const frenchDate = (key: string) => key.split('-').reverse().join('/');
-  const matches = recap && distance.length === 1 && centre.length === 1 &&
-    [distance[0].start, distance[0].end, centre[0].start, centre[0].end]
-      .every((key, i) => frenchDate(key) === [recap[1], recap[2], recap[4], recap[5]][i]);
+  const verified = recap && distance.length === 1 && centre.length === 1 &&
+    recap.matches(distance[0].start, distance[0].end, centre[0].start, centre[0].end) ? recap : null;
   const multiYear = model.firstMonth.slice(0, 4) !== model.lastMonth.slice(0, 4);
   const shortDay = (key: string) => timeSlot.format(new Date(key)) + (multiYear ? ' ' + key.slice(0, 4) : '');
   const stages: Stage[] = model.phases.map(phase => {
-    const hours = matches && (phase.kind === 'distance' ? recap[3] : phase.kind === 'centre' ? recap[6] : '');
+    const hours = phase.kind === 'distance' ? verified?.distanceHours : phase.kind === 'centre' ? verified?.centreHours : '';
     return {
       label: phase.label + (hours ? ' · ' + hours : ''),
       date: capitalized(shortDay(phase.start)) + (phase.end === phase.start ? '' : ' au ' + shortDay(phase.end)),
@@ -45,7 +44,7 @@ function sessionOrganisation(model: SessionCalendar) {
   if (model.monthSteps.length) {
     for (const step of model.monthSteps) stages.push({ label: step.title + ' · ' + step.detail, date: step.date, kind: 'formation' });
   }
-  const notes = matches ? '' : model.publicNotes.trim();
+  const notes = recap?.remaining ?? model.publicNotes.trim();
   return { stages, notes };
 }
 

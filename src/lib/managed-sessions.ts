@@ -1,3 +1,4 @@
+import { deliveryRecap } from './delivery-recap';
 import { sessionMatchesLocation } from './session-location-filter';
 import { resolveSessionSeatCapacity } from './session-capacity';
 
@@ -165,7 +166,15 @@ export function mergeManagedSessions(stored: any[], trainings: any[], catalogue:
       combined.push(session);
     }
   }
-  return combined;
+  // The website and its chat assistant also consume the merged public notes.
+  return combined.map(session => {
+    const recap = deliveryRecap(session.publicNotes);
+    if (!recap) return session;
+    const matches = !session.inPersonFirstEndDate && !session.inPersonResumeDate &&
+      recap.matches(iso(session.remoteStartDate), iso(session.remoteEndDate),
+        iso(session.inPersonStartDate), iso(session.inPersonEndDate));
+    return matches ? session : { ...session, publicNotes: recap.remaining };
+  });
 }
 
 const endpoint = 'https://gestionstagiaires-r5no.onrender.com/api/integrations/session-availability';

@@ -168,3 +168,22 @@ test('le lien ouvre le calendrier dans un nouvel onglet et le serveur autorise l
   assert.match(route, /'Content-Type': 'application\/pdf'/);
   assert.match(route, /'Content-Disposition': `inline; filename=/);
 });
+
+test('l’APS de janvier reprend les dates du planning et conserve les consignes utiles', {
+  skip: spawnSync('pdftotext', ['-v']).error?.message.includes('ENOENT') && 'pdftotext indisponible',
+}, async () => {
+  const model = sessionCalendar(toPublicSession({
+    id: 'aps-janvier', title: 'APS janvier', training: { slug: 'aps', name: 'APS' }, location: 'Puget-sur-Argens',
+    startDate: '2027-01-04', endDate: '2027-02-08', examDate: '2027-02-09',
+    remoteStartDate: '2027-01-04', remoteEndDate: '2027-01-13',
+    inPersonStartDate: '2027-01-14', inPersonEndDate: '2027-02-08',
+    publicNotes: 'E-learning du 04/01/2027 au 14/01/2027 · Présentiel du 15/01/2027 au 08/02/2027. Apporter une pièce d’identité.',
+  }));
+  const bytes = await createCalendarPdf(model);
+  const text = spawnSync('pdftotext', ['-layout', '-enc', 'UTF-8', '-', '-'], { input: Buffer.from(bytes), encoding: 'utf8' });
+  assert.equal(text.status, 0, text.stderr);
+  assert.match(text.stdout, /Formation à distance\s+Lun\. 4 janv\. au mer\. 13 janv\./);
+  assert.match(text.stdout, /Au centre de formation\s+Jeu\. 14 janv\. au lun\. 8 févr\./);
+  assert.doesNotMatch(text.stdout, /15\/01\/2027|E-learning du/);
+  assert.match(text.stdout, /Apporter une pièce d’identité/);
+});

@@ -110,3 +110,16 @@ test('sans lecture récente des règles de diffusion le CMS ne réaffiche aucune
   assert.deepEqual(mergeManagedSessions([base,vtc],[training],null),[vtc]);
   assert.equal(mergeManagedSessions([base],[training],[]).length,1);
 });
+
+test('les notes publiques suivent les dates gérées, même si les dates globales sont inchangées', () => {
+  const schedule = {...row, remote_start:row.start, remote_end:'2098-02-14', onsite_start:'2098-02-15', onsite_end:row.end};
+  const notes = 'Distanciel du 05/02/2098 au 14/02/2098 (49 h) · Présentiel du 15/02/2098 au 28/02/2098 (70 h)';
+  const updated = {...schedule, remote_end:'2098-02-13', onsite_start:'2098-02-14'};
+  const published = (publicNotes: string, slot: CatalogueRow) =>
+    mergeManagedSessions([{...base, publicNotes}], [training], [slot])[0].publicNotes;
+
+  assert.equal(published(notes, schedule), notes);
+  assert.equal(published(notes, updated), '');
+  assert.equal(published(notes + '. Accueil en salle A.', updated), 'Accueil en salle A.');
+  assert.equal(published('Prévoir un repas.', updated), 'Prévoir un repas.');
+});
