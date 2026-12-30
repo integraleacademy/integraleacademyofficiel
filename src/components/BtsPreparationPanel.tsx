@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { ADMISSIONS_URL } from '@/data/admissions';
 import type { BtsExpandedCourse } from '@/data/btsExpanded';
 import { PlanningIcon } from './PlanningIcon';
+import { BtsMosApsSessions } from './BtsMosApsSessions';
 import styles from './BtsMosExperience.module.css';
 
 const applicationSteps = [
@@ -38,7 +39,7 @@ export function BtsPreparationPanel({ course, id, isMos, schoolDays, contactHref
     stepsLabel: "Si une formation APS est nécessaire",
     footerLabel: "Tarif spécial futurs étudiants BTS MOS",
     footerTitle: <>950 € <span>pour la formation APS</span></>,
-    footerBody: "Ce tarif concerne uniquement les étudiants ayant besoin de la formation APS. Elle est à la charge de l’apprenti, en complément du BTS en alternance. Notre équipe vous communiquera les prochaines sessions disponibles.",
+    footerBody: "Ce tarif s’applique aux futurs étudiants du BTS MOS qui ont besoin de la formation APS. Cette formation reste à la charge de l’apprenti, en complément du BTS en alternance.",
   } : {
     heading: <>Votre alternance.<br /><span>Une entreprise à trouver</span></>,
     cardLabel: "Contrat d’apprentissage",
@@ -60,6 +61,7 @@ export function BtsPreparationPanel({ course, id, isMos, schoolDays, contactHref
     footerBody: "Présentez votre rythme à l’employeur dès le premier échange. L’équipe de l’école vous communiquera les dates de votre promotion.",
   };
   return <AcademicPreparationPanel id={id} titleId={titleId} copy={copy} steps={steps} security={isMos}
+    sessions={isMos ? <BtsMosApsSessions contactHref={contactHref} /> : undefined}
     intro={isMos ? course.specificPanel?.body : `En ${course.shortName}, l’entreprise vous confie des missions liées au diplôme. Voici comment identifier un employeur et lui présenter votre projet.`}
     stamp={isMos ? 'CNAPS' : course.shortName} contactHref={contactHref} contactLabel="Préparer mes démarches avec Aurélie BAYARD-CHAUSSEZ, Responsable des BTS"
     actionHref={isMos ? '/formations-securite/aps' : '#alternance'} actionLabel={isMos ? 'Découvrir la formation APS' : 'Voir mon rythme d’alternance'}
@@ -75,11 +77,12 @@ type PreparationCopy = {
 };
 
 type PreparationProps = {
+  sessions?: ReactNode;
   id: string; titleId: string; intro: ReactNode; copy: PreparationCopy; steps: readonly (readonly string[])[];
   security: boolean; stamp: string; contactHref: string; contactLabel: string; actionHref: string; actionLabel: string; note: ReactNode;
 };
 
-export function AcademicPreparationPanel({ id, titleId, intro, copy, steps, security, stamp, contactHref, contactLabel, actionHref, actionLabel, note }: PreparationProps) {
+export function AcademicPreparationPanel({ id, titleId, intro, copy, steps, security, stamp, contactHref, contactLabel, actionHref, actionLabel, note, sessions }: PreparationProps) {
   return <section id={id} className={styles.cnapsPanel} aria-labelledby={titleId}>
     <div className={styles.cnapsHeading}>
       <div>
@@ -120,10 +123,11 @@ export function AcademicPreparationPanel({ id, titleId, intro, copy, steps, secu
         <div className={styles.cnapsJourneyHeading}><p className={styles.eyebrow}>{copy.stepsLabel}</p><h4>Trois étapes, avec notre équipe</h4></div>
         <ol className={styles.cnapsSteps}>{steps.map(([title, text], index) => <li key={title}><span className={styles.cnapsStepNumber} aria-hidden="true">0{index + 1}</span><div><h5>{title}</h5><p>{text}</p></div></li>)}</ol>
       </div>
-      <div className={styles.cnapsFooter}>
+      <div id={sessions ? 'sessions-aps-mos' : undefined} className={styles.cnapsFooter} style={sessions ? { scrollMarginTop: '9rem' } : undefined}>
         <div><p className={styles.eyebrow}>{copy.footerLabel}</p><p className={styles.cnapsPrice}>{copy.footerTitle}</p><p>{copy.footerBody}</p></div>
         <div className={styles.cnapsActions}><Link className={styles.button} href={actionHref}>{actionLabel} <PlanningIcon name="arrow" /></Link><a className={styles.textLink} href={contactHref}>{contactLabel} <PlanningIcon name="arrow" /></a></div>
       </div>
+      {sessions}
       <p className={styles.cnapsNote}>{note}</p>
     </div>
   </section>;

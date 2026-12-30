@@ -1,0 +1,24 @@
+.sessions { margin-top: 28px; color: var(--mos-ink); }
+.sessions h4 { margin: 0 0 16px; font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 750; line-height: 1.3; letter-spacing: -.025em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 16px; }
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid #c9dafa;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #f1f6ff, #fff 60%);
+}
+.card h5 { display: flex; align-items: flex-start; gap: 10px; margin: 0; font-size: clamp(1.05rem, 1.65vw, 1.25rem); font-weight: 780; line-height: 1.35; letter-spacing: -.02em; text-wrap: balance; }
+.card svg { flex: none; width: 1.2em; height: 1.2em; color: var(--mos-blue); }
+.card strong { margin-top: 8px; color: #963817; }
+.card dl { margin: 16px 0 8px; }
+.card dl > div { border-top: 1px solid var(--mos-line); padding: 10px 0; }
+.card dt { color: var(--mos-muted); font-size: .84rem; line-height: 1.45; }
+.card dd { margin: 3px 0 0; font-size: .95rem; line-height: 1.4; font-weight: 680; }
+.card > a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: auto; font-size: .92rem; }
+.card > a svg { transform: rotate(-45deg); }
+.sessions p { margin: 16px 0 0; font-size: .95rem; line-height: 1.6; }
+.sessions a { color: var(--mos-blue); text-decoration: underline; text-underline-offset: .2em; font-weight: 680; }
+.sessions a:hover { color: var(--mos-ink); }

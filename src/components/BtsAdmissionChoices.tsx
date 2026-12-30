@@ -92,6 +92,9 @@ export function BtsAdmissionChoices({ code, shortName, applicationUrl, prerequis
           ? <>Besoin d’aide pour votre candidature ? <a href={phone}>Appelez Aurélie</a> ou <a href={email}>écrivez-lui</a>.</>
           : parcoursup ? <>Les vœux suivent le calendrier Parcoursup. En cours d’année, utilisez le dossier de l’école ou <a href={`#contact-${code}`}>contactez Aurélie</a>.</>
           : academic ? 'Aurélie vous renseigne sur les pièces à joindre, la recherche d’un employeur et les dates de la promotion.' : 'Aurélie vous conseille sur le choix du format et la recherche d’une entreprise pour votre alternance.'}</p>
+        {!academic && code === 'mos' && <p className={styles.note}>
+          <a href="#sessions-aps-mos"><strong>Voir les dates et le tarif de la formation APS pour le BTS MOS</strong></a>
+        </p>}
       </article>
     </div>
   </>;
