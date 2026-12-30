@@ -1,3 +1,4 @@
+import { sessionKickoff } from './session-kickoff';
 import { isPublishedCampus } from '@/lib/session-location-filter';
 import { formatVtcExamDate, vtcRegistrationMessage, vtcCourse } from '@/data/vtc';
 import { getVtcPlanningSessions } from '@/lib/planning-data';
@@ -91,9 +92,11 @@ export async function getRelevantDynamicTrainingData(question:string){
         vtcCourse.startDescription, vtcCourse.examNotice, `Tarif: ${s.priceLabel || vtcCourse.priceLabel}`, `Lieu: ${s.location || vtcCourse.location}`,
       ].join('\n');
     }
+    const meeting = sessionKickoff(s);
+    const kickoff = meeting ? '\n' + meeting.label + ' · ' + meeting.title : '';
     const hasDeliveryPeriods=slug==='aps'||slug.startsWith('desp-');
     const deliveryPeriods=hasDeliveryPeriods?`\nPrésentiel: ${formatSplitInPersonPeriod(s) ?? formatPeriod(s.inPersonStartDate,s.inPersonEndDate)}\nDistanciel: ${formatPeriod(s.remoteStartDate,s.remoteEndDate)}`:'';
-    return `Formation: ${s.training?.name} (${s.training?.title})\nPage: ${s.training?.pageUrl}\nSession: ${s.title}\nDates: du ${formatDate(s.startDate)} au ${formatDate(s.endDate)}${deliveryPeriods}\nExamen: ${s.examDate?formatDate(s.examDate):'non précisé'}\nTarif: ${s.priceLabel} (${s.priceCents} centimes)\nLieu: ${s.location}\nStatut: ${s.status}\nPlaces restantes: ${getSessionSeatAvailability(s).label}\nCapacité maximale de la session: ${resolveSessionSeatCapacity(s)}\nInscription: ${s.registrationUrl}\nFinancement: ${s.fundingNotes||'à vérifier avec l’équipe'}\nNotes publiques: ${s.publicNotes}`;
+    return `Formation: ${s.training?.name} (${s.training?.title})\nPage: ${s.training?.pageUrl}\nSession: ${s.title}\nDates: du ${formatDate(s.startDate)} au ${formatDate(s.endDate)}${kickoff}${deliveryPeriods}\nExamen: ${s.examDate?formatDate(s.examDate):'non précisé'}\nTarif: ${s.priceLabel} (${s.priceCents} centimes)\nLieu: ${s.location}\nStatut: ${s.status}\nPlaces restantes: ${getSessionSeatAvailability(s).label}\nCapacité maximale de la session: ${resolveSessionSeatCapacity(s)}\nInscription: ${s.registrationUrl}\nFinancement: ${s.fundingNotes||'à vérifier avec l’équipe'}\nNotes publiques: ${s.publicNotes}`;
   }).join('\n\n---\n\n');
   return {trainings,sessions,context,selectedDynamicTrainings:trainings.map((t:any)=>t.slug),selectedSessions:sessions.map((s:any)=>s.id)};
 }

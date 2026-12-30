@@ -1,5 +1,6 @@
 'use client';
 
+import { sessionKickoff } from '@/lib/session-kickoff';
 import { SessionCalendarLink } from '@/components/SessionCalendarLink';
 import { ADMISSIONS_URL } from '@/data/admissions';
 import { alternanceSessions } from '@/data/employer-intakes';
@@ -260,9 +261,11 @@ function displayPlanningPeriod(startDate?: string | Date | null, endDate?: strin
   return startDate && endDate ? formatSessionPeriod(startDate, endDate) : 'Dates à confirmer';
 }
 
-function deliveryPeriodRows(session: Session): { label: string; value: string; icon: IconName }[] {
+function deliveryPeriodRows(session: Session): { label: string; value: string; icon: IconName; kickoff?: boolean }[] {
+  const meeting = sessionKickoff(session);
   return [
     { label: '', value: displayPlanningPeriod(session.startDate, session.endDate), icon: 'calendar' },
+    ...(meeting ? [{ label: meeting.label, value: meeting.title, icon: meeting.icon, kickoff: true }] : []),
     { label: 'À distance', value: displayPlanningPeriod(session.remoteStartDate, session.remoteEndDate), icon: 'screen' },
     { label: 'En présentiel', value: formatSplitInPersonPeriod(session) ?? displayPlanningPeriod(session.inPersonStartDate, session.inPersonEndDate), icon: 'location' },
   ];
@@ -349,7 +352,7 @@ function SessionCard({
             <p className="mt-3 text-xs font-semibold leading-5 text-academy-muted">{vtcCourse.startDescription} La pratique se déroule en présentiel. Frais d’examen et véhicule double commande inclus.</p>
             <p className="mt-2 text-xs leading-5 text-academy-muted">{vtcCourse.examNotice}</p>
           </div> : showDeliveryPeriods ? <div className="mt-4 grid gap-2 sm:grid-cols-2">
-            {deliveryPeriodRows(session).map((period, periodIndex) => <div key={period.label || 'dates'} className={`flex items-start gap-3 rounded-[1rem] border px-3.5 py-3 ${periodIndex === 0 ? 'planning-accent-soft sm:col-span-2' : 'border-academy-line/60 bg-academy-bg/55 dark:border-white/10 dark:bg-white/5'}`}>
+            {deliveryPeriodRows(session).map((period, periodIndex) => <div key={period.label || 'dates'} className={`flex items-start gap-3 rounded-[1rem] border px-3.5 py-3 ${periodIndex === 0 ? 'planning-accent-soft sm:col-span-2' : period.kickoff ? 'sm:col-span-2 border-[#E6D6AF] bg-[#FFF8E8] dark:border-white/20 dark:bg-white/10' : 'border-academy-line/60 bg-academy-bg/55 dark:border-white/10 dark:bg-white/5'}`}>
               <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${periodIndex === 0 ? 'planning-accent-icon' : 'planning-accent-text border border-academy-line/70 bg-white dark:border-white/10 dark:bg-white/10'}`}>
                 <Icon name={period.icon} className="h-4 w-4" />
               </span>
@@ -416,7 +419,7 @@ function SessionDetails({ session, onClose, onRequest }: { session: Session; onC
     <h2 id="planning-session-title">{sessionTitle(session)}</h2>
     {!isVtc && session.scheduleKind !== 'admissions' ? <span className={'session-seats-badge mt-4 inline-block rounded-full border px-3 py-1 text-xs font-bold ' + availability.badgeClassName}>{availability.label}</span> : null}
     <div className={styles.dialogDates}>
-      {session.scheduleKind === 'admissions' ? <><p>{publicIntakePeriod(session)}</p>{session.datePrecision === 'month' && <p>Le jour de rentrée sera précisé par l’école.</p>}<p>{session.publicNotes}</p></> : isVtc ? <><p>{vtcRegistrationMessage(session.startDate, session.endDate)}</p><dl>{[['Examen théorique', formatVtcExamDate(session.endDate)], ['Examen pratique', formatVtcExamDate(session.examDate)]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><p className={styles.examNotice}>{vtcCourse.examNotice}</p></> : <><p className={styles.dialogPeriod}>{formatSessionPeriod(session.startDate, session.endDate)}</p>{hasDetailedDeliveryPeriods(session) ? <dl>{deliveryPeriodRows(session).slice(1).map(period => <div key={period.label}><dt>{period.label}</dt><dd>{period.value}</dd></div>)}</dl> : null}{session.examDate ? <p>Examen le <strong>{formatSessionDate(session.examDate)}</strong></p> : null}</>}
+      {session.scheduleKind === 'admissions' ? <><p>{publicIntakePeriod(session)}</p>{session.datePrecision === 'month' && <p>Le jour de rentrée sera précisé par l’école.</p>}<p>{session.publicNotes}</p></> : isVtc ? <><p>{vtcRegistrationMessage(session.startDate, session.endDate)}</p><dl>{[['Examen théorique', formatVtcExamDate(session.endDate)], ['Examen pratique', formatVtcExamDate(session.examDate)]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><p className={styles.examNotice}>{vtcCourse.examNotice}</p></> : <><p className={styles.dialogPeriod}>{formatSessionPeriod(session.startDate, session.endDate)}</p>{hasDetailedDeliveryPeriods(session) ? <dl>{deliveryPeriodRows(session).slice(1).map(period => <div key={period.label} className={period.kickoff ? 'col-span-full' : undefined}><dt>{period.label}</dt><dd>{period.value}</dd></div>)}</dl> : null}{session.examDate ? <p>Examen le <strong>{formatSessionDate(session.examDate)}</strong></p> : null}</>}
     </div>
     <p className={styles.dialogLocation}><Icon name="location" />{session.location || 'Centre à confirmer'}</p>
     <dl className={styles.dialogFacts}><div><dt>Tarif</dt><dd>{displayPrice(session)}</dd></div><div><dt>Durée</dt><dd>{displayDuration(session)}</dd></div></dl>

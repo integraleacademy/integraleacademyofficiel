@@ -26,6 +26,7 @@ import { ApsJourney } from '@/components/ApsJourney';
 import { IntegraleWelcomePack } from '@/components/IntegraleWelcomePack';
 import { OrientationAssistant } from '@/components/OrientationAssistant';
 import { FaqDirectoryLink } from '@/components/FaqDirectoryLink';
+import { SessionKickoffNotice } from '@/components/SessionKickoffNotice';
 import { TrainingDatesPricingSection } from '@/components/TrainingDatesPricingSection';
 import { trainingSessionAction } from '@/lib/training-session-action';
 import { TrainingMissionCards } from '@/components/TrainingMissionCards';
@@ -226,6 +227,7 @@ function HeroSession({ sessions }: { sessions: any[] }) {
           {seatAvailability && <span className={`rounded-full border px-3 py-1.5 text-[.68rem] font-black ${seatAvailability.badgeClassName}`}>{seatAvailability.label}</span>}
         </div>
         <h2 className={`${styles.sessionDate} mt-4 text-3xl font-black tracking-[-.04em] sm:text-4xl`}>{session ? <>{formatDate(session.startDate, true)} <span className="text-yellow-600">→</span><br />{formatDate(session.endDate, true)}</> : 'Dates à venir'}</h2>
+        {session && <SessionKickoffNotice session={session} />}
         {session?.examDate && <p className="mt-2 text-sm font-extrabold text-academy-muted">Examen final le {formatDate(session.examDate, true)}</p>}
         <p className={styles.sessionApproval}>Agrément ADEF n° 8320032701</p>
       </div>

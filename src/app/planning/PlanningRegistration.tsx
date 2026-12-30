@@ -5,6 +5,7 @@ import { planningFormationHref } from '@/lib/planning-data';
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { SessionKickoffNotice } from '@/components/SessionKickoffNotice';
 import { formatSessionDate, formatSessionNumericDate, formatSessionPeriod } from '@/lib/public-sessions';
 import { formatVtcExamDate, vtcCourse, vtcCpfEnrollmentHref } from '@/data/vtc';
 import type { toPublicSession } from '@/lib/public-session-data';
@@ -60,7 +61,7 @@ export function PlanningRegistration({ session, onClose, returnLabel = 'Revenir 
     <div className="my-5 rounded-2xl border border-academy-line bg-academy-bg p-4 text-sm leading-6">
       <p className="font-black">{session.title || session.training?.name}</p>
       <p>{session.location}</p>
-      {session.scheduleKind === 'vtc-exam' ? <><p>Examen théorique le <strong>{formatSessionNumericDate(session.endDate)}</strong></p><p>Inscription avant le {formatSessionNumericDate(session.startDate)} à 12 h.</p><p>Formation complète · {session.priceLabel || vtcCourse.priceLabel}</p><p>Examen pratique · {formatVtcExamDate(session.examDate)}</p></> : <><p>{formatSessionPeriod(session.startDate, session.endDate)}</p>{session.examDate ? <p>Examen le {formatSessionDate(session.examDate)}</p> : null}</>}
+      {session.scheduleKind === 'vtc-exam' ? <><p>Examen théorique le <strong>{formatSessionNumericDate(session.endDate)}</strong></p><p>Inscription avant le {formatSessionNumericDate(session.startDate)} à 12 h.</p><p>Formation complète · {session.priceLabel || vtcCourse.priceLabel}</p><p>Examen pratique · {formatVtcExamDate(session.examDate)}</p></> : <><p>{formatSessionPeriod(session.startDate, session.endDate)}</p><SessionKickoffNotice session={session} />{session.examDate ? <p>Examen le {formatSessionDate(session.examDate)}</p> : null}</>}
     </div>
     {success ? <div role="status"><p className="leading-7">Votre choix et vos coordonnées ont été transmis à notre équipe. Un conseiller formation Intégrale Academy vous recontactera pour vérifier les disponibilités, les prérequis et votre financement.</p><p className="mt-3 text-sm text-academy-muted">Votre inscription sera confirmée avec le centre de formation.</p><button type="button" onClick={onClose} className="mt-6 w-full rounded-full bg-academy-ink px-5 py-3 font-bold text-white">{returnLabel}</button></div> : <form onInput={firstContactInput('planning', course)} onSubmit={submit} className="grid gap-4">
       <p className="text-sm leading-6 text-academy-muted">Indiquez vos coordonnées pour être recontacté au sujet de cette session. Cette demande est sans engagement.</p>

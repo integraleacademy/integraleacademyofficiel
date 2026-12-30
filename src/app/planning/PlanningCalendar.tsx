@@ -1,5 +1,6 @@
 'use client';
 
+import { sessionKickoff } from '@/lib/session-kickoff';
 import { publicIntakePeriod } from '@/lib/planning-data';
 import { useState } from 'react';
 import { alternanceSessions } from '@/data/employer-intakes';
@@ -40,6 +41,7 @@ export function PlanningCalendar({ sessions, onSelect, selectedId, themeForSessi
     </div>
     <div className={styles.calendarLegend} aria-label="Légende du calendrier">
       <span><i className={styles.remoteKey} />À distance</span><span><i className={styles.inPersonKey} />En présentiel</span><span><i className={styles.courseKey} />Formation</span><span><i className={styles.examKey}>E</i>Examen</span>
+      {visible.some(session => sessionKickoff(session)) && <span><i className={styles.examKey}>R</i>Réunion de démarrage le 1er jour</span>}
       {visible.some(session => alternanceSessions.some(entry => entry.id === session.id)) &&
         <span><i className={styles.employerKey} />Alternance · Entreprise selon le planning de l’employeur. Aucun cours le samedi ni le dimanche.</span>}
       {visible.some(session => session.scheduleKind === 'vtc-exam') && <span className={styles.vtcLegend}>VTC · I = inscription en formation, T = semaine de théorie, P = semaine de pratique</span>}
@@ -64,15 +66,20 @@ export function PlanningCalendar({ sessions, onSelect, selectedId, themeForSessi
             label: 'En présentiel', from: period.start, to: period.end, className: styles.inPersonPhase,
           })),
         ].filter(phase => phase.from && phase.to);
-        const milestones = intake ? intake.steps.filter(step => step.kind === 'examen').map(step => ({
+        const meeting = sessionKickoff(session);
+        const meetingText = meeting ? meeting.label + ' · ' + meeting.title : '';
+        const milestones: { code: string; date: string | Date | null | undefined; label: string }[] = intake ? intake.steps.filter(step => step.kind === 'examen').map(step => ({
           code: 'E', date: step.start, label: step.title + ' le ' + formatSessionDate(step.start),
         })) : isVtc ? [
           { code: 'I', date: session.startDate, label: 'Inscription en formation · ' + formatVtcDeadline(session.startDate) },
           { code: 'T', date: session.endDate, label: 'Examen théorique · ' + formatVtcExamDate(session.endDate) },
           { code: 'P', date: session.examDate, label: 'Examen pratique · ' + formatVtcExamDate(session.examDate) },
         ] : [{ code: 'E', date: session.examDate, label: 'Examen le ' + formatSessionDate(session.examDate) }];
-        return <button key={session.id} type="button" onClick={() => onSelect(session)} className={`${styles.calendarRow} ${themeForSession(session)}`} data-selected={selectedId === session.id || undefined} aria-label={`Voir la session ${title}, ${isVtc ? vtcRegistrationMessage(session.startDate, session.endDate) : period}`} aria-haspopup="dialog">
-          <span className={styles.calendarLabel}><strong><i />{title}</strong><small>{isVtc ? 'Inscription en formation · ' + formatVtcDeadline(session.startDate) : period}</small></span>
+        if (meeting) milestones.push({ code: 'R', date: meeting.date, label: meetingText });
+        return <button key={session.id} type="button" onClick={() => onSelect(session)} className={`${styles.calendarRow} ${themeForSession(session)}`} data-selected={selectedId === session.id || undefined} aria-label={`Voir la session ${title}, ${isVtc ? vtcRegistrationMessage(session.startDate, session.endDate) : period}${meeting ? ', ' + meetingText : ''}`} aria-haspopup="dialog">
+          <span className={styles.calendarLabel}><strong><i />{title}</strong><small>{isVtc ? 'Inscription en formation · ' + formatVtcDeadline(session.startDate) : period}</small>
+            {meeting && <small className={styles.kickoffLabel}>{meetingText}</small>}
+          </span>
           <span className={styles.calendarTrack}>
             {months.map(month => <i key={month.date} className={styles.monthLine} style={{ left: month.left + '%' }} />)}
             {!isVtc && !intake && <span className={monthOnly ? styles.intakeMonth : styles.courseBar} style={positionStyle(whole)} title={monthOnly ? 'Mois de rentrée · jour à préciser' : period} />}

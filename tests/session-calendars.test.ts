@@ -11,6 +11,7 @@ import { scheduledIntakes } from '../src/data/intakes';
 import { alternanceSessions } from '../src/data/employer-intakes';
 import { alternanceRanges, sessionCalendarPosition } from '../src/lib/planning-calendar';
 import { toPublicSession } from '../src/lib/public-session-data';
+import { sessionKickoff } from '../src/lib/session-kickoff';
 import { sessionCalendar } from '../src/lib/session-calendar';
 import { createCalendarPdf } from '../src/lib/session-calendar-pdf';
 
@@ -186,4 +187,38 @@ test('l’APS de janvier reprend les dates du planning et conserve les consignes
   assert.match(text.stdout, /Au centre de formation\s+Jeu\. 14 janv\. au lun\. 8 févr\./);
   assert.doesNotMatch(text.stdout, /15\/01\/2027|E-learning du/);
   assert.match(text.stdout, /Apporter une pièce d’identité/);
+});
+
+test('la réunion suit le premier jour à Paris et respecte la formule', () => {
+  const opening = (slug: string, title = '', startDate = '2027-03-07T23:00:00Z') =>
+    sessionKickoff({ id: 'course', title, training: { slug }, startDate });
+  assert.equal(opening('aps')?.date, '2027-03-08');
+  assert.equal(opening('aps', 'APS en alternance')?.title, 'Réunion de démarrage en présentiel au centre de formation');
+  assert.equal(opening('desp-initial')?.title, 'Réunion de démarrage en visioconférence sur Zoom');
+  assert.equal(opening('desp-dssp', 'DESP Paris', '2027-05-06T22:00:00Z')?.label, '1er jour · 7 mai 2027');
+  assert.equal(opening('aps', 'MAC APS'), null);
+  assert.equal(opening('desp-dssp', 'DESP VAE'), null);
+  for (const slug of ['a3p-apr', 'ssiap-1', 'ssiap-3', 'vtc', 'desp-vae']) assert.equal(opening(slug), null);
+  assert.equal(opening('aps', '', ''), null);
+  assert.equal(sessionKickoff({ id: 'month', training: { slug: 'aps' }, startDate: '2027-09-01', datePrecision: 'month' }), null);
+});
+
+test('la réunion du premier jour est visible sur le PDF sans décaler les périodes', {
+  skip: spawnSync('pdftotext', ['-v']).error?.message.includes('ENOENT') && 'pdftotext indisponible',
+}, async () => {
+  for (const slug of ['aps', 'desp-dssp']) {
+    const model = sessionCalendar(toPublicSession({
+      id: 'initial', training: { slug }, startDate: '2027-01-04', endDate: '2027-02-08', examDate: '2027-02-09',
+      remoteStartDate: '2027-01-04', remoteEndDate: '2027-01-13', inPersonStartDate: '2027-01-14', inPersonEndDate: '2027-02-08',
+    }));
+    assert.equal(model.kickoff?.date, model.start);
+    assert.deepEqual(model.phases.map(p => p.start), ['2027-01-04', '2027-01-14', '2027-02-09']);
+    const bytes = await createCalendarPdf(model);
+    assert.equal((await PDFDocument.load(bytes)).getPageCount(), 1);
+    const text = spawnSync('pdftotext', ['-layout', '-enc', 'UTF-8', '-', '-'], { input: Buffer.from(bytes), encoding: 'utf8' });
+    assert.equal(text.status, 0, text.stderr);
+    const flat = text.stdout.replace(/\s+/g, ' ');
+    assert.ok(flat.includes('1er jour ' + model.kickoff?.title + ' Lun. 4 janv. 2027'));
+    assert.equal(flat.includes('Zoom'), slug === 'desp-dssp');
+  }
 });

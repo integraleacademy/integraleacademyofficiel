@@ -1,5 +1,6 @@
 'use client';
 
+import { SessionKickoffNotice } from '@/components/SessionKickoffNotice';
 import { hasSessionRegistration, informationRequestHref } from '@/lib/contact-request';
 
 import { ssiapSessionFormula } from '@/lib/ssiap-registration';
@@ -216,6 +217,7 @@ function SessionCard({
     <div className="flex flex-wrap items-center justify-between gap-3"><p className={`text-[.65rem] font-black uppercase tracking-[.14em] ${sessionTheme.detailIcon}`}>{cardLabel}</p>{(!exams || (seatAvailability.count !== null && !seatAvailability.estimated)) && <span className={`rounded-full border px-3 py-1.5 text-xs font-bold ${seatAvailability.badgeClassName}`}>{seatAvailability.label}</span>}</div>
     {showSessionTitle && sessionTitle ? <h3 className="mt-4 text-lg font-bold text-academy-ink">{sessionTitle}</h3> : null}
     <p className="mt-4 text-xl font-black leading-snug tracking-tight text-academy-ink">{headline}</p>
+    <SessionKickoffNotice session={session} />
     {exams ? <dl className="mt-3 grid gap-2 text-sm text-academy-muted">
       <div><dt className="inline">Inscription avant le </dt><dd className="inline font-bold">{formatDate(exams.deadline)}{exams.deadline && ' à 12 h'}</dd></div>
       <div><dt className="inline">Examen pratique · </dt><dd className="inline font-bold">{formatVtcExamDate(exams.practical)}</dd></div>
@@ -241,6 +243,7 @@ function SessionCard({
           <span className={`${showOverallPeriodLabel ? 'mt-1' : ''} block text-[.95rem] font-black leading-5 text-white`}>{mainPeriod.value}</span>
         </span>
       </div>
+      <SessionKickoffNotice session={session} />
       {showDeliveryPeriods ? <div className="mt-2 grid gap-2 sm:grid-cols-2">
         {detailPeriods.map((period) => <div key={period.label} className={`flex items-start gap-3 rounded-[1rem] border px-3.5 py-3 ${period.confirmed ? 'border-academy-line/70 bg-[#FBF8F1]' : 'border-dashed border-academy-line bg-white/75'}`}>
           <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-academy-line/70 bg-white ${sessionTheme.detailIcon}`}><PeriodIcon name={period.icon} /></span>

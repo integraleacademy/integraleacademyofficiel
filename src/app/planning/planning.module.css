@@ -284,6 +284,8 @@
 }
 
 .calendarLegend .vtcLegend { flex-basis: 100%; }
+.calendarLabel .kickoffLabel { color: #233750; font-weight: 650; font-size: 11px; }
+.examMarker[data-milestone='R'] { background: #f3c762; color: #172233; }
 .examMarker[data-milestone='I'] { background: #f4e5ca; color: #5a421e; }
 .examMarker[data-milestone='T'], .examMarker[data-milestone='P'] { background: #ede6f4; color: #4d3762; }
 

@@ -1,3 +1,4 @@
+import { sessionKickoff } from '@/lib/session-kickoff';
 import { publicIntakePeriod } from '@/lib/planning-data';
 import { SessionCalendarLink } from './SessionCalendarLink';
 import { formatSessionDate, formatSessionPeriod, hasDetailedDeliveryPeriods, inPersonPeriods, parisDateKey } from '@/lib/public-sessions';
@@ -65,6 +66,8 @@ export function NextSessionSummary({ session, price, availability, presentation 
       { label: 'Examen pratique', value: formatVtcExamDate(session.vtcDates?.practical), icon: 'check' },
     );
   } else {
+    const meeting = sessionKickoff(session);
+    if (meeting) details.push({ label: meeting.label, value: meeting.title, icon: meeting.icon });
     if (hasDetailedDeliveryPeriods(session)) {
       if (session.remoteStartDate && session.remoteEndDate) {
         details.push({ label: 'À distance', value: previewPeriod(session.remoteStartDate, session.remoteEndDate), icon: 'screen' });

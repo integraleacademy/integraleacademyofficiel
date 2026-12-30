@@ -87,6 +87,10 @@ export function drawMonth(page: CalendarPage, model: SessionCalendar, month: Dat
     page.box(left + .6, y, cellWidth - 1.2, dayHeight - 1.6, style.fill, 2.5);
     page.centered(String(day), left + cellWidth / 2, y + (dayHeight - daySize) / 2 - 1.4,
       daySize, style.ink === '#FFFFFF' ? 'bold' : 'body', style.ink);
+    if (model.kickoff?.date === key) {
+      // Keep the period colour and mark the first-day meeting separately.
+      page.box(left + 1.5, y + 1.5, 3, dayHeight - 4.6, model.course === 'aps' ? phaseColors.centre.fill : palette.gold, 1.5);
+    }
     if (holidays.has(key)) {
       const markerX = left + cellWidth - 4, markerY = y + 3.5;
       page.dot(markerX, markerY, 2.2, palette.paper);

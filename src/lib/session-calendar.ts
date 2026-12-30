@@ -1,6 +1,7 @@
 import { alternanceSessions } from '@/data/employer-intakes';
 import { dmsExams, dmsPeriods } from '@/data/dms-periods';
 import { PARIS_ADDRESS, PARIS_LANDMARK, PUGET_ADDRESS } from '@/data/locations';
+import { sessionKickoff } from './session-kickoff';
 import { detailedCalendarCourse } from './detailed-calendar-eligibility';
 import { inPersonPeriods, parisDateKey } from './public-sessions';
 import type { toPublicSession } from './public-session-data';
@@ -66,6 +67,7 @@ export function sessionCalendar(session: PublicCalendarSession) {
     : vtc ? 'Les repères des épreuves indiquent la semaine annoncée. La convocation précise le jour de passage.'
     : [session.publicNotes, 'Les dates encadrent les périodes. Les jours et horaires de présence sont précisés sur la convocation ou par l’employeur.'].filter(Boolean).join(' ');
   return {
+    kickoff: sessionKickoff(session),
     course, courseTitle: String(session.training?.title || ''), publicNotes: String(session.publicNotes || ''),
     title, sessionTitle: session.title && session.title !== title ? String(session.title) : '', location, address,
     alternanceExclusions: apprenticeship?.nonTeachingDates,

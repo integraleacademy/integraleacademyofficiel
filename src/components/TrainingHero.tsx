@@ -1,3 +1,4 @@
+import { SessionKickoffNotice } from '@/components/SessionKickoffNotice';
 import { INFORMATION_REQUEST_URL } from '@/lib/contact-request';
 import { TrainingActionLink } from '@/components/TrainingActionLink';
 import viewportStyles from './TrainingHeroViewport.module.css';
@@ -126,6 +127,7 @@ export function TrainingHeroSessionCard({
     </div>}
     {overviewControls}
     <h2 className="mt-5 text-3xl font-black tracking-[-.04em] sm:text-4xl">{timing?.title ?? (session ? <>{formatDate(session.startDate)} <span className={styles.sessionAccent}>→</span><br />{formatDate(session.endDate)}</> : emptyTitle)}</h2>
+    {session && !timing && <SessionKickoffNotice session={session} />}
     <p className="mt-2 text-sm font-extrabold text-academy-muted">{timing?.description ?? (session?.examDate ? `${examLabel} ${formatDate(session.examDate)}` : emptyDescription)}</p>
     {approval && <p className={styles.sessionApproval}>{approval}</p>}
     </div>

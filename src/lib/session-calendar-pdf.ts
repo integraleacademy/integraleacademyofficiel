@@ -109,6 +109,22 @@ function drawFacts(page: CalendarPage, facts: Fact[], y: number) {
   return y + height;
 }
 
+function drawKickoff(page: CalendarPage, model: SessionCalendar, top: number) {
+  const meeting = model.kickoff;
+  if (!meeting) return top;
+  const date = capitalized(timeSlot.format(new Date(meeting.date))) + ' ' + meeting.date.slice(0, 4);
+  const dateWidth = page.measure(date, 10, 'bold');
+  const lines = page.words(meeting.title, CONTENT - 98 - dateWidth, 10.1, 'bold');
+  const height = 20 + 14 * lines.length;
+  const center = top + height / 2;
+  page.box(MARGIN, top, CONTENT, height, palette.cream, 7);
+  page.box(MARGIN + 9, center - 10, 52, 20, palette.gold, 5);
+  page.centered('1er jour', MARGIN + 35, center - 5.7, 9.1, 'bold', palette.navy);
+  lines.forEach((s, i) => page.text(s, MARGIN + 71, top + 10 + i * 14, 10.1, 'bold'));
+  page.right(date, WIDTH - MARGIN - 12, center - 6, 10, 'bold', palette.navy);
+  return top + height;
+}
+
 export async function createCalendarPdf(model: SessionCalendar) {
   const months = calendarMonths(model);
   const { stages, notes } = sessionOrganisation(model);
@@ -135,7 +151,8 @@ export async function createCalendarPdf(model: SessionCalendar) {
   }
   let { page, top } = nextPage();
   const cohort = model.sessionTitle || model.title;
-  top = drawFacts(page, summary(model), top) + 20;
+  top = drawFacts(page, summary(model), top);
+  top = model.kickoff ? drawKickoff(page, model, top + 8) + 13 : top + 20;
 
   const kinds = [...new Set(model.phases.map(p => p.kind))];
   const campus = model.address || model.location;
